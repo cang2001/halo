@@ -1,0 +1,253 @@
+{
+  "experiment": "domain_formula_generation_v1",
+  "checkpoint": {
+    "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "quantized_repo": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "quantized_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "filename": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "bytes": 2497280736,
+    "sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+    "quantization": "Q4_K_M"
+  },
+  "runtime": {
+    "tag": "b13056",
+    "revision": "d7e1e799b8d5c0c510b6656e079df62fe4f889ac",
+    "macos_arm64_archive_sha256": "e85d607fc55a8bc051df0238c930c7432756f93bf31623ad06a346dea1fc86b1",
+    "macos_arm64_server_sha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6"
+  },
+  "sampling": {
+    "n_predict": 190,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "samplers": [
+      "top_k",
+      "top_p",
+      "temperature"
+    ],
+    "ignore_eos": false,
+    "cache_prompt": false,
+    "return_tokens": true
+  },
+  "tasks": [
+    {
+      "id": "bike/qwen/17",
+      "kind": "bike",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Next-hour bike rentals. hour,dow,month one-hot; workday,trend; lag1,lag2,lag24,lag25,lag168,lag169: counts at exact target-hour lags. temp1,hum1,wind1: prior completed hour, UCI-normalized.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "5bc18f9ee55dd40a74922a9d7c9f58de74f6dcc04bdfdeade8accf2a65f0ccae"
+    },
+    {
+      "id": "bike/qwen_demo/17",
+      "kind": "bike",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Next-hour bike rentals. hour,dow,month one-hot; workday,trend; lag1,lag2,lag24,lag25,lag168,lag169: counts at exact target-hour lags. temp1,hum1,wind1: prior completed hour, UCI-normalized.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "875eea8c44b6b3cfa6c2d65f93f716912f46a5bb70c154ba72913a4b34358019"
+    },
+    {
+      "id": "concrete/qwen_demo/17",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/17",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "airfoil/qwen/17",
+      "kind": "airfoil",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict airfoil sound pressure level (dB). frequency in Hz; angle of attack in degrees; chord in m; speed in m/s; thickness is suction-side boundary-layer displacement in m.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "a7ccd583e102b836c3639bd40fb50c107dd90abe4eb8eaf88e547f2226a632c8"
+    },
+    {
+      "id": "airfoil/qwen_demo/17",
+      "kind": "airfoil",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict airfoil sound pressure level (dB). frequency in Hz; angle of attack in degrees; chord in m; speed in m/s; thickness is suction-side boundary-layer displacement in m.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "235183165a7fa643c0afd621d7f412280d076c87ed83043150005622071607a5"
+    },
+    {
+      "id": "bike/qwen_demo/83",
+      "kind": "bike",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Next-hour bike rentals. hour,dow,month one-hot; workday,trend; lag1,lag2,lag24,lag25,lag168,lag169: counts at exact target-hour lags. temp1,hum1,wind1: prior completed hour, UCI-normalized.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "875eea8c44b6b3cfa6c2d65f93f716912f46a5bb70c154ba72913a4b34358019"
+    },
+    {
+      "id": "bike/qwen/83",
+      "kind": "bike",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Next-hour bike rentals. hour,dow,month one-hot; workday,trend; lag1,lag2,lag24,lag25,lag168,lag169: counts at exact target-hour lags. temp1,hum1,wind1: prior completed hour, UCI-normalized.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "5bc18f9ee55dd40a74922a9d7c9f58de74f6dcc04bdfdeade8accf2a65f0ccae"
+    },
+    {
+      "id": "concrete/qwen/83",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/83",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "airfoil/qwen_demo/83",
+      "kind": "airfoil",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict airfoil sound pressure level (dB). frequency in Hz; angle of attack in degrees; chord in m; speed in m/s; thickness is suction-side boundary-layer displacement in m.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "235183165a7fa643c0afd621d7f412280d076c87ed83043150005622071607a5"
+    },
+    {
+      "id": "airfoil/qwen/83",
+      "kind": "airfoil",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict airfoil sound pressure level (dB). frequency in Hz; angle of attack in degrees; chord in m; speed in m/s; thickness is suction-side boundary-layer displacement in m.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "a7ccd583e102b836c3639bd40fb50c107dd90abe4eb8eaf88e547f2226a632c8"
+    }
+  ]
+}

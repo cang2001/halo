@@ -1,0 +1,61 @@
+[
+  {
+    "allocation": "attempt1",
+    "status": "interrupted",
+    "requests_sha256": "be24972fdeedcbcdccff017ddfa018bc40fa15c50c5604c9d763a564e23cb107",
+    "trace_sha256": "1d1c8b24c6c4867eb6012d2f73e4ef330502c0b7ff3f4c0de9cb4e5c0e51518c",
+    "cpu_native_bf16": false,
+    "dtype": null,
+    "hardware_error": "Native CPU BF16 and enabled MKLDNN are required on unknown.",
+    "loads": [],
+    "generation_calls": 0
+  },
+  {
+    "allocation": "attempt2",
+    "status": "interrupted",
+    "requests_sha256": "be24972fdeedcbcdccff017ddfa018bc40fa15c50c5604c9d763a564e23cb107",
+    "trace_sha256": "256ecd4043a3c3e8d571e5b815541892cdb47342f07dfd8a371a72fb8103dbec",
+    "cpu_native_bf16": false,
+    "dtype": null,
+    "hardware_error": "Native CPU BF16 and enabled MKLDNN are required on unknown.",
+    "loads": [],
+    "generation_calls": 0
+  },
+  {
+    "allocation": "attempt3",
+    "status": "interrupted",
+    "requests_sha256": "be24972fdeedcbcdccff017ddfa018bc40fa15c50c5604c9d763a564e23cb107",
+    "trace_sha256": "418d045854393e9715c359417fe7253952b324db2103744005bd0e3a696fa8ad",
+    "cpu_native_bf16": false,
+    "dtype": null,
+    "hardware_error": "Native CPU BF16 and enabled MKLDNN are required on unknown.",
+    "loads": [],
+    "generation_calls": 0
+  },
+  {
+    "allocation": "attempt4",
+    "status": "interrupted",
+    "requests_sha256": "be24972fdeedcbcdccff017ddfa018bc40fa15c50c5604c9d763a564e23cb107",
+    "trace_sha256": "61d8476af5537a720116c8b0e0ef635a2234d9b21d6cd9aae46d35ff00de50c2",
+    "cpu_native_bf16": false,
+    "dtype": null,
+    "hardware_error": "Native CPU BF16 and enabled MKLDNN are required on unknown.",
+    "loads": [],
+    "generation_calls": 0
+  },
+  {
+    "allocation": "attempt5",
+    "status": "complete",
+    "requests_sha256": "be24972fdeedcbcdccff017ddfa018bc40fa15c50c5604c9d763a564e23cb107",
+    "trace_sha256": "3db6123bb2dac656f893552328b3269088e37344a51c642a583f24c5d4662553",
+    "cpu_native_bf16": true,
+    "dtype": "torch.bfloat16",
+    "hardware_error": null,
+    "loads": [
+      "april4b",
+      "april8b",
+      "july4b"
+    ],
+    "generation_calls": 48
+  }
+]

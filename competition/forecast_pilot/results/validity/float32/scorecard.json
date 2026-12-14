@@ -1,0 +1,1572 @@
+{
+  "requests_sha256": "f09dbab10466e9b14d9fabc70bd43b3b45ab95f89281f53d32bcaf7f0ad3f95c",
+  "experiment": "formula_validity_v2",
+  "proposals": [
+    {
+      "id": "chips-raw-31-infix",
+      "industry": "Chips",
+      "arm": "raw",
+      "interface": "infix",
+      "seed": 31,
+      "source_record": null,
+      "source_call_id": null,
+      "source_controls": {},
+      "source_error": null,
+      "source_lookup_valid": null,
+      "source_observations_available": null,
+      "first": {
+        "requested": "features",
+        "call_id": "chips-raw-31-infix/features",
+        "probe_valid": false,
+        "probe_error": "Unknown function or incorrect argument count: log",
+        "real_valid": false,
+        "real_error": "Unknown function or incorrect argument count: log",
+        "keep_valid": null,
+        "canonical_features": [
+          {
+            "name": "log_rv_1_market_ratio",
+            "formula": "log(1 + (log_rv_1 - log_rv_1_market))",
+            "rationale": "The historical diagnostics show a bias in negative return forecasts, especially when trailing variance is high. This feature captures the relative volatility of the Chips industry compared to the market over one day, which may help correct for over-shrinkage in negative return predictions. Using a log ratio of industry and market volatility improves interpretability and aligns with the observed error bias after negative returns."
+          },
+          {
+            "name": "market_return_lag1_zscore",
+            "formula": "zscore(market, 1)",
+            "rationale": "The validation diagnostics indicate a higher mean error after negative returns, suggesting that the model underestimates downside volatility. Including the z-score of the market return from one day prior provides a signal about market volatility and sentiment shifts, which may help capture regime changes that affect industry returns, particularly in volatile periods."
+          }
+        ]
+      },
+      "second": {
+        "requested": "features",
+        "call_id": "chips-raw-31-infix/repair",
+        "probe_valid": false,
+        "probe_error": "Unsupported feature expression or unavailable input",
+        "real_valid": false,
+        "real_error": "Unsupported feature expression or unavailable input",
+        "keep_valid": null,
+        "canonical_features": [
+          {
+            "name": "rv1_industry_minus_market",
+            "formula": "log_rv_1 - log_rv_1_market",
+            "rationale": "The historical diagnostics show a bias in negative return forecasts, especially when trailing variance is high. This feature captures the difference in one-day volatility between the Chips industry and the market. Since the baseline features include log_rv_1 for the industry, and the market is available, we can compute the relative volatility. This helps the model adjust for volatility differentials that may drive future returns, especially in periods of market stress or industry-specific shocks."
+          },
+          {
+            "name": "market_return_lag1_zscore",
+            "formula": "zscore(market, 1)",
+            "rationale": "The validation diagnostics indicate higher error after negative returns, suggesting the model underestimates downside volatility. The z-score of the market return from one day prior provides a signal about market volatility and momentum, which can help improve forecast accuracy in volatile regimes. This feature is interpretable and directly leverages available inputs."
+          }
+        ]
+      },
+      "selected": "baseline",
+      "status": "invalid",
+      "first_probe_valid": false,
+      "final_probe_valid": false,
+      "first_real_valid": false,
+      "final_real_valid": false,
+      "score": {
+        "mse": 0.5857268952114867,
+        "baseline_mse": 0.5857268952114867,
+        "gain": 0.0,
+        "validation_mse": 0.8859709824244546,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.003
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "features": [],
+      "low_contribution_count": 0,
+      "expanded_start": null,
+      "relative_mse_gain_vs_comparator": {
+        "dictionary": -0.028168497621405386,
+        "compact_1": 0.0178785080707754,
+        "compact_2": -0.010177599752058564
+      },
+      "matched_feature_count": null
+    },
+    {
+      "id": "chips-raw-31-typed",
+      "industry": "Chips",
+      "arm": "raw",
+      "interface": "typed",
+      "seed": 31,
+      "source_record": null,
+      "source_call_id": null,
+      "source_controls": {},
+      "source_error": null,
+      "source_lookup_valid": null,
+      "source_observations_available": null,
+      "first": null,
+      "second": null,
+      "selected": null,
+      "status": "missing",
+      "first_probe_valid": null,
+      "final_probe_valid": null,
+      "first_real_valid": null,
+      "final_real_valid": null,
+      "score": {
+        "mse": 0.5857268952114867,
+        "baseline_mse": 0.5857268952114867,
+        "gain": 0.0,
+        "validation_mse": 0.8859709824244546,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.003
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "features": [],
+      "low_contribution_count": 0,
+      "expanded_start": null,
+      "relative_mse_gain_vs_comparator": {
+        "dictionary": -0.028168497621405386,
+        "compact_1": 0.0178785080707754,
+        "compact_2": -0.010177599752058564
+      },
+      "matched_feature_count": null
+    },
+    {
+      "id": "rtail-web-31-typed",
+      "industry": "Rtail",
+      "arm": "web",
+      "interface": "typed",
+      "seed": 31,
+      "source_record": null,
+      "source_call_id": null,
+      "source_controls": {},
+      "source_error": null,
+      "source_lookup_valid": null,
+      "source_observations_available": null,
+      "first": null,
+      "second": null,
+      "selected": null,
+      "status": "missing",
+      "first_probe_valid": null,
+      "final_probe_valid": null,
+      "first_real_valid": null,
+      "final_real_valid": null,
+      "score": {
+        "mse": 0.7755151662852979,
+        "baseline_mse": 0.7755151662852979,
+        "gain": 0.0,
+        "validation_mse": 0.9486701098247329,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.001
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "features": [],
+      "low_contribution_count": 0,
+      "expanded_start": null,
+      "relative_mse_gain_vs_comparator": {
+        "dictionary": 0.024123665180981635,
+        "compact_1": 0.05171526573902163,
+        "compact_2": 0.040708388134833906
+      },
+      "matched_feature_count": null
+    },
+    {
+      "id": "rtail-web-31-infix",
+      "industry": "Rtail",
+      "arm": "web",
+      "interface": "infix",
+      "seed": 31,
+      "source_record": null,
+      "source_call_id": null,
+      "source_controls": {},
+      "source_error": null,
+      "source_lookup_valid": null,
+      "source_observations_available": null,
+      "first": null,
+      "second": null,
+      "selected": null,
+      "status": "missing",
+      "first_probe_valid": null,
+      "final_probe_valid": null,
+      "first_real_valid": null,
+      "final_real_valid": null,
+      "score": {
+        "mse": 0.7755151662852979,
+        "baseline_mse": 0.7755151662852979,
+        "gain": 0.0,
+        "validation_mse": 0.9486701098247329,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.001
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "features": [],
+      "low_contribution_count": 0,
+      "expanded_start": null,
+      "relative_mse_gain_vs_comparator": {
+        "dictionary": 0.024123665180981635,
+        "compact_1": 0.05171526573902163,
+        "compact_2": 0.040708388134833906
+      },
+      "matched_feature_count": null
+    },
+    {
+      "id": "chips-web-47-infix",
+      "industry": "Chips",
+      "arm": "web",
+      "interface": "infix",
+      "seed": 47,
+      "source_record": null,
+      "source_call_id": null,
+      "source_controls": {},
+      "source_error": null,
+      "source_lookup_valid": null,
+      "source_observations_available": null,
+      "first": null,
+      "second": null,
+      "selected": null,
+      "status": "missing",
+      "first_probe_valid": null,
+      "final_probe_valid": null,
+      "first_real_valid": null,
+      "final_real_valid": null,
+      "score": {
+        "mse": 0.5857268952114867,
+        "baseline_mse": 0.5857268952114867,
+        "gain": 0.0,
+        "validation_mse": 0.8859709824244546,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.003
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "features": [],
+      "low_contribution_count": 0,
+      "expanded_start": null,
+      "relative_mse_gain_vs_comparator": {
+        "dictionary": -0.028168497621405386,
+        "compact_1": 0.0178785080707754,
+        "compact_2": -0.010177599752058564
+      },
+      "matched_feature_count": null
+    },
+    {
+      "id": "chips-web-47-typed",
+      "industry": "Chips",
+      "arm": "web",
+      "interface": "typed",
+      "seed": 47,
+      "source_record": null,
+      "source_call_id": null,
+      "source_controls": {},
+      "source_error": null,
+      "source_lookup_valid": null,
+      "source_observations_available": null,
+      "first": null,
+      "second": null,
+      "selected": null,
+      "status": "missing",
+      "first_probe_valid": null,
+      "final_probe_valid": null,
+      "first_real_valid": null,
+      "final_real_valid": null,
+      "score": {
+        "mse": 0.5857268952114867,
+        "baseline_mse": 0.5857268952114867,
+        "gain": 0.0,
+        "validation_mse": 0.8859709824244546,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.003
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "features": [],
+      "low_contribution_count": 0,
+      "expanded_start": null,
+      "relative_mse_gain_vs_comparator": {
+        "dictionary": -0.028168497621405386,
+        "compact_1": 0.0178785080707754,
+        "compact_2": -0.010177599752058564
+      },
+      "matched_feature_count": null
+    },
+    {
+      "id": "rtail-raw-47-typed",
+      "industry": "Rtail",
+      "arm": "raw",
+      "interface": "typed",
+      "seed": 47,
+      "source_record": null,
+      "source_call_id": null,
+      "source_controls": {},
+      "source_error": null,
+      "source_lookup_valid": null,
+      "source_observations_available": null,
+      "first": null,
+      "second": null,
+      "selected": null,
+      "status": "missing",
+      "first_probe_valid": null,
+      "final_probe_valid": null,
+      "first_real_valid": null,
+      "final_real_valid": null,
+      "score": {
+        "mse": 0.7755151662852979,
+        "baseline_mse": 0.7755151662852979,
+        "gain": 0.0,
+        "validation_mse": 0.9486701098247329,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.001
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "features": [],
+      "low_contribution_count": 0,
+      "expanded_start": null,
+      "relative_mse_gain_vs_comparator": {
+        "dictionary": 0.024123665180981635,
+        "compact_1": 0.05171526573902163,
+        "compact_2": 0.040708388134833906
+      },
+      "matched_feature_count": null
+    },
+    {
+      "id": "rtail-raw-47-infix",
+      "industry": "Rtail",
+      "arm": "raw",
+      "interface": "infix",
+      "seed": 47,
+      "source_record": null,
+      "source_call_id": null,
+      "source_controls": {},
+      "source_error": null,
+      "source_lookup_valid": null,
+      "source_observations_available": null,
+      "first": null,
+      "second": null,
+      "selected": null,
+      "status": "missing",
+      "first_probe_valid": null,
+      "final_probe_valid": null,
+      "first_real_valid": null,
+      "final_real_valid": null,
+      "score": {
+        "mse": 0.7755151662852979,
+        "baseline_mse": 0.7755151662852979,
+        "gain": 0.0,
+        "validation_mse": 0.9486701098247329,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.001
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "features": [],
+      "low_contribution_count": 0,
+      "expanded_start": null,
+      "relative_mse_gain_vs_comparator": {
+        "dictionary": 0.024123665180981635,
+        "compact_1": 0.05171526573902163,
+        "compact_2": 0.040708388134833906
+      },
+      "matched_feature_count": null
+    }
+  ],
+  "baselines": {
+    "Chips": {
+      "baseline": {
+        "mse": 0.5857268952114867,
+        "baseline_mse": 0.5857268952114867,
+        "gain": 0.0,
+        "validation_mse": 0.8859709824244546,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.003
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001
+      },
+      "dictionary": {
+        "mse": 0.5696798691717594,
+        "baseline_mse": 0.5857268952114867,
+        "gain": 0.027396771722311364,
+        "validation_mse": 1.0440510727290098,
+        "validation_gain": -0.178425810145576,
+        "validation_alpha_by_year": {
+          "2019": 0.03,
+          "2020": 0.1
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 31,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "log_rv_2",
+          "log_rv_10",
+          "log_rv_66",
+          "log_rv_126",
+          "mean_return_1",
+          "mean_return_5",
+          "mean_return_22",
+          "mean_return_66",
+          "upside_log_rv_5",
+          "upside_log_rv_22",
+          "upside_log_rv_66",
+          "downside_log_rv_5",
+          "downside_log_rv_22",
+          "downside_log_rv_66",
+          "negative_fraction_5",
+          "max_abs_5",
+          "mean_abs_5",
+          "negative_fraction_22",
+          "max_abs_22",
+          "mean_abs_22",
+          "autocorr_10",
+          "autocorr_22",
+          "market_log_rv_1",
+          "market_log_rv_5",
+          "market_log_rv_22",
+          "residual_log_rv_5",
+          "residual_log_rv_22",
+          "market_corr_22",
+          "market_corr_66",
+          "market_mean_abs_5",
+          "market_mean_abs_22"
+        ],
+        "active": [
+          "log_rv_10",
+          "log_rv_126",
+          "mean_return_1",
+          "mean_return_5",
+          "mean_return_22",
+          "downside_log_rv_5",
+          "downside_log_rv_22",
+          "downside_log_rv_66",
+          "negative_fraction_5",
+          "max_abs_5",
+          "mean_abs_5",
+          "mean_abs_22",
+          "residual_log_rv_5",
+          "market_mean_abs_5"
+        ],
+        "alpha": 0.03
+      },
+      "compact_controls": {
+        "1": {
+          "candidates": [
+            {
+              "mse": 0.5963894487849131,
+              "baseline_mse": 0.5857268952114867,
+              "gain": -0.01820396785702738,
+              "validation_mse": 0.8824899453879681,
+              "validation_gain": 0.0039290643887237575,
+              "validation_alpha_by_year": {
+                "2019": 0.001,
+                "2020": 0.001
+              },
+              "n_eval": 748,
+              "evaluation_start": "2021-01-04",
+              "evaluation_end": "2023-12-21",
+              "n_added": 1,
+              "features": [
+                "log_rv_1",
+                "log_rv_5",
+                "log_rv_22",
+                "market_log_rv_5"
+              ],
+              "active": [
+                "market_log_rv_5"
+              ],
+              "alpha": 0.001
+            },
+            {
+              "mse": 0.6037937561095027,
+              "baseline_mse": 0.5857268952114867,
+              "gain": -0.0308451960217615,
+              "validation_mse": 0.9069478197535578,
+              "validation_gain": -0.023676664072789455,
+              "validation_alpha_by_year": {
+                "2019": 0.001,
+                "2020": 0.001
+              },
+              "n_eval": 748,
+              "evaluation_start": "2021-01-04",
+              "evaluation_end": "2023-12-21",
+              "n_added": 1,
+              "features": [
+                "log_rv_1",
+                "log_rv_5",
+                "log_rv_22",
+                "market_log_rv_22"
+              ],
+              "active": [
+                "market_log_rv_22"
+              ],
+              "alpha": 0.001
+            }
+          ],
+          "selected_index": 0
+        },
+        "2": {
+          "candidates": [
+            {
+              "mse": 0.6098731249120045,
+              "baseline_mse": 0.5857268952114867,
+              "gain": -0.04122438272498896,
+              "validation_mse": 0.9573260496134499,
+              "validation_gain": -0.08053883096005299,
+              "validation_alpha_by_year": {
+                "2019": 0.001,
+                "2020": 0.001
+              },
+              "n_eval": 748,
+              "evaluation_start": "2021-01-04",
+              "evaluation_end": "2023-12-21",
+              "n_added": 2,
+              "features": [
+                "log_rv_1",
+                "log_rv_5",
+                "log_rv_22",
+                "market_log_rv_5",
+                "downside_log_rv_22"
+              ],
+              "active": [
+                "market_log_rv_5",
+                "downside_log_rv_22"
+              ],
+              "alpha": 0.01
+            },
+            {
+              "mse": 0.5798256617007242,
+              "baseline_mse": 0.5857268952114867,
+              "gain": 0.010075059825674693,
+              "validation_mse": 0.8978614542540415,
+              "validation_gain": -0.013420836647548784,
+              "validation_alpha_by_year": {
+                "2019": 0.001,
+                "2020": 0.001
+              },
+              "n_eval": 748,
+              "evaluation_start": "2021-01-04",
+              "evaluation_end": "2023-12-21",
+              "n_added": 2,
+              "features": [
+                "log_rv_1",
+                "log_rv_5",
+                "log_rv_22",
+                "market_log_rv_22",
+                "mean_return_5"
+              ],
+              "active": [
+                "market_log_rv_22",
+                "mean_return_5"
+              ],
+              "alpha": 0.001
+            }
+          ],
+          "selected_index": 1
+        },
+        "3": {
+          "candidates": [
+            {
+              "mse": 0.6506612857724798,
+              "baseline_mse": 0.5857268952114867,
+              "gain": -0.11086120697521928,
+              "validation_mse": 0.9299515321694428,
+              "validation_gain": -0.04964107247015659,
+              "validation_alpha_by_year": {
+                "2019": 0.001,
+                "2020": 0.03
+              },
+              "n_eval": 748,
+              "evaluation_start": "2021-01-04",
+              "evaluation_end": "2023-12-21",
+              "n_added": 3,
+              "features": [
+                "log_rv_1",
+                "log_rv_5",
+                "log_rv_22",
+                "market_log_rv_5",
+                "downside_log_rv_22",
+                "max_abs_5"
+              ],
+              "active": [
+                "market_log_rv_5",
+                "downside_log_rv_22",
+                "max_abs_5"
+              ],
+              "alpha": 0.01
+            },
+            {
+              "mse": 0.5641104076535943,
+              "baseline_mse": 0.5857268952114867,
+              "gain": 0.03690540375491436,
+              "validation_mse": 0.9599037873476105,
+              "validation_gain": -0.08344833678507069,
+              "validation_alpha_by_year": {
+                "2019": 0.001,
+                "2020": 0.01
+              },
+              "n_eval": 748,
+              "evaluation_start": "2021-01-04",
+              "evaluation_end": "2023-12-21",
+              "n_added": 3,
+              "features": [
+                "log_rv_1",
+                "log_rv_5",
+                "log_rv_22",
+                "market_log_rv_22",
+                "mean_return_5",
+                "negative_fraction_22"
+              ],
+              "active": [
+                "market_log_rv_22",
+                "mean_return_5",
+                "negative_fraction_22"
+              ],
+              "alpha": 0.001
+            }
+          ],
+          "selected_index": 0
+        },
+        "4": {
+          "candidates": [
+            {
+              "mse": 0.6573608272222687,
+              "baseline_mse": 0.5857268952114867,
+              "gain": -0.12229920223300894,
+              "validation_mse": 0.9740479231591342,
+              "validation_gain": -0.0994128955484046,
+              "validation_alpha_by_year": {
+                "2019": 0.03,
+                "2020": 0.1
+              },
+              "n_eval": 748,
+              "evaluation_start": "2021-01-04",
+              "evaluation_end": "2023-12-21",
+              "n_added": 4,
+              "features": [
+                "log_rv_1",
+                "log_rv_5",
+                "log_rv_22",
+                "market_log_rv_5",
+                "downside_log_rv_22",
+                "max_abs_5",
+                "residual_log_rv_22"
+              ],
+              "active": [
+                "market_log_rv_5",
+                "downside_log_rv_22",
+                "max_abs_5"
+              ],
+              "alpha": 0.03
+            },
+            {
+              "mse": 0.5844615702577153,
+              "baseline_mse": 0.5857268952114867,
+              "gain": 0.002160264389625688,
+              "validation_mse": 0.9238932654516209,
+              "validation_gain": -0.04280307569824937,
+              "validation_alpha_by_year": {
+                "2019": 0.001,
+                "2020": 0.001
+              },
+              "n_eval": 748,
+              "evaluation_start": "2021-01-04",
+              "evaluation_end": "2023-12-21",
+              "n_added": 4,
+              "features": [
+                "log_rv_1",
+                "log_rv_5",
+                "log_rv_22",
+                "market_log_rv_22",
+                "mean_return_5",
+                "negative_fraction_22",
+                "market_mean_abs_5"
+              ],
+              "active": [
+                "mean_return_5",
+                "negative_fraction_22",
+                "market_mean_abs_5"
+              ],
+              "alpha": 0.03
+            }
+          ],
+          "selected_index": 1
+        }
+      },
+      "context": {
+        "industry": "Chips",
+        "target": "log(mean of squared decimal industry returns at t+1 through t+5, plus 1e-12)",
+        "prediction_timing": "At the close of trading day t, after observing industry and market returns for t.",
+        "baseline_features": {
+          "log_rv_1": "log(mean of squared industry returns over 1 trading days ending at t, plus 1e-12)",
+          "log_rv_5": "log(mean of squared industry returns over 5 trading days ending at t, plus 1e-12)",
+          "log_rv_22": "log(mean of squared industry returns over 22 trading days ending at t, plus 1e-12)"
+        },
+        "train_dates": [
+          "2010-01-04",
+          "2018-12-21"
+        ],
+        "validation_dates": [
+          "2019-01-02",
+          "2020-12-23"
+        ],
+        "validation_diagnostics": {
+          "n": 495,
+          "mse": 0.8859709824244546,
+          "alpha_by_year": {
+            "2019": 0.001,
+            "2020": 0.003
+          },
+          "mean_error_actual_minus_prediction": 0.21745300612274174,
+          "mean_error_after_negative_return": 0.4408808413011286,
+          "mean_error_after_nonnegative_return": 0.05951263987595099,
+          "mean_error_low_trailing_variance_quartile": 0.30252235590263665,
+          "mean_error_high_trailing_variance_quartile": 0.2913429766230552,
+          "largest_absolute_errors": [
+            {
+              "forecast_date": "2020-03-09",
+              "label_available_on": "2020-03-16",
+              "observed": -4.606959385551448,
+              "prediction": -7.58505339832127
+            },
+            {
+              "forecast_date": "2020-03-06",
+              "label_available_on": "2020-03-13",
+              "observed": -4.913905939841996,
+              "prediction": -7.793087183397755
+            },
+            {
+              "forecast_date": "2020-03-10",
+              "label_available_on": "2020-03-17",
+              "observed": -4.598014052200809,
+              "prediction": -7.454613100190051
+            }
+          ]
+        }
+      }
+    },
+    "Rtail": {
+      "baseline": {
+        "mse": 0.7755151662852979,
+        "baseline_mse": 0.7755151662852979,
+        "gain": 0.0,
+        "validation_mse": 0.9486701098247329,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.001
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001
+      },
+      "dictionary": {
+        "mse": 0.7946859029316675,
+        "baseline_mse": 0.7755151662852979,
+        "gain": -0.024720002238250327,
+        "validation_mse": 0.9565290380417929,
+        "validation_gain": -0.008284152874292516,
+        "validation_alpha_by_year": {
+          "2019": 0.03,
+          "2020": 0.03
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 31,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "log_rv_2",
+          "log_rv_10",
+          "log_rv_66",
+          "log_rv_126",
+          "mean_return_1",
+          "mean_return_5",
+          "mean_return_22",
+          "mean_return_66",
+          "upside_log_rv_5",
+          "upside_log_rv_22",
+          "upside_log_rv_66",
+          "downside_log_rv_5",
+          "downside_log_rv_22",
+          "downside_log_rv_66",
+          "negative_fraction_5",
+          "max_abs_5",
+          "mean_abs_5",
+          "negative_fraction_22",
+          "max_abs_22",
+          "mean_abs_22",
+          "autocorr_10",
+          "autocorr_22",
+          "market_log_rv_1",
+          "market_log_rv_5",
+          "market_log_rv_22",
+          "residual_log_rv_5",
+          "residual_log_rv_22",
+          "market_corr_22",
+          "market_corr_66",
+          "market_mean_abs_5",
+          "market_mean_abs_22"
+        ],
+        "active": [
+          "log_rv_2",
+          "log_rv_10",
+          "log_rv_66",
+          "mean_return_1",
+          "mean_return_5",
+          "mean_return_22",
+          "mean_return_66",
+          "upside_log_rv_5",
+          "upside_log_rv_66",
+          "negative_fraction_5",
+          "max_abs_5",
+          "mean_abs_5",
+          "negative_fraction_22",
+          "mean_abs_22",
+          "market_log_rv_1",
+          "market_log_rv_5",
+          "market_log_rv_22",
+          "market_corr_66"
+        ],
+        "alpha": 0.01
+      },
+      "compact_controls": {
+        "1": {
+          "candidates": [
+            {
+              "mse": 0.8178083420162574,
+              "baseline_mse": 0.7755151662852979,
+              "gain": -0.054535588173656224,
+              "validation_mse": 0.9211909106903375,
+              "validation_gain": 0.02896602185502828,
+              "validation_alpha_by_year": {
+                "2019": 0.001,
+                "2020": 0.001
+              },
+              "n_eval": 748,
+              "evaluation_start": "2021-01-04",
+              "evaluation_end": "2023-12-21",
+              "n_added": 1,
+              "features": [
+                "log_rv_1",
+                "log_rv_5",
+                "log_rv_22",
+                "market_log_rv_5"
+              ],
+              "active": [
+                "market_log_rv_5"
+              ],
+              "alpha": 0.001
+            },
+            {
+              "mse": 0.8019201458394378,
+              "baseline_mse": 0.7755151662852979,
+              "gain": -0.034048308404617256,
+              "validation_mse": 0.9391576367447975,
+              "validation_gain": 0.0100271664316407,
+              "validation_alpha_by_year": {
+                "2019": 0.001,
+                "2020": 0.001
+              },
+              "n_eval": 748,
+              "evaluation_start": "2021-01-04",
+              "evaluation_end": "2023-12-21",
+              "n_added": 1,
+              "features": [
+                "log_rv_1",
+                "log_rv_5",
+                "log_rv_22",
+                "market_log_rv_22"
+              ],
+              "active": [
+                "market_log_rv_22"
+              ],
+              "alpha": 0.001
+            }
+          ],
+          "selected_index": 0
+        },
+        "2": {
+          "candidates": [
+            {
+              "mse": 0.8119097633491343,
+              "baseline_mse": 0.7755151662852979,
+              "gain": -0.046929574876228175,
+              "validation_mse": 0.953011358880852,
+              "validation_gain": -0.0045761419182070995,
+              "validation_alpha_by_year": {
+                "2019": 0.01,
+                "2020": 0.01
+              },
+              "n_eval": 748,
+              "evaluation_start": "2021-01-04",
+              "evaluation_end": "2023-12-21",
+              "n_added": 2,
+              "features": [
+                "log_rv_1",
+                "log_rv_5",
+                "log_rv_22",
+                "market_log_rv_5",
+                "downside_log_rv_22"
+              ],
+              "active": [
+                "market_log_rv_5",
+                "downside_log_rv_22"
+              ],
+              "alpha": 0.001
+            },
+            {
+              "mse": 0.8084248383840773,
+              "baseline_mse": 0.7755151662852979,
+              "gain": -0.04243588459580483,
+              "validation_mse": 0.9127655933284272,
+              "validation_gain": 0.0378472096089747,
+              "validation_alpha_by_year": {
+                "2019": 0.001,
+                "2020": 0.001
+              },
+              "n_eval": 748,
+              "evaluation_start": "2021-01-04",
+              "evaluation_end": "2023-12-21",
+              "n_added": 2,
+              "features": [
+                "log_rv_1",
+                "log_rv_5",
+                "log_rv_22",
+                "market_log_rv_22",
+                "mean_return_5"
+              ],
+              "active": [
+                "market_log_rv_22",
+                "mean_return_5"
+              ],
+              "alpha": 0.001
+            }
+          ],
+          "selected_index": 1
+        },
+        "3": {
+          "candidates": [
+            {
+              "mse": 0.8463827402300685,
+              "baseline_mse": 0.7755151662852979,
+              "gain": -0.09138128695048597,
+              "validation_mse": 0.8994318924899329,
+              "validation_gain": 0.05190235976117841,
+              "validation_alpha_by_year": {
+                "2019": 0.001,
+                "2020": 0.001
+              },
+              "n_eval": 748,
+              "evaluation_start": "2021-01-04",
+              "evaluation_end": "2023-12-21",
+              "n_added": 3,
+              "features": [
+                "log_rv_1",
+                "log_rv_5",
+                "log_rv_22",
+                "market_log_rv_5",
+                "downside_log_rv_22",
+                "max_abs_5"
+              ],
+              "active": [
+                "market_log_rv_5",
+                "downside_log_rv_22",
+                "max_abs_5"
+              ],
+              "alpha": 0.003
+            },
+            {
+              "mse": 0.789204051628227,
+              "baseline_mse": 0.7755151662852979,
+              "gain": -0.017651344471441677,
+              "validation_mse": 0.9395695469232546,
+              "validation_gain": 0.009592968943819336,
+              "validation_alpha_by_year": {
+                "2019": 0.001,
+                "2020": 0.001
+              },
+              "n_eval": 748,
+              "evaluation_start": "2021-01-04",
+              "evaluation_end": "2023-12-21",
+              "n_added": 3,
+              "features": [
+                "log_rv_1",
+                "log_rv_5",
+                "log_rv_22",
+                "market_log_rv_22",
+                "mean_return_5",
+                "negative_fraction_22"
+              ],
+              "active": [
+                "market_log_rv_22",
+                "mean_return_5",
+                "negative_fraction_22"
+              ],
+              "alpha": 0.001
+            }
+          ],
+          "selected_index": 0
+        },
+        "4": {
+          "candidates": [
+            {
+              "mse": 0.8395767081498364,
+              "baseline_mse": 0.7755151662852979,
+              "gain": -0.08260514384443574,
+              "validation_mse": 0.8901482164943014,
+              "validation_gain": 0.0616883495372732,
+              "validation_alpha_by_year": {
+                "2019": 0.003,
+                "2020": 0.003
+              },
+              "n_eval": 748,
+              "evaluation_start": "2021-01-04",
+              "evaluation_end": "2023-12-21",
+              "n_added": 4,
+              "features": [
+                "log_rv_1",
+                "log_rv_5",
+                "log_rv_22",
+                "market_log_rv_5",
+                "downside_log_rv_22",
+                "max_abs_5",
+                "residual_log_rv_22"
+              ],
+              "active": [
+                "market_log_rv_5",
+                "downside_log_rv_22",
+                "max_abs_5",
+                "residual_log_rv_22"
+              ],
+              "alpha": 0.003
+            },
+            {
+              "mse": 0.8208450465045487,
+              "baseline_mse": 0.7755151662852979,
+              "gain": -0.058451313642749136,
+              "validation_mse": 0.9241083633090227,
+              "validation_gain": 0.025890714023073857,
+              "validation_alpha_by_year": {
+                "2019": 0.001,
+                "2020": 0.001
+              },
+              "n_eval": 748,
+              "evaluation_start": "2021-01-04",
+              "evaluation_end": "2023-12-21",
+              "n_added": 4,
+              "features": [
+                "log_rv_1",
+                "log_rv_5",
+                "log_rv_22",
+                "market_log_rv_22",
+                "mean_return_5",
+                "negative_fraction_22",
+                "market_mean_abs_5"
+              ],
+              "active": [
+                "mean_return_5",
+                "negative_fraction_22",
+                "market_mean_abs_5"
+              ],
+              "alpha": 0.03
+            }
+          ],
+          "selected_index": 0
+        }
+      },
+      "context": {
+        "industry": "Rtail",
+        "target": "log(mean of squared decimal industry returns at t+1 through t+5, plus 1e-12)",
+        "prediction_timing": "At the close of trading day t, after observing industry and market returns for t.",
+        "baseline_features": {
+          "log_rv_1": "log(mean of squared industry returns over 1 trading days ending at t, plus 1e-12)",
+          "log_rv_5": "log(mean of squared industry returns over 5 trading days ending at t, plus 1e-12)",
+          "log_rv_22": "log(mean of squared industry returns over 22 trading days ending at t, plus 1e-12)"
+        },
+        "train_dates": [
+          "2010-01-04",
+          "2018-12-21"
+        ],
+        "validation_dates": [
+          "2019-01-02",
+          "2020-12-23"
+        ],
+        "validation_diagnostics": {
+          "n": 495,
+          "mse": 0.9486701098247329,
+          "alpha_by_year": {
+            "2019": 0.001,
+            "2020": 0.001
+          },
+          "mean_error_actual_minus_prediction": 0.14799873111462844,
+          "mean_error_after_negative_return": 0.2835335162013004,
+          "mean_error_after_nonnegative_return": 0.05218965889818784,
+          "mean_error_low_trailing_variance_quartile": 0.17815550580545342,
+          "mean_error_high_trailing_variance_quartile": 0.28846101579785677,
+          "largest_absolute_errors": [
+            {
+              "forecast_date": "2020-03-10",
+              "label_available_on": "2020-03-17",
+              "observed": -5.1236560746427955,
+              "prediction": -8.280778258981417
+            },
+            {
+              "forecast_date": "2020-03-09",
+              "label_available_on": "2020-03-16",
+              "observed": -5.247081813637493,
+              "prediction": -8.397751498261666
+            },
+            {
+              "forecast_date": "2020-03-11",
+              "label_available_on": "2020-03-18",
+              "observed": -5.180298625161321,
+              "prediction": -8.207397450930944
+            }
+          ]
+        }
+      }
+    }
+  },
+  "expanded_start_baselines": {
+    "Chips": {
+      "mse": 0.6098731249120045,
+      "baseline_mse": 0.5857268952114867,
+      "gain": -0.04122438272498896,
+      "validation_mse": 0.9573260496134499,
+      "validation_gain": -0.08053883096005299,
+      "validation_alpha_by_year": {
+        "2019": 0.001,
+        "2020": 0.001
+      },
+      "n_eval": 748,
+      "evaluation_start": "2021-01-04",
+      "evaluation_end": "2023-12-21",
+      "n_added": 2,
+      "features": [
+        "log_rv_1",
+        "log_rv_5",
+        "log_rv_22",
+        "market_log_rv_5",
+        "downside_log_rv_22"
+      ],
+      "active": [
+        "market_log_rv_5",
+        "downside_log_rv_22"
+      ],
+      "alpha": 0.01,
+      "drop_one_gain": {
+        "market_log_rv_5": -0.02233457690458406,
+        "downside_log_rv_22": -0.02302041486796152
+      },
+      "validation_drop_one_gain": {
+        "market_log_rv_5": -0.002900996788783978,
+        "downside_log_rv_22": -0.08446789534877681
+      }
+    },
+    "Rtail": {
+      "mse": 0.8119097633491343,
+      "baseline_mse": 0.7755151662852979,
+      "gain": -0.046929574876228175,
+      "validation_mse": 0.953011358880852,
+      "validation_gain": -0.0045761419182070995,
+      "validation_alpha_by_year": {
+        "2019": 0.01,
+        "2020": 0.01
+      },
+      "n_eval": 748,
+      "evaluation_start": "2021-01-04",
+      "evaluation_end": "2023-12-21",
+      "n_added": 2,
+      "features": [
+        "log_rv_1",
+        "log_rv_5",
+        "log_rv_22",
+        "market_log_rv_5",
+        "downside_log_rv_22"
+      ],
+      "active": [
+        "market_log_rv_5",
+        "downside_log_rv_22"
+      ],
+      "alpha": 0.001,
+      "drop_one_gain": {
+        "market_log_rv_5": -0.0535790943772224,
+        "downside_log_rv_22": 0.007606013297428005
+      },
+      "validation_drop_one_gain": {
+        "market_log_rv_5": 0.02036983023893955,
+        "downside_log_rv_22": -0.033542163773235434
+      }
+    }
+  },
+  "same_source_controls": {},
+  "by_interface": {
+    "infix": {
+      "assigned": 4,
+      "resolved": 1,
+      "scored": 0,
+      "invalid": 1,
+      "missing_infrastructure": 3,
+      "two_formula_turns_completed": 1,
+      "first_probe_valid": {
+        "valid": 0,
+        "observed": 1
+      },
+      "final_probe_valid": {
+        "valid": 0,
+        "observed": 1
+      },
+      "first_real_valid": {
+        "valid": 0,
+        "observed": 1
+      },
+      "final_real_valid": {
+        "valid": 0,
+        "observed": 1
+      },
+      "selected_repair": 0,
+      "initially_invalid_recovered_on_probe": 0,
+      "initially_invalid_recovered_on_real_data": 0,
+      "sets_numerically_using_external": 0,
+      "active_external_sets": 0,
+      "mean_gain_resolved": 0.0,
+      "mean_mse_resolved": 0.5857268952114867,
+      "mean_gain_assigned_with_baseline_fallback": 0.0,
+      "mean_mse_assigned_with_baseline_fallback": 0.6806210307483923
+    },
+    "typed": {
+      "assigned": 4,
+      "resolved": 0,
+      "scored": 0,
+      "invalid": 0,
+      "missing_infrastructure": 4,
+      "two_formula_turns_completed": 0,
+      "first_probe_valid": {
+        "valid": 0,
+        "observed": 0
+      },
+      "final_probe_valid": {
+        "valid": 0,
+        "observed": 0
+      },
+      "first_real_valid": {
+        "valid": 0,
+        "observed": 0
+      },
+      "final_real_valid": {
+        "valid": 0,
+        "observed": 0
+      },
+      "selected_repair": 0,
+      "initially_invalid_recovered_on_probe": 0,
+      "initially_invalid_recovered_on_real_data": 0,
+      "sets_numerically_using_external": 0,
+      "active_external_sets": 0,
+      "mean_gain_resolved": null,
+      "mean_mse_resolved": null,
+      "mean_gain_assigned_with_baseline_fallback": 0.0,
+      "mean_mse_assigned_with_baseline_fallback": 0.6806210307483923
+    }
+  },
+  "by_arm_and_interface": {
+    "raw/infix": {
+      "assigned": 2,
+      "resolved": 1,
+      "scored": 0,
+      "invalid": 1,
+      "missing_infrastructure": 1,
+      "two_formula_turns_completed": 1,
+      "first_probe_valid": {
+        "valid": 0,
+        "observed": 1
+      },
+      "final_probe_valid": {
+        "valid": 0,
+        "observed": 1
+      },
+      "first_real_valid": {
+        "valid": 0,
+        "observed": 1
+      },
+      "final_real_valid": {
+        "valid": 0,
+        "observed": 1
+      },
+      "selected_repair": 0,
+      "initially_invalid_recovered_on_probe": 0,
+      "initially_invalid_recovered_on_real_data": 0,
+      "sets_numerically_using_external": 0,
+      "active_external_sets": 0,
+      "mean_gain_resolved": 0.0,
+      "mean_mse_resolved": 0.5857268952114867,
+      "mean_gain_assigned_with_baseline_fallback": 0.0,
+      "mean_mse_assigned_with_baseline_fallback": 0.6806210307483923
+    },
+    "raw/typed": {
+      "assigned": 2,
+      "resolved": 0,
+      "scored": 0,
+      "invalid": 0,
+      "missing_infrastructure": 2,
+      "two_formula_turns_completed": 0,
+      "first_probe_valid": {
+        "valid": 0,
+        "observed": 0
+      },
+      "final_probe_valid": {
+        "valid": 0,
+        "observed": 0
+      },
+      "first_real_valid": {
+        "valid": 0,
+        "observed": 0
+      },
+      "final_real_valid": {
+        "valid": 0,
+        "observed": 0
+      },
+      "selected_repair": 0,
+      "initially_invalid_recovered_on_probe": 0,
+      "initially_invalid_recovered_on_real_data": 0,
+      "sets_numerically_using_external": 0,
+      "active_external_sets": 0,
+      "mean_gain_resolved": null,
+      "mean_mse_resolved": null,
+      "mean_gain_assigned_with_baseline_fallback": 0.0,
+      "mean_mse_assigned_with_baseline_fallback": 0.6806210307483923
+    },
+    "web/infix": {
+      "assigned": 2,
+      "resolved": 0,
+      "scored": 0,
+      "invalid": 0,
+      "missing_infrastructure": 2,
+      "two_formula_turns_completed": 0,
+      "first_probe_valid": {
+        "valid": 0,
+        "observed": 0
+      },
+      "final_probe_valid": {
+        "valid": 0,
+        "observed": 0
+      },
+      "first_real_valid": {
+        "valid": 0,
+        "observed": 0
+      },
+      "final_real_valid": {
+        "valid": 0,
+        "observed": 0
+      },
+      "selected_repair": 0,
+      "initially_invalid_recovered_on_probe": 0,
+      "initially_invalid_recovered_on_real_data": 0,
+      "sets_numerically_using_external": 0,
+      "active_external_sets": 0,
+      "mean_gain_resolved": null,
+      "mean_mse_resolved": null,
+      "mean_gain_assigned_with_baseline_fallback": 0.0,
+      "mean_mse_assigned_with_baseline_fallback": 0.6806210307483923
+    },
+    "web/typed": {
+      "assigned": 2,
+      "resolved": 0,
+      "scored": 0,
+      "invalid": 0,
+      "missing_infrastructure": 2,
+      "two_formula_turns_completed": 0,
+      "first_probe_valid": {
+        "valid": 0,
+        "observed": 0
+      },
+      "final_probe_valid": {
+        "valid": 0,
+        "observed": 0
+      },
+      "first_real_valid": {
+        "valid": 0,
+        "observed": 0
+      },
+      "final_real_valid": {
+        "valid": 0,
+        "observed": 0
+      },
+      "selected_repair": 0,
+      "initially_invalid_recovered_on_probe": 0,
+      "initially_invalid_recovered_on_real_data": 0,
+      "sets_numerically_using_external": 0,
+      "active_external_sets": 0,
+      "mean_gain_resolved": null,
+      "mean_mse_resolved": null,
+      "mean_gain_assigned_with_baseline_fallback": 0.0,
+      "mean_mse_assigned_with_baseline_fallback": 0.6806210307483923
+    }
+  },
+  "pairs": {
+    "Chips/raw": {
+      "seed": 31,
+      "both_resolved": false,
+      "infix_id": "chips-raw-31-infix",
+      "typed_id": "chips-raw-31-typed",
+      "typed_minus_infix_gain_with_baseline_fallback": 0.0,
+      "typed_minus_infix_mse_with_baseline_fallback": 0.0,
+      "reward_selections": []
+    },
+    "Chips/web": {
+      "seed": 47,
+      "both_resolved": false,
+      "infix_id": "chips-web-47-infix",
+      "typed_id": "chips-web-47-typed",
+      "typed_minus_infix_gain_with_baseline_fallback": 0.0,
+      "typed_minus_infix_mse_with_baseline_fallback": 0.0,
+      "reward_selections": []
+    },
+    "Rtail/raw": {
+      "seed": 47,
+      "both_resolved": false,
+      "infix_id": "rtail-raw-47-infix",
+      "typed_id": "rtail-raw-47-typed",
+      "typed_minus_infix_gain_with_baseline_fallback": 0.0,
+      "typed_minus_infix_mse_with_baseline_fallback": 0.0,
+      "reward_selections": []
+    },
+    "Rtail/web": {
+      "seed": 31,
+      "both_resolved": false,
+      "infix_id": "rtail-web-31-infix",
+      "typed_id": "rtail-web-31-typed",
+      "typed_minus_infix_gain_with_baseline_fallback": 0.0,
+      "typed_minus_infix_mse_with_baseline_fallback": 0.0,
+      "reward_selections": []
+    }
+  }
+}

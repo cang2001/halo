@@ -1,0 +1,26 @@
+[
+  {
+    "retrieved_at": "2026-12-06T23:32:01.173576+00:00",
+    "sha256": "8c9a2ae4e0b4a691d453869452af7464ee552982cb1c3eec1b7b85fbb4de62c2",
+    "url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/OVX_History.csv",
+    "effective_sha256": "9c016ddb0a9529010433c6c128235518a5acbc1e0d5ccd0283da1032886aea26"
+  },
+  {
+    "retrieved_at": "2026-12-06T23:36:17.885299+00:00",
+    "sha256": "768a06929407201bd6e943863f641ff3572bce7ef07453bd6728ef6bc95cb0c6",
+    "url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+    "effective_sha256": "bf5a4ec47ee62fbd718fdecb10be28a859f0cb6d1a7bfc0b275bc54d6c767c60"
+  },
+  {
+    "retrieved_at": "2026-12-06T23:17:15.870173+00:00",
+    "sha256": "b9d36d571e968d71f7b03207e7fed6398554f953719b8c1bf3ee3ad8d00e7520",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/49_Industry_Portfolios_daily_CSV.zip",
+    "effective_sha256": "1d6f3f4df594da9f43c4e576c2cdd0d338b99ffbcd0e5e55c1420731a4be734b"
+  },
+  {
+    "retrieved_at": "2026-12-06T23:17:16.724427+00:00",
+    "sha256": "78ed7fb8161e74a96dad0191abeda6dcd32ef690226af32bbf17567eff214944",
+    "url": "https://www.cboe.com/tradable-products/vix/vix-historical-data",
+    "effective_sha256": "5352e896c0f2c685d5ecdca15aa1527311cdcce3c570ef640970e099163f8d66"
+  }
+]

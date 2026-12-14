@@ -1,0 +1,57 @@
+Development screen for benchmark selection, specified before fitting to SPYRM.
+Target: next Cboe trading-date SPY RV5, with recorded SPY RV5 on both dates.
+At the close of the origin use current RV5, trailing means of the last 5 and 22
+observed SPY RV5 values, sqrt(RQ5) from that close, and the strictly prior
+published VIX close squared. Use the Cboe calendar as the next-session proxy.
+Control: five separately available columns. Candidate: same plus one
+unsearched literature feature RV5 * sqrt(RQ5). No intercept restriction.
+Train on target dates before 2017, select alpha on 2017, refit through 2017.
+Evaluate target dates 2018-01-01 through 2019-12-31. Standardize X and y on
+each fit. Alpha grid {1, .5, .3, .1, .03, .01, .003, .001, .0003, .0001}.
+Fit each penalty on training data and again on all pre-2018 data. For the
+primary comparison admit only penalties with at most four active slopes in
+both fits, choosing the lowest 2017 MSE and breaking ties in favor of larger
+alpha. Also report the unrestricted comparison on the same grid. MSE on
+variance levels, one pooled gain, both calendar-year gains, 95% paired
+22-session circular-block percentile interval with 10,000 draws, seed
+20261207, using the repository bootstrap. This is a historical task screen,
+not a training or official test result. No feature or split revisions from
+these score outcomes. Link the release and public source data without
+redistributing observations.
+
+Electricity: the five full-archive LEAR vs DNN scores are already known.
+Before scoring any symbolic features on price, choose Germany for its
+published model gap and Nord Pool as a second market using the same idea.
+Freeze the published LEAR Ensemble as an offset. Predict its price residual
+with a Lasso given separate issued load and renewable generation forecasts.
+Offer exactly one additional feature, their uncentered product. Both
+corrections have an intercept and a limit of two active slopes in both
+the calibration and refit. Use the same X/y standardization, penalty
+grid, tie breaking and MSE objective as the SPY check. Fit on the first
+39 weeks of the published forecast archive, tune on the following 13,
+refit on those 52 weeks and score on the last 52 weeks. Also compare the
+augmented correction with the unadjusted LEAR. Report mean hourly squared
+error on all hours, MAE, a paired 28-day interval (10,000 circular block
+draws keeping the 24 hours together), and the DNN's gain over the LEAR on
+the same time span. No more feature attempts on these development years.
+
+Bicycle demand: one prespecified transfer task, no further candidate search.
+At the start of a local calendar day forecast all 24 hourly rental counts in
+the UCI Washington, DC archive. Use only the target-day calendar and prior
+days' recorded counts/weather. Keep the mean of the previous four same
+weekday/hour counts as a common fixed forecast (all four required). Correct
+its residual with a Lasso. Supply yesterday's and last week's same-hour
+counts, a second 28-day mean of past counts at the same hour and same
+workday/holiday-weekend class (at least three observations), the target
+workday flag, the flag for a change of day type since yesterday, and
+yesterday's same-hour temperature and humidity. Candidate adds
+change_flag * (yesterday_count - last_week_count). A change in day type may
+make yesterday's commute a poorer reference. Both arms may retain at most
+four correction slopes in training and refit, with the same standardized
+penalty grid as above. Use fixed calendar-hour alignment, discard missing
+target/predictor hours, and never substitute a future hour's count or weather.
+Fit on 2011, tune once on Jan-Jun 2012, refit through June and report all
+eligible Jul-Dec 2012 hours with hourly MSE and MAE. Report paired 14-day
+calendar-block intervals, keeping each day's complete set of eligible hours
+together and weighting individual hours equally. Compare to the uncorrected
+seasonal reference too. Treat 2012 as development only.

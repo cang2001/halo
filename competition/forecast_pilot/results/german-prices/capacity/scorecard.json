@@ -1,0 +1,1580 @@
+{
+  "experiment": "german_capacity_v1",
+  "requests_sha256": "64c4ed8d0e20c85f97ed5df3508d085d4d7122d8ed87e9f1c81bd404ba156924",
+  "frozen_six_prompts_sha256": "876243da9f24e3aef461c539d1a6846a00a9c08065b9332ff5dc470d0c6d4083",
+  "native_receipts": [
+    {
+      "sha256": "31337b16a3d621dd3282d0b41aa1e5b78bbf609777cda269d36a0ec3e860fe40",
+      "requests_sha256": "64c4ed8d0e20c85f97ed5df3508d085d4d7122d8ed87e9f1c81bd404ba156924",
+      "call_id": "fc-01M991ZD4HD471WX7M86RZFB8G",
+      "status": "interrupted",
+      "models": [
+        "gemma26b",
+        "muse30b",
+        "july4b",
+        "gemmae4b",
+        "july30b"
+      ],
+      "rows": 6,
+      "load_status": {
+        "gemma26b": "released"
+      },
+      "model_failures": {},
+      "error": "RemoteError: "
+    },
+    {
+      "sha256": "aecd14a6474e9866a271934e6b4b039897397674739b904492aa2c3fe1b82488",
+      "requests_sha256": "7958e44a1a13dc1bad74db6e5e2b492dc78460580ae260918ce4b011cd17c55f",
+      "call_id": "fc-01M993SGB3N0RPWBXVP40J3R8Z",
+      "status": "complete",
+      "models": [
+        "muse30b"
+      ],
+      "rows": 6,
+      "load_status": {
+        "muse30b": "released"
+      },
+      "model_failures": {},
+      "error": null
+    }
+  ],
+  "design_end": "2016-12-31",
+  "design_hours": 8712,
+  "forecast_inputs_sha256": {
+    "published_lear_and_prices": "1577f8ae0851fb536e654b69608c94840a9813aa5776d04691dd5ec1a2a3ea13",
+    "issued_load_and_renewables": "e421cf4eb160cecfec6c7c8222e7168b3c751d0dd6771ba21401784f3f2a4565",
+    "prior_morning_outage_event_counts_source": "685f3455e49fc6b10602f1020aee45f2cce6b32638239590d257ac3ecfd49860"
+  },
+  "selection": "Each model and wording uses its own 2016-only validation ranking. The 2017 folds are reused development.",
+  "baseline_columns": [
+    "r",
+    "market",
+    "r_lag_1",
+    "r_lag_24",
+    "r_lag_168",
+    "r_ramp_1",
+    "market_lag_1",
+    "market_lag_24",
+    "market_lag_168",
+    "market_ramp_1",
+    "product",
+    "squared_difference",
+    "ratio",
+    "ext",
+    "asinh_ext"
+  ],
+  "assistant_control": {
+    "formula_json": "[\"mul\",\"ext\",[\"sub\",\"market\",[\"lag\",\"market\",2]]]",
+    "compiled": true,
+    "admitted": true,
+    "reasons": [],
+    "formula": "ext*(market-lag(market,2))",
+    "finite_hours": 8710,
+    "distinct_values": 8710,
+    "relative_projection_error": 0.2552928267012411,
+    "changes_when_outages_permuted": true,
+    "near_existing": [],
+    "near_prior_attempts": []
+  },
+  "models": {
+    "gemma26b": {
+      "model": {
+        "label": "gemma26b",
+        "hub_id": "google/gemma-4-26B-A4B-it",
+        "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+      },
+      "arms": {
+        "fixed": {
+          "counts": {
+            "assigned": 3,
+            "returned": 3,
+            "missing": 0,
+            "ended_eos": 3,
+            "compiled": 3,
+            "non_eos": 0,
+            "varying": 3,
+            "distinct_varying_formulas": 3,
+            "near_existing": 0,
+            "near_earlier": 0,
+            "projection_evaluated": 3,
+            "in_design_span": 0,
+            "admitted": 3
+          },
+          "tickets": {
+            "fixed_scarcity": {
+              "returned": true,
+              "raw_completion": "[\"add\",[\"sub\",\"r\",\"market\"],[\"div\",\"ext\",[\"logabs\",\"ext\"]]]",
+              "ended_eos": true,
+              "finish_reason": "eos",
+              "input_tokens": 673,
+              "output_tokens": 24,
+              "compiled": true,
+              "admitted": true,
+              "reasons": [],
+              "formula": "r-market+ext/logabs(ext)",
+              "finite_hours": 8712,
+              "distinct_values": 8712,
+              "relative_projection_error": 2.7703373957770114e-07,
+              "changes_when_outages_permuted": true,
+              "near_existing": [],
+              "near_prior_attempts": []
+            },
+            "fixed_ramps": {
+              "returned": true,
+              "raw_completion": "[\"add\",[\"sub\",[\"mul\",\"r\",\"market\"],[\"mul\",\"r\",\"r\"]],[\"div\",\"ext\",[\"add\",\"ext\",\"ext\"]]]",
+              "ended_eos": true,
+              "finish_reason": "eos",
+              "input_tokens": 674,
+              "output_tokens": 37,
+              "compiled": true,
+              "admitted": true,
+              "reasons": [],
+              "formula": "r*market-r*r+ext/(ext+ext)",
+              "finite_hours": 8712,
+              "distinct_values": 8712,
+              "relative_projection_error": 0.037819573005193646,
+              "changes_when_outages_permuted": false,
+              "near_existing": [],
+              "near_prior_attempts": []
+            },
+            "fixed_regime": {
+              "returned": true,
+              "raw_completion": "[\"add\",[\"div\",[\"mul\",\"r\",\"market\"],[\"add\",\"r\",\"market\"]],[\"sub\",[\"logabs\",\"ext\"],[\"logabs\",\"ext\"]]]",
+              "ended_eos": true,
+              "finish_reason": "eos",
+              "input_tokens": 673,
+              "output_tokens": 39,
+              "compiled": true,
+              "admitted": true,
+              "reasons": [],
+              "formula": "r*market/(r+market)+(logabs(ext)-logabs(ext))",
+              "finite_hours": 8712,
+              "distinct_values": 8712,
+              "relative_projection_error": 0.05635191640125532,
+              "changes_when_outages_permuted": false,
+              "near_existing": [],
+              "near_prior_attempts": []
+            }
+          },
+          "development": {
+            "status": "complete_all_assigned",
+            "returned": 3,
+            "economic_evidence": true,
+            "daily_file": "fixed-daily.csv.gz",
+            "daily_decompressed_sha256": "7edbd20130a4e2e925aa34c9142d81d58dcf922b761bdb0049cacfed85aa850c",
+            "selected_strategy": "qwen/fixed_scarcity/restricted",
+            "same_source_control": "raw",
+            "selected_qwen_ticket": "fixed_scarcity",
+            "observed_development_comparison": {
+              "folds": [
+                {
+                  "hours": 4368,
+                  "mse": {
+                    "gain": -0.011788860473562979,
+                    "block_length": 28,
+                    "lower": -0.01984351567359873,
+                    "upper": 0.006393158351349574,
+                    "undefined_draws": 0
+                  },
+                  "mae": {
+                    "gain": 0.0027316137089848924,
+                    "block_length": 28,
+                    "lower": -0.003283292647220132,
+                    "upper": 0.010701366568206288,
+                    "undefined_draws": 0
+                  }
+                },
+                {
+                  "hours": 4368,
+                  "mse": {
+                    "gain": -0.014039881704336787,
+                    "block_length": 28,
+                    "lower": -0.017519158008327273,
+                    "upper": -0.007052975560717225,
+                    "undefined_draws": 0
+                  },
+                  "mae": {
+                    "gain": -0.0018221446005739494,
+                    "block_length": 28,
+                    "lower": -0.00492108567183171,
+                    "upper": 0.002521018748660325,
+                    "undefined_draws": 0
+                  }
+                }
+              ],
+              "pooled": {
+                "hours": 8736,
+                "mse": {
+                  "gain": -0.012859799056877952,
+                  "block_length": 28,
+                  "lower": -0.018024099573788775,
+                  "upper": -0.004394127752126076,
+                  "undefined_draws": 0
+                },
+                "mae": {
+                  "gain": 0.0004760364644564863,
+                  "block_length": 28,
+                  "lower": -0.0036016922692443665,
+                  "upper": 0.00604498348575922,
+                  "undefined_draws": 0
+                }
+              }
+            }
+          }
+        },
+        "revised": {
+          "counts": {
+            "assigned": 3,
+            "returned": 3,
+            "missing": 0,
+            "ended_eos": 3,
+            "compiled": 3,
+            "non_eos": 0,
+            "varying": 2,
+            "distinct_varying_formulas": 1,
+            "near_existing": 0,
+            "near_earlier": 1,
+            "projection_evaluated": 2,
+            "in_design_span": 1,
+            "admitted": 1
+          },
+          "tickets": {
+            "revised_scarcity": {
+              "returned": true,
+              "raw_completion": "[\"mul\",[\"sub\",\"r\",\"market\"],[\"mul\",[\"abs\",\"ext\"],[\"div\",\"r\",\"market\"]]]",
+              "ended_eos": true,
+              "finish_reason": "eos",
+              "input_tokens": 809,
+              "output_tokens": 28,
+              "compiled": true,
+              "admitted": true,
+              "reasons": [],
+              "formula": "(r-market)*(abs(ext)*(r/market))",
+              "finite_hours": 8712,
+              "distinct_values": 8712,
+              "relative_projection_error": 0.6241464795864146,
+              "changes_when_outages_permuted": true,
+              "near_existing": [],
+              "near_prior_attempts": []
+            },
+            "revised_ramps": {
+              "returned": true,
+              "raw_completion": "[\"mul\",[\"sub\",[\"div\",\"r\",\"market\"],[\"std\",\"r\",10]],[\"abs\",[\"sub\",\"ext\",\"ext\"]]]",
+              "ended_eos": true,
+              "finish_reason": "eos",
+              "input_tokens": 810,
+              "output_tokens": 35,
+              "compiled": true,
+              "admitted": false,
+              "reasons": [
+                "constant or empty on design hours"
+              ],
+              "formula": "(r/market-std(r,10))*abs(ext-ext)",
+              "finite_hours": 8703,
+              "distinct_values": 1
+            },
+            "revised_regime": {
+              "returned": true,
+              "raw_completion": "[\"mul\",[\"sub\",\"r\",\"market\"],[\"mul\",[\"abs\",\"ext\"],[\"div\",\"r\",\"market\"]]]",
+              "ended_eos": true,
+              "finish_reason": "eos",
+              "input_tokens": 809,
+              "output_tokens": 28,
+              "compiled": true,
+              "admitted": false,
+              "reasons": [
+                "in the linear span of the controls and admitted proposals",
+                "repeats an earlier proposal in this arm"
+              ],
+              "formula": "(r-market)*(abs(ext)*(r/market))",
+              "finite_hours": 8712,
+              "distinct_values": 8712,
+              "relative_projection_error": 8.353904419108494e-16,
+              "changes_when_outages_permuted": true,
+              "near_existing": [],
+              "near_prior_attempts": [
+                "revised_scarcity"
+              ]
+            }
+          },
+          "development": {
+            "status": "complete_all_assigned",
+            "returned": 3,
+            "economic_evidence": true,
+            "daily_file": "revised-daily.csv.gz",
+            "daily_decompressed_sha256": "4eec59c752c34a0f1eaba90af5b000ff69756e40377176057463dcdb75cd319a",
+            "selected_strategy": "raw",
+            "same_source_control": "raw",
+            "selected_qwen_ticket": null,
+            "observed_development_comparison": {
+              "folds": [
+                {
+                  "hours": 4368,
+                  "mse": {
+                    "gain": 0.0,
+                    "block_length": 28,
+                    "lower": 0.0,
+                    "upper": 0.0,
+                    "undefined_draws": 0
+                  },
+                  "mae": {
+                    "gain": 0.0,
+                    "block_length": 28,
+                    "lower": 0.0,
+                    "upper": 0.0,
+                    "undefined_draws": 0
+                  }
+                },
+                {
+                  "hours": 4368,
+                  "mse": {
+                    "gain": 0.0,
+                    "block_length": 28,
+                    "lower": 0.0,
+                    "upper": 0.0,
+                    "undefined_draws": 0
+                  },
+                  "mae": {
+                    "gain": 0.0,
+                    "block_length": 28,
+                    "lower": 0.0,
+                    "upper": 0.0,
+                    "undefined_draws": 0
+                  }
+                }
+              ],
+              "pooled": {
+                "hours": 8736,
+                "mse": {
+                  "gain": 0.0,
+                  "block_length": 28,
+                  "lower": 0.0,
+                  "upper": 0.0,
+                  "undefined_draws": 0
+                },
+                "mae": {
+                  "gain": 0.0,
+                  "block_length": 28,
+                  "lower": 0.0,
+                  "upper": 0.0,
+                  "undefined_draws": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "development_file": "gemma26b/development.json",
+      "native_rendering": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "assistant_prefill": ""
+      },
+      "development_sha256": "fa190dace842ba447f77920f82436d8b6d6a6c518b213f2d9df05f3fd460c40c"
+    },
+    "muse30b": {
+      "model": {
+        "label": "muse30b",
+        "hub_id": "meta-models/Muse-Glimmer-30B",
+        "revision": "1297fd7dfeac4598948a5d15886968435c81c2b7"
+      },
+      "arms": {
+        "fixed": {
+          "counts": {
+            "assigned": 3,
+            "returned": 3,
+            "missing": 0,
+            "ended_eos": 3,
+            "compiled": 3,
+            "non_eos": 0,
+            "varying": 3,
+            "distinct_varying_formulas": 2,
+            "near_existing": 1,
+            "near_earlier": 1,
+            "projection_evaluated": 3,
+            "in_design_span": 3,
+            "admitted": 0
+          },
+          "tickets": {
+            "fixed_scarcity": {
+              "returned": true,
+              "raw_completion": "[\"add\",\"r\",\"ext\"]",
+              "ended_eos": true,
+              "finish_reason": "eos",
+              "input_tokens": 587,
+              "output_tokens": 8,
+              "compiled": true,
+              "admitted": false,
+              "reasons": [
+                "in the linear span of the controls and admitted proposals",
+                "near an existing predictor"
+              ],
+              "formula": "r+ext",
+              "finite_hours": 8712,
+              "distinct_values": 7929,
+              "relative_projection_error": 7.032071255507209e-16,
+              "changes_when_outages_permuted": true,
+              "near_existing": [
+                "r"
+              ],
+              "near_prior_attempts": []
+            },
+            "fixed_ramps": {
+              "returned": true,
+              "raw_completion": "[\"add\",\"r\",\"market\"]",
+              "ended_eos": true,
+              "finish_reason": "eos",
+              "input_tokens": 589,
+              "output_tokens": 8,
+              "compiled": true,
+              "admitted": false,
+              "reasons": [
+                "in the linear span of the controls and admitted proposals"
+              ],
+              "formula": "r+market",
+              "finite_hours": 8712,
+              "distinct_values": 8711,
+              "relative_projection_error": 2.289319192517824e-15,
+              "changes_when_outages_permuted": false,
+              "near_existing": [],
+              "near_prior_attempts": []
+            },
+            "fixed_regime": {
+              "returned": true,
+              "raw_completion": "[\"add\",\"r\",\"market\"]",
+              "ended_eos": true,
+              "finish_reason": "eos",
+              "input_tokens": 588,
+              "output_tokens": 8,
+              "compiled": true,
+              "admitted": false,
+              "reasons": [
+                "in the linear span of the controls and admitted proposals",
+                "repeats an earlier proposal in this arm"
+              ],
+              "formula": "r+market",
+              "finite_hours": 8712,
+              "distinct_values": 8711,
+              "relative_projection_error": 2.289319192517824e-15,
+              "changes_when_outages_permuted": false,
+              "near_existing": [],
+              "near_prior_attempts": [
+                "fixed_ramps"
+              ]
+            }
+          },
+          "development": {
+            "status": "complete_all_assigned",
+            "returned": 3,
+            "economic_evidence": true,
+            "daily_file": "fixed-daily.csv.gz",
+            "daily_decompressed_sha256": "23eae92d75b6fcc055bf0bbc23f47cbec1ffb0cd0def60e4afaa63def165febf",
+            "selected_strategy": "raw",
+            "same_source_control": "raw",
+            "selected_qwen_ticket": null,
+            "observed_development_comparison": {
+              "folds": [
+                {
+                  "hours": 4368,
+                  "mse": {
+                    "gain": 0.0,
+                    "block_length": 28,
+                    "lower": 0.0,
+                    "upper": 0.0,
+                    "undefined_draws": 0
+                  },
+                  "mae": {
+                    "gain": 0.0,
+                    "block_length": 28,
+                    "lower": 0.0,
+                    "upper": 0.0,
+                    "undefined_draws": 0
+                  }
+                },
+                {
+                  "hours": 4368,
+                  "mse": {
+                    "gain": 0.0,
+                    "block_length": 28,
+                    "lower": 0.0,
+                    "upper": 0.0,
+                    "undefined_draws": 0
+                  },
+                  "mae": {
+                    "gain": 0.0,
+                    "block_length": 28,
+                    "lower": 0.0,
+                    "upper": 0.0,
+                    "undefined_draws": 0
+                  }
+                }
+              ],
+              "pooled": {
+                "hours": 8736,
+                "mse": {
+                  "gain": 0.0,
+                  "block_length": 28,
+                  "lower": 0.0,
+                  "upper": 0.0,
+                  "undefined_draws": 0
+                },
+                "mae": {
+                  "gain": 0.0,
+                  "block_length": 28,
+                  "lower": 0.0,
+                  "upper": 0.0,
+                  "undefined_draws": 0
+                }
+              }
+            }
+          }
+        },
+        "revised": {
+          "counts": {
+            "assigned": 3,
+            "returned": 3,
+            "missing": 0,
+            "ended_eos": 3,
+            "compiled": 3,
+            "non_eos": 0,
+            "varying": 3,
+            "distinct_varying_formulas": 1,
+            "near_existing": 3,
+            "near_earlier": 2,
+            "projection_evaluated": 3,
+            "in_design_span": 3,
+            "admitted": 0
+          },
+          "tickets": {
+            "revised_scarcity": {
+              "returned": true,
+              "raw_completion": "[\"add\",\"r\",\"ext\"]",
+              "ended_eos": true,
+              "finish_reason": "eos",
+              "input_tokens": 725,
+              "output_tokens": 8,
+              "compiled": true,
+              "admitted": false,
+              "reasons": [
+                "in the linear span of the controls and admitted proposals",
+                "near an existing predictor"
+              ],
+              "formula": "r+ext",
+              "finite_hours": 8712,
+              "distinct_values": 7929,
+              "relative_projection_error": 7.032071255507209e-16,
+              "changes_when_outages_permuted": true,
+              "near_existing": [
+                "r"
+              ],
+              "near_prior_attempts": []
+            },
+            "revised_ramps": {
+              "returned": true,
+              "raw_completion": "[\"add\",\"r\",\"ext\"]",
+              "ended_eos": true,
+              "finish_reason": "eos",
+              "input_tokens": 727,
+              "output_tokens": 8,
+              "compiled": true,
+              "admitted": false,
+              "reasons": [
+                "in the linear span of the controls and admitted proposals",
+                "near an existing predictor",
+                "repeats an earlier proposal in this arm"
+              ],
+              "formula": "r+ext",
+              "finite_hours": 8712,
+              "distinct_values": 7929,
+              "relative_projection_error": 7.032071255507209e-16,
+              "changes_when_outages_permuted": true,
+              "near_existing": [
+                "r"
+              ],
+              "near_prior_attempts": [
+                "revised_scarcity"
+              ]
+            },
+            "revised_regime": {
+              "returned": true,
+              "raw_completion": "[\"add\",\"r\",\"ext\"]",
+              "ended_eos": true,
+              "finish_reason": "eos",
+              "input_tokens": 726,
+              "output_tokens": 8,
+              "compiled": true,
+              "admitted": false,
+              "reasons": [
+                "in the linear span of the controls and admitted proposals",
+                "near an existing predictor",
+                "repeats an earlier proposal in this arm"
+              ],
+              "formula": "r+ext",
+              "finite_hours": 8712,
+              "distinct_values": 7929,
+              "relative_projection_error": 7.032071255507209e-16,
+              "changes_when_outages_permuted": true,
+              "near_existing": [
+                "r"
+              ],
+              "near_prior_attempts": [
+                "revised_scarcity",
+                "revised_ramps"
+              ]
+            }
+          },
+          "development": {
+            "status": "complete_all_assigned",
+            "returned": 3,
+            "economic_evidence": true,
+            "daily_file": "revised-daily.csv.gz",
+            "daily_decompressed_sha256": "858d530e98f777da4b92fde2109394600719e7221c0354387eb9c64f025783ab",
+            "selected_strategy": "raw",
+            "same_source_control": "raw",
+            "selected_qwen_ticket": null,
+            "observed_development_comparison": {
+              "folds": [
+                {
+                  "hours": 4368,
+                  "mse": {
+                    "gain": 0.0,
+                    "block_length": 28,
+                    "lower": 0.0,
+                    "upper": 0.0,
+                    "undefined_draws": 0
+                  },
+                  "mae": {
+                    "gain": 0.0,
+                    "block_length": 28,
+                    "lower": 0.0,
+                    "upper": 0.0,
+                    "undefined_draws": 0
+                  }
+                },
+                {
+                  "hours": 4368,
+                  "mse": {
+                    "gain": 0.0,
+                    "block_length": 28,
+                    "lower": 0.0,
+                    "upper": 0.0,
+                    "undefined_draws": 0
+                  },
+                  "mae": {
+                    "gain": 0.0,
+                    "block_length": 28,
+                    "lower": 0.0,
+                    "upper": 0.0,
+                    "undefined_draws": 0
+                  }
+                }
+              ],
+              "pooled": {
+                "hours": 8736,
+                "mse": {
+                  "gain": 0.0,
+                  "block_length": 28,
+                  "lower": 0.0,
+                  "upper": 0.0,
+                  "undefined_draws": 0
+                },
+                "mae": {
+                  "gain": 0.0,
+                  "block_length": 28,
+                  "lower": 0.0,
+                  "upper": 0.0,
+                  "undefined_draws": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "development_file": "muse30b/development.json",
+      "native_rendering": {
+        "chat_template_kwargs": {
+          "reasoning_strength": "low"
+        },
+        "assistant_prefill": " to=user<|message|>"
+      },
+      "development_sha256": "60d7bf141e486e9291f7604afd6234ff06160c48b3b1d69d588e7e616ed267c6"
+    },
+    "july4b": {
+      "model": {
+        "label": "july4b",
+        "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+        "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+      },
+      "arms": {
+        "fixed": {
+          "counts": {
+            "assigned": 3,
+            "returned": 0,
+            "missing": 3,
+            "ended_eos": 0,
+            "compiled": 0,
+            "non_eos": 0,
+            "varying": 0,
+            "distinct_varying_formulas": 0,
+            "near_existing": 0,
+            "near_earlier": 0,
+            "projection_evaluated": 0,
+            "in_design_span": 0,
+            "admitted": 0
+          },
+          "tickets": {
+            "fixed_scarcity": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            },
+            "fixed_ramps": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            },
+            "fixed_regime": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            }
+          },
+          "development": {
+            "status": "no_returned_attempts",
+            "returned": 0,
+            "economic_evidence": false,
+            "observed_development_comparison": null
+          }
+        },
+        "revised": {
+          "counts": {
+            "assigned": 3,
+            "returned": 0,
+            "missing": 3,
+            "ended_eos": 0,
+            "compiled": 0,
+            "non_eos": 0,
+            "varying": 0,
+            "distinct_varying_formulas": 0,
+            "near_existing": 0,
+            "near_earlier": 0,
+            "projection_evaluated": 0,
+            "in_design_span": 0,
+            "admitted": 0
+          },
+          "tickets": {
+            "revised_scarcity": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            },
+            "revised_ramps": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            },
+            "revised_regime": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            }
+          },
+          "development": {
+            "status": "no_returned_attempts",
+            "returned": 0,
+            "economic_evidence": false,
+            "observed_development_comparison": null
+          }
+        }
+      },
+      "development_file": "july4b/development.json",
+      "native_rendering": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "assistant_prefill": ""
+      },
+      "development_sha256": "92c692f864c4952411735e03317fff315e25109bda6773e9998b66999042ebe2"
+    },
+    "gemmae4b": {
+      "model": {
+        "label": "gemmae4b",
+        "hub_id": "google/gemma-4-E4B-it",
+        "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c"
+      },
+      "arms": {
+        "fixed": {
+          "counts": {
+            "assigned": 3,
+            "returned": 0,
+            "missing": 3,
+            "ended_eos": 0,
+            "compiled": 0,
+            "non_eos": 0,
+            "varying": 0,
+            "distinct_varying_formulas": 0,
+            "near_existing": 0,
+            "near_earlier": 0,
+            "projection_evaluated": 0,
+            "in_design_span": 0,
+            "admitted": 0
+          },
+          "tickets": {
+            "fixed_scarcity": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            },
+            "fixed_ramps": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            },
+            "fixed_regime": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            }
+          },
+          "development": {
+            "status": "no_returned_attempts",
+            "returned": 0,
+            "economic_evidence": false,
+            "observed_development_comparison": null
+          }
+        },
+        "revised": {
+          "counts": {
+            "assigned": 3,
+            "returned": 0,
+            "missing": 3,
+            "ended_eos": 0,
+            "compiled": 0,
+            "non_eos": 0,
+            "varying": 0,
+            "distinct_varying_formulas": 0,
+            "near_existing": 0,
+            "near_earlier": 0,
+            "projection_evaluated": 0,
+            "in_design_span": 0,
+            "admitted": 0
+          },
+          "tickets": {
+            "revised_scarcity": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            },
+            "revised_ramps": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            },
+            "revised_regime": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            }
+          },
+          "development": {
+            "status": "no_returned_attempts",
+            "returned": 0,
+            "economic_evidence": false,
+            "observed_development_comparison": null
+          }
+        }
+      },
+      "development_file": "gemmae4b/development.json",
+      "native_rendering": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "assistant_prefill": ""
+      },
+      "development_sha256": "3139d751b61a4faf0b12be7f43c67f2cfbc304f45019531ac5b42f45d7ad8cf7"
+    },
+    "july30b": {
+      "model": {
+        "label": "july30b",
+        "hub_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+        "revision": "0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe"
+      },
+      "arms": {
+        "fixed": {
+          "counts": {
+            "assigned": 3,
+            "returned": 0,
+            "missing": 3,
+            "ended_eos": 0,
+            "compiled": 0,
+            "non_eos": 0,
+            "varying": 0,
+            "distinct_varying_formulas": 0,
+            "near_existing": 0,
+            "near_earlier": 0,
+            "projection_evaluated": 0,
+            "in_design_span": 0,
+            "admitted": 0
+          },
+          "tickets": {
+            "fixed_scarcity": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            },
+            "fixed_ramps": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            },
+            "fixed_regime": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            }
+          },
+          "development": {
+            "status": "no_returned_attempts",
+            "returned": 0,
+            "economic_evidence": false,
+            "observed_development_comparison": null
+          }
+        },
+        "revised": {
+          "counts": {
+            "assigned": 3,
+            "returned": 0,
+            "missing": 3,
+            "ended_eos": 0,
+            "compiled": 0,
+            "non_eos": 0,
+            "varying": 0,
+            "distinct_varying_formulas": 0,
+            "near_existing": 0,
+            "near_earlier": 0,
+            "projection_evaluated": 0,
+            "in_design_span": 0,
+            "admitted": 0
+          },
+          "tickets": {
+            "revised_scarcity": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            },
+            "revised_ramps": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            },
+            "revised_regime": {
+              "returned": false,
+              "compiled": null,
+              "admitted": null,
+              "reasons": [
+                "no returned attempt"
+              ]
+            }
+          },
+          "development": {
+            "status": "no_returned_attempts",
+            "returned": 0,
+            "economic_evidence": false,
+            "observed_development_comparison": null
+          }
+        }
+      },
+      "development_file": "july30b/development.json",
+      "native_rendering": {
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "assistant_prefill": ""
+      },
+      "development_sha256": "1e912afd64bc5869f8a8bf7ff092cc7d36b709004d11c0ebf684e9ebc4f17ac0"
+    }
+  },
+  "comparisons": [
+    {
+      "reference": [
+        "july4b",
+        "fixed"
+      ],
+      "candidate": [
+        "gemma26b",
+        "fixed"
+      ],
+      "prompt_pairs": {
+        "scarcity": {
+          "reference_admitted": null,
+          "candidate_admitted": true
+        },
+        "ramps": {
+          "reference_admitted": null,
+          "candidate_admitted": true
+        },
+        "regime": {
+          "reference_admitted": null,
+          "candidate_admitted": true
+        }
+      },
+      "counts": {
+        "paired": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0
+      },
+      "development": null
+    },
+    {
+      "reference": [
+        "july4b",
+        "revised"
+      ],
+      "candidate": [
+        "gemma26b",
+        "revised"
+      ],
+      "prompt_pairs": {
+        "scarcity": {
+          "reference_admitted": null,
+          "candidate_admitted": true
+        },
+        "ramps": {
+          "reference_admitted": null,
+          "candidate_admitted": false
+        },
+        "regime": {
+          "reference_admitted": null,
+          "candidate_admitted": false
+        }
+      },
+      "counts": {
+        "paired": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0
+      },
+      "development": null
+    },
+    {
+      "reference": [
+        "july4b",
+        "fixed"
+      ],
+      "candidate": [
+        "muse30b",
+        "fixed"
+      ],
+      "prompt_pairs": {
+        "scarcity": {
+          "reference_admitted": null,
+          "candidate_admitted": false
+        },
+        "ramps": {
+          "reference_admitted": null,
+          "candidate_admitted": false
+        },
+        "regime": {
+          "reference_admitted": null,
+          "candidate_admitted": false
+        }
+      },
+      "counts": {
+        "paired": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0
+      },
+      "development": null
+    },
+    {
+      "reference": [
+        "july4b",
+        "revised"
+      ],
+      "candidate": [
+        "muse30b",
+        "revised"
+      ],
+      "prompt_pairs": {
+        "scarcity": {
+          "reference_admitted": null,
+          "candidate_admitted": false
+        },
+        "ramps": {
+          "reference_admitted": null,
+          "candidate_admitted": false
+        },
+        "regime": {
+          "reference_admitted": null,
+          "candidate_admitted": false
+        }
+      },
+      "counts": {
+        "paired": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0
+      },
+      "development": null
+    },
+    {
+      "reference": [
+        "gemmae4b",
+        "fixed"
+      ],
+      "candidate": [
+        "gemma26b",
+        "fixed"
+      ],
+      "prompt_pairs": {
+        "scarcity": {
+          "reference_admitted": null,
+          "candidate_admitted": true
+        },
+        "ramps": {
+          "reference_admitted": null,
+          "candidate_admitted": true
+        },
+        "regime": {
+          "reference_admitted": null,
+          "candidate_admitted": true
+        }
+      },
+      "counts": {
+        "paired": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0
+      },
+      "development": null
+    },
+    {
+      "reference": [
+        "gemmae4b",
+        "revised"
+      ],
+      "candidate": [
+        "gemma26b",
+        "revised"
+      ],
+      "prompt_pairs": {
+        "scarcity": {
+          "reference_admitted": null,
+          "candidate_admitted": true
+        },
+        "ramps": {
+          "reference_admitted": null,
+          "candidate_admitted": false
+        },
+        "regime": {
+          "reference_admitted": null,
+          "candidate_admitted": false
+        }
+      },
+      "counts": {
+        "paired": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0
+      },
+      "development": null
+    },
+    {
+      "reference": [
+        "july4b",
+        "fixed"
+      ],
+      "candidate": [
+        "july30b",
+        "fixed"
+      ],
+      "prompt_pairs": {
+        "scarcity": {
+          "reference_admitted": null,
+          "candidate_admitted": null
+        },
+        "ramps": {
+          "reference_admitted": null,
+          "candidate_admitted": null
+        },
+        "regime": {
+          "reference_admitted": null,
+          "candidate_admitted": null
+        }
+      },
+      "counts": {
+        "paired": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0
+      },
+      "development": null
+    },
+    {
+      "reference": [
+        "july4b",
+        "revised"
+      ],
+      "candidate": [
+        "july30b",
+        "revised"
+      ],
+      "prompt_pairs": {
+        "scarcity": {
+          "reference_admitted": null,
+          "candidate_admitted": null
+        },
+        "ramps": {
+          "reference_admitted": null,
+          "candidate_admitted": null
+        },
+        "regime": {
+          "reference_admitted": null,
+          "candidate_admitted": null
+        }
+      },
+      "counts": {
+        "paired": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0
+      },
+      "development": null
+    },
+    {
+      "reference": [
+        "gemma26b",
+        "fixed"
+      ],
+      "candidate": [
+        "gemma26b",
+        "revised"
+      ],
+      "prompt_pairs": {
+        "scarcity": {
+          "reference_admitted": true,
+          "candidate_admitted": true
+        },
+        "ramps": {
+          "reference_admitted": true,
+          "candidate_admitted": false
+        },
+        "regime": {
+          "reference_admitted": true,
+          "candidate_admitted": false
+        }
+      },
+      "counts": {
+        "paired": 3,
+        "wins": 0,
+        "losses": 2,
+        "ties": 1
+      },
+      "development": {
+        "folds": [
+          {
+            "dates": [
+              "2017-01-02",
+              "2017-07-02"
+            ],
+            "mse": {
+              "gain": 0.011651502535860225,
+              "block_length": 28,
+              "lower": -0.006434293831600451,
+              "upper": 0.019457412208510983,
+              "undefined_draws": 0
+            },
+            "mae": {
+              "gain": -0.0027390958607884652,
+              "block_length": 28,
+              "lower": -0.01081712458363559,
+              "upper": 0.0032725479147049596,
+              "undefined_draws": 0
+            }
+          },
+          {
+            "dates": [
+              "2017-07-03",
+              "2017-12-31"
+            ],
+            "mse": {
+              "gain": 0.01384549262573298,
+              "block_length": 28,
+              "lower": 0.007003579485315628,
+              "upper": 0.01721752152794748,
+              "undefined_draws": 0
+            },
+            "mae": {
+              "gain": 0.0018188304285291501,
+              "block_length": 28,
+              "lower": -0.0025273903471495773,
+              "upper": 0.004896987171828179,
+              "undefined_draws": 0
+            }
+          }
+        ],
+        "pooled": {
+          "dates": [
+            "2017-01-02",
+            "2017-12-31"
+          ],
+          "mse": {
+            "gain": 0.01269652430558732,
+            "block_length": 28,
+            "lower": 0.004374903842717713,
+            "upper": 0.017704983193730865,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.0004762631830983466,
+            "block_length": 28,
+            "lower": -0.006081747549338923,
+            "upper": 0.0035887666340150026,
+            "undefined_draws": 0
+          }
+        }
+      }
+    },
+    {
+      "reference": [
+        "muse30b",
+        "fixed"
+      ],
+      "candidate": [
+        "muse30b",
+        "revised"
+      ],
+      "prompt_pairs": {
+        "scarcity": {
+          "reference_admitted": false,
+          "candidate_admitted": false
+        },
+        "ramps": {
+          "reference_admitted": false,
+          "candidate_admitted": false
+        },
+        "regime": {
+          "reference_admitted": false,
+          "candidate_admitted": false
+        }
+      },
+      "counts": {
+        "paired": 3,
+        "wins": 0,
+        "losses": 0,
+        "ties": 3
+      },
+      "development": {
+        "folds": [
+          {
+            "dates": [
+              "2017-01-02",
+              "2017-07-02"
+            ],
+            "mse": {
+              "gain": 0.0,
+              "block_length": 28,
+              "lower": 0.0,
+              "upper": 0.0,
+              "undefined_draws": 0
+            },
+            "mae": {
+              "gain": 0.0,
+              "block_length": 28,
+              "lower": 0.0,
+              "upper": 0.0,
+              "undefined_draws": 0
+            }
+          },
+          {
+            "dates": [
+              "2017-07-03",
+              "2017-12-31"
+            ],
+            "mse": {
+              "gain": 0.0,
+              "block_length": 28,
+              "lower": 0.0,
+              "upper": 0.0,
+              "undefined_draws": 0
+            },
+            "mae": {
+              "gain": 0.0,
+              "block_length": 28,
+              "lower": 0.0,
+              "upper": 0.0,
+              "undefined_draws": 0
+            }
+          }
+        ],
+        "pooled": {
+          "dates": [
+            "2017-01-02",
+            "2017-12-31"
+          ],
+          "mse": {
+            "gain": 0.0,
+            "block_length": 28,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "block_length": 28,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        }
+      }
+    },
+    {
+      "reference": [
+        "july4b",
+        "fixed"
+      ],
+      "candidate": [
+        "july4b",
+        "revised"
+      ],
+      "prompt_pairs": {
+        "scarcity": {
+          "reference_admitted": null,
+          "candidate_admitted": null
+        },
+        "ramps": {
+          "reference_admitted": null,
+          "candidate_admitted": null
+        },
+        "regime": {
+          "reference_admitted": null,
+          "candidate_admitted": null
+        }
+      },
+      "counts": {
+        "paired": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0
+      },
+      "development": null
+    },
+    {
+      "reference": [
+        "gemmae4b",
+        "fixed"
+      ],
+      "candidate": [
+        "gemmae4b",
+        "revised"
+      ],
+      "prompt_pairs": {
+        "scarcity": {
+          "reference_admitted": null,
+          "candidate_admitted": null
+        },
+        "ramps": {
+          "reference_admitted": null,
+          "candidate_admitted": null
+        },
+        "regime": {
+          "reference_admitted": null,
+          "candidate_admitted": null
+        }
+      },
+      "counts": {
+        "paired": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0
+      },
+      "development": null
+    },
+    {
+      "reference": [
+        "july30b",
+        "fixed"
+      ],
+      "candidate": [
+        "july30b",
+        "revised"
+      ],
+      "prompt_pairs": {
+        "scarcity": {
+          "reference_admitted": null,
+          "candidate_admitted": null
+        },
+        "ramps": {
+          "reference_admitted": null,
+          "candidate_admitted": null
+        },
+        "regime": {
+          "reference_admitted": null,
+          "candidate_admitted": null
+        }
+      },
+      "counts": {
+        "paired": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0
+      },
+      "development": null
+    }
+  ]
+}

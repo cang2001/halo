@@ -1,0 +1,1444 @@
+{
+  "schema": "feature_masking_v1",
+  "family_size": 10,
+  "tasks": {
+    "auto": {
+      "n_test": 77,
+      "n_groups": 61,
+      "mse": {
+        "classical_champion": 7.6416894881112905,
+        "strong_champion": 7.382798232015434,
+        "search_plan": 10.01257877777765,
+        "codex_plan": 9.87048690428139,
+        "qwen_plan": 9.72163691982987,
+        "search_policy": 7.6416894881112905,
+        "codex_policy": 7.382798232015434,
+        "qwen_policy": 7.382798232015434,
+        "qwen_masked_plan": 9.80791980501668,
+        "qwen_masked_policy": 7.382798232015434,
+        "frontier_plan": 9.80791980501668,
+        "frontier_policy": 7.382798232015434,
+        "frontier_masked_plan": 9.80791980501668,
+        "frontier_masked_policy": 7.382798232015434
+      },
+      "candidates": {
+        "classical_champion": "hgb",
+        "strong_champion": "boost_2",
+        "search_plan": "search_1_full",
+        "codex_plan": "codex_1_full",
+        "qwen_plan": "qwen_2_full",
+        "search_policy": "hgb",
+        "codex_policy": "boost_2",
+        "qwen_policy": "boost_2",
+        "qwen_masked_plan": "qwen_masked_1_full",
+        "qwen_masked_policy": "boost_2",
+        "frontier_plan": "frontier_1_full",
+        "frontier_policy": "boost_2",
+        "frontier_masked_plan": "frontier_masked_1_full",
+        "frontier_masked_policy": "boost_2"
+      },
+      "active_formulas": {
+        "classical_champion": [],
+        "strong_champion": [],
+        "search_plan": [
+          "(1/weight)*(sq(year)*sq(sq(year)))"
+        ],
+        "codex_plan": [
+          "(year-70)*1000/weight"
+        ],
+        "qwen_plan": [
+          "abs(year - 30) * (europe + japan) / 2"
+        ],
+        "search_policy": [],
+        "codex_policy": [],
+        "qwen_policy": [],
+        "qwen_masked_plan": [],
+        "qwen_masked_policy": [],
+        "frontier_plan": [],
+        "frontier_policy": [],
+        "frontier_masked_plan": [],
+        "frontier_masked_policy": []
+      },
+      "comparisons": {
+        "qwen_plan_vs_qwen_masked_plan": {
+          "gain": 0.008797266586812347,
+          "percent": 0.8797266586812347,
+          "lower": -0.012681248811161597,
+          "upper": 0.025062760504922642,
+          "familywise_lower": -0.026487958605097475,
+          "familywise_upper": 0.03313508738734026,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_frontier_masked_plan": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": -0.3167956937617611,
+          "percent": -31.679569376176108,
+          "lower": -0.9077363954117497,
+          "upper": 0.16831836069661538,
+          "familywise_lower": -1.2511803859199908,
+          "familywise_upper": 0.2879461963577158,
+          "undefined_draws": 0
+        },
+        "qwen_masked_plan_vs_strong_champion": {
+          "gain": -0.32848271032042087,
+          "percent": -32.848271032042085,
+          "lower": -0.936583770542256,
+          "upper": 0.167770220679899,
+          "familywise_lower": -1.2900724941270034,
+          "familywise_upper": 0.29199085671453906,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_strong_champion": {
+          "gain": -0.32848271032042087,
+          "percent": -32.848271032042085,
+          "lower": -0.936583770542256,
+          "upper": 0.167770220679899,
+          "familywise_lower": -1.2900724941270034,
+          "familywise_upper": 0.29199085671453906,
+          "undefined_draws": 0
+        },
+        "frontier_masked_plan_vs_strong_champion": {
+          "gain": -0.32848271032042087,
+          "percent": -32.848271032042085,
+          "lower": -0.936583770542256,
+          "upper": 0.167770220679899,
+          "familywise_lower": -1.2900724941270034,
+          "familywise_upper": 0.29199085671453906,
+          "undefined_draws": 0
+        },
+        "frontier_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "frontier_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        }
+      }
+    },
+    "abalone": {
+      "n_test": 836,
+      "n_groups": 836,
+      "mse": {
+        "classical_champion": 3.907687694576455,
+        "strong_champion": 3.8943389364004246,
+        "search_plan": 4.408989644471362,
+        "codex_plan": 4.044925714327415,
+        "qwen_plan": 4.044925714327416,
+        "search_policy": 3.907687694576455,
+        "codex_policy": 3.8943389364004246,
+        "qwen_policy": 3.8943389364004246,
+        "qwen_masked_plan": 4.044925714327415,
+        "qwen_masked_policy": 3.8943389364004246,
+        "frontier_plan": 3.998174704834357,
+        "frontier_policy": 3.8943389364004246,
+        "frontier_masked_plan": 4.044925714327416,
+        "frontier_masked_policy": 3.8943389364004246
+      },
+      "candidates": {
+        "classical_champion": "greedy",
+        "strong_champion": "kernel_5",
+        "search_plan": "search_1_full",
+        "codex_plan": "codex_1_full",
+        "qwen_plan": "qwen_1_full",
+        "search_policy": "greedy",
+        "codex_policy": "kernel_5",
+        "qwen_policy": "kernel_5",
+        "qwen_masked_plan": "qwen_masked_1_full",
+        "qwen_masked_policy": "kernel_5",
+        "frontier_plan": "frontier_2_full",
+        "frontier_policy": "kernel_5",
+        "frontier_masked_plan": "frontier_masked_1_full",
+        "frontier_masked_policy": "kernel_5"
+      },
+      "active_formulas": {
+        "classical_champion": [],
+        "strong_champion": [],
+        "search_plan": [],
+        "codex_plan": [],
+        "qwen_plan": [],
+        "search_policy": [],
+        "codex_policy": [],
+        "qwen_policy": [],
+        "qwen_masked_plan": [],
+        "qwen_masked_policy": [],
+        "frontier_plan": [
+          "log(whole/(length*diam*height+0.001))"
+        ],
+        "frontier_policy": [],
+        "frontier_masked_plan": [],
+        "frontier_masked_policy": []
+      },
+      "comparisons": {
+        "qwen_plan_vs_qwen_masked_plan": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": -2.220446049250313e-16,
+          "upper": 3.3306690738754696e-16,
+          "familywise_lower": -4.440892098500626e-16,
+          "familywise_upper": 4.440892098500626e-16,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_frontier_masked_plan": {
+          "gain": 0.011557940193428373,
+          "percent": 1.1557940193428373,
+          "lower": -0.0788329430702906,
+          "upper": 0.08940336445769523,
+          "familywise_lower": -0.124083300744424,
+          "familywise_upper": 0.12022704641868698,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": -0.03866812323895452,
+          "percent": -3.866812323895452,
+          "lower": -0.1144165080936552,
+          "upper": 0.03629974226426021,
+          "familywise_lower": -0.14649666424449934,
+          "familywise_upper": 0.07078819510864413,
+          "undefined_draws": 0
+        },
+        "qwen_masked_plan_vs_strong_champion": {
+          "gain": -0.03866812323895452,
+          "percent": -3.866812323895452,
+          "lower": -0.11441650809365542,
+          "upper": 0.036299742264260214,
+          "familywise_lower": -0.14649666424449934,
+          "familywise_upper": 0.07078819510864436,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_strong_champion": {
+          "gain": -0.02666325918973822,
+          "percent": -2.666325918973822,
+          "lower": -0.06843169532702566,
+          "upper": 0.011623618917938628,
+          "familywise_lower": -0.08867839519379893,
+          "familywise_upper": 0.02410359087293238,
+          "undefined_draws": 0
+        },
+        "frontier_masked_plan_vs_strong_champion": {
+          "gain": -0.03866812323895452,
+          "percent": -3.866812323895452,
+          "lower": -0.1144165080936552,
+          "upper": 0.03629974226426021,
+          "familywise_lower": -0.14649666424449934,
+          "familywise_upper": 0.07078819510864413,
+          "undefined_draws": 0
+        },
+        "frontier_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "frontier_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        }
+      }
+    },
+    "wine": {
+      "n_test": 327,
+      "n_groups": 272,
+      "mse": {
+        "classical_champion": 0.3964981208932752,
+        "strong_champion": 0.3831091640828034,
+        "search_plan": 0.3961695180574705,
+        "codex_plan": 0.3967453347857159,
+        "qwen_plan": 0.3967588072356053,
+        "search_policy": 0.3961695180574705,
+        "codex_policy": 0.3831091640828034,
+        "qwen_policy": 0.3831091640828034,
+        "qwen_masked_plan": 0.39649812089327546,
+        "qwen_masked_policy": 0.3831091640828034,
+        "frontier_plan": 0.39678466968315496,
+        "frontier_policy": 0.3831091640828034,
+        "frontier_masked_plan": 0.3969346265508445,
+        "frontier_masked_policy": 0.3831091640828034
+      },
+      "candidates": {
+        "classical_champion": "full",
+        "strong_champion": "forest_3",
+        "search_plan": "search_2_full",
+        "codex_plan": "codex_2_full",
+        "qwen_plan": "qwen_1_full",
+        "search_policy": "search_2_full",
+        "codex_policy": "forest_3",
+        "qwen_policy": "forest_3",
+        "qwen_masked_plan": "qwen_masked_1_full",
+        "qwen_masked_policy": "forest_3",
+        "frontier_plan": "frontier_2_full",
+        "frontier_policy": "forest_3",
+        "frontier_masked_plan": "frontier_masked_1_full",
+        "frontier_masked_policy": "forest_3"
+      },
+      "active_formulas": {
+        "classical_champion": [],
+        "strong_champion": [],
+        "search_plan": [
+          "(log(free_so2))*(volatile*sq(volatile))"
+        ],
+        "codex_plan": [
+          "sulphate/(0.1+volatile)",
+          "free_so2/(1+total_so2)"
+        ],
+        "qwen_plan": [
+          "free_so2 / (total_so2 + 1)"
+        ],
+        "search_policy": [
+          "(log(free_so2))*(volatile*sq(volatile))"
+        ],
+        "codex_policy": [],
+        "qwen_policy": [],
+        "qwen_masked_plan": [],
+        "qwen_masked_policy": [],
+        "frontier_plan": [
+          "alcohol*sulphate/(volatile+0.2)",
+          "free_so2/(total_so2+1)"
+        ],
+        "frontier_policy": [],
+        "frontier_masked_plan": [
+          "free_so2 / total_so2"
+        ],
+        "frontier_masked_policy": []
+      },
+      "comparisons": {
+        "qwen_plan_vs_qwen_masked_plan": {
+          "gain": -0.0006574718229241938,
+          "percent": -0.06574718229241938,
+          "lower": -0.0024215430842702947,
+          "upper": 0.0010166746997600864,
+          "familywise_lower": -0.0031835402855475287,
+          "familywise_upper": 0.001707882900316031,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_frontier_masked_plan": {
+          "gain": 0.00037778731725401915,
+          "percent": 0.037778731725401915,
+          "lower": -0.0014446374626650937,
+          "upper": 0.0021917760214077062,
+          "familywise_lower": -0.002208258693004557,
+          "familywise_upper": 0.0029491443289452364,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": -0.035628599972231,
+          "percent": -3.5628599972231,
+          "lower": -0.11396561606182658,
+          "upper": 0.03497354109560918,
+          "familywise_lower": -0.14505808744483176,
+          "familywise_upper": 0.06244085416880566,
+          "undefined_draws": 0
+        },
+        "qwen_masked_plan_vs_strong_champion": {
+          "gain": -0.03494815072494184,
+          "percent": -3.494815072494184,
+          "lower": -0.11279417621828014,
+          "upper": 0.03497906382034536,
+          "familywise_lower": -0.14454593404934996,
+          "familywise_upper": 0.06327752327371654,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_strong_champion": {
+          "gain": -0.03569610670392542,
+          "percent": -3.5696106703925423,
+          "lower": -0.11344678251630096,
+          "upper": 0.03442958889211947,
+          "familywise_lower": -0.14312900687534857,
+          "familywise_upper": 0.06220059161915329,
+          "undefined_draws": 0
+        },
+        "frontier_masked_plan_vs_strong_champion": {
+          "gain": -0.03608752743135413,
+          "percent": -3.6087527431354127,
+          "lower": -0.11460713950980099,
+          "upper": 0.03478847041884786,
+          "familywise_lower": -0.14517352376357687,
+          "familywise_upper": 0.061872461248869005,
+          "undefined_draws": 0
+        },
+        "frontier_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "frontier_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        }
+      }
+    },
+    "forest": {
+      "n_test": 130,
+      "n_groups": 8,
+      "mse": {
+        "classical_champion": 2.1057272558037967,
+        "strong_champion": 2.1057272558037967,
+        "search_plan": 2.114366433912381,
+        "codex_plan": 2.13435445957176,
+        "qwen_plan": 2.0343757353401446,
+        "search_policy": 2.1057272558037967,
+        "codex_policy": 2.1057272558037967,
+        "qwen_policy": 2.1057272558037967,
+        "qwen_masked_plan": 2.135978316127667,
+        "qwen_masked_policy": 2.1057272558037967,
+        "frontier_plan": 2.0343757353401446,
+        "frontier_policy": 2.1057272558037967,
+        "frontier_masked_plan": 2.0377608288253617,
+        "frontier_masked_policy": 2.1057272558037967
+      },
+      "candidates": {
+        "classical_champion": "greedy",
+        "strong_champion": "greedy",
+        "search_plan": "search_1_raw",
+        "codex_plan": "codex_1_raw",
+        "qwen_plan": "qwen_1_full",
+        "search_policy": "greedy",
+        "codex_policy": "greedy",
+        "qwen_policy": "greedy",
+        "qwen_masked_plan": "qwen_masked_1_raw",
+        "qwen_masked_policy": "greedy",
+        "frontier_plan": "frontier_1_full",
+        "frontier_policy": "greedy",
+        "frontier_masked_plan": "frontier_masked_1_full",
+        "frontier_masked_policy": "greedy"
+      },
+      "active_formulas": {
+        "classical_champion": [],
+        "strong_champion": [],
+        "search_plan": [
+          "(log(x))*(sq(dmc))",
+          "(sqrt(rain))*(sqrt(x))",
+          "(sqrt(dc))*(sqrt(y))"
+        ],
+        "codex_plan": [
+          "log(1+isi)*log(1+dmc)",
+          "wind*(1-rh/100)*pos(temp)",
+          "log(1+dc)/(1+rain)"
+        ],
+        "qwen_plan": [],
+        "search_policy": [],
+        "codex_policy": [],
+        "qwen_policy": [],
+        "qwen_masked_plan": [
+          "sqrt(x + y)",
+          "abs(month_sin - month_cos) / (weekend + 1)",
+          "log(ffmc + dmc + dc)"
+        ],
+        "qwen_masked_policy": [],
+        "frontier_plan": [],
+        "frontier_policy": [],
+        "frontier_masked_plan": [
+          "log(rain)"
+        ],
+        "frontier_masked_policy": []
+      },
+      "comparisons": {
+        "qwen_plan_vs_qwen_masked_plan": {
+          "gain": 0.04756723418977349,
+          "percent": 4.756723418977349,
+          "lower": -0.016504221537198882,
+          "upper": 0.12116480659239459,
+          "familywise_lower": -0.0670299711833815,
+          "familywise_upper": 0.15762557562138693,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_frontier_masked_plan": {
+          "gain": 0.0016611829206513162,
+          "percent": 0.16611829206513162,
+          "lower": -0.0005194283624534446,
+          "upper": 0.0031210072607008588,
+          "familywise_lower": -0.0024756286980777828,
+          "familywise_upper": 0.0038658935901387387,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": 0.03388450250002428,
+          "percent": 3.3884502500024283,
+          "lower": 0.00423152303699429,
+          "upper": 0.09115625346827183,
+          "familywise_lower": -0.01764180818095728,
+          "familywise_upper": 0.14521832141083896,
+          "undefined_draws": 0
+        },
+        "qwen_masked_plan_vs_strong_champion": {
+          "gain": -0.014366086700208669,
+          "percent": -1.436608670020867,
+          "lower": -0.09804479827543355,
+          "upper": 0.08199274521643884,
+          "familywise_lower": -0.15663088849794313,
+          "familywise_upper": 0.1853586630929355,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_strong_champion": {
+          "gain": 0.03388450250002428,
+          "percent": 3.3884502500024283,
+          "lower": 0.00423152303699429,
+          "upper": 0.09115625346827183,
+          "familywise_lower": -0.01764180818095728,
+          "familywise_upper": 0.14521832141083896,
+          "undefined_draws": 0
+        },
+        "frontier_masked_plan_vs_strong_champion": {
+          "gain": 0.032276937476640066,
+          "percent": 3.2276937476640066,
+          "lower": 0.002244882508420477,
+          "upper": 0.09063788044429089,
+          "familywise_lower": -0.019014821114804646,
+          "familywise_upper": 0.14488135941088376,
+          "undefined_draws": 0
+        },
+        "frontier_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "frontier_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        }
+      }
+    },
+    "power": {
+      "n_test": 1912,
+      "n_groups": 1906,
+      "mse": {
+        "classical_champion": 10.820371275886284,
+        "strong_champion": 9.652707242780874,
+        "search_plan": 17.731758212454963,
+        "codex_plan": 17.882070783293887,
+        "qwen_plan": 17.809644644549852,
+        "search_policy": 10.820371275886284,
+        "codex_policy": 9.652707242780874,
+        "qwen_policy": 9.652707242780874,
+        "qwen_masked_plan": 17.8820707832939,
+        "qwen_masked_policy": 9.652707242780874,
+        "frontier_plan": 17.87535906764791,
+        "frontier_policy": 9.652707242780874,
+        "frontier_masked_plan": 17.877994083444605,
+        "frontier_masked_policy": 9.652707242780874
+      },
+      "candidates": {
+        "classical_champion": "hgb",
+        "strong_champion": "boost_7",
+        "search_plan": "search_1_full",
+        "codex_plan": "codex_1_full",
+        "qwen_plan": "qwen_2_full",
+        "search_policy": "hgb",
+        "codex_policy": "boost_7",
+        "qwen_policy": "boost_7",
+        "qwen_masked_plan": "qwen_masked_1_full",
+        "qwen_masked_policy": "boost_7",
+        "frontier_plan": "frontier_1_full",
+        "frontier_policy": "boost_7",
+        "frontier_masked_plan": "frontier_masked_2_full",
+        "frontier_masked_policy": "boost_7"
+      },
+      "active_formulas": {
+        "classical_champion": [],
+        "strong_champion": [],
+        "search_plan": [
+          "(1/pressure)*(temp)",
+          "(temp*sq(sq(temp)))*(sqrt(rh))"
+        ],
+        "codex_plan": [],
+        "qwen_plan": [
+          "exp(-0.001 * (temp - 20) * (pressure - 1013)) + abs(vacuum) * 0.01"
+        ],
+        "search_policy": [],
+        "codex_policy": [],
+        "qwen_policy": [],
+        "qwen_masked_plan": [],
+        "qwen_masked_policy": [],
+        "frontier_plan": [
+          "rh*0.06112*exp(17.67*temp/(temp+243.5))"
+        ],
+        "frontier_policy": [],
+        "frontier_masked_plan": [
+          "sin(temp * vacuum) + cos(pressure - rh)",
+          "log(abs(temp * pressure) + 1) * sqrt(abs(vacuum - rh))"
+        ],
+        "frontier_masked_policy": []
+      },
+      "comparisons": {
+        "qwen_plan_vs_qwen_masked_plan": {
+          "gain": 0.004050209823111328,
+          "percent": 0.4050209823111328,
+          "lower": -0.0021140765785883195,
+          "upper": 0.009991457992557668,
+          "familywise_lower": -0.004674253906881073,
+          "familywise_upper": 0.012335255420742113,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_frontier_masked_plan": {
+          "gain": 0.00014738878335207595,
+          "percent": 0.014738878335207595,
+          "lower": -0.0016818405944404701,
+          "upper": 0.002076371487844106,
+          "familywise_lower": -0.002457284564469091,
+          "familywise_upper": 0.002933942334105063,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": -0.8450414165279319,
+          "percent": -84.50414165279318,
+          "lower": -1.1102767638410833,
+          "upper": -0.6078437564589421,
+          "familywise_lower": -1.2113341192512133,
+          "familywise_upper": -0.51729921201373,
+          "undefined_draws": 0
+        },
+        "qwen_masked_plan_vs_strong_champion": {
+          "gain": -0.8525446109087864,
+          "percent": -85.25446109087864,
+          "lower": -1.1181579877203693,
+          "upper": -0.616393330360251,
+          "familywise_lower": -1.2192621320111288,
+          "familywise_upper": -0.5274336437214845,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_strong_champion": {
+          "gain": -0.8518492914012938,
+          "percent": -85.18492914012938,
+          "lower": -1.1174163143823115,
+          "upper": -0.6160714224647114,
+          "familywise_lower": -1.2183428036329718,
+          "familywise_upper": -0.5270997090224493,
+          "undefined_draws": 0
+        },
+        "frontier_masked_plan_vs_strong_champion": {
+          "gain": -0.8521222734497971,
+          "percent": -85.21222734497971,
+          "lower": -1.1177860643800535,
+          "upper": -0.6159936897345977,
+          "familywise_lower": -1.2182520731777076,
+          "familywise_upper": -0.5272124538276045,
+          "undefined_draws": 0
+        },
+        "frontier_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "frontier_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        }
+      }
+    },
+    "yacht": {
+      "n_test": 56,
+      "n_groups": 4,
+      "mse": {
+        "classical_champion": 2.1500802761514364,
+        "strong_champion": 5703.31283726036,
+        "search_plan": 0.9466620839460635,
+        "codex_plan": 0.9436958334677064,
+        "qwen_plan": 2.1958545198357973,
+        "search_policy": 0.9466620839460635,
+        "codex_policy": 5703.31283726036,
+        "qwen_policy": 5703.31283726036,
+        "qwen_masked_plan": 2.164633542436516,
+        "qwen_masked_policy": 5703.31283726036,
+        "frontier_plan": 0.8235900677757605,
+        "frontier_policy": 5703.31283726036,
+        "frontier_masked_plan": 2.3030854663329206,
+        "frontier_masked_policy": 5703.31283726036
+      },
+      "candidates": {
+        "classical_champion": "full",
+        "strong_champion": "poly_3",
+        "search_plan": "search_2_full",
+        "codex_plan": "codex_1_full",
+        "qwen_plan": "qwen_1_full",
+        "search_policy": "search_2_full",
+        "codex_policy": "poly_3",
+        "qwen_policy": "poly_3",
+        "qwen_masked_plan": "qwen_masked_1_full",
+        "qwen_masked_policy": "poly_3",
+        "frontier_plan": "frontier_2_full",
+        "frontier_policy": "poly_3",
+        "frontier_masked_plan": "frontier_masked_1_full",
+        "frontier_masked_policy": "poly_3"
+      },
+      "active_formulas": {
+        "classical_champion": [],
+        "strong_champion": [],
+        "search_plan": [
+          "(froude*sq(sq(froude)))*(1/prism)",
+          "(sq(froude)*sq(sq(froude)))*(1/beam_draft)",
+          "(sq(froude))*(sq(buoy)*sq(sq(buoy)))"
+        ],
+        "codex_plan": [
+          "sq(sq(froude))*sq(froude)",
+          "sq(sq(froude))*prism"
+        ],
+        "qwen_plan": [
+          "log(1 + buoy * (slender + beam_draft))",
+          "abs(froude - (prism / (length_beam + 0.1))) * sqrt(slender)"
+        ],
+        "search_policy": [
+          "(froude*sq(sq(froude)))*(1/prism)",
+          "(sq(froude)*sq(sq(froude)))*(1/beam_draft)",
+          "(sq(froude))*(sq(buoy)*sq(sq(buoy)))"
+        ],
+        "codex_policy": [],
+        "qwen_policy": [],
+        "qwen_masked_plan": [
+          "sqrt(buoy + prism)",
+          "abs(slender - beam_draft) / (length_beam + 1)",
+          "log(buoy * froude + 100)"
+        ],
+        "qwen_masked_policy": [],
+        "frontier_plan": [
+          "sq(sq(sq(froude)))*10000",
+          "(prism-0.56)*exp(16*froude)"
+        ],
+        "frontier_policy": [],
+        "frontier_masked_plan": [
+          "sin(3.14159 * buoy * prism)",
+          "beam_draft * length_beam / (abs(froude) + 1)"
+        ],
+        "frontier_masked_policy": []
+      },
+      "comparisons": {
+        "qwen_plan_vs_qwen_masked_plan": {
+          "gain": -0.014423216118206739,
+          "percent": -1.4423216118206739,
+          "lower": -0.09058563389192553,
+          "upper": 0.023561314848274728,
+          "familywise_lower": -0.1168545093042277,
+          "familywise_upper": 0.027538115760127435,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_frontier_masked_plan": {
+          "gain": 0.6423970886815943,
+          "percent": 64.23970886815943,
+          "lower": 0.4680966540381014,
+          "upper": 0.8127919433125248,
+          "familywise_lower": 0.4382345131140797,
+          "familywise_upper": 0.9296756451302135,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": 0.9996149861348145,
+          "percent": 99.96149861348145,
+          "lower": -0.6361504464431305,
+          "upper": 0.9998597642325971,
+          "familywise_lower": -4.411900587889354,
+          "familywise_upper": 0.9998882621485521,
+          "undefined_draws": 0
+        },
+        "qwen_masked_plan_vs_strong_champion": {
+          "gain": 0.999620460317678,
+          "percent": 99.9620460317678,
+          "lower": -0.6651490006659166,
+          "upper": 0.9998596594468666,
+          "familywise_lower": -4.321370834295895,
+          "familywise_upper": 0.9998876806395138,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_strong_champion": {
+          "gain": 0.9998555944428658,
+          "percent": 99.98555944428658,
+          "lower": 0.5768972691961398,
+          "upper": 0.9999440510434215,
+          "familywise_lower": 0.5744383999026312,
+          "familywise_upper": 0.9999502267721462,
+          "undefined_draws": 0
+        },
+        "frontier_masked_plan_vs_strong_champion": {
+          "gain": 0.9995961846154946,
+          "percent": 99.95961846154945,
+          "lower": -0.7664399907694799,
+          "upper": 0.9998679890308894,
+          "familywise_lower": -4.559667336895593,
+          "familywise_upper": 0.9998972651185498,
+          "undefined_draws": 0
+        },
+        "frontier_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "frontier_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        }
+      }
+    },
+    "building": {
+      "n_test": 192,
+      "n_groups": 3,
+      "mse": {
+        "classical_champion": 3.640502192796024,
+        "strong_champion": 3.640502192796024,
+        "search_plan": 16.90351657009442,
+        "codex_plan": 3.4882052764726503,
+        "qwen_plan": 16.90351657009442,
+        "search_policy": 3.640502192796024,
+        "codex_policy": 3.640502192796024,
+        "qwen_policy": 3.640502192796024,
+        "qwen_masked_plan": 16.90351657009442,
+        "qwen_masked_policy": 3.640502192796024,
+        "frontier_plan": 2.936487200720529,
+        "frontier_policy": 2.936487200720529,
+        "frontier_masked_plan": 16.90351657009442,
+        "frontier_masked_policy": 3.640502192796024
+      },
+      "candidates": {
+        "classical_champion": "greedy",
+        "strong_champion": "greedy",
+        "search_plan": "search_1_full",
+        "codex_plan": "codex_1_raw",
+        "qwen_plan": "qwen_1_full",
+        "search_policy": "greedy",
+        "codex_policy": "greedy",
+        "qwen_policy": "greedy",
+        "qwen_masked_plan": "qwen_masked_1_full",
+        "qwen_masked_policy": "greedy",
+        "frontier_plan": "frontier_2_raw",
+        "frontier_policy": "frontier_2_raw",
+        "frontier_masked_plan": "frontier_masked_1_full",
+        "frontier_masked_policy": "greedy"
+      },
+      "active_formulas": {
+        "classical_champion": [],
+        "strong_champion": [],
+        "search_plan": [],
+        "codex_plan": [
+          "surface/height",
+          "glass*wall"
+        ],
+        "qwen_plan": [],
+        "search_policy": [],
+        "codex_policy": [],
+        "qwen_policy": [],
+        "qwen_masked_plan": [],
+        "qwen_masked_policy": [],
+        "frontier_plan": [
+          "height*glass",
+          "(wall+2*roof)*height/(surface+1)"
+        ],
+        "frontier_policy": [
+          "height*glass",
+          "(wall+2*roof)*height/(surface+1)"
+        ],
+        "frontier_masked_plan": [],
+        "frontier_masked_policy": []
+      },
+      "comparisons": {
+        "qwen_plan_vs_qwen_masked_plan": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 3.3306690738754696e-16,
+          "familywise_lower": 0.0,
+          "familywise_upper": 3.3306690738754696e-16,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_frontier_masked_plan": {
+          "gain": 0.8262795088499075,
+          "percent": 82.62795088499075,
+          "lower": 0.7224419057014089,
+          "upper": 0.86980179217211,
+          "familywise_lower": 0.7224419057014089,
+          "familywise_upper": 0.86980179217211,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": -3.643182636599918,
+          "percent": -364.3182636599918,
+          "lower": -4.144848505441689,
+          "upper": -2.4549704267091474,
+          "familywise_lower": -4.144848505441689,
+          "familywise_upper": -2.4549704267091474,
+          "undefined_draws": 0
+        },
+        "qwen_masked_plan_vs_strong_champion": {
+          "gain": -3.643182636599918,
+          "percent": -364.3182636599918,
+          "lower": -4.14484850544169,
+          "upper": -2.4549704267091474,
+          "familywise_lower": -4.14484850544169,
+          "familywise_upper": -2.4549704267091474,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_strong_champion": {
+          "gain": 0.19338403187028108,
+          "percent": 19.338403187028106,
+          "lower": -0.06533056083703759,
+          "upper": 0.37070997870524225,
+          "familywise_lower": -0.06533056083703759,
+          "familywise_upper": 0.37070997870524225,
+          "undefined_draws": 0
+        },
+        "frontier_masked_plan_vs_strong_champion": {
+          "gain": -3.643182636599918,
+          "percent": -364.3182636599918,
+          "lower": -4.14484850544169,
+          "upper": -2.4549704267091474,
+          "familywise_lower": -4.14484850544169,
+          "familywise_upper": -2.4549704267091474,
+          "undefined_draws": 0
+        },
+        "frontier_policy_vs_strong_champion": {
+          "gain": 0.19338403187028108,
+          "percent": 19.338403187028106,
+          "lower": -0.06533056083703759,
+          "upper": 0.37070997870524225,
+          "familywise_lower": -0.06533056083703759,
+          "familywise_upper": 0.37070997870524225,
+          "undefined_draws": 0
+        },
+        "frontier_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        }
+      }
+    },
+    "appliances": {
+      "n_test": 3853,
+      "n_groups": 27,
+      "mse": {
+        "classical_champion": 3391.918095939576,
+        "strong_champion": 3626.451883301797,
+        "search_plan": 3387.223917899713,
+        "codex_plan": 3391.918095939576,
+        "qwen_plan": 3391.918095939576,
+        "search_policy": 3387.223917899713,
+        "codex_policy": 3626.451883301797,
+        "qwen_policy": 3626.451883301797,
+        "qwen_masked_plan": 3391.918095939576,
+        "qwen_masked_policy": 3626.451883301797,
+        "frontier_plan": 3390.7575850037815,
+        "frontier_policy": 3626.451883301797,
+        "frontier_masked_plan": 3391.918095939576,
+        "frontier_masked_policy": 3626.451883301797
+      },
+      "candidates": {
+        "classical_champion": "full",
+        "strong_champion": "forest_3",
+        "search_plan": "search_2_full",
+        "codex_plan": "codex_1_full",
+        "qwen_plan": "qwen_1_full",
+        "search_policy": "search_2_full",
+        "codex_policy": "forest_3",
+        "qwen_policy": "forest_3",
+        "qwen_masked_plan": "qwen_masked_1_full",
+        "qwen_masked_policy": "forest_3",
+        "frontier_plan": "frontier_1_full",
+        "frontier_policy": "forest_3",
+        "frontier_masked_plan": "frontier_masked_1_full",
+        "frontier_masked_policy": "forest_3"
+      },
+      "active_formulas": {
+        "classical_champion": [],
+        "strong_champion": [],
+        "search_plan": [
+          "(log(lag1))*(sday*sq(sq(sday)))"
+        ],
+        "codex_plan": [],
+        "qwen_plan": [],
+        "search_policy": [
+          "(log(lag1))*(sday*sq(sq(sday)))"
+        ],
+        "codex_policy": [],
+        "qwen_policy": [],
+        "qwen_masked_plan": [],
+        "qwen_masked_policy": [],
+        "frontier_plan": [
+          "(log(lag1+1)-log(lag6+1))*(sq(sday)+light1/10)"
+        ],
+        "frontier_policy": [],
+        "frontier_masked_plan": [],
+        "frontier_masked_policy": []
+      },
+      "comparisons": {
+        "qwen_plan_vs_qwen_masked_plan": {
+          "gain": 3.3306690738754696e-16,
+          "percent": 3.3306690738754696e-14,
+          "lower": -4.440892098500626e-16,
+          "upper": 2.220446049250313e-16,
+          "familywise_lower": -6.661338147750939e-16,
+          "familywise_upper": 4.440892098500626e-16,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_frontier_masked_plan": {
+          "gain": 0.00034214002312826786,
+          "percent": 0.034214002312826786,
+          "lower": 7.502019459609822e-05,
+          "upper": 0.0005972662033776775,
+          "familywise_lower": -4.7954230609309476e-05,
+          "familywise_upper": 0.0007033552724211877,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": 0.06467307299516256,
+          "percent": 6.467307299516256,
+          "lower": 0.015175836261766665,
+          "upper": 0.12389252198805742,
+          "familywise_lower": -0.004246904126712334,
+          "familywise_upper": 0.1485922728351762,
+          "undefined_draws": 0
+        },
+        "qwen_masked_plan_vs_strong_champion": {
+          "gain": 0.06467307299516234,
+          "percent": 6.467307299516234,
+          "lower": 0.015175836261766227,
+          "upper": 0.12389252198805754,
+          "familywise_lower": -0.004246904126712556,
+          "familywise_upper": 0.14859227283517654,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_strong_champion": {
+          "gain": 0.06499308577160046,
+          "percent": 6.499308577160045,
+          "lower": 0.015605303816726127,
+          "upper": 0.1240922573093727,
+          "familywise_lower": -0.0037196844636864955,
+          "familywise_upper": 0.14878303296994166,
+          "undefined_draws": 0
+        },
+        "frontier_masked_plan_vs_strong_champion": {
+          "gain": 0.06467307299516256,
+          "percent": 6.467307299516256,
+          "lower": 0.015175836261766665,
+          "upper": 0.12389252198805742,
+          "familywise_lower": -0.004246904126712334,
+          "familywise_upper": 0.1485922728351762,
+          "undefined_draws": 0
+        },
+        "frontier_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "frontier_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        }
+      }
+    },
+    "traffic": {
+      "n_test": 273,
+      "n_groups": 40,
+      "mse": {
+        "classical_champion": 88494.6572859493,
+        "strong_champion": 86488.3354362443,
+        "search_plan": 86488.3354362443,
+        "codex_plan": 82821.3067741016,
+        "qwen_plan": 81102.90351714019,
+        "search_policy": 86488.3354362443,
+        "codex_policy": 86488.3354362443,
+        "qwen_policy": 86488.3354362443,
+        "qwen_masked_plan": 83050.89655135441,
+        "qwen_masked_policy": 86488.3354362443,
+        "frontier_plan": 84051.59049999353,
+        "frontier_policy": 86488.3354362443,
+        "frontier_masked_plan": 82411.33166672688,
+        "frontier_masked_policy": 86488.3354362443
+      },
+      "candidates": {
+        "classical_champion": "greedy",
+        "strong_champion": "search_1_raw",
+        "search_plan": "search_1_raw",
+        "codex_plan": "codex_1_full",
+        "qwen_plan": "qwen_1_full",
+        "search_policy": "search_1_raw",
+        "codex_policy": "search_1_raw",
+        "qwen_policy": "search_1_raw",
+        "qwen_masked_plan": "qwen_masked_1_full",
+        "qwen_masked_policy": "search_1_raw",
+        "frontier_plan": "frontier_1_full",
+        "frontier_policy": "search_1_raw",
+        "frontier_masked_plan": "frontier_masked_1_full",
+        "frontier_masked_policy": "search_1_raw"
+      },
+      "active_formulas": {
+        "classical_champion": [],
+        "strong_champion": [
+          "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))",
+          "(sq(lag1))*(pos(sweek))",
+          "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))"
+        ],
+        "search_plan": [
+          "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))",
+          "(sq(lag1))*(pos(sweek))",
+          "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))"
+        ],
+        "codex_plan": [
+          "weekend*(lag168-lag24)"
+        ],
+        "qwen_plan": [
+          "lag1 * cos(sweek)",
+          "sqrt(lag1 - lag2) + sin(syear)"
+        ],
+        "search_policy": [
+          "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))",
+          "(sq(lag1))*(pos(sweek))",
+          "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))"
+        ],
+        "codex_policy": [
+          "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))",
+          "(sq(lag1))*(pos(sweek))",
+          "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))"
+        ],
+        "qwen_policy": [
+          "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))",
+          "(sq(lag1))*(pos(sweek))",
+          "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))"
+        ],
+        "qwen_masked_plan": [],
+        "qwen_masked_policy": [
+          "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))",
+          "(sq(lag1))*(pos(sweek))",
+          "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))"
+        ],
+        "frontier_plan": [
+          "(1-weekend)*(2*lag1-lag2)",
+          "(1-weekend)*lag1*lag1/(lag168+100)"
+        ],
+        "frontier_policy": [
+          "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))",
+          "(sq(lag1))*(pos(sweek))",
+          "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))"
+        ],
+        "frontier_masked_plan": [
+          "sin(3.14159 * syear) * cyear",
+          "log(1 + abs(lag1 * lag2)) - sqrt(abs(lag24 - lag168))"
+        ],
+        "frontier_masked_policy": [
+          "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))",
+          "(sq(lag1))*(pos(sweek))",
+          "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))"
+        ]
+      },
+      "comparisons": {
+        "qwen_plan_vs_qwen_masked_plan": {
+          "gain": 0.023455412465170133,
+          "percent": 2.3455412465170133,
+          "lower": -0.03726136306631919,
+          "upper": 0.09437313111686862,
+          "familywise_lower": -0.05360605857272421,
+          "familywise_upper": 0.12356813379251637,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_frontier_masked_plan": {
+          "gain": -0.0199033166931446,
+          "percent": -1.9903316693144602,
+          "lower": -0.048825792101087326,
+          "upper": 0.008066430151346681,
+          "familywise_lower": -0.06094660606396971,
+          "familywise_upper": 0.016967814753933934,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": 0.06226772537522174,
+          "percent": 6.226772537522174,
+          "lower": -0.04211223151676537,
+          "upper": 0.15627682344886168,
+          "familywise_lower": -0.08150022139178761,
+          "familywise_upper": 0.19096869788561435,
+          "undefined_draws": 0
+        },
+        "qwen_masked_plan_vs_strong_champion": {
+          "gain": 0.03974453742867867,
+          "percent": 3.9744537428678672,
+          "lower": -0.04129597268214054,
+          "upper": 0.12272672715134167,
+          "familywise_lower": -0.07994029942895632,
+          "familywise_upper": 0.15641899452873856,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_strong_champion": {
+          "gain": 0.028174261002480216,
+          "percent": 2.8174261002480216,
+          "lower": -0.05185221666967201,
+          "upper": 0.11951336084509481,
+          "familywise_lower": -0.08524618523132635,
+          "familywise_upper": 0.1526368169926036,
+          "undefined_draws": 0
+        },
+        "frontier_masked_plan_vs_strong_champion": {
+          "gain": 0.04713934831735611,
+          "percent": 4.713934831735611,
+          "lower": -0.034997877510801315,
+          "upper": 0.1287315139294011,
+          "familywise_lower": -0.0735478756942002,
+          "familywise_upper": 0.16397175684685866,
+          "undefined_draws": 0
+        },
+        "frontier_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "frontier_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        }
+      }
+    },
+    "co2": {
+      "n_test": 470,
+      "n_groups": 37,
+      "mse": {
+        "classical_champion": 0.1522254335372522,
+        "strong_champion": 0.1522254335372522,
+        "search_plan": 0.15719300754132307,
+        "codex_plan": 0.15430049215385527,
+        "qwen_plan": 0.15472134430590664,
+        "search_policy": 0.1522254335372522,
+        "codex_policy": 0.15430049215385527,
+        "qwen_policy": 0.1522254335372522,
+        "qwen_masked_plan": 0.15452227251246722,
+        "qwen_masked_policy": 0.1522254335372522,
+        "frontier_plan": 0.14797830142517077,
+        "frontier_policy": 0.14797830142517077,
+        "frontier_masked_plan": 0.1544070791666883,
+        "frontier_masked_policy": 0.1522254335372522
+      },
+      "candidates": {
+        "classical_champion": "greedy",
+        "strong_champion": "greedy",
+        "search_plan": "search_1_raw",
+        "codex_plan": "codex_1_raw",
+        "qwen_plan": "qwen_1_full",
+        "search_policy": "greedy",
+        "codex_policy": "codex_1_raw",
+        "qwen_policy": "greedy",
+        "qwen_masked_plan": "qwen_masked_2_full",
+        "qwen_masked_policy": "greedy",
+        "frontier_plan": "frontier_2_raw",
+        "frontier_policy": "frontier_2_raw",
+        "frontier_masked_plan": "frontier_masked_1_full",
+        "frontier_masked_policy": "greedy"
+      },
+      "active_formulas": {
+        "classical_champion": [],
+        "strong_champion": [],
+        "search_plan": [
+          "(syear*sq(syear))*(pos(cyear))",
+          "(syear*sq(sq(syear)))*(pos(cyear))",
+          "(syear*sq(syear))*(abs(cyear))"
+        ],
+        "codex_plan": [
+          "2*syear*cyear",
+          "sq(cyear)-sq(syear)",
+          "trend*syear"
+        ],
+        "qwen_plan": [
+          "lag1 - lag2 + lag4"
+        ],
+        "search_policy": [],
+        "codex_policy": [
+          "2*syear*cyear",
+          "sq(cyear)-sq(syear)",
+          "trend*syear"
+        ],
+        "qwen_policy": [],
+        "qwen_masked_plan": [],
+        "qwen_masked_policy": [],
+        "frontier_plan": [
+          "syear*cyear",
+          "trend*cyear"
+        ],
+        "frontier_policy": [
+          "syear*cyear",
+          "trend*cyear"
+        ],
+        "frontier_masked_plan": [
+          "sin(3.14159 * trend * syear)"
+        ],
+        "frontier_masked_policy": []
+      },
+      "comparisons": {
+        "qwen_plan_vs_qwen_masked_plan": {
+          "gain": -0.0012883048521263873,
+          "percent": -0.12883048521263873,
+          "lower": -0.002524123144490448,
+          "upper": -6.65042866863311e-05,
+          "familywise_lower": -0.0030802685312847577,
+          "familywise_upper": 0.0004817229297266599,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_frontier_masked_plan": {
+          "gain": 0.04163525258176426,
+          "percent": 4.163525258176426,
+          "lower": 0.006506398589192993,
+          "upper": 0.08385334568028742,
+          "familywise_lower": -0.005689176323876878,
+          "familywise_upper": 0.10557245349396545,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": -0.01639614820373403,
+          "percent": -1.639614820373403,
+          "lower": -0.06022721096394443,
+          "upper": 0.021133410836192836,
+          "familywise_lower": -0.07845907028191146,
+          "familywise_upper": 0.034804700177001234,
+          "undefined_draws": 0
+        },
+        "qwen_masked_plan_vs_strong_champion": {
+          "gain": -0.015088404886381745,
+          "percent": -1.5088404886381745,
+          "lower": -0.0581967833799915,
+          "upper": 0.02191989650377966,
+          "familywise_lower": -0.07610900114286685,
+          "familywise_upper": 0.03549898648208116,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_strong_champion": {
+          "gain": 0.02790027929887362,
+          "percent": 2.790027929887362,
+          "lower": -0.0058156620860467505,
+          "upper": 0.060069452709208125,
+          "familywise_lower": -0.021725932073958423,
+          "familywise_upper": 0.07571450085487595,
+          "undefined_draws": 0
+        },
+        "frontier_masked_plan_vs_strong_champion": {
+          "gain": -0.0143316762431962,
+          "percent": -1.43316762431962,
+          "lower": -0.05722062431981656,
+          "upper": 0.022545179688830047,
+          "familywise_lower": -0.07525965692325645,
+          "familywise_upper": 0.03621112239170564,
+          "undefined_draws": 0
+        },
+        "frontier_policy_vs_strong_champion": {
+          "gain": 0.02790027929887362,
+          "percent": 2.790027929887362,
+          "lower": -0.0058156620860467505,
+          "upper": 0.060069452709208125,
+          "familywise_lower": -0.021725932073958423,
+          "familywise_upper": 0.07571450085487595,
+          "undefined_draws": 0
+        },
+        "frontier_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        },
+        "qwen_masked_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "lower": 0.0,
+          "familywise_lower": 0.0
+        }
+      }
+    }
+  }
+}

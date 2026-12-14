@@ -1,0 +1,1023 @@
+{
+  "sha256": "2e597d60fc57d9ca16df15e4bff1c5be91825d12108f7960dfdcc61728781144",
+  "payload": {
+    "pretest_sha256": "b8663aef53d79dff4c5444bedb0fe187f103a53b756ff259bf26aa7dc0aff37b",
+    "n_train": 976,
+    "n_valid": 300,
+    "n_train_groups": 106,
+    "n_valid_groups": 103,
+    "training_columns": {
+      "raw": [
+        "raw/frequency",
+        "raw/angle",
+        "raw/chord",
+        "raw/speed",
+        "raw/thickness"
+      ],
+      "full": [
+        "raw/frequency",
+        "raw/angle",
+        "raw/chord",
+        "raw/speed",
+        "raw/thickness",
+        "square/frequency",
+        "signed_log1p/frequency",
+        "signed_sqrt/frequency",
+        "hinge25/frequency",
+        "hinge50/frequency",
+        "hinge75/frequency",
+        "square/angle",
+        "signed_log1p/angle",
+        "signed_sqrt/angle",
+        "hinge25/angle",
+        "hinge50/angle",
+        "hinge75/angle",
+        "square/chord",
+        "signed_log1p/chord",
+        "signed_sqrt/chord",
+        "hinge25/chord",
+        "hinge50/chord",
+        "hinge75/chord",
+        "square/speed",
+        "signed_log1p/speed",
+        "signed_sqrt/speed",
+        "hinge25/speed",
+        "square/thickness",
+        "signed_log1p/thickness",
+        "signed_sqrt/thickness",
+        "hinge25/thickness",
+        "hinge50/thickness",
+        "hinge75/thickness",
+        "product/frequency/angle",
+        "ratio/frequency/angle",
+        "ratio/angle/frequency",
+        "product/frequency/chord",
+        "ratio/frequency/chord",
+        "ratio/chord/frequency",
+        "product/frequency/speed",
+        "ratio/frequency/speed",
+        "ratio/speed/frequency",
+        "product/frequency/thickness",
+        "ratio/frequency/thickness",
+        "ratio/thickness/frequency",
+        "product/angle/chord",
+        "ratio/angle/chord",
+        "ratio/chord/angle",
+        "product/angle/speed",
+        "ratio/angle/speed",
+        "ratio/speed/angle",
+        "product/angle/thickness",
+        "ratio/angle/thickness",
+        "ratio/thickness/angle",
+        "product/chord/speed",
+        "ratio/chord/speed",
+        "ratio/speed/chord",
+        "product/chord/thickness",
+        "ratio/chord/thickness",
+        "ratio/thickness/chord",
+        "product/speed/thickness",
+        "ratio/speed/thickness",
+        "ratio/thickness/speed"
+      ]
+    },
+    "search_sets": [
+      [
+        "(1/chord)*(1/frequency)",
+        "(1/frequency)*(1/thickness)",
+        "(log(thickness))*(frequency)"
+      ],
+      [
+        "(log(thickness))*(log(frequency))",
+        "(log(frequency))*(sq(angle))",
+        "(sqrt(frequency))*(sq(sq(angle)))"
+      ]
+    ],
+    "skipped_candidates": [],
+    "candidates": {
+      "raw": {
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 5,
+        "columns_sha256": "0b1185ae19add3ff45ce0c2fba7353a53ccb8ebb3f72a2940aafa0895502939a",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 28.206022903994388,
+        "validation_n_active": 5,
+        "validation_active_formulas": []
+      },
+      "full": {
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 63,
+        "columns_sha256": "ecd7b5de4c52b7fcc9434bef94b86f533a9db1c64a33974903e0eaeb6b9845b8",
+        "alpha_ratio": 0.1,
+        "validation_mse": 15.819269115908998,
+        "validation_n_active": 13,
+        "validation_active_formulas": []
+      },
+      "greedy": {
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [
+          "product/frequency/chord",
+          "product/frequency/thickness"
+        ],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 7,
+        "columns_sha256": "f39436a874b6e8089b322032d321d56492e85aa10c1bda82f18afa068939d66f",
+        "alpha_ratio": 0.1,
+        "validation_mse": 13.36756252832371,
+        "validation_n_active": 6,
+        "validation_active_formulas": []
+      },
+      "hgb": {
+        "kind": "hgb",
+        "max_leaf_nodes": 31,
+        "validation_mse": 16.194858089055607
+      },
+      "forest_0": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "validation_mse": 17.083588595556623,
+        "converged": true
+      },
+      "forest_1": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 1,
+          "max_features": 0.5
+        },
+        "validation_mse": 17.977915579950125,
+        "converged": true
+      },
+      "forest_2": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        "validation_mse": 23.343642327227624,
+        "converged": true
+      },
+      "forest_3": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "validation_mse": 27.805865112073796,
+        "converged": true
+      },
+      "boost_0": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 7,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 17.533085484555233,
+        "converged": true
+      },
+      "boost_1": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 7,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 16.57750919874144,
+        "converged": true
+      },
+      "boost_2": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 16.374248080016763,
+        "converged": true
+      },
+      "boost_3": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 16.015890405482356,
+        "converged": true
+      },
+      "boost_4": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 16.33271747023887,
+        "converged": true
+      },
+      "boost_5": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 15.743361539272579,
+        "converged": true
+      },
+      "boost_6": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 63,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 16.162581081747753,
+        "converged": true
+      },
+      "boost_7": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 63,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 15.735001350161049,
+        "converged": true
+      },
+      "mlp_0": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 0.0001
+        },
+        "validation_mse": 5.165041642635956,
+        "converged": true
+      },
+      "mlp_1": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 0.01
+        },
+        "validation_mse": 5.142843664226208,
+        "converged": true
+      },
+      "mlp_2": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 1.0
+        },
+        "validation_mse": 6.175374042698581,
+        "converged": true
+      },
+      "kernel_0": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.03,
+          "alpha": 0.001
+        },
+        "validation_mse": 102.12137025513492,
+        "converged": true
+      },
+      "kernel_1": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.03,
+          "alpha": 0.1
+        },
+        "validation_mse": 48.325471054443376,
+        "converged": true
+      },
+      "kernel_2": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.1,
+          "alpha": 0.001
+        },
+        "validation_mse": 1015.5221889120969,
+        "converged": true
+      },
+      "kernel_3": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.1,
+          "alpha": 0.1
+        },
+        "validation_mse": 88.31998996535843,
+        "converged": true
+      },
+      "kernel_4": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.3,
+          "alpha": 0.001
+        },
+        "validation_mse": 84.14986879544436,
+        "converged": true
+      },
+      "kernel_5": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.3,
+          "alpha": 0.1
+        },
+        "validation_mse": 32.62891854174129,
+        "converged": true
+      },
+      "spline_0": {
+        "kind": "spline",
+        "params": {
+          "knots": 4
+        },
+        "alpha_ratio": 0.3,
+        "columns": 35,
+        "validation_mse": 33.66356914263393,
+        "converged": true
+      },
+      "spline_1": {
+        "kind": "spline",
+        "params": {
+          "knots": 8
+        },
+        "alpha_ratio": 0.3,
+        "columns": 55,
+        "validation_mse": 40.04724795099904,
+        "converged": true
+      },
+      "poly_0": {
+        "kind": "poly",
+        "params": {
+          "degree": 2
+        },
+        "alpha_ratio": 0.3,
+        "columns": 20,
+        "validation_mse": 52.6817917789374,
+        "converged": true
+      },
+      "poly_1": {
+        "kind": "poly",
+        "params": {
+          "degree": 3
+        },
+        "alpha_ratio": 0.3,
+        "columns": 55,
+        "validation_mse": 49.846387613931086,
+        "converged": false
+      },
+      "poly_2": {
+        "kind": "poly",
+        "params": {
+          "degree": 4
+        },
+        "alpha_ratio": 1.0,
+        "columns": 125,
+        "validation_mse": 75.47994301435759,
+        "converged": false
+      },
+      "poly_3": {
+        "kind": "poly",
+        "params": {
+          "degree": 6
+        },
+        "alpha_ratio": 1.0,
+        "columns": 461,
+        "validation_mse": 75.47994301435759,
+        "converged": false
+      },
+      "codex_1_raw": {
+        "arm": "codex",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(thickness) + 5 * log(speed)",
+          "log(frequency * thickness / speed)",
+          "sq(log(frequency * thickness / (0.15 * speed)))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(thickness) + 5 * log(speed)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(frequency * thickness / speed)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sq(log(frequency * thickness / (0.15 * speed)))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 8,
+        "columns_sha256": "d4b45f88c6f8287ef4661b119b562ce8bf500adb48d19e45f101f03935477251",
+        "alpha_ratio": 0.03,
+        "validation_mse": 23.092210813674583,
+        "validation_n_active": 7,
+        "validation_active_formulas": [
+          "log(frequency * thickness / speed)",
+          "sq(log(frequency * thickness / (0.15 * speed)))"
+        ]
+      },
+      "codex_1_full": {
+        "arm": "codex",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(thickness) + 5 * log(speed)",
+          "log(frequency * thickness / speed)",
+          "sq(log(frequency * thickness / (0.15 * speed)))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(thickness) + 5 * log(speed)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(frequency * thickness / speed)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sq(log(frequency * thickness / (0.15 * speed)))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 66,
+        "columns_sha256": "81e3fc16b5dde276c7dc23e6a84e28dce751bea38bb6dad20a00e6344a9299e2",
+        "alpha_ratio": 0.1,
+        "validation_mse": 16.22727025153193,
+        "validation_n_active": 14,
+        "validation_active_formulas": [
+          "sq(log(frequency * thickness / (0.15 * speed)))"
+        ]
+      },
+      "codex_2_raw": {
+        "arm": "codex",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(thickness) + 5 * log(speed)",
+          "pos(log(frequency * thickness / (0.12 * speed)))",
+          "log(frequency / 1000) * log(1 + angle)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(thickness) + 5 * log(speed)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "pos(log(frequency * thickness / (0.12 * speed)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(frequency / 1000) * log(1 + angle)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 8,
+        "columns_sha256": "fb12a9ebe8714fb8a0388b169a3db3e552b23af577e9d2fc69d7756688e45d21",
+        "alpha_ratio": 0.01,
+        "validation_mse": 23.017943332626672,
+        "validation_n_active": 7,
+        "validation_active_formulas": [
+          "log(thickness) + 5 * log(speed)",
+          "pos(log(frequency * thickness / (0.12 * speed)))",
+          "log(frequency / 1000) * log(1 + angle)"
+        ]
+      },
+      "codex_2_full": {
+        "arm": "codex",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(thickness) + 5 * log(speed)",
+          "pos(log(frequency * thickness / (0.12 * speed)))",
+          "log(frequency / 1000) * log(1 + angle)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(thickness) + 5 * log(speed)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "pos(log(frequency * thickness / (0.12 * speed)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(frequency / 1000) * log(1 + angle)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 66,
+        "columns_sha256": "94d1b3e49700bb49d9145ea434e76c2992f55d15fc4bbe9db0cbc159def72a72",
+        "alpha_ratio": 0.1,
+        "validation_mse": 11.357227399142399,
+        "validation_n_active": 12,
+        "validation_active_formulas": [
+          "log(thickness) + 5 * log(speed)",
+          "pos(log(frequency * thickness / (0.12 * speed)))"
+        ]
+      },
+      "qwen_1_raw": {
+        "arm": "qwen",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sqrt(abs(sin(frequency * 0.01) * angle_of_attack + log(1 + speed / 100))) * sqrt(chord * (1 - exp(-0.001 * thickness)))",
+          "abs(cos(frequency / 1000) + sin(angle_of_attack * 0.1)) * (speed / 100 + 1) * sqrt(chord * (1 + 0.01 * thickness))",
+          "(log(1 + speed) + sin(angle_of_attack * 0.01)) * (chord / 10 + sqrt(abs(thickness))) / (1 + exp(-0.01 * frequency))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(abs(sin(frequency * 0.01) * angle_of_attack + log(1 + speed / 100))) * sqrt(chord * (1 - exp(-0.001 * thickness)))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          },
+          {
+            "formula": "abs(cos(frequency / 1000) + sin(angle_of_attack * 0.1)) * (speed / 100 + 1) * sqrt(chord * (1 + 0.01 * thickness))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          },
+          {
+            "formula": "(log(1 + speed) + sin(angle_of_attack * 0.01)) * (chord / 10 + sqrt(abs(thickness))) / (1 + exp(-0.01 * frequency))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          }
+        ],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 5,
+        "columns_sha256": "0b1185ae19add3ff45ce0c2fba7353a53ccb8ebb3f72a2940aafa0895502939a",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 28.206022903994388,
+        "validation_n_active": 5,
+        "validation_active_formulas": []
+      },
+      "qwen_1_full": {
+        "arm": "qwen",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sqrt(abs(sin(frequency * 0.01) * angle_of_attack + log(1 + speed / 100))) * sqrt(chord * (1 - exp(-0.001 * thickness)))",
+          "abs(cos(frequency / 1000) + sin(angle_of_attack * 0.1)) * (speed / 100 + 1) * sqrt(chord * (1 + 0.01 * thickness))",
+          "(log(1 + speed) + sin(angle_of_attack * 0.01)) * (chord / 10 + sqrt(abs(thickness))) / (1 + exp(-0.01 * frequency))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(abs(sin(frequency * 0.01) * angle_of_attack + log(1 + speed / 100))) * sqrt(chord * (1 - exp(-0.001 * thickness)))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          },
+          {
+            "formula": "abs(cos(frequency / 1000) + sin(angle_of_attack * 0.1)) * (speed / 100 + 1) * sqrt(chord * (1 + 0.01 * thickness))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          },
+          {
+            "formula": "(log(1 + speed) + sin(angle_of_attack * 0.01)) * (chord / 10 + sqrt(abs(thickness))) / (1 + exp(-0.01 * frequency))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          }
+        ],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 63,
+        "columns_sha256": "ecd7b5de4c52b7fcc9434bef94b86f533a9db1c64a33974903e0eaeb6b9845b8",
+        "alpha_ratio": 0.1,
+        "validation_mse": 15.819269115908998,
+        "validation_n_active": 13,
+        "validation_active_formulas": []
+      },
+      "qwen_2_raw": {
+        "arm": "qwen",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(1 + freq / 1000) * sin(angle_of_attack * pi / 180) * sqrt(chord) / (speed + 1)",
+          "abs(sin(freq * pi / 5000)) * exp(-0.001 * angle_of_attack) * sqrt(thickness) * (1 + cos(angle_of_attack * pi / 180))",
+          "sqrt(freq * chord) * (1 - exp(-0.0001 * speed)) * sin(angle_of_attack * pi / 180) / (1 + abs(cos(angle_of_attack * pi / 180)))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(1 + freq / 1000) * sin(angle_of_attack * pi / 180) * sqrt(chord) / (speed + 1)",
+            "compiled": false,
+            "reason": "Unknown numeric input 'freq'."
+          },
+          {
+            "formula": "abs(sin(freq * pi / 5000)) * exp(-0.001 * angle_of_attack) * sqrt(thickness) * (1 + cos(angle_of_attack * pi / 180))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'freq'."
+          },
+          {
+            "formula": "sqrt(freq * chord) * (1 - exp(-0.0001 * speed)) * sin(angle_of_attack * pi / 180) / (1 + abs(cos(angle_of_attack * pi / 180)))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'freq'."
+          }
+        ],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 5,
+        "columns_sha256": "0b1185ae19add3ff45ce0c2fba7353a53ccb8ebb3f72a2940aafa0895502939a",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 28.206022903994388,
+        "validation_n_active": 5,
+        "validation_active_formulas": []
+      },
+      "qwen_2_full": {
+        "arm": "qwen",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(1 + freq / 1000) * sin(angle_of_attack * pi / 180) * sqrt(chord) / (speed + 1)",
+          "abs(sin(freq * pi / 5000)) * exp(-0.001 * angle_of_attack) * sqrt(thickness) * (1 + cos(angle_of_attack * pi / 180))",
+          "sqrt(freq * chord) * (1 - exp(-0.0001 * speed)) * sin(angle_of_attack * pi / 180) / (1 + abs(cos(angle_of_attack * pi / 180)))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(1 + freq / 1000) * sin(angle_of_attack * pi / 180) * sqrt(chord) / (speed + 1)",
+            "compiled": false,
+            "reason": "Unknown numeric input 'freq'."
+          },
+          {
+            "formula": "abs(sin(freq * pi / 5000)) * exp(-0.001 * angle_of_attack) * sqrt(thickness) * (1 + cos(angle_of_attack * pi / 180))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'freq'."
+          },
+          {
+            "formula": "sqrt(freq * chord) * (1 - exp(-0.0001 * speed)) * sin(angle_of_attack * pi / 180) / (1 + abs(cos(angle_of_attack * pi / 180)))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'freq'."
+          }
+        ],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 63,
+        "columns_sha256": "ecd7b5de4c52b7fcc9434bef94b86f533a9db1c64a33974903e0eaeb6b9845b8",
+        "alpha_ratio": 0.1,
+        "validation_mse": 15.819269115908998,
+        "validation_n_active": 13,
+        "validation_active_formulas": []
+      },
+      "qwen_demo_1_raw": {
+        "arm": "qwen_demo",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sqrt(frequency) * cos(angle_of_attack * pi / 180) * log(chord + speed)",
+          "abs(sin(frequency / 1000)) * sqrt(chord) * (speed / (angle_of_attack + 1))",
+          "exp(-0.01 * angle_of_attack) * log(frequency + 1000) * sqrt(thickness)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(frequency) * cos(angle_of_attack * pi / 180) * log(chord + speed)",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          },
+          {
+            "formula": "abs(sin(frequency / 1000)) * sqrt(chord) * (speed / (angle_of_attack + 1))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          },
+          {
+            "formula": "exp(-0.01 * angle_of_attack) * log(frequency + 1000) * sqrt(thickness)",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          }
+        ],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 5,
+        "columns_sha256": "0b1185ae19add3ff45ce0c2fba7353a53ccb8ebb3f72a2940aafa0895502939a",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 28.206022903994388,
+        "validation_n_active": 5,
+        "validation_active_formulas": []
+      },
+      "qwen_demo_1_full": {
+        "arm": "qwen_demo",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sqrt(frequency) * cos(angle_of_attack * pi / 180) * log(chord + speed)",
+          "abs(sin(frequency / 1000)) * sqrt(chord) * (speed / (angle_of_attack + 1))",
+          "exp(-0.01 * angle_of_attack) * log(frequency + 1000) * sqrt(thickness)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(frequency) * cos(angle_of_attack * pi / 180) * log(chord + speed)",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          },
+          {
+            "formula": "abs(sin(frequency / 1000)) * sqrt(chord) * (speed / (angle_of_attack + 1))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          },
+          {
+            "formula": "exp(-0.01 * angle_of_attack) * log(frequency + 1000) * sqrt(thickness)",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          }
+        ],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 63,
+        "columns_sha256": "ecd7b5de4c52b7fcc9434bef94b86f533a9db1c64a33974903e0eaeb6b9845b8",
+        "alpha_ratio": 0.1,
+        "validation_mse": 15.819269115908998,
+        "validation_n_active": 13,
+        "validation_active_formulas": []
+      },
+      "qwen_demo_2_raw": {
+        "arm": "qwen_demo",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sqrt(frequency) * cos(angle_of_attack * pi / 180) * log(chord + speed)",
+          "abs(sin(angle_of_attack * pi / 180)) * sqrt(frequency / 1000) + exp(-0.1 * speed)",
+          "log(frequency + 1000) * sqrt(chord) / (1 + abs(sin(angle_of_attack * pi / 180)))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(frequency) * cos(angle_of_attack * pi / 180) * log(chord + speed)",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          },
+          {
+            "formula": "abs(sin(angle_of_attack * pi / 180)) * sqrt(frequency / 1000) + exp(-0.1 * speed)",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          },
+          {
+            "formula": "log(frequency + 1000) * sqrt(chord) / (1 + abs(sin(angle_of_attack * pi / 180)))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          }
+        ],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 5,
+        "columns_sha256": "0b1185ae19add3ff45ce0c2fba7353a53ccb8ebb3f72a2940aafa0895502939a",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 28.206022903994388,
+        "validation_n_active": 5,
+        "validation_active_formulas": []
+      },
+      "qwen_demo_2_full": {
+        "arm": "qwen_demo",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sqrt(frequency) * cos(angle_of_attack * pi / 180) * log(chord + speed)",
+          "abs(sin(angle_of_attack * pi / 180)) * sqrt(frequency / 1000) + exp(-0.1 * speed)",
+          "log(frequency + 1000) * sqrt(chord) / (1 + abs(sin(angle_of_attack * pi / 180)))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(frequency) * cos(angle_of_attack * pi / 180) * log(chord + speed)",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          },
+          {
+            "formula": "abs(sin(angle_of_attack * pi / 180)) * sqrt(frequency / 1000) + exp(-0.1 * speed)",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          },
+          {
+            "formula": "log(frequency + 1000) * sqrt(chord) / (1 + abs(sin(angle_of_attack * pi / 180)))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'angle_of_attack'."
+          }
+        ],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 63,
+        "columns_sha256": "ecd7b5de4c52b7fcc9434bef94b86f533a9db1c64a33974903e0eaeb6b9845b8",
+        "alpha_ratio": 0.1,
+        "validation_mse": 15.819269115908998,
+        "validation_n_active": 13,
+        "validation_active_formulas": []
+      },
+      "search_1_raw": {
+        "arm": "search",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "(1/chord)*(1/frequency)",
+          "(1/frequency)*(1/thickness)",
+          "(log(thickness))*(frequency)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(1/chord)*(1/frequency)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(1/frequency)*(1/thickness)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(log(thickness))*(frequency)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 8,
+        "columns_sha256": "a505d45fc990dc94d6b0653a038091161c43b71139eed78205b290d49a1c9249",
+        "alpha_ratio": 0.03,
+        "validation_mse": 26.68197277749076,
+        "validation_n_active": 7,
+        "validation_active_formulas": [
+          "(1/chord)*(1/frequency)",
+          "(1/frequency)*(1/thickness)",
+          "(log(thickness))*(frequency)"
+        ]
+      },
+      "search_1_full": {
+        "arm": "search",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "(1/chord)*(1/frequency)",
+          "(1/frequency)*(1/thickness)",
+          "(log(thickness))*(frequency)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(1/chord)*(1/frequency)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(1/frequency)*(1/thickness)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(log(thickness))*(frequency)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 66,
+        "columns_sha256": "11f714e51e132a4cae5c64caac6b80a429da21f64fb762b1cec5c67ec1fb8797",
+        "alpha_ratio": 0.3,
+        "validation_mse": 17.87811688674617,
+        "validation_n_active": 9,
+        "validation_active_formulas": [
+          "(1/chord)*(1/frequency)",
+          "(1/frequency)*(1/thickness)"
+        ]
+      },
+      "search_2_raw": {
+        "arm": "search",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "(log(thickness))*(log(frequency))",
+          "(log(frequency))*(sq(angle))",
+          "(sqrt(frequency))*(sq(sq(angle)))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(log(thickness))*(log(frequency))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(log(frequency))*(sq(angle))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sqrt(frequency))*(sq(sq(angle)))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 8,
+        "columns_sha256": "059204666d4ed7847d4cec36f8cfd9ad1f84b142ac1eab04b88032ffd5ebd7ed",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 30.810464880825567,
+        "validation_n_active": 8,
+        "validation_active_formulas": [
+          "(log(thickness))*(log(frequency))",
+          "(log(frequency))*(sq(angle))",
+          "(sqrt(frequency))*(sq(sq(angle)))"
+        ]
+      },
+      "search_2_full": {
+        "arm": "search",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "(log(thickness))*(log(frequency))",
+          "(log(frequency))*(sq(angle))",
+          "(sqrt(frequency))*(sq(sq(angle)))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(log(thickness))*(log(frequency))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(log(frequency))*(sq(angle))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sqrt(frequency))*(sq(sq(angle)))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 66,
+        "columns_sha256": "4d1311071d0e591f534d94a20129db630424f60ea37a57d1f1ad1220f0aa785d",
+        "alpha_ratio": 0.1,
+        "validation_mse": 15.819269115908991,
+        "validation_n_active": 13,
+        "validation_active_formulas": []
+      }
+    },
+    "methods": {
+      "classical_champion": "greedy",
+      "strong_champion": "mlp_1",
+      "search_plan": "search_2_full",
+      "codex_plan": "codex_2_full",
+      "qwen_plan": "qwen_1_full",
+      "search_policy": "greedy",
+      "codex_policy": "mlp_1",
+      "qwen_policy": "mlp_1"
+    }
+  }
+}

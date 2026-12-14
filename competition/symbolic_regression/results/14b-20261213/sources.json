@@ -1,0 +1,53 @@
+{
+  "created_at_utc": "2026-12-13T19:14:17.796007+00:00",
+  "pages": 3,
+  "pdf_sha256": "aebf5a62789bd23b1d81f9b80e4301652de81fd68d3c9328d782f6537fd7773c",
+  "source_files": {
+    "S1": {
+      "path": "number-cookbook-convergence-20261212/14b/training_result.json",
+      "sha256": "7ac8e70e0bfbceccc5dc239f84da2177f865503f2ed83a0556e92dcef9f03977"
+    },
+    "S2": {
+      "path": "number-cookbook-convergence-20261212/14b/training_config.json",
+      "sha256": "f845d47b574efce9c466800e9d664f66acb4d140a91d8c80dcede2d7ac97f50a"
+    },
+    "S3": {
+      "path": "number-cookbook-convergence-20261212/14b/monitoring.jsonl",
+      "sha256": "3791523f344959c2aeeac379ccaa86ba31571d768ba6d125b3f3bbd0e2e973c8"
+    },
+    "G1": {
+      "path": "symbolic-regression-sft-grpo-14b-20261213/run-14b/training/sft_grpo/training_result.json",
+      "sha256": "984b678df008b696f2f5999b7343d6c37e3a8a58ad5495bf70f1ed28443f3871"
+    },
+    "G2": {
+      "path": "symbolic-regression-sft-grpo-14b-20261213/run-14b/training/sft_grpo/training_config.json",
+      "sha256": "eb325f771d084d123eb2c41bce206741b144c250afbbd5ca2e93168b9cdb1ea8"
+    },
+    "G3": {
+      "path": "symbolic-regression-sft-grpo-14b-20261213/run-14b/training/sft_grpo/step_metrics.jsonl",
+      "sha256": "29b2b870ecbc38695d8e96a62bae5cf00f002520afa7e74595f04403778ae70d"
+    },
+    "G4": {
+      "path": "symbolic-regression-sft-grpo-14b-20261213/run-14b/training/sft_grpo/validation_history.jsonl",
+      "sha256": "ef82920b004bd1b315970a407a143a60a6390d4284b36543d303975ec74e3aef"
+    },
+    "E1": {
+      "path": "real-data-eval-14b-20261213/report/comparison.json",
+      "sha256": "fc16201b2c7d6d0754c432732b2febff82c80951cc9d92097e9d66c5d6553cd2"
+    },
+    "E2": {
+      "path": "real-data-eval-14b-20261213/report/verification.json",
+      "sha256": "b8c7cbe46faf149311a4a8b66a30a80b26af079025ccd40c1ca18d54e889b00a"
+    }
+  },
+  "builder_sha256": "61c2fd0162bf19c7dea9b1208206eacd04ffeed648d6ff339d0e0c7fc7f65789",
+  "interpretation": "SFT supports checkpoint selection after observed validation deterioration; GRPO convergence is not established by a 52-step budget-limited run.",
+  "plotting": "All 11 complete-epoch SFT monitoring points; 52 logged GRPO losses; 13 fresh-rollout rewards; all three fixed GRPO validation points. No data are interpolated beyond connecting recorded points. GRPO loss includes a labeled trailing 4-step mean.",
+  "source_path_root": "runs",
+  "packaging": {
+    "original_sources_sha256": "2b5ef1998d1a2a28ceb9c04c62121c47b6143a487c84443061091cf0043aa2f7",
+    "original_builder": "presentation/build_report.py",
+    "packaged_builder": "../../report_14b.py",
+    "changes": "Relative source paths; original PDF and all scientific source records preserved byte for byte."
+  }
+}

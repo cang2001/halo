@@ -1,0 +1,38 @@
+{
+  "benchmark": {
+    "DE.csv": {
+      "url": "https://raw.githubusercontent.com/jeslago/epftoolbox/47d6e0629f65ebd19d3c12cb5689dbad0c2ea078/forecasts/Forecasts_DE_DNN_LEAR_ensembles.csv",
+      "sha256": "1577f8ae0851fb536e654b69608c94840a9813aa5776d04691dd5ec1a2a3ea13"
+    },
+    "inputs_DE.csv": {
+      "url": "https://zenodo.org/records/4624805/files/DE.csv",
+      "sha256": "e421cf4eb160cecfec6c7c8222e7168b3c751d0dd6771ba21401784f3f2a4565"
+    },
+    "inputs_NP.csv": {
+      "url": "https://zenodo.org/records/4624805/files/NP.csv",
+      "sha256": "a077763129e9b01dc0f9d27ef4376db4c6bbbe3e16d3bb7df47a10b20d0fdee7"
+    }
+  },
+  "outages": {
+    "source": "Chiara Fusar Bassini, Time series of available capacity of German power generation units (2015–2024)",
+    "doi": "https://doi.org/10.5281/zenodo.15204429",
+    "url": "https://zenodo.org/records/15204429/files/outages_2015-2024_clean.parquet?download=1",
+    "sha256": "685f3455e49fc6b10602f1020aee45f2cce6b32638239590d257ac3ecfd49860",
+    "publisher_md5": "56c01e9fa02671588734ce8b4875cdfe",
+    "bytes": 78094303,
+    "license": "CC BY 4.0",
+    "columns": [
+      "DateTime",
+      "Event_eex_real_time"
+    ],
+    "units": "Distinct EEX generation outage event IDs across reporting units, planned and unplanned",
+    "cutoff": "D−1 10:00 Europe/Berlin for every EPF wall-clock slot on D, before the D−1 12:00 auction.",
+    "reconstruction": "The archive selects changes published before its observation hour and includes active events whose reported interval contains that hour. Count the union of semicolon-delimited IDs.",
+    "limits": "Historical outage activity at the prior morning's cutoff. The public Parquet lacks a full message timeline for projecting planned MW at tomorrow's delivery hours. Its capacity columns use retrospective generation corrections and are excluded.",
+    "method_url": "https://github.com/chiara-fb/avail-time-series/blob/main/iterate.py",
+    "cleaning_url": "https://github.com/chiara-fb/avail-time-series/blob/main/transform.py"
+  },
+  "nord_pool": "ext is yesterday's corresponding local-hour day-ahead price in the Nord Pool benchmark, EUR/MWh. Yesterday's prices cleared two calendar days before delivery D. The publisher normalizes DST to 24 slots. Source: https://zenodo.org/records/4624805 .",
+  "benchmark_method": "https://arxiv.org/abs/2008.08004",
+  "nordic_auction": "https://www.nordpoolgroup.com/en/the-power-market/Day-ahead-market/"
+}

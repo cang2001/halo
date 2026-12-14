@@ -1,0 +1,535 @@
+{
+  "saturation/Enzyme reaction velocity/252512146": {
+    "mse": 6.244130791142434,
+    "kind": "mlp",
+    "params": {
+      "alpha": 0.0001
+    },
+    "column": 0
+  },
+  "saturation/Leaf photosynthesis/655704254": {
+    "mse": 427155.2546392141,
+    "kind": "poly",
+    "params": {
+      "degree": 6
+    },
+    "column": 3
+  },
+  "hinge/Office cooling energy/2066155900": {
+    "mse": 3638.9165871076257,
+    "kind": "kernel",
+    "params": {
+      "gamma": 0.1,
+      "alpha": 0.001
+    },
+    "column": 0
+  },
+  "hinge/Weir overflow discharge/596829831": {
+    "mse": 2.731076523910986,
+    "kind": "poly",
+    "params": {
+      "degree": 3
+    },
+    "column": 6
+  },
+  "root/Tank orifice outflow/2002049134": {
+    "mse": 321.3822453369914,
+    "kind": "poly",
+    "params": {
+      "degree": 6
+    },
+    "column": 1
+  },
+  "root/Pendulum period/1840813993": {
+    "mse": 0.385980849813836,
+    "kind": "poly",
+    "params": {
+      "degree": 2
+    },
+    "column": 1
+  },
+  "saturation/Enzyme reaction velocity/2018976861": {
+    "mse": 7.680924341577756,
+    "kind": "kernel",
+    "params": {
+      "gamma": 0.03,
+      "alpha": 0.1
+    },
+    "column": 0
+  },
+  "saturation/Leaf photosynthesis/1878613647": {
+    "mse": 2819.46882779989,
+    "kind": "mlp",
+    "params": {
+      "alpha": 0.0001
+    },
+    "column": 0
+  },
+  "hinge/Office cooling energy/594234078": {
+    "mse": 435.6538077240153,
+    "kind": "kernel",
+    "params": {
+      "gamma": 0.3,
+      "alpha": 0.001
+    },
+    "column": 0
+  },
+  "hinge/Weir overflow discharge/114113691": {
+    "mse": 1.7270604615866858,
+    "kind": "poly",
+    "params": {
+      "degree": 3
+    },
+    "column": 3
+  },
+  "root/Tank orifice outflow/199193752": {
+    "mse": 1273.2386966959239,
+    "kind": "spline",
+    "params": {
+      "knots": 4
+    },
+    "column": 7
+  },
+  "root/Pendulum period/1087218066": {
+    "mse": 0.3177228846614402,
+    "kind": "kernel",
+    "params": {
+      "gamma": 0.03,
+      "alpha": 0.1
+    },
+    "column": 0
+  },
+  "saturation/Enzyme reaction velocity/570903583": {
+    "mse": 8.796420341337972,
+    "kind": "forest",
+    "params": {
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+    },
+    "column": 0
+  },
+  "saturation/Leaf photosynthesis/265592637": {
+    "mse": 3029.835424783625,
+    "kind": "mlp",
+    "params": {
+      "alpha": 0.0001
+    },
+    "column": 0
+  },
+  "hinge/Office cooling energy/2008762712": {
+    "mse": 66033.71523701653,
+    "kind": "spline",
+    "params": {
+      "knots": 8
+    },
+    "column": 6
+  },
+  "hinge/Weir overflow discharge/201223289": {
+    "mse": 1.6918753110085039,
+    "kind": "poly",
+    "params": {
+      "degree": 6
+    },
+    "column": 3
+  },
+  "root/Tank orifice outflow/896478861": {
+    "mse": 444.69147802086144,
+    "kind": "poly",
+    "params": {
+      "degree": 3
+    },
+    "column": 1
+  },
+  "root/Pendulum period/1926357873": {
+    "mse": 2.2656566510208713,
+    "kind": "spline",
+    "params": {
+      "knots": 4
+    },
+    "column": 7
+  },
+  "saturation/Enzyme reaction velocity/343658135": {
+    "mse": 19.374225919373057,
+    "kind": "kernel",
+    "params": {
+      "gamma": 0.03,
+      "alpha": 0.1
+    },
+    "column": 0
+  },
+  "saturation/Leaf photosynthesis/1986183684": {
+    "mse": 9264.518744354442,
+    "kind": "mlp",
+    "params": {
+      "alpha": 0.0001
+    },
+    "column": 0
+  },
+  "hinge/Office cooling energy/1369838849": {
+    "mse": 2354.9418578678456,
+    "kind": "kernel",
+    "params": {
+      "gamma": 0.1,
+      "alpha": 0.001
+    },
+    "column": 0
+  },
+  "hinge/Weir overflow discharge/32264944": {
+    "mse": 1.8974319399234183,
+    "kind": "poly",
+    "params": {
+      "degree": 3
+    },
+    "column": 3
+  },
+  "root/Tank orifice outflow/1451636033": {
+    "mse": 1053.2847754565396,
+    "kind": "mlp",
+    "params": {
+      "alpha": 1.0
+    },
+    "column": 0
+  },
+  "root/Pendulum period/1383937165": {
+    "mse": 3.8188163802121657,
+    "kind": "poly",
+    "params": {
+      "degree": 2
+    },
+    "column": 3
+  },
+  "saturation/Enzyme reaction velocity/376912783": {
+    "mse": 374.6190055964441,
+    "kind": "poly",
+    "params": {
+      "degree": 3
+    },
+    "column": 1
+  },
+  "saturation/Leaf photosynthesis/742354956": {
+    "mse": 52183.261463930095,
+    "kind": "kernel",
+    "params": {
+      "gamma": 0.1,
+      "alpha": 0.001
+    },
+    "column": 0
+  },
+  "hinge/Office cooling energy/1391052247": {
+    "mse": 4483.368140685359,
+    "kind": "poly",
+    "params": {
+      "degree": 3
+    },
+    "column": 4
+  },
+  "hinge/Weir overflow discharge/2013176269": {
+    "mse": 2.743598065751596,
+    "kind": "poly",
+    "params": {
+      "degree": 3
+    },
+    "column": 3
+  },
+  "root/Tank orifice outflow/705558140": {
+    "mse": 401.4868155377592,
+    "kind": "poly",
+    "params": {
+      "degree": 2
+    },
+    "column": 1
+  },
+  "root/Pendulum period/887159773": {
+    "mse": 1.520008138929616,
+    "kind": "spline",
+    "params": {
+      "knots": 4
+    },
+    "column": 7
+  },
+  "saturation/Enzyme reaction velocity/2045131765": {
+    "mse": 1.6859805146296594,
+    "kind": "boost",
+    "params": {
+      "max_leaf_nodes": 7,
+      "learning_rate": 0.1
+    },
+    "column": 0
+  },
+  "saturation/Leaf photosynthesis/1738269719": {
+    "mse": 204359.43577257625,
+    "kind": "kernel",
+    "params": {
+      "gamma": 0.1,
+      "alpha": 0.001
+    },
+    "column": 0
+  },
+  "hinge/Office cooling energy/1054666374": {
+    "mse": 220.94109007968646,
+    "kind": "kernel",
+    "params": {
+      "gamma": 0.3,
+      "alpha": 0.001
+    },
+    "column": 0
+  },
+  "hinge/Weir overflow discharge/1582431290": {
+    "mse": 2.5989920574467233,
+    "kind": "poly",
+    "params": {
+      "degree": 3
+    },
+    "column": 3
+  },
+  "root/Tank orifice outflow/2104451857": {
+    "mse": 806.6729472399434,
+    "kind": "poly",
+    "params": {
+      "degree": 6
+    },
+    "column": 1
+  },
+  "root/Pendulum period/1262244349": {
+    "mse": 0.18913999389331745,
+    "kind": "mlp",
+    "params": {
+      "alpha": 0.01
+    },
+    "column": 0
+  },
+  "saturation/Enzyme reaction velocity/1028581019": {
+    "mse": 2.8150698742595224,
+    "kind": "mlp",
+    "params": {
+      "alpha": 0.01
+    },
+    "column": 0
+  },
+  "saturation/Leaf photosynthesis/1031016790": {
+    "mse": 61652.98820720616,
+    "kind": "mlp",
+    "params": {
+      "alpha": 0.0001
+    },
+    "column": 0
+  },
+  "hinge/Office cooling energy/186661476": {
+    "mse": 349.8263916422918,
+    "kind": "kernel",
+    "params": {
+      "gamma": 0.3,
+      "alpha": 0.001
+    },
+    "column": 0
+  },
+  "hinge/Weir overflow discharge/1570137536": {
+    "mse": 1.3118919571988403,
+    "kind": "kernel",
+    "params": {
+      "gamma": 0.1,
+      "alpha": 0.001
+    },
+    "column": 0
+  },
+  "root/Tank orifice outflow/463512289": {
+    "mse": 397.519837087549,
+    "kind": "poly",
+    "params": {
+      "degree": 3
+    },
+    "column": 1
+  },
+  "root/Pendulum period/500365251": {
+    "mse": 2.0483169913824244,
+    "kind": "poly",
+    "params": {
+      "degree": 2
+    },
+    "column": 3
+  },
+  "saturation/Enzyme reaction velocity/639175253": {
+    "mse": 2.9638681903478896,
+    "kind": "boost",
+    "params": {
+      "max_leaf_nodes": 7,
+      "learning_rate": 0.1
+    },
+    "column": 0
+  },
+  "saturation/Leaf photosynthesis/915835826": {
+    "mse": 42422.069815065704,
+    "kind": "kernel",
+    "params": {
+      "gamma": 0.03,
+      "alpha": 0.1
+    },
+    "column": 0
+  },
+  "hinge/Office cooling energy/1511756038": {
+    "mse": 462.64171335466403,
+    "kind": "kernel",
+    "params": {
+      "gamma": 0.3,
+      "alpha": 0.001
+    },
+    "column": 0
+  },
+  "hinge/Weir overflow discharge/117260499": {
+    "mse": 2.622115031332793,
+    "kind": "poly",
+    "params": {
+      "degree": 3
+    },
+    "column": 3
+  },
+  "root/Tank orifice outflow/1784191084": {
+    "mse": 8333.3537888805,
+    "kind": "spline",
+    "params": {
+      "knots": 4
+    },
+    "column": 7
+  },
+  "root/Pendulum period/315573359": {
+    "mse": 1.6306870280039505,
+    "kind": "spline",
+    "params": {
+      "knots": 4
+    },
+    "column": 7
+  },
+  "saturation/Enzyme reaction velocity/1636220093": {
+    "mse": 15.867423617361085,
+    "kind": "forest",
+    "params": {
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+    },
+    "column": 0
+  },
+  "saturation/Leaf photosynthesis/1191683511": {
+    "mse": 36406667.32127897,
+    "kind": "poly",
+    "params": {
+      "degree": 3
+    },
+    "column": 5
+  },
+  "hinge/Office cooling energy/1950682204": {
+    "mse": 6965.922940998804,
+    "kind": "kernel",
+    "params": {
+      "gamma": 0.3,
+      "alpha": 0.001
+    },
+    "column": 0
+  },
+  "hinge/Weir overflow discharge/1769162243": {
+    "mse": 1.3846144609578996,
+    "kind": "kernel",
+    "params": {
+      "gamma": 0.1,
+      "alpha": 0.001
+    },
+    "column": 0
+  },
+  "root/Tank orifice outflow/522835006": {
+    "mse": 437.5280922851986,
+    "kind": "mlp",
+    "params": {
+      "alpha": 0.0001
+    },
+    "column": 0
+  },
+  "root/Pendulum period/1249807576": {
+    "mse": 0.3171073455475897,
+    "kind": "mlp",
+    "params": {
+      "alpha": 1.0
+    },
+    "column": 0
+  },
+  "saturation/Enzyme reaction velocity/624412230": {
+    "mse": 10.686510671719786,
+    "kind": "mlp",
+    "params": {
+      "alpha": 0.0001
+    },
+    "column": 0
+  },
+  "saturation/Leaf photosynthesis/768869513": {
+    "mse": 3808.0085397108073,
+    "kind": "mlp",
+    "params": {
+      "alpha": 0.0001
+    },
+    "column": 0
+  },
+  "hinge/Office cooling energy/1802626270": {
+    "mse": 781.8135176421316,
+    "kind": "kernel",
+    "params": {
+      "gamma": 0.1,
+      "alpha": 0.001
+    },
+    "column": 0
+  },
+  "hinge/Weir overflow discharge/1952980542": {
+    "mse": 2.6539533157553685,
+    "kind": "poly",
+    "params": {
+      "degree": 3
+    },
+    "column": 3
+  },
+  "root/Tank orifice outflow/1855608278": {
+    "mse": 1474.0092036741323,
+    "kind": "poly",
+    "params": {
+      "degree": 2
+    },
+    "column": 3
+  },
+  "root/Pendulum period/1730399718": {
+    "mse": 0.3878549558550186,
+    "kind": "mlp",
+    "params": {
+      "alpha": 1.0
+    },
+    "column": 0
+  },
+  "real/yacht": {
+    "mse": 59.43209801771162,
+    "kind": "poly",
+    "params": {
+      "degree": 6
+    },
+    "column": 7
+  },
+  "real/concrete": {
+    "mse": 21.437022095470603,
+    "kind": "boost",
+    "params": {
+      "max_leaf_nodes": 31,
+      "learning_rate": 0.1
+    },
+    "column": 0
+  },
+  "real/airfoil": {
+    "mse": 6.772237247886319,
+    "kind": "mlp",
+    "params": {
+      "alpha": 1.0
+    },
+    "column": 0
+  },
+  "real/building": {
+    "mse": 35.42931859124238,
+    "kind": "poly",
+    "params": {
+      "degree": 3
+    },
+    "column": 1
+  }
+}

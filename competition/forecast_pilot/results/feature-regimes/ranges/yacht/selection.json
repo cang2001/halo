@@ -1,0 +1,1062 @@
+{
+  "sha256": "e37faf77eb1cd4be7876c67591e1e556a33749542025fbb0c919830e27496b95",
+  "payload": {
+    "pretest_sha256": "719309806fdebdb655099561fd1ad5d33e1248d8d94c8d600b273cc12fabf874",
+    "n_train": 189,
+    "n_valid": 63,
+    "n_train_groups": 21,
+    "n_valid_groups": 21,
+    "training_columns": {
+      "raw": [
+        "raw/buoy",
+        "raw/prism",
+        "raw/slender",
+        "raw/beam_draft",
+        "raw/length_beam",
+        "raw/froude"
+      ],
+      "full": [
+        "raw/buoy",
+        "raw/prism",
+        "raw/slender",
+        "raw/beam_draft",
+        "raw/length_beam",
+        "raw/froude",
+        "square/buoy",
+        "signed_log1p/buoy",
+        "signed_sqrt/buoy",
+        "hinge25/buoy",
+        "hinge50/buoy",
+        "square/prism",
+        "signed_log1p/prism",
+        "signed_sqrt/prism",
+        "hinge25/prism",
+        "hinge50/prism",
+        "hinge75/prism",
+        "square/slender",
+        "signed_log1p/slender",
+        "signed_sqrt/slender",
+        "hinge25/slender",
+        "hinge50/slender",
+        "hinge75/slender",
+        "square/beam_draft",
+        "signed_log1p/beam_draft",
+        "signed_sqrt/beam_draft",
+        "hinge25/beam_draft",
+        "hinge50/beam_draft",
+        "hinge75/beam_draft",
+        "square/length_beam",
+        "signed_log1p/length_beam",
+        "signed_sqrt/length_beam",
+        "hinge25/length_beam",
+        "hinge75/length_beam",
+        "square/froude",
+        "signed_log1p/froude",
+        "signed_sqrt/froude",
+        "hinge25/froude",
+        "hinge50/froude",
+        "hinge75/froude",
+        "product/buoy/prism",
+        "ratio/buoy/prism",
+        "ratio/prism/buoy",
+        "product/buoy/slender",
+        "ratio/buoy/slender",
+        "ratio/slender/buoy",
+        "product/buoy/beam_draft",
+        "ratio/buoy/beam_draft",
+        "ratio/beam_draft/buoy",
+        "product/buoy/length_beam",
+        "ratio/buoy/length_beam",
+        "ratio/length_beam/buoy",
+        "product/buoy/froude",
+        "ratio/buoy/froude",
+        "ratio/froude/buoy",
+        "product/prism/slender",
+        "ratio/prism/slender",
+        "ratio/slender/prism",
+        "product/prism/beam_draft",
+        "ratio/prism/beam_draft",
+        "ratio/beam_draft/prism",
+        "product/prism/length_beam",
+        "ratio/prism/length_beam",
+        "ratio/length_beam/prism",
+        "product/prism/froude",
+        "ratio/prism/froude",
+        "ratio/froude/prism",
+        "product/slender/beam_draft",
+        "ratio/slender/beam_draft",
+        "ratio/beam_draft/slender",
+        "product/slender/length_beam",
+        "ratio/slender/length_beam",
+        "ratio/length_beam/slender",
+        "product/slender/froude",
+        "ratio/slender/froude",
+        "ratio/froude/slender",
+        "product/beam_draft/length_beam",
+        "ratio/beam_draft/length_beam",
+        "ratio/length_beam/beam_draft",
+        "product/beam_draft/froude",
+        "ratio/beam_draft/froude",
+        "ratio/froude/beam_draft",
+        "product/length_beam/froude",
+        "ratio/length_beam/froude",
+        "ratio/froude/length_beam"
+      ]
+    },
+    "search_sets": [
+      [
+        "(froude*sq(sq(froude)))*(sq(sq(prism)))",
+        "(froude*sq(froude))*(log(beam_draft))",
+        "(slender*sq(slender))*(1/beam_draft)"
+      ],
+      [
+        "(sqrt(froude))*(sq(sq(prism)))",
+        "(1/froude)*(sq(buoy))",
+        "(froude*sq(sq(froude)))*(1/beam_draft)"
+      ]
+    ],
+    "skipped_candidates": [],
+    "candidates": {
+      "raw": {
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 6,
+        "columns_sha256": "83472f53216bbad32bbb71f2ddc06ddab95e7cd804ce7a4448beb1a440f47f77",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 109.70757457347716,
+        "validation_n_active": 6,
+        "validation_active_formulas": []
+      },
+      "full": {
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 85,
+        "columns_sha256": "aa885eea7796c41bcde3783fb2f3f1b14419e4694fe532bd0dd866d9739a9aba",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 65.52208609117135,
+        "validation_n_active": 25,
+        "validation_active_formulas": []
+      },
+      "greedy": {
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [
+          "square/froude",
+          "product/prism/froude",
+          "ratio/slender/froude"
+        ],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 9,
+        "columns_sha256": "e35270acee880bfcd28b98459c6135781185498241bb0f2cb8ee190a3d9a434e",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 53.457805026912865,
+        "validation_n_active": 9,
+        "validation_active_formulas": []
+      },
+      "hgb": {
+        "kind": "hgb",
+        "max_leaf_nodes": 15,
+        "validation_mse": 119.70593412488039
+      },
+      "forest_0": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "validation_mse": 118.87983672883591,
+        "converged": true
+      },
+      "forest_1": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 1,
+          "max_features": 0.5
+        },
+        "validation_mse": 121.82391290015869,
+        "converged": true
+      },
+      "forest_2": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        "validation_mse": 118.96721626297685,
+        "converged": true
+      },
+      "forest_3": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "validation_mse": 131.9712613616135,
+        "converged": true
+      },
+      "boost_0": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 7,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 119.67810299686197,
+        "converged": true
+      },
+      "boost_1": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 7,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 119.36492217673494,
+        "converged": true
+      },
+      "boost_2": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 119.64855712336275,
+        "converged": true
+      },
+      "boost_3": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 119.36910095175553,
+        "converged": true
+      },
+      "boost_4": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 119.64855712336275,
+        "converged": true
+      },
+      "boost_5": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 119.36910095175553,
+        "converged": true
+      },
+      "boost_6": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 63,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 119.64855712336275,
+        "converged": true
+      },
+      "boost_7": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 63,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 119.36910095175553,
+        "converged": true
+      },
+      "mlp_0": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 0.0001
+        },
+        "validation_mse": 72.0450188261691,
+        "converged": true
+      },
+      "mlp_1": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 0.01
+        },
+        "validation_mse": 72.6382356928117,
+        "converged": true
+      },
+      "mlp_2": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 1.0
+        },
+        "validation_mse": 80.13321353548902,
+        "converged": true
+      },
+      "kernel_0": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.03,
+          "alpha": 0.001
+        },
+        "validation_mse": 65.59345241503476,
+        "converged": true
+      },
+      "kernel_1": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.03,
+          "alpha": 0.1
+        },
+        "validation_mse": 110.24149323605788,
+        "converged": true
+      },
+      "kernel_2": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.1,
+          "alpha": 0.001
+        },
+        "validation_mse": 59.06377964426038,
+        "converged": true
+      },
+      "kernel_3": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.1,
+          "alpha": 0.1
+        },
+        "validation_mse": 92.26174765315837,
+        "converged": true
+      },
+      "kernel_4": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.3,
+          "alpha": 0.001
+        },
+        "validation_mse": 53.23393774340633,
+        "converged": true
+      },
+      "kernel_5": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.3,
+          "alpha": 0.1
+        },
+        "validation_mse": 84.76108231573316,
+        "converged": true
+      },
+      "spline_0": {
+        "kind": "spline",
+        "params": {
+          "knots": 4
+        },
+        "alpha_ratio": 0.0003,
+        "columns": 45,
+        "validation_mse": 60.95001111702248,
+        "converged": true
+      },
+      "spline_1": {
+        "kind": "spline",
+        "params": {
+          "knots": 8
+        },
+        "alpha_ratio": 0.0003,
+        "columns": 69,
+        "validation_mse": 154.5900050208083,
+        "converged": true
+      },
+      "poly_0": {
+        "kind": "poly",
+        "params": {
+          "degree": 2
+        },
+        "alpha_ratio": 0.0003,
+        "columns": 27,
+        "validation_mse": 58.99161294523835,
+        "converged": true
+      },
+      "poly_1": {
+        "kind": "poly",
+        "params": {
+          "degree": 3
+        },
+        "alpha_ratio": 0.0003,
+        "columns": 83,
+        "validation_mse": 39.94739580886942,
+        "converged": true
+      },
+      "poly_2": {
+        "kind": "poly",
+        "params": {
+          "degree": 4
+        },
+        "alpha_ratio": 0.0003,
+        "columns": 209,
+        "validation_mse": 35.93490732428726,
+        "converged": true
+      },
+      "poly_3": {
+        "kind": "poly",
+        "params": {
+          "degree": 6
+        },
+        "alpha_ratio": 0.0003,
+        "columns": 923,
+        "validation_mse": 34.04057535213504,
+        "converged": true
+      },
+      "codex_1_raw": {
+        "arm": "codex",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sq(sq(froude))*sq(froude)",
+          "exp(12*froude)",
+          "sq(sq(froude))*prism"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sq(sq(froude))*sq(froude)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "exp(12*froude)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sq(sq(froude))*prism",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 9,
+        "columns_sha256": "bb1983666f984d3f9e5502a693c0c85570862628bc30f8e818e5fb55bb9d3a22",
+        "alpha_ratio": 0.003,
+        "validation_mse": 40.60808272630587,
+        "validation_n_active": 5,
+        "validation_active_formulas": [
+          "sq(sq(froude))*prism"
+        ]
+      },
+      "codex_1_full": {
+        "arm": "codex",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sq(sq(froude))*sq(froude)",
+          "exp(12*froude)",
+          "sq(sq(froude))*prism"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sq(sq(froude))*sq(froude)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "exp(12*froude)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sq(sq(froude))*prism",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 88,
+        "columns_sha256": "c50a1a69d34196a418a95be9e1804dc60a3b55ce14fa5d0c61d75e661508d0ee",
+        "alpha_ratio": 0.001,
+        "validation_mse": 36.06277200001748,
+        "validation_n_active": 20,
+        "validation_active_formulas": [
+          "sq(sq(froude))*prism"
+        ]
+      },
+      "codex_2_raw": {
+        "arm": "codex",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sq(sq(sq(froude)))",
+          "sq(pos(froude-0.3))",
+          "sq(sq(froude))/slender"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sq(sq(sq(froude)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sq(pos(froude-0.3))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sq(sq(froude))/slender",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 9,
+        "columns_sha256": "ef35ac5e09659692fea30873520ddfdb2b65b027bfe6c126e8f639336a7d90ef",
+        "alpha_ratio": 0.01,
+        "validation_mse": 11.296816778709937,
+        "validation_n_active": 7,
+        "validation_active_formulas": [
+          "sq(sq(sq(froude)))",
+          "sq(sq(froude))/slender"
+        ]
+      },
+      "codex_2_full": {
+        "arm": "codex",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sq(sq(sq(froude)))",
+          "sq(pos(froude-0.3))",
+          "sq(sq(froude))/slender"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sq(sq(sq(froude)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sq(pos(froude-0.3))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sq(sq(froude))/slender",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 88,
+        "columns_sha256": "da850206c82b9d8ab89e060be93ead54ce95afa042ce1cb936d20a41d0af8d05",
+        "alpha_ratio": 0.03,
+        "validation_mse": 17.8859535374141,
+        "validation_n_active": 5,
+        "validation_active_formulas": [
+          "sq(sq(sq(froude)))"
+        ]
+      },
+      "qwen_1_raw": {
+        "arm": "qwen",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sqrt(prism * (1 - slender))",
+          "log(1 + buoy * (slender + beam_draft))",
+          "abs(froude - (prism / (length_beam + 0.1))) * sqrt(slender)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(prism * (1 - slender))",
+            "compiled": true,
+            "reason": "constant"
+          },
+          {
+            "formula": "log(1 + buoy * (slender + beam_draft))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(froude - (prism / (length_beam + 0.1))) * sqrt(slender)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 2,
+        "n_columns": 8,
+        "columns_sha256": "9cbbe36a4408837da94c51dd181e6b25c1925c51c075288dca0e112e713d1cad",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 100.35051676609478,
+        "validation_n_active": 8,
+        "validation_active_formulas": [
+          "log(1 + buoy * (slender + beam_draft))",
+          "abs(froude - (prism / (length_beam + 0.1))) * sqrt(slender)"
+        ]
+      },
+      "qwen_1_full": {
+        "arm": "qwen",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sqrt(prism * (1 - slender))",
+          "log(1 + buoy * (slender + beam_draft))",
+          "abs(froude - (prism / (length_beam + 0.1))) * sqrt(slender)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(prism * (1 - slender))",
+            "compiled": true,
+            "reason": "constant"
+          },
+          {
+            "formula": "log(1 + buoy * (slender + beam_draft))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(froude - (prism / (length_beam + 0.1))) * sqrt(slender)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 2,
+        "n_columns": 87,
+        "columns_sha256": "5f64cc63332cb6722580819f634794a3b30ec4412725c305ab29e767f8918e2f",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 66.04935281249506,
+        "validation_n_active": 28,
+        "validation_active_formulas": [
+          "abs(froude - (prism / (length_beam + 0.1))) * sqrt(slender)"
+        ]
+      },
+      "qwen_2_raw": {
+        "arm": "qwen",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sqrt(prism * (1 - slender))",
+          "log(1 + froude * beam_draft)",
+          "abs(prism - slender * length_beam) / (1 + froude)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(prism * (1 - slender))",
+            "compiled": true,
+            "reason": "constant"
+          },
+          {
+            "formula": "log(1 + froude * beam_draft)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(prism - slender * length_beam) / (1 + froude)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 2,
+        "n_columns": 8,
+        "columns_sha256": "c75217c3493aa544323aa86e3fc6ef4b5a95c3c3d161b9fc673298943dc08ac2",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 96.54822829256666,
+        "validation_n_active": 8,
+        "validation_active_formulas": [
+          "log(1 + froude * beam_draft)",
+          "abs(prism - slender * length_beam) / (1 + froude)"
+        ]
+      },
+      "qwen_2_full": {
+        "arm": "qwen",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sqrt(prism * (1 - slender))",
+          "log(1 + froude * beam_draft)",
+          "abs(prism - slender * length_beam) / (1 + froude)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(prism * (1 - slender))",
+            "compiled": true,
+            "reason": "constant"
+          },
+          {
+            "formula": "log(1 + froude * beam_draft)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(prism - slender * length_beam) / (1 + froude)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 2,
+        "n_columns": 87,
+        "columns_sha256": "b9cbae7f7755b9733b47ed1989410c07336477f4369e741f75b356ed8f238bc9",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 65.52208609117135,
+        "validation_n_active": 25,
+        "validation_active_formulas": []
+      },
+      "conditioned_1_raw": {
+        "arm": "conditioned",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sqrt(prism * (1 - prism)) * log(1 + froude)",
+          "abs(slender - 1000) / (1 + froude)",
+          "sin(pi * (beam_draft - 1)) * exp(-0.1 * (length_beam - 2))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(prism * (1 - prism)) * log(1 + froude)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(slender - 1000) / (1 + froude)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sin(pi * (beam_draft - 1)) * exp(-0.1 * (length_beam - 2))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'pi'."
+          }
+        ],
+        "n_compiled": 2,
+        "n_retained": 2,
+        "n_columns": 8,
+        "columns_sha256": "0b0c66060b82c05b625caf1da7b7708737e391141c24b3e1e9eb3e782b27d362",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 64.264963923243,
+        "validation_n_active": 7,
+        "validation_active_formulas": [
+          "sqrt(prism * (1 - prism)) * log(1 + froude)",
+          "abs(slender - 1000) / (1 + froude)"
+        ]
+      },
+      "conditioned_1_full": {
+        "arm": "conditioned",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sqrt(prism * (1 - prism)) * log(1 + froude)",
+          "abs(slender - 1000) / (1 + froude)",
+          "sin(pi * (beam_draft - 1)) * exp(-0.1 * (length_beam - 2))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(prism * (1 - prism)) * log(1 + froude)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(slender - 1000) / (1 + froude)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sin(pi * (beam_draft - 1)) * exp(-0.1 * (length_beam - 2))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'pi'."
+          }
+        ],
+        "n_compiled": 2,
+        "n_retained": 2,
+        "n_columns": 87,
+        "columns_sha256": "568d4ef50d3306f3c2ddb4552474120413591b576893b692d3d74eae789b6e2a",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 65.52208609117135,
+        "validation_n_active": 25,
+        "validation_active_formulas": []
+      },
+      "conditioned_2_raw": {
+        "arm": "conditioned",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sqrt(prism * (1 - prism)) * log(1 + froude)",
+          "abs(slender - 1000) / (1 + froude)",
+          "sin(pi * (beam_draft - length_beam)) * exp(-0.1 * (prism - 0.5))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(prism * (1 - prism)) * log(1 + froude)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(slender - 1000) / (1 + froude)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sin(pi * (beam_draft - length_beam)) * exp(-0.1 * (prism - 0.5))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'pi'."
+          }
+        ],
+        "n_compiled": 2,
+        "n_retained": 2,
+        "n_columns": 8,
+        "columns_sha256": "0b0c66060b82c05b625caf1da7b7708737e391141c24b3e1e9eb3e782b27d362",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 64.264963923243,
+        "validation_n_active": 7,
+        "validation_active_formulas": [
+          "sqrt(prism * (1 - prism)) * log(1 + froude)",
+          "abs(slender - 1000) / (1 + froude)"
+        ]
+      },
+      "conditioned_2_full": {
+        "arm": "conditioned",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sqrt(prism * (1 - prism)) * log(1 + froude)",
+          "abs(slender - 1000) / (1 + froude)",
+          "sin(pi * (beam_draft - length_beam)) * exp(-0.1 * (prism - 0.5))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(prism * (1 - prism)) * log(1 + froude)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(slender - 1000) / (1 + froude)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sin(pi * (beam_draft - length_beam)) * exp(-0.1 * (prism - 0.5))",
+            "compiled": false,
+            "reason": "Unknown numeric input 'pi'."
+          }
+        ],
+        "n_compiled": 2,
+        "n_retained": 2,
+        "n_columns": 87,
+        "columns_sha256": "568d4ef50d3306f3c2ddb4552474120413591b576893b692d3d74eae789b6e2a",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 65.52208609117135,
+        "validation_n_active": 25,
+        "validation_active_formulas": []
+      },
+      "search_1_raw": {
+        "arm": "search",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "(froude*sq(sq(froude)))*(sq(sq(prism)))",
+          "(froude*sq(froude))*(log(beam_draft))",
+          "(slender*sq(slender))*(1/beam_draft)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(froude*sq(sq(froude)))*(sq(sq(prism)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(froude*sq(froude))*(log(beam_draft))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(slender*sq(slender))*(1/beam_draft)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 9,
+        "columns_sha256": "cc435edd5c52397c9fc6b2d22fb510965f3bffd9b89b29ce2b199f1f39a37b23",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 36.86434259495278,
+        "validation_n_active": 9,
+        "validation_active_formulas": [
+          "(froude*sq(sq(froude)))*(sq(sq(prism)))",
+          "(froude*sq(froude))*(log(beam_draft))",
+          "(slender*sq(slender))*(1/beam_draft)"
+        ]
+      },
+      "search_1_full": {
+        "arm": "search",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "(froude*sq(sq(froude)))*(sq(sq(prism)))",
+          "(froude*sq(froude))*(log(beam_draft))",
+          "(slender*sq(slender))*(1/beam_draft)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(froude*sq(sq(froude)))*(sq(sq(prism)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(froude*sq(froude))*(log(beam_draft))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(slender*sq(slender))*(1/beam_draft)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 88,
+        "columns_sha256": "56b644731becc2147ebb540d5db1ff050c7658642ed4474629a514e47a34ad09",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 35.87903428257735,
+        "validation_n_active": 26,
+        "validation_active_formulas": [
+          "(froude*sq(sq(froude)))*(sq(sq(prism)))",
+          "(froude*sq(froude))*(log(beam_draft))",
+          "(slender*sq(slender))*(1/beam_draft)"
+        ]
+      },
+      "search_2_raw": {
+        "arm": "search",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "(sqrt(froude))*(sq(sq(prism)))",
+          "(1/froude)*(sq(buoy))",
+          "(froude*sq(sq(froude)))*(1/beam_draft)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(sqrt(froude))*(sq(sq(prism)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(1/froude)*(sq(buoy))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(froude*sq(sq(froude)))*(1/beam_draft)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 9,
+        "columns_sha256": "f1b491a03a98c59c1cfbebe99033e0c32c51f78d3cc02ac503412b2266cba6ff",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 38.991725393675026,
+        "validation_n_active": 9,
+        "validation_active_formulas": [
+          "(sqrt(froude))*(sq(sq(prism)))",
+          "(1/froude)*(sq(buoy))",
+          "(froude*sq(sq(froude)))*(1/beam_draft)"
+        ]
+      },
+      "search_2_full": {
+        "arm": "search",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "(sqrt(froude))*(sq(sq(prism)))",
+          "(1/froude)*(sq(buoy))",
+          "(froude*sq(sq(froude)))*(1/beam_draft)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(sqrt(froude))*(sq(sq(prism)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(1/froude)*(sq(buoy))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(froude*sq(sq(froude)))*(1/beam_draft)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 88,
+        "columns_sha256": "c4e0a0e3146ca6b64746dcb75c8be0814330df4a06752cf73242da07d67928e5",
+        "alpha_ratio": 0.003,
+        "validation_mse": 66.93889614116829,
+        "validation_n_active": 18,
+        "validation_active_formulas": [
+          "(sqrt(froude))*(sq(sq(prism)))",
+          "(1/froude)*(sq(buoy))"
+        ]
+      }
+    },
+    "methods": {
+      "classical_champion": "greedy",
+      "strong_champion": "poly_3",
+      "search_plan": "search_1_full",
+      "codex_plan": "codex_2_raw",
+      "qwen_plan": "conditioned_1_raw",
+      "search_policy": "search_1_full",
+      "codex_policy": "codex_2_raw",
+      "qwen_policy": "poly_3"
+    }
+  }
+}

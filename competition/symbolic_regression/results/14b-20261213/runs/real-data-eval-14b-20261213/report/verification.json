@@ -1,0 +1,46 @@
+{
+  "counts": {
+    "original": {
+      "tasks": 10,
+      "test_rows": 8126,
+      "valid_formulas": 75
+    },
+    "cookbook_sft": {
+      "tasks": 10,
+      "test_rows": 8126,
+      "valid_formulas": 74
+    },
+    "sft_grpo": {
+      "tasks": 10,
+      "test_rows": 8126,
+      "valid_formulas": 77
+    }
+  },
+  "mean_nmse": {
+    "original": 0.3300161291373607,
+    "cookbook_sft": 0.3194028554835421,
+    "sft_grpo": 0.300836035158811
+  },
+  "grpo_nmse_reduction_vs_sft_percent": 5.812978815302971,
+  "grpo_nmse_reduction_vs_original_percent": 8.842020556638985,
+  "collected_responses_match_main_downloads": true,
+  "prediction_archive_hashes_match": true,
+  "grpo_policy_step": 32,
+  "app_stop_confirmed": true,
+  "compute_ceiling_dollars": {
+    "original": 32.90365624038772,
+    "evaluation": 3.4615811016484637
+  },
+  "total_ceiling_including_5_dollar_reserve": 41.36523734203618,
+  "cost_note": "Conservative resource-rate estimate, not an invoice",
+  "code_checks": {
+    "prelaunch_focused_passed": 47,
+    "shutdown_followup_passed": 18,
+    "conventions_initial_passed": 754,
+    "conventions_failed_due_missing_network": 9,
+    "conventions_network_enabled_retry_passed": 9,
+    "conventions_skipped": 4,
+    "conventions_subtests_passed": 4083
+  },
+  "both_final_stop_receipts_confirmed": true
+}

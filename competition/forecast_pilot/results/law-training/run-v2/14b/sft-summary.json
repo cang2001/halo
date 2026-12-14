@@ -1,0 +1,4327 @@
+{
+  "rows": {
+    "train": 540,
+    "test": 60
+  },
+  "formulas_per_target": {
+    "0": 28,
+    "1": 430,
+    "2": 116,
+    "3": 26
+  },
+  "stories": 43,
+  "selected": [
+    {
+      "id": "power/Radiant heat from a hot plate/128462911",
+      "formulas": [
+        "emissivity*area*sq(sq(plate_temp))"
+      ],
+      "ratio": 0.12491086210290242
+    },
+    {
+      "id": "power/Jet exhaust noise/1698443759",
+      "formulas": [
+        "density*sq(sq(sq(exit_velocity/100)))*sq(nozzle_diameter)"
+      ],
+      "ratio": 0.013781496333701461
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/665771298",
+      "formulas": [
+        "air_density*rpm_hundreds*sq(rpm_hundreds)*sq(sq(blade_diameter))*blade_diameter"
+      ],
+      "ratio": 0.033062020605023716
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/15506113",
+      "formulas": [
+        "catalyst_load*exp(-5000/reactor_temp)",
+        "exp(-5000/reactor_temp)"
+      ],
+      "ratio": 0.0645032948924974
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/1262408698",
+      "formulas": [
+        "charge_state*exp(20.134 - 6000/storage_temp)"
+      ],
+      "ratio": 0.38347421640047247
+    },
+    {
+      "id": "logtime/Polymer creep strain/682754496",
+      "formulas": [
+        "stress*log(1+hours)"
+      ],
+      "ratio": 0.041808214218383925
+    },
+    {
+      "id": "logtime/Tempered steel hardness/1524442751",
+      "formulas": [
+        "sq(temper_temp*(20+log(temper_hours)/2.30259)/1000)"
+      ],
+      "ratio": 0.17315822452946
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1838435455",
+      "formulas": [
+        "intensity/sq(distance)"
+      ],
+      "ratio": 0.00877947918013377
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/708076839",
+      "formulas": [
+        "charge_a*charge_b/sq(separation)"
+      ],
+      "ratio": 0.010251529982378904
+    },
+    {
+      "id": "decay/Radioactive source activity/900002217",
+      "formulas": [
+        "initial_activity*exp(-elapsed_days/30)"
+      ],
+      "ratio": 0.08805845719343244
+    },
+    {
+      "id": "decay/Drug plasma concentration/381291754",
+      "formulas": [
+        "dose/body_mass*exp(-0.2*hours_after*(1.4-patient_age/120))",
+        "dose/body_mass*exp(-0.3*hours_after)",
+        "dose/body_mass*exp(-0.1*hours_after)"
+      ],
+      "ratio": 0.09094172237333449
+    },
+    {
+      "id": "product/Pipe pressure drop/114633996",
+      "formulas": [
+        "pipe_length*exp(1.75*log(flow_rate)-4.75*log(pipe_diameter))"
+      ],
+      "ratio": 0.017210691542936668
+    },
+    {
+      "id": "product/Cantilever beam deflection/236862828",
+      "formulas": [
+        "sqrt((span*load)/(modulus*width*depth))",
+        "log(load)+3*log(span)-log(modulus)-log(width)-3*log(depth)"
+      ],
+      "ratio": 0.3490349315026009
+    },
+    {
+      "id": "power/Wind turbine output/472150263",
+      "formulas": [
+        "air_density*rotor_area*wind_velocity*sq(wind_velocity)"
+      ],
+      "ratio": 0.06428730744482607
+    },
+    {
+      "id": "power/Vehicle drag force/490290893",
+      "formulas": [
+        "drag_coeff*frontal_area*sq(vehicle_velocity)"
+      ],
+      "ratio": 0.5032929176295666
+    },
+    {
+      "id": "power/Projectile kinetic energy/634791092",
+      "formulas": [
+        "projectile_mass*sq(launch_velocity)/1000"
+      ],
+      "ratio": 0.31121937174682446
+    },
+    {
+      "id": "power/Star luminosity/150283874",
+      "formulas": [
+        "sq(star_radius)*sq(sq(star_temp/5772))"
+      ],
+      "ratio": 0.16208242678575344
+    },
+    {
+      "id": "power/Spring stored energy/1863092638",
+      "formulas": [
+        "0.5*stiffness*sq(compression)"
+      ],
+      "ratio": 0.17514795356574098
+    },
+    {
+      "id": "power/Cornering grip demand/1349397947",
+      "formulas": [
+        "car_mass*sq(tangential_velocity)/turn_radius/1000"
+      ],
+      "ratio": 0.23237048710229824
+    },
+    {
+      "id": "arrhenius/Diode leakage current/444922617",
+      "formulas": [
+        "junction_area*exp(6500*(0.003333-1/junction_temp))"
+      ],
+      "ratio": 0.07897023882767253
+    },
+    {
+      "id": "arrhenius/Food spoilage rate/596753690",
+      "formulas": [
+        "initial_count*exp(36.1-10000/storage_kelvin)",
+        "initial_count*sq(storage_kelvin-263)"
+      ],
+      "ratio": 0.0907995087232049
+    },
+    {
+      "id": "arrhenius/Solvent vapour pressure/913423113",
+      "formulas": [
+        "sq(liquid_temp - 300)",
+        "pos(liquid_temp - 298)"
+      ],
+      "ratio": 0.46394747183778756
+    },
+    {
+      "id": "logtime/Sound level from a machine/293149441",
+      "formulas": [
+        "4.343*log(source_watts)-8.686*log(listener_distance)+109"
+      ],
+      "ratio": 0.09504557193545247
+    },
+    {
+      "id": "logtime/Clay layer settlement/2116305396",
+      "formulas": [
+        "layer_depth*applied_load*log(1+days_loaded)",
+        "layer_depth*applied_load*sqrt(days_loaded)",
+        "applied_load*sqrt(days_loaded)"
+      ],
+      "ratio": 0.005054549486984312
+    },
+    {
+      "id": "logtime/Assembly learning curve/575640854",
+      "formulas": [
+        "abs(first_time - repetitions)",
+        "first_time*exp(-0.322*log(repetitions))"
+      ],
+      "ratio": 0.005200638619580811
+    },
+    {
+      "id": "logtime/Rocket stage velocity gain/1504996201",
+      "formulas": [
+        "log(launch_mass/dry_mass)"
+      ],
+      "ratio": 0.7290214678239142
+    },
+    {
+      "id": "inverse_square/Gravitational pull between masses/124330587",
+      "formulas": [
+        "mass_one*mass_two/sq(centre_gap)"
+      ],
+      "ratio": 0.00024732993717934684
+    },
+    {
+      "id": "inverse_square/Dose rate near a source/452961304",
+      "formulas": [
+        "source_activity/sq(source_distance)"
+      ],
+      "ratio": 6.926622467993707e-05
+    },
+    {
+      "id": "inverse_square/Loudspeaker sound intensity/421328338",
+      "formulas": [
+        "speaker_watts/(listener_range*listener_range)"
+      ],
+      "ratio": 0.0038156432235028565
+    },
+    {
+      "id": "decay/Capacitor discharge voltage/878832257",
+      "formulas": [
+        "start_volts*exp(0-elapsed_ms/time_constant)"
+      ],
+      "ratio": 0.034310933128094016
+    },
+    {
+      "id": "decay/Light through a dye solution/954091692",
+      "formulas": [
+        "lamp_power*exp(-0.5*dye_conc*path_length)",
+        "lamp_power*exp(-0.1*dye_conc*path_length)",
+        "dye_conc * (lamp_power / path_length)"
+      ],
+      "ratio": 0.15234977536539634
+    },
+    {
+      "id": "decay/Air pressure at altitude/498685824",
+      "formulas": [
+        "log(altitude_m + 100)"
+      ],
+      "ratio": 0.5615849295129227
+    },
+    {
+      "id": "decay/Cooling of a hot casting/2095632497",
+      "formulas": [
+        "start_excess*exp(-0.05*minutes_cooling)",
+        "start_excess*exp(-0.02*minutes_cooling)"
+      ],
+      "ratio": 0.01184606904932428
+    },
+    {
+      "id": "product/Gas pressure in a vessel/1719340755",
+      "formulas": [
+        "moles*gas_temp/vessel_volume"
+      ],
+      "ratio": 0.11424889886946356
+    },
+    {
+      "id": "product/Heat flow through a slab/149201117",
+      "formulas": [
+        "conductivity * (temp_drop / slab_depth) * slab_area"
+      ],
+      "ratio": 0.02073739685761437
+    },
+    {
+      "id": "product/Heater coil dissipation/905801663",
+      "formulas": [
+        "sq(current_amps)*coil_ohms"
+      ],
+      "ratio": 0.31382648168728977
+    },
+    {
+      "id": "product/Motor shaft output/1220927847",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "product/Flow through a rock core/1415846967",
+      "formulas": [
+        "permeability*core_area*pressure_drop/(fluid_viscosity*core_length)"
+      ],
+      "ratio": 0.008450330152034712
+    },
+    {
+      "id": "growth/Bacterial colony count/98266306",
+      "formulas": [
+        "starting_cells*exp(0.3*incubation_hours)",
+        "starting_cells * sin(incubation_hours / 3.14159)"
+      ],
+      "ratio": 0.20781329859351383
+    },
+    {
+      "id": "growth/Savings account balance/470513485",
+      "formulas": [
+        "deposit*exp(0.05*years_held)"
+      ],
+      "ratio": 0.1826965337362332
+    },
+    {
+      "id": "growth/Early outbreak case count/1052257135",
+      "formulas": [
+        "index_cases*exp(0.2*days_elapsed)"
+      ],
+      "ratio": 0.010876760239662006
+    },
+    {
+      "id": "cosine/Solar panel output/1417879078",
+      "formulas": [
+        "irradiance * panel_area * cos(incidence_deg * 0.0174533)"
+      ],
+      "ratio": 0.013946206521916521
+    },
+    {
+      "id": "cosine/Projectile range on flat ground/1186869803",
+      "formulas": [
+        "sq(launch_velocity)*sin(2*launch_deg*3.14159/180)/9.81",
+        "launch_velocity*launch_velocity*cos(launch_deg*3.14159/180)*cos(launch_deg*3.14159/180)"
+      ],
+      "ratio": 0.008768116580856569
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1658850708",
+      "formulas": [
+        "emissivity*area*sq(sq(plate_temp/100))"
+      ],
+      "ratio": 0.013628296669462083
+    },
+    {
+      "id": "power/Jet exhaust noise/354269854",
+      "formulas": [
+        "density*sq(sq(sq(exit_velocity/100)))*sq(nozzle_diameter)"
+      ],
+      "ratio": 0.012452295288292961
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1579160338",
+      "formulas": [
+        "air_density*rpm_hundreds*rpm_hundreds*rpm_hundreds*sq(sq(blade_diameter))*blade_diameter"
+      ],
+      "ratio": 0.02744182732778255
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/230839584",
+      "formulas": [
+        "catalyst_load*exp(-6000/reactor_temp)"
+      ],
+      "ratio": 0.040697744357798146
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/114793859",
+      "formulas": [
+        "exp(-5000/storage_temp)*charge_state*10000",
+        "exp(-5000/storage_temp)*10000"
+      ],
+      "ratio": 0.24250399641198506
+    },
+    {
+      "id": "logtime/Polymer creep strain/680365887",
+      "formulas": [
+        "stress*log(hours+1)"
+      ],
+      "ratio": 0.01321997995421702
+    },
+    {
+      "id": "logtime/Tempered steel hardness/1657042337",
+      "formulas": [
+        "temper_temp*(20+log(temper_hours)/2.302585)"
+      ],
+      "ratio": 0.7083613425456112
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1497569861",
+      "formulas": [
+        "intensity/sq(distance)"
+      ],
+      "ratio": 0.00010892685494257723
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/414789534",
+      "formulas": [
+        "charge_a*charge_b/sq(separation)"
+      ],
+      "ratio": 0.014978078394232753
+    },
+    {
+      "id": "decay/Radioactive source activity/1748862231",
+      "formulas": [
+        "initial_activity*exp(-0.693*elapsed_days/30)"
+      ],
+      "ratio": 0.014141371750210165
+    },
+    {
+      "id": "decay/Drug plasma concentration/494842662",
+      "formulas": [
+        "dose/body_mass*exp(-0.3*hours_after)"
+      ],
+      "ratio": 0.0009911401917814023
+    },
+    {
+      "id": "product/Pipe pressure drop/218306494",
+      "formulas": [
+        "pipe_length*sq(flow_rate)/(sq(sq(pipe_diameter))*pipe_diameter)"
+      ],
+      "ratio": 0.0028437451965458533
+    },
+    {
+      "id": "product/Cantilever beam deflection/2016592831",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "power/Wind turbine output/1262582333",
+      "formulas": [
+        "air_density*rotor_area*wind_velocity*sq(wind_velocity)"
+      ],
+      "ratio": 0.08623310084965265
+    },
+    {
+      "id": "power/Vehicle drag force/1842373836",
+      "formulas": [
+        "drag_coeff*frontal_area*sq(vehicle_velocity)"
+      ],
+      "ratio": 0.2927004197767843
+    },
+    {
+      "id": "power/Projectile kinetic energy/566440035",
+      "formulas": [
+        "projectile_mass*sq(launch_velocity)/1000"
+      ],
+      "ratio": 0.20463267941236857
+    },
+    {
+      "id": "power/Star luminosity/1213244685",
+      "formulas": [
+        "sq(star_radius)*sq(sq(star_temp/5772))"
+      ],
+      "ratio": 0.035795943939959725
+    },
+    {
+      "id": "power/Spring stored energy/26062170",
+      "formulas": [
+        "0.5*stiffness*sq(compression)"
+      ],
+      "ratio": 0.14168719463272372
+    },
+    {
+      "id": "power/Cornering grip demand/1159701824",
+      "formulas": [
+        "car_mass*sq(tangential_velocity)/turn_radius/1000"
+      ],
+      "ratio": 0.08708847890318948
+    },
+    {
+      "id": "arrhenius/Diode leakage current/1507126631",
+      "formulas": [
+        "exp(43.33-2*6500/junction_temp)",
+        "sq(junction_temp)"
+      ],
+      "ratio": 0.3816036585300791
+    },
+    {
+      "id": "arrhenius/Food spoilage rate/1780902026",
+      "formulas": [
+        "initial_count*sq(storage_kelvin-263)",
+        "initial_count*exp(36-10000/storage_kelvin)"
+      ],
+      "ratio": 0.09145862047038805
+    },
+    {
+      "id": "arrhenius/Solvent vapour pressure/1417421307",
+      "formulas": [
+        "exp(liquid_temp/30)"
+      ],
+      "ratio": 0.058349015504561744
+    },
+    {
+      "id": "logtime/Sound level from a machine/983241470",
+      "formulas": [
+        "log(source_watts/sq(listener_distance))",
+        "log(listener_distance)"
+      ],
+      "ratio": 0.07125032487051516
+    },
+    {
+      "id": "logtime/Clay layer settlement/1887027472",
+      "formulas": [
+        "applied_load*sqrt(days_loaded)",
+        "layer_depth * log(days_loaded + 1)",
+        "layer_depth*applied_load*(1-exp(-days_loaded/(10*sq(layer_depth)+1)))"
+      ],
+      "ratio": 0.08240907384774208
+    },
+    {
+      "id": "logtime/Assembly learning curve/2095918631",
+      "formulas": [
+        "first_time*log(repetitions)"
+      ],
+      "ratio": 0.0019132484525651446
+    },
+    {
+      "id": "logtime/Rocket stage velocity gain/625148865",
+      "formulas": [
+        "exhaust_velocity * log((launch_mass + dry_mass)/2)"
+      ],
+      "ratio": 0.8781899920258277
+    },
+    {
+      "id": "inverse_square/Gravitational pull between masses/880669132",
+      "formulas": [
+        "66.74*mass_one*mass_two/sq(centre_gap)"
+      ],
+      "ratio": 0.0004449213650572659
+    },
+    {
+      "id": "inverse_square/Dose rate near a source/882243433",
+      "formulas": [
+        "source_activity/sq(source_distance)"
+      ],
+      "ratio": 0.0045760123395474075
+    },
+    {
+      "id": "inverse_square/Loudspeaker sound intensity/916353723",
+      "formulas": [
+        "speaker_watts/(listener_range*listener_range)"
+      ],
+      "ratio": 5.9558234028478394e-05
+    },
+    {
+      "id": "decay/Capacitor discharge voltage/640070518",
+      "formulas": [
+        "start_volts * (1 - exp(-elapsed_ms / time_constant))"
+      ],
+      "ratio": 0.005970629859281375
+    },
+    {
+      "id": "decay/Light through a dye solution/1857715755",
+      "formulas": [
+        "lamp_power*exp(-0.5*dye_conc*path_length)",
+        "lamp_power*exp(-dye_conc*path_length)"
+      ],
+      "ratio": 0.032286157610604785
+    },
+    {
+      "id": "decay/Air pressure at altitude/1790194062",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "decay/Cooling of a hot casting/1045538672",
+      "formulas": [
+        "start_excess*exp(-0.03*minutes_cooling)",
+        "sin(0.01745*minutes_cooling)",
+        "start_excess*exp(-0.1*minutes_cooling)"
+      ],
+      "ratio": 0.058484892225660244
+    },
+    {
+      "id": "product/Gas pressure in a vessel/1423888188",
+      "formulas": [
+        "moles*gas_temp/vessel_volume"
+      ],
+      "ratio": 0.1527505662823749
+    },
+    {
+      "id": "product/Heat flow through a slab/1529618420",
+      "formulas": [
+        "conductivity*slab_area*temp_drop/slab_depth"
+      ],
+      "ratio": 0.07140787555977023
+    },
+    {
+      "id": "product/Heater coil dissipation/2029153346",
+      "formulas": [
+        "sq(current_amps)*coil_ohms"
+      ],
+      "ratio": 0.09489965578547517
+    },
+    {
+      "id": "product/Motor shaft output/591599810",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "product/Flow through a rock core/1172302993",
+      "formulas": [
+        "permeability*core_area*pressure_drop/(fluid_viscosity*core_length)"
+      ],
+      "ratio": 0.038780878709231255
+    },
+    {
+      "id": "growth/Bacterial colony count/262654311",
+      "formulas": [
+        "starting_cells*exp(0.3*incubation_hours)",
+        "starting_cells*sq(incubation_hours)"
+      ],
+      "ratio": 0.046668314327678595
+    },
+    {
+      "id": "growth/Savings account balance/1759653918",
+      "formulas": [
+        "deposit*exp(0.05*years_held)"
+      ],
+      "ratio": 0.19590113285690186
+    },
+    {
+      "id": "growth/Early outbreak case count/1954808728",
+      "formulas": [
+        "index_cases*exp(0.15*days_elapsed)",
+        "index_cases*sq(days_elapsed)",
+        "index_cases * log(days_elapsed + 1)"
+      ],
+      "ratio": 0.06882967762189597
+    },
+    {
+      "id": "cosine/Solar panel output/1737292681",
+      "formulas": [
+        "irradiance*panel_area*cos(incidence_deg*0.0174533)",
+        "irradiance*panel_area*sq(cos(incidence_deg*0.0174533))"
+      ],
+      "ratio": 0.02708163330706254
+    },
+    {
+      "id": "cosine/Projectile range on flat ground/1559584013",
+      "formulas": [
+        "sq(launch_velocity)*sin(2*launch_deg*3.14159/180)/9.81"
+      ],
+      "ratio": 0.0032709093811535907
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/787139936",
+      "formulas": [
+        "emissivity*area*sq(sq(plate_temp/100))"
+      ],
+      "ratio": 0.07638092089499128
+    },
+    {
+      "id": "power/Jet exhaust noise/349824181",
+      "formulas": [
+        "density*sq(nozzle_diameter)*sq(sq(exit_velocity))*sq(exit_velocity)"
+      ],
+      "ratio": 0.03311903211637491
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1686194776",
+      "formulas": [
+        "air_density*rpm_hundreds*rpm_hundreds*rpm_hundreds*sq(blade_diameter*blade_diameter)*blade_diameter"
+      ],
+      "ratio": 0.0197922012663434
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/722265765",
+      "formulas": [
+        "catalyst_load*exp(-3000/reactor_temp)",
+        "catalyst_load*exp(-6000/reactor_temp)"
+      ],
+      "ratio": 0.03079641557616022
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/1184567767",
+      "formulas": [
+        "sqrt(charge_state)*exp(20 - 6000/storage_temp)",
+        "sq(charge_state)"
+      ],
+      "ratio": 0.09144027633637157
+    },
+    {
+      "id": "logtime/Polymer creep strain/150323382",
+      "formulas": [
+        "stress*sq(stress)*exp(0.3*log(hours+1))"
+      ],
+      "ratio": 0.5035673419853259
+    },
+    {
+      "id": "logtime/Tempered steel hardness/1670594501",
+      "formulas": [
+        "temper_temp*log(temper_hours)"
+      ],
+      "ratio": 0.4437603772686764
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/2068538643",
+      "formulas": [
+        "intensity/sq(distance)"
+      ],
+      "ratio": 0.00011674111900113952
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/2042520683",
+      "formulas": [
+        "charge_a*charge_b/sq(separation)"
+      ],
+      "ratio": 0.0009590124052444931
+    },
+    {
+      "id": "decay/Radioactive source activity/1083695456",
+      "formulas": [
+        "initial_activity*exp(-0.04*elapsed_days)",
+        "pos(elapsed_days - 50) * initial_activity / 1000"
+      ],
+      "ratio": 0.01630185366503605
+    },
+    {
+      "id": "decay/Drug plasma concentration/1462675480",
+      "formulas": [
+        "dose/body_mass*exp(-0.2*hours_after)"
+      ],
+      "ratio": 0.0030307567690272827
+    },
+    {
+      "id": "product/Pipe pressure drop/486410530",
+      "formulas": [
+        "pipe_length*sq(flow_rate)/(sq(sq(pipe_diameter))*pipe_diameter)"
+      ],
+      "ratio": 0.004989612650113118
+    },
+    {
+      "id": "product/Cantilever beam deflection/1026099629",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "power/Wind turbine output/158249868",
+      "formulas": [
+        "0.5*air_density*rotor_area*wind_velocity*sq(wind_velocity)"
+      ],
+      "ratio": 0.2156515736896258
+    },
+    {
+      "id": "power/Vehicle drag force/1213349155",
+      "formulas": [
+        "drag_coeff*frontal_area*sq(vehicle_velocity)"
+      ],
+      "ratio": 0.4735473897045902
+    },
+    {
+      "id": "power/Projectile kinetic energy/1461344552",
+      "formulas": [
+        "projectile_mass*sq(launch_velocity)"
+      ],
+      "ratio": 0.1617834307001666
+    },
+    {
+      "id": "power/Star luminosity/921453411",
+      "formulas": [
+        "sq(star_radius)*sq(sq(star_temp/5772))"
+      ],
+      "ratio": 0.032071938778298566
+    },
+    {
+      "id": "power/Spring stored energy/1015130246",
+      "formulas": [
+        "stiffness*compression*compression",
+        "sq(compression)"
+      ],
+      "ratio": 0.3847956905199072
+    },
+    {
+      "id": "power/Cornering grip demand/712138857",
+      "formulas": [
+        "car_mass*sq(tangential_velocity)/turn_radius/1000"
+      ],
+      "ratio": 0.01916136584620841
+    },
+    {
+      "id": "arrhenius/Diode leakage current/19672523",
+      "formulas": [
+        "exp(0.0693*(junction_temp-300))",
+        "sq(junction_temp - 300)"
+      ],
+      "ratio": 0.5898547013288634
+    },
+    {
+      "id": "arrhenius/Food spoilage rate/386141470",
+      "formulas": [
+        "initial_count*exp(36-10000/storage_kelvin)"
+      ],
+      "ratio": 0.03611111776238271
+    },
+    {
+      "id": "arrhenius/Solvent vapour pressure/808764942",
+      "formulas": [
+        "exp(20 - 4000/liquid_temp)"
+      ],
+      "ratio": 0.20756958086232088
+    },
+    {
+      "id": "logtime/Sound level from a machine/2016961158",
+      "formulas": [
+        "log(source_watts)"
+      ],
+      "ratio": 0.4652677135257779
+    },
+    {
+      "id": "logtime/Clay layer settlement/1396477330",
+      "formulas": [
+        "layer_depth*applied_load*sqrt(days_loaded)"
+      ],
+      "ratio": 0.3337274414878687
+    },
+    {
+      "id": "logtime/Assembly learning curve/1524802549",
+      "formulas": [
+        "first_time*log(repetitions+1)"
+      ],
+      "ratio": 0.004733796306757614
+    },
+    {
+      "id": "logtime/Rocket stage velocity gain/1654211155",
+      "formulas": [
+        "(launch_mass - dry_mass) / exhaust_velocity"
+      ],
+      "ratio": 0.8974001121212434
+    },
+    {
+      "id": "inverse_square/Gravitational pull between masses/538538774",
+      "formulas": [
+        "mass_one*mass_two/sq(centre_gap)"
+      ],
+      "ratio": 0.006944842511446091
+    },
+    {
+      "id": "inverse_square/Dose rate near a source/978257926",
+      "formulas": [
+        "source_activity/sq(source_distance)"
+      ],
+      "ratio": 0.00012593859617914332
+    },
+    {
+      "id": "inverse_square/Loudspeaker sound intensity/661776656",
+      "formulas": [
+        "speaker_watts/(listener_range*sqrt(listener_range))"
+      ],
+      "ratio": 0.003219135962604241
+    },
+    {
+      "id": "decay/Capacitor discharge voltage/269642443",
+      "formulas": [
+        "start_volts * (1 - exp(-elapsed_ms / time_constant))",
+        "start_volts*elapsed_ms/time_constant"
+      ],
+      "ratio": 0.010441995933078154
+    },
+    {
+      "id": "decay/Light through a dye solution/2111621751",
+      "formulas": [
+        "lamp_power*exp(-0.3*dye_conc*path_length)",
+        "lamp_power*exp(-1*dye_conc*path_length)",
+        "lamp_power*exp(-3*dye_conc*path_length)"
+      ],
+      "ratio": 0.05620079245213908
+    },
+    {
+      "id": "decay/Air pressure at altitude/1602144168",
+      "formulas": [
+        "exp(-altitude_m/7000)",
+        "sin(altitude_m / 1000)"
+      ],
+      "ratio": 0.13485037056318547
+    },
+    {
+      "id": "decay/Cooling of a hot casting/778781707",
+      "formulas": [
+        "start_excess*exp(-0.05*minutes_cooling)"
+      ],
+      "ratio": 0.027741452579587482
+    },
+    {
+      "id": "product/Gas pressure in a vessel/443149635",
+      "formulas": [
+        "moles*gas_temp/vessel_volume"
+      ],
+      "ratio": 0.1360578985156639
+    },
+    {
+      "id": "product/Heat flow through a slab/1755531352",
+      "formulas": [
+        "conductivity*slab_area*temp_drop/slab_depth"
+      ],
+      "ratio": 0.07027619829278599
+    },
+    {
+      "id": "product/Heater coil dissipation/1875899651",
+      "formulas": [
+        "sq(current_amps)*coil_ohms"
+      ],
+      "ratio": 0.33045405662542376
+    },
+    {
+      "id": "product/Motor shaft output/235496210",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "product/Flow through a rock core/547219010",
+      "formulas": [
+        "permeability*core_area*pressure_drop/(fluid_viscosity*core_length)"
+      ],
+      "ratio": 0.02121734223827424
+    },
+    {
+      "id": "growth/Bacterial colony count/766127484",
+      "formulas": [
+        "starting_cells*exp(0.3*incubation_hours)",
+        "starting_cells*exp(0.15*incubation_hours)"
+      ],
+      "ratio": 0.008622851492957325
+    },
+    {
+      "id": "growth/Savings account balance/214497510",
+      "formulas": [
+        "deposit / (years_held + 1)"
+      ],
+      "ratio": 0.8277210469988642
+    },
+    {
+      "id": "growth/Early outbreak case count/337725091",
+      "formulas": [
+        "index_cases*exp(0.1*(days_elapsed-reporting_lag))",
+        "index_cases*sq(pos(days_elapsed-reporting_lag))"
+      ],
+      "ratio": 0.3995501225854015
+    },
+    {
+      "id": "cosine/Solar panel output/954013091",
+      "formulas": [
+        "irradiance*panel_area*cos(incidence_deg*3.14159/180)"
+      ],
+      "ratio": 0.03146157536427369
+    },
+    {
+      "id": "cosine/Projectile range on flat ground/593718814",
+      "formulas": [
+        "launch_velocity*launch_velocity*cos(launch_deg*3.14159/180)*sin(launch_deg*3.14159/180)"
+      ],
+      "ratio": 0.011954476358500514
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/594088397",
+      "formulas": [
+        "emissivity*area*(sq(sq(plate_temp))-sq(sq(ambient_temp)))*0.0000000567"
+      ],
+      "ratio": 0.029523374987385935
+    },
+    {
+      "id": "power/Jet exhaust noise/1774343635",
+      "formulas": [
+        "density*sq(sq(sq(exit_velocity)))*sq(nozzle_diameter)",
+        "density*sq(sq(exit_velocity))*exit_velocity*sq(nozzle_diameter)"
+      ],
+      "ratio": 0.025592292946753893
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1684243692",
+      "formulas": [
+        "air_density*rpm_hundreds*rpm_hundreds*rpm_hundreds*sq(sq(blade_diameter))*blade_diameter"
+      ],
+      "ratio": 0.036776581491911084
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/1364222813",
+      "formulas": [
+        "catalyst_load*exp(-6000/reactor_temp)"
+      ],
+      "ratio": 0.09195627394179405
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/220546011",
+      "formulas": [
+        "charge_state*exp(6000*(0.003356-1/storage_temp))",
+        "1/storage_temp"
+      ],
+      "ratio": 0.37849760673980853
+    },
+    {
+      "id": "logtime/Polymer creep strain/1934107105",
+      "formulas": [
+        "sq(stress)*hours"
+      ],
+      "ratio": 0.08643792867151305
+    },
+    {
+      "id": "logtime/Tempered steel hardness/1713121277",
+      "formulas": [
+        "temper_temp*(20+log(temper_hours)/2.302585)",
+        "log(part_mass + 1)"
+      ],
+      "ratio": 0.03408346987951737
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1044013524",
+      "formulas": [
+        "intensity/sq(distance)"
+      ],
+      "ratio": 0.0009705987156185625
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/878242307",
+      "formulas": [
+        "charge_a*charge_b/sq(separation)"
+      ],
+      "ratio": 0.0004972311637496232
+    },
+    {
+      "id": "decay/Radioactive source activity/1633140414",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "decay/Drug plasma concentration/2087783819",
+      "formulas": [
+        "dose/body_mass*exp(-0.2*hours_after)"
+      ],
+      "ratio": 0.0527426032459757
+    },
+    {
+      "id": "product/Pipe pressure drop/585144823",
+      "formulas": [
+        "pipe_length*sq(flow_rate)/(sq(sq(pipe_diameter))*pipe_diameter)"
+      ],
+      "ratio": 0.020727180010634918
+    },
+    {
+      "id": "product/Cantilever beam deflection/1839599392",
+      "formulas": [
+        "sqrt((span*span*load)/(modulus*depth*depth*depth))",
+        "load/(modulus*width)"
+      ],
+      "ratio": 0.4407850188254282
+    },
+    {
+      "id": "power/Wind turbine output/608038596",
+      "formulas": [
+        "air_density*rotor_area*wind_velocity*sq(wind_velocity)"
+      ],
+      "ratio": 0.16120277102262331
+    },
+    {
+      "id": "power/Vehicle drag force/347130523",
+      "formulas": [
+        "drag_coeff*frontal_area*sq(vehicle_velocity)"
+      ],
+      "ratio": 0.7917931882925933
+    },
+    {
+      "id": "power/Projectile kinetic energy/1283857146",
+      "formulas": [
+        "0.0005*projectile_mass*sq(launch_velocity)"
+      ],
+      "ratio": 0.13260147822292695
+    },
+    {
+      "id": "power/Star luminosity/357633098",
+      "formulas": [
+        "sq(star_radius)*sq(sq(star_temp/5772))"
+      ],
+      "ratio": 0.1211772784606145
+    },
+    {
+      "id": "power/Spring stored energy/1199209306",
+      "formulas": [
+        "0.5*stiffness*sq(compression)"
+      ],
+      "ratio": 0.4105956797123859
+    },
+    {
+      "id": "power/Cornering grip demand/1124421426",
+      "formulas": [
+        "car_mass*sq(tangential_velocity)/turn_radius/1000"
+      ],
+      "ratio": 0.00508614717108965
+    },
+    {
+      "id": "arrhenius/Diode leakage current/1057239927",
+      "formulas": [
+        "junction_area*exp(15-6500/junction_temp)"
+      ],
+      "ratio": 0.05182991921489019
+    },
+    {
+      "id": "arrhenius/Food spoilage rate/1529512944",
+      "formulas": [
+        "initial_count*exp(25-7000/storage_kelvin)",
+        "initial_count*sq(storage_kelvin-263)",
+        "(storage_kelvin - 273.15) * log(initial_count + 1)"
+      ],
+      "ratio": 0.05638960128973969
+    },
+    {
+      "id": "arrhenius/Solvent vapour pressure/1733753428",
+      "formulas": [
+        "exp(16.667-5000/liquid_temp)"
+      ],
+      "ratio": 0.16036197766496477
+    },
+    {
+      "id": "logtime/Sound level from a machine/668072714",
+      "formulas": [
+        "log(source_watts/sq(listener_distance))"
+      ],
+      "ratio": 0.33776835823582696
+    },
+    {
+      "id": "logtime/Clay layer settlement/269268484",
+      "formulas": [
+        "applied_load*layer_depth*(1-exp(-days_loaded/(sq(layer_depth)+1)))",
+        "layer_depth*log(1+applied_load)*sqrt(days_loaded)"
+      ],
+      "ratio": 0.10283798412715087
+    },
+    {
+      "id": "logtime/Assembly learning curve/1401937815",
+      "formulas": [
+        "first_time*exp(-0.15*log(repetitions))"
+      ],
+      "ratio": 0.014569142813114293
+    },
+    {
+      "id": "logtime/Rocket stage velocity gain/439177281",
+      "formulas": [
+        "exhaust_velocity*log(launch_mass/dry_mass)",
+        "exhaust_velocity * (launch_mass / dry_mass)"
+      ],
+      "ratio": 0.5644650467681342
+    },
+    {
+      "id": "inverse_square/Gravitational pull between masses/617824123",
+      "formulas": [
+        "0.0667408*mass_one*mass_two/sq(centre_gap)"
+      ],
+      "ratio": 0.00016018784510630723
+    },
+    {
+      "id": "inverse_square/Dose rate near a source/1967625300",
+      "formulas": [
+        "source_activity/sq(source_distance)"
+      ],
+      "ratio": 0.0012259601636678294
+    },
+    {
+      "id": "inverse_square/Loudspeaker sound intensity/1850605421",
+      "formulas": [
+        "speaker_watts/(4*3.14159*sq(listener_range))"
+      ],
+      "ratio": 1.680546888686403e-05
+    },
+    {
+      "id": "decay/Capacitor discharge voltage/1771129448",
+      "formulas": [
+        "start_volts*exp(-elapsed_ms/time_constant)"
+      ],
+      "ratio": 0.03434653592363791
+    },
+    {
+      "id": "decay/Light through a dye solution/84201781",
+      "formulas": [
+        "lamp_power*exp(-1*dye_conc*path_length)",
+        "lamp_power*exp(-0.3*dye_conc*path_length)"
+      ],
+      "ratio": 0.07958547667482223
+    },
+    {
+      "id": "decay/Air pressure at altitude/921938476",
+      "formulas": [
+        "exp(-altitude_m/8400)"
+      ],
+      "ratio": 0.2689198393458712
+    },
+    {
+      "id": "decay/Cooling of a hot casting/1733251645",
+      "formulas": [
+        "start_excess*exp(-0.03*minutes_cooling)"
+      ],
+      "ratio": 0.0025314825721499423
+    },
+    {
+      "id": "product/Gas pressure in a vessel/900029690",
+      "formulas": [
+        "moles*gas_temp/(vessel_volume-0.04*moles)"
+      ],
+      "ratio": 0.18068065307252384
+    },
+    {
+      "id": "product/Heat flow through a slab/359134693",
+      "formulas": [
+        "conductivity*slab_area*temp_drop/slab_depth"
+      ],
+      "ratio": 0.024737704683515438
+    },
+    {
+      "id": "product/Heater coil dissipation/868625635",
+      "formulas": [
+        "sq(current_amps)*coil_ohms"
+      ],
+      "ratio": 0.19573777078694038
+    },
+    {
+      "id": "product/Motor shaft output/192796147",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "product/Flow through a rock core/1090558818",
+      "formulas": [
+        "permeability*core_area*pressure_drop/(fluid_viscosity*core_length)",
+        "permeability * core_area / core_length"
+      ],
+      "ratio": 0.022671625068035797
+    },
+    {
+      "id": "growth/Bacterial colony count/869828207",
+      "formulas": [
+        "starting_cells*exp(0.35*incubation_hours)"
+      ],
+      "ratio": 0.5094768369856798
+    },
+    {
+      "id": "growth/Savings account balance/552860623",
+      "formulas": [
+        "deposit*exp(0.08*years_held)",
+        "deposit / exp(years_held / 10)"
+      ],
+      "ratio": 0.18886777340693522
+    },
+    {
+      "id": "growth/Early outbreak case count/66326988",
+      "formulas": [
+        "index_cases*exp(0.2*days_elapsed)",
+        "exp(0.2*days_elapsed)"
+      ],
+      "ratio": 0.06370712681410419
+    },
+    {
+      "id": "cosine/Solar panel output/1064739101",
+      "formulas": [
+        "irradiance*panel_area*cos(incidence_deg*0.0174533)",
+        "irradiance * panel_area * (1 - (incidence_deg / 90))"
+      ],
+      "ratio": 0.04374499148860332
+    },
+    {
+      "id": "cosine/Projectile range on flat ground/632312208",
+      "formulas": [
+        "sq(launch_velocity)*sin(2*launch_deg*3.14159/180)/9.81"
+      ],
+      "ratio": 0.004396863863752564
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1301186697",
+      "formulas": [
+        "emissivity*area*sq(sq(plate_temp))*0.0000000567"
+      ],
+      "ratio": 0.058518854565123055
+    },
+    {
+      "id": "power/Jet exhaust noise/1917548443",
+      "formulas": [
+        "density*sq(nozzle_diameter)*sq(sq(sq(exit_velocity)))",
+        "density*sq(nozzle_diameter)*sq(sq(exit_velocity))*sq(exit_velocity)"
+      ],
+      "ratio": 0.01792787667541085
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1564585070",
+      "formulas": [
+        "air_density*rpm_hundreds*rpm_hundreds*rpm_hundreds*sq(sq(blade_diameter))*blade_diameter"
+      ],
+      "ratio": 0.12756284588317343
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/1358749952",
+      "formulas": [
+        "catalyst_load*exp(-8000/reactor_temp)",
+        "catalyst_load*exp(-5000/reactor_temp)"
+      ],
+      "ratio": 0.02260560909704838
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/661273222",
+      "formulas": [
+        "exp(20 - 6000/storage_temp)",
+        "charge_state*exp(20 - 6000/storage_temp)"
+      ],
+      "ratio": 0.1813110961747879
+    },
+    {
+      "id": "logtime/Polymer creep strain/1537669285",
+      "formulas": [
+        "stress*sqrt(hours)"
+      ],
+      "ratio": 0.04828921426857256
+    },
+    {
+      "id": "logtime/Tempered steel hardness/1685889667",
+      "formulas": [
+        "temper_temp*(20+log(temper_hours)/2.30259)"
+      ],
+      "ratio": 0.7457261088639825
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/79583229",
+      "formulas": [
+        "intensity/sq(distance)"
+      ],
+      "ratio": 0.000695965788135927
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/1718404731",
+      "formulas": [
+        "charge_a*charge_b/sq(separation)"
+      ],
+      "ratio": 0.002415043935290394
+    },
+    {
+      "id": "decay/Radioactive source activity/1390956777",
+      "formulas": [
+        "initial_activity / elapsed_days"
+      ],
+      "ratio": 0.8382681309815007
+    },
+    {
+      "id": "decay/Drug plasma concentration/1656310615",
+      "formulas": [
+        "dose/body_mass*exp(-0.2*hours_after)",
+        "log(1 + hours_after)"
+      ],
+      "ratio": 0.02503100068075968
+    },
+    {
+      "id": "product/Pipe pressure drop/240925394",
+      "formulas": [
+        "pipe_length*sq(flow_rate)/(sq(sq(pipe_diameter))*pipe_diameter)"
+      ],
+      "ratio": 0.013132682307805326
+    },
+    {
+      "id": "product/Cantilever beam deflection/1684769336",
+      "formulas": [
+        "load*span*span*span/(modulus*width*depth*depth*depth)"
+      ],
+      "ratio": 0.0035318608573135244
+    },
+    {
+      "id": "power/Wind turbine output/1355937304",
+      "formulas": [
+        "0.5*air_density*rotor_area*wind_velocity*wind_velocity*wind_velocity"
+      ],
+      "ratio": 0.20989493537871476
+    },
+    {
+      "id": "power/Vehicle drag force/311564919",
+      "formulas": [
+        "drag_coeff*frontal_area*sq(vehicle_velocity)"
+      ],
+      "ratio": 0.33759835643345026
+    },
+    {
+      "id": "power/Projectile kinetic energy/1512312375",
+      "formulas": [
+        "projectile_mass*sq(launch_velocity)/1000"
+      ],
+      "ratio": 0.29560475915176554
+    },
+    {
+      "id": "power/Star luminosity/372815876",
+      "formulas": [
+        "sq(star_radius)*sq(sq(star_temp/5772))"
+      ],
+      "ratio": 0.03525407550339212
+    },
+    {
+      "id": "power/Spring stored energy/2091235334",
+      "formulas": [
+        "stiffness*sq(compression)"
+      ],
+      "ratio": 0.17594677915268916
+    },
+    {
+      "id": "power/Cornering grip demand/443417522",
+      "formulas": [
+        "car_mass*sq(tangential_velocity)/turn_radius",
+        "car_mass/(turn_radius*lap)"
+      ],
+      "ratio": 0.043892580977009675
+    },
+    {
+      "id": "arrhenius/Diode leakage current/220786030",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "arrhenius/Food spoilage rate/1358893681",
+      "formulas": [
+        "initial_count*exp(36 - 10000/storage_kelvin)"
+      ],
+      "ratio": 0.15779680595583984
+    },
+    {
+      "id": "arrhenius/Solvent vapour pressure/2081693030",
+      "formulas": [
+        "exp(10 - 4000/liquid_temp)"
+      ],
+      "ratio": 0.2997685766678799
+    },
+    {
+      "id": "logtime/Sound level from a machine/683300718",
+      "formulas": [
+        "log(source_watts/sq(listener_distance))"
+      ],
+      "ratio": 0.03537542414819516
+    },
+    {
+      "id": "logtime/Clay layer settlement/51591380",
+      "formulas": [
+        "layer_depth*applied_load*(1-exp(-days_loaded/(sq(layer_depth)+1)))"
+      ],
+      "ratio": 0.04073567548360235
+    },
+    {
+      "id": "logtime/Assembly learning curve/266415829",
+      "formulas": [
+        "first_time*log(repetitions)"
+      ],
+      "ratio": 0.0026347230344904125
+    },
+    {
+      "id": "logtime/Rocket stage velocity gain/894558303",
+      "formulas": [
+        "exhaust_velocity * log(1 + launch_mass / dry_mass)"
+      ],
+      "ratio": 0.8308334073505693
+    },
+    {
+      "id": "inverse_square/Gravitational pull between masses/1481285396",
+      "formulas": [
+        "mass_one*mass_two/sq(centre_gap)"
+      ],
+      "ratio": 0.00048525565107505116
+    },
+    {
+      "id": "inverse_square/Dose rate near a source/223994758",
+      "formulas": [
+        "source_activity*exp(-0.01*source_distance)/sq(source_distance)"
+      ],
+      "ratio": 0.0018392562552854777
+    },
+    {
+      "id": "inverse_square/Loudspeaker sound intensity/129702434",
+      "formulas": [
+        "speaker_watts/(listener_range*listener_range)"
+      ],
+      "ratio": 0.003452278655974593
+    },
+    {
+      "id": "decay/Capacitor discharge voltage/1489568154",
+      "formulas": [
+        "start_volts - (start_volts * exp(-elapsed_ms / time_constant))",
+        "start_volts*exp(-elapsed_ms/time_constant)"
+      ],
+      "ratio": 0.0843466233801223
+    },
+    {
+      "id": "decay/Light through a dye solution/1971688216",
+      "formulas": [
+        "lamp_power*exp(-0.3*dye_conc*path_length)",
+        "lamp_power*exp(-1*dye_conc*path_length)"
+      ],
+      "ratio": 0.02238039846932621
+    },
+    {
+      "id": "decay/Air pressure at altitude/536047005",
+      "formulas": [
+        "exp(5.25588*log(1-0.0000225577*altitude_m))"
+      ],
+      "ratio": 0.300525324523533
+    },
+    {
+      "id": "decay/Cooling of a hot casting/1216757381",
+      "formulas": [
+        "start_excess*exp(-0.02*minutes_cooling)",
+        "start_excess*exp(-0.05*minutes_cooling)",
+        "log(1+start_excess)"
+      ],
+      "ratio": 0.02524700990794892
+    },
+    {
+      "id": "product/Gas pressure in a vessel/1812467678",
+      "formulas": [
+        "moles*gas_temp/vessel_volume"
+      ],
+      "ratio": 0.027604387695457904
+    },
+    {
+      "id": "product/Heat flow through a slab/114419586",
+      "formulas": [
+        "conductivity*slab_area*temp_drop/slab_depth"
+      ],
+      "ratio": 0.02298878745395016
+    },
+    {
+      "id": "product/Heater coil dissipation/716561254",
+      "formulas": [
+        "sq(current_amps)*coil_ohms"
+      ],
+      "ratio": 0.1609398578500029
+    },
+    {
+      "id": "product/Motor shaft output/444112858",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "product/Flow through a rock core/127161712",
+      "formulas": [
+        "permeability*core_area*pressure_drop/(fluid_viscosity*core_length)"
+      ],
+      "ratio": 0.0038794334385570768
+    },
+    {
+      "id": "growth/Bacterial colony count/746912305",
+      "formulas": [
+        "starting_cells*sq(incubation_hours)",
+        "starting_cells*exp(0.3*incubation_hours)"
+      ],
+      "ratio": 0.10206207586634355
+    },
+    {
+      "id": "growth/Savings account balance/471052599",
+      "formulas": [
+        "deposit*exp(0.1*years_held)"
+      ],
+      "ratio": 0.015263602520193332
+    },
+    {
+      "id": "growth/Early outbreak case count/2110711915",
+      "formulas": [
+        "index_cases*exp(0.15*days_elapsed)",
+        "index_cases*sq(days_elapsed)"
+      ],
+      "ratio": 0.18712459984554386
+    },
+    {
+      "id": "cosine/Solar panel output/1296291695",
+      "formulas": [
+        "(irradiance * panel_area) * cos(incidence_deg * 0.0174533)"
+      ],
+      "ratio": 0.00976755378224604
+    },
+    {
+      "id": "cosine/Projectile range on flat ground/592317339",
+      "formulas": [
+        "launch_velocity*launch_velocity*cos(launch_deg*0.0174533)*sin(launch_deg*0.0174533)"
+      ],
+      "ratio": 0.012389282236085201
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/702588718",
+      "formulas": [
+        "emissivity*area*sq(sq(plate_temp/100))"
+      ],
+      "ratio": 0.014056197778394336
+    },
+    {
+      "id": "power/Jet exhaust noise/790974567",
+      "formulas": [
+        "density*sq(sq(sq(exit_velocity)))*sq(nozzle_diameter)*0.0000000000001"
+      ],
+      "ratio": 0.007855003555191063
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/211160502",
+      "formulas": [
+        "exp(log(air_density)+3*log(rpm_hundreds)+5*log(blade_diameter))"
+      ],
+      "ratio": 0.05930604337603114
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/999093410",
+      "formulas": [
+        "catalyst_load*exp(-5000/reactor_temp)",
+        "catalyst_load/sq(reactor_temp)"
+      ],
+      "ratio": 0.03309156897276456
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/945014055",
+      "formulas": [
+        "sq(storage_temp-298)"
+      ],
+      "ratio": 0.23870829439866506
+    },
+    {
+      "id": "logtime/Polymer creep strain/779963207",
+      "formulas": [
+        "sq(stress)*log(1+hours)",
+        "log(hours + 1)"
+      ],
+      "ratio": 0.021498274917764914
+    },
+    {
+      "id": "logtime/Tempered steel hardness/129554669",
+      "formulas": [
+        "temper_temp*(20+0.4343*log(temper_hours))"
+      ],
+      "ratio": 0.24288948228016938
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1089151025",
+      "formulas": [
+        "intensity/sq(distance)"
+      ],
+      "ratio": 0.003001482712178886
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/676896197",
+      "formulas": [
+        "charge_a*charge_b/sq(separation)"
+      ],
+      "ratio": 0.0004058067532150918
+    },
+    {
+      "id": "decay/Radioactive source activity/1654034328",
+      "formulas": [
+        "initial_activity * (1 - elapsed_days / 100)"
+      ],
+      "ratio": 0.22825717259495645
+    },
+    {
+      "id": "decay/Drug plasma concentration/344264202",
+      "formulas": [
+        "dose/body_mass*exp(-0.1*hours_after)",
+        "dose/body_mass*exp(-0.3*hours_after)"
+      ],
+      "ratio": 0.1052653849538286
+    },
+    {
+      "id": "product/Pipe pressure drop/1295060631",
+      "formulas": [
+        "pipe_length*sq(flow_rate)/(sq(sq(pipe_diameter))*pipe_diameter)"
+      ],
+      "ratio": 0.0031771669051718207
+    },
+    {
+      "id": "product/Cantilever beam deflection/1863201958",
+      "formulas": [
+        "sqrt((load*span*span)/(modulus*depth*depth*depth))",
+        "log(load*span*span*span/(modulus*width*depth*depth*depth))"
+      ],
+      "ratio": 0.6041558173605603
+    },
+    {
+      "id": "power/Wind turbine output/906958001",
+      "formulas": [
+        "0.5*air_density*rotor_area*wind_velocity*wind_velocity*wind_velocity"
+      ],
+      "ratio": 0.07074551312359945
+    },
+    {
+      "id": "power/Vehicle drag force/1367989319",
+      "formulas": [
+        "drag_coeff*frontal_area*sq(vehicle_velocity)"
+      ],
+      "ratio": 0.34480271863774387
+    },
+    {
+      "id": "power/Projectile kinetic energy/83822015",
+      "formulas": [
+        "0.0005*projectile_mass*sq(launch_velocity)"
+      ],
+      "ratio": 0.30883661045361505
+    },
+    {
+      "id": "power/Star luminosity/459397027",
+      "formulas": [
+        "sq(star_radius)*sq(sq(star_temp/5772))"
+      ],
+      "ratio": 0.17575774756737295
+    },
+    {
+      "id": "power/Spring stored energy/239043517",
+      "formulas": [
+        "stiffness*sq(compression)"
+      ],
+      "ratio": 0.09654250886395745
+    },
+    {
+      "id": "power/Cornering grip demand/1122282670",
+      "formulas": [
+        "car_mass*sq(tangential_velocity)/turn_radius/1000",
+        "car_mass*tangential_velocity/turn_radius"
+      ],
+      "ratio": 0.10923104255628406
+    },
+    {
+      "id": "arrhenius/Diode leakage current/130107022",
+      "formulas": [
+        "junction_area*exp(21.67-6500/junction_temp)"
+      ],
+      "ratio": 0.012425770484778552
+    },
+    {
+      "id": "arrhenius/Food spoilage rate/165569787",
+      "formulas": [
+        "initial_count*exp(-10000/storage_kelvin+35)",
+        "initial_count*sq(storage_kelvin-263)"
+      ],
+      "ratio": 0.03346823322227331
+    },
+    {
+      "id": "arrhenius/Solvent vapour pressure/668872237",
+      "formulas": [
+        "exp(13.3 - 4000/liquid_temp)"
+      ],
+      "ratio": 0.31042691773809844
+    },
+    {
+      "id": "logtime/Sound level from a machine/1788847496",
+      "formulas": [
+        "log(listener_distance)",
+        "log(source_watts)"
+      ],
+      "ratio": 0.09290147253086672
+    },
+    {
+      "id": "logtime/Clay layer settlement/1478401431",
+      "formulas": [
+        "layer_depth*log(1+applied_load/(9*layer_depth))*log(1+days_loaded)"
+      ],
+      "ratio": 0.12622491988026446
+    },
+    {
+      "id": "logtime/Assembly learning curve/1962515122",
+      "formulas": [
+        "first_time*log(repetitions+1)"
+      ],
+      "ratio": 0.016487889175716336
+    },
+    {
+      "id": "logtime/Rocket stage velocity gain/355296481",
+      "formulas": [
+        "exhaust_velocity*log(launch_mass/dry_mass)"
+      ],
+      "ratio": 0.5967076841474477
+    },
+    {
+      "id": "inverse_square/Gravitational pull between masses/1515826580",
+      "formulas": [
+        "mass_one*mass_two/sq(centre_gap)"
+      ],
+      "ratio": 0.001673113997554666
+    },
+    {
+      "id": "inverse_square/Dose rate near a source/2067355974",
+      "formulas": [
+        "source_activity/sq(source_distance)"
+      ],
+      "ratio": 0.0024929440554232562
+    },
+    {
+      "id": "inverse_square/Loudspeaker sound intensity/423503198",
+      "formulas": [
+        "speaker_watts/(12.56636*sq(listener_range))"
+      ],
+      "ratio": 0.00010752295984503388
+    },
+    {
+      "id": "decay/Capacitor discharge voltage/2003323645",
+      "formulas": [
+        "start_volts * (1 - exp(-elapsed_ms / time_constant))",
+        "start_volts * (elapsed_ms / time_constant) * exp(-elapsed_ms / time_constant)"
+      ],
+      "ratio": 0.006627588506882209
+    },
+    {
+      "id": "decay/Light through a dye solution/459969471",
+      "formulas": [
+        "lamp_power*exp(-0.5*dye_conc*path_length)",
+        "lamp_power*exp(-dye_conc*path_length)"
+      ],
+      "ratio": 0.02198352332265281
+    },
+    {
+      "id": "decay/Air pressure at altitude/587217807",
+      "formulas": [
+        "exp(-altitude_m/8434)"
+      ],
+      "ratio": 0.7542163892039192
+    },
+    {
+      "id": "decay/Cooling of a hot casting/332426942",
+      "formulas": [
+        "start_excess*exp(-0.05*minutes_cooling)"
+      ],
+      "ratio": 0.0037790314324109404
+    },
+    {
+      "id": "product/Gas pressure in a vessel/1014726149",
+      "formulas": [
+        "moles*gas_temp/vessel_volume"
+      ],
+      "ratio": 0.04477173073979743
+    },
+    {
+      "id": "product/Heat flow through a slab/46959392",
+      "formulas": [
+        "slab_area*conductivity*temp_drop/slab_depth"
+      ],
+      "ratio": 0.009402382304863332
+    },
+    {
+      "id": "product/Heater coil dissipation/663189966",
+      "formulas": [
+        "sq(current_amps)*coil_ohms"
+      ],
+      "ratio": 0.43343979668072524
+    },
+    {
+      "id": "product/Motor shaft output/71970891",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "product/Flow through a rock core/446834247",
+      "formulas": [
+        "permeability*core_area*pressure_drop/(fluid_viscosity*core_length)"
+      ],
+      "ratio": 0.01050285385330547
+    },
+    {
+      "id": "growth/Bacterial colony count/2107773200",
+      "formulas": [
+        "starting_cells*exp(0.35*incubation_hours)",
+        "pos(incubation_hours - 12) * starting_cells"
+      ],
+      "ratio": 0.023575024120722946
+    },
+    {
+      "id": "growth/Savings account balance/461840580",
+      "formulas": [
+        "deposit*exp(0.05*years_held)"
+      ],
+      "ratio": 0.20143810621754507
+    },
+    {
+      "id": "growth/Early outbreak case count/250758090",
+      "formulas": [
+        "index_cases*exp(0.2*days_elapsed)",
+        "index_cases*exp(0.1*days_elapsed)"
+      ],
+      "ratio": 0.023134269194868898
+    },
+    {
+      "id": "cosine/Solar panel output/1477177541",
+      "formulas": [
+        "irradiance*panel_area*cos(incidence_deg*3.14159/180)"
+      ],
+      "ratio": 0.02919740481139193
+    },
+    {
+      "id": "cosine/Projectile range on flat ground/1686376326",
+      "formulas": [
+        "sq(launch_velocity)*sin(2*launch_deg*3.14159/180)/9.81"
+      ],
+      "ratio": 0.0031856769813522145
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1783923466",
+      "formulas": [
+        "emissivity*area*(sq(sq(plate_temp))-sq(sq(ambient_temp)))*5.67e-8"
+      ],
+      "ratio": 0.016284350289639486
+    },
+    {
+      "id": "power/Jet exhaust noise/2014217418",
+      "formulas": [
+        "density*sq(sq(sq(exit_velocity/100)))*sq(nozzle_diameter)",
+        "density*sq(sq(exit_velocity/100))*sq(nozzle_diameter)"
+      ],
+      "ratio": 0.015166767161493894
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1987716140",
+      "formulas": [
+        "air_density*rpm_hundreds*rpm_hundreds*rpm_hundreds*sq(sq(blade_diameter))*blade_diameter"
+      ],
+      "ratio": 0.06531250901407311
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/150810343",
+      "formulas": [
+        "catalyst_load*exp(-5000/reactor_temp)",
+        "exp(-5000/reactor_temp)"
+      ],
+      "ratio": 0.2784638033363512
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/1515571478",
+      "formulas": [
+        "exp(6000*(0.003356-1/storage_temp))",
+        "sq(charge_state)*exp(6000*(0.003356-1/storage_temp))"
+      ],
+      "ratio": 0.20234769315331572
+    },
+    {
+      "id": "logtime/Polymer creep strain/1938053227",
+      "formulas": [
+        "stress * log(hours + 1)",
+        "sq(stress)*sqrt(hours)"
+      ],
+      "ratio": 0.10958211883944394
+    },
+    {
+      "id": "logtime/Tempered steel hardness/345607282",
+      "formulas": [
+        "temper_temp*log(temper_hours)"
+      ],
+      "ratio": 0.03689404126734311
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1106531386",
+      "formulas": [
+        "intensity/sq(distance)"
+      ],
+      "ratio": 0.008810592076656883
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/1228899405",
+      "formulas": [
+        "charge_a*charge_b/sq(separation)"
+      ],
+      "ratio": 0.0023163098639448626
+    },
+    {
+      "id": "decay/Radioactive source activity/1442830804",
+      "formulas": [
+        "initial_activity*exp(-0.0231*elapsed_days)",
+        "sq(elapsed_days) * initial_activity",
+        "initial_activity / elapsed_days"
+      ],
+      "ratio": 0.047949724969930434
+    },
+    {
+      "id": "decay/Drug plasma concentration/552880613",
+      "formulas": [
+        "dose/body_mass*exp(-0.3*hours_after)",
+        "dose/body_mass*exp(-0.1*hours_after)"
+      ],
+      "ratio": 0.4606029645696595
+    },
+    {
+      "id": "product/Pipe pressure drop/824761123",
+      "formulas": [
+        "pipe_length*sq(flow_rate)/(sq(sq(pipe_diameter))*pipe_diameter)"
+      ],
+      "ratio": 0.018409532929672474
+    },
+    {
+      "id": "product/Cantilever beam deflection/2096685413",
+      "formulas": [
+        "load*span*span*span/(modulus*width*depth*depth*depth)"
+      ],
+      "ratio": 0.001881579849113143
+    },
+    {
+      "id": "power/Wind turbine output/511452565",
+      "formulas": [
+        "0.5*air_density*rotor_area*wind_velocity*wind_velocity*wind_velocity"
+      ],
+      "ratio": 0.033259581498912394
+    },
+    {
+      "id": "power/Vehicle drag force/1527902332",
+      "formulas": [
+        "drag_coeff*frontal_area*sq(vehicle_velocity)"
+      ],
+      "ratio": 0.476168525382872
+    },
+    {
+      "id": "power/Projectile kinetic energy/1873218086",
+      "formulas": [
+        "projectile_mass*sq(launch_velocity)/2000"
+      ],
+      "ratio": 0.0824734868843671
+    },
+    {
+      "id": "power/Star luminosity/118860368",
+      "formulas": [
+        "sq(star_radius)*sq(sq(star_temp/5772))"
+      ],
+      "ratio": 0.029126914931933194
+    },
+    {
+      "id": "power/Spring stored energy/1263007265",
+      "formulas": [
+        "0.5*stiffness*sq(compression)"
+      ],
+      "ratio": 0.37707810400210784
+    },
+    {
+      "id": "power/Cornering grip demand/1432451610",
+      "formulas": [
+        "car_mass*sq(tangential_velocity)/turn_radius/1000"
+      ],
+      "ratio": 0.014765176511751497
+    },
+    {
+      "id": "arrhenius/Diode leakage current/1252816124",
+      "formulas": [
+        "sin(0.01*junction_temp)",
+        "sq(junction_temp) * junction_area",
+        "sq(junction_temp - 300)"
+      ],
+      "ratio": 0.408358801427043
+    },
+    {
+      "id": "arrhenius/Food spoilage rate/159893755",
+      "formulas": [
+        "initial_count*exp(0.1*(storage_kelvin-277))",
+        "initial_count*sq(storage_kelvin-263)"
+      ],
+      "ratio": 0.03276176377834298
+    },
+    {
+      "id": "arrhenius/Solvent vapour pressure/604792804",
+      "formulas": [
+        "exp(20 - 4000/liquid_temp)"
+      ],
+      "ratio": 0.21883006897711646
+    },
+    {
+      "id": "logtime/Sound level from a machine/839093013",
+      "formulas": [
+        "4.3429*log(source_watts) - 8.6859*log(listener_distance) + 109",
+        "listener_distance*listener_distance"
+      ],
+      "ratio": 0.19274203992703762
+    },
+    {
+      "id": "logtime/Clay layer settlement/617380518",
+      "formulas": [
+        "layer_depth*log(1+applied_load/(9*layer_depth))*sqrt(days_loaded)/(1+sqrt(days_loaded)/layer_depth)"
+      ],
+      "ratio": 0.006333620193401438
+    },
+    {
+      "id": "logtime/Assembly learning curve/192284906",
+      "formulas": [
+        "first_time*exp(-0.322*log(repetitions+1))",
+        "first_time/(repetitions+1)"
+      ],
+      "ratio": 0.06942128062362118
+    },
+    {
+      "id": "logtime/Rocket stage velocity gain/947390558",
+      "formulas": [
+        "exhaust_velocity*(log(launch_mass)-log(dry_mass))"
+      ],
+      "ratio": 0.8235816593225355
+    },
+    {
+      "id": "inverse_square/Gravitational pull between masses/998707229",
+      "formulas": [
+        "mass_one*mass_two/sq(centre_gap)"
+      ],
+      "ratio": 0.0031158906086149176
+    },
+    {
+      "id": "inverse_square/Dose rate near a source/2042120542",
+      "formulas": [
+        "source_activity/sq(source_distance)"
+      ],
+      "ratio": 0.0020637683778717813
+    },
+    {
+      "id": "inverse_square/Loudspeaker sound intensity/547025427",
+      "formulas": [
+        "speaker_watts/(4*3.14159*sq(listener_range))"
+      ],
+      "ratio": 5.252716254568593e-05
+    },
+    {
+      "id": "decay/Capacitor discharge voltage/1689095155",
+      "formulas": [
+        "start_volts * (1 - exp(-elapsed_ms / time_constant))"
+      ],
+      "ratio": 0.006141997796321904
+    },
+    {
+      "id": "decay/Light through a dye solution/381577138",
+      "formulas": [
+        "lamp_power*exp(-dye_conc*path_length)",
+        "lamp_power*exp(-3*dye_conc*path_length)",
+        "lamp_power*exp(-0.3*dye_conc*path_length)"
+      ],
+      "ratio": 0.01607242849110759
+    },
+    {
+      "id": "decay/Air pressure at altitude/438312631",
+      "formulas": [
+        "101.325*exp(-altitude_m/8400)"
+      ],
+      "ratio": 0.40465499905339913
+    },
+    {
+      "id": "decay/Cooling of a hot casting/2141154411",
+      "formulas": [
+        "start_excess*exp(-0.03*minutes_cooling)",
+        "log(1 + mould) * minutes_cooling"
+      ],
+      "ratio": 0.006861892723855121
+    },
+    {
+      "id": "product/Gas pressure in a vessel/867662620",
+      "formulas": [
+        "8.314*gas_temp*moles/vessel_volume"
+      ],
+      "ratio": 0.10123998042558616
+    },
+    {
+      "id": "product/Heat flow through a slab/48724996",
+      "formulas": [
+        "conductivity*slab_area*temp_drop/slab_depth"
+      ],
+      "ratio": 0.005347309134823869
+    },
+    {
+      "id": "product/Heater coil dissipation/686745083",
+      "formulas": [
+        "sq(current_amps)*coil_ohms"
+      ],
+      "ratio": 0.11972763989692972
+    },
+    {
+      "id": "product/Motor shaft output/1606435880",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "product/Flow through a rock core/37806782",
+      "formulas": [
+        "permeability*core_area*pressure_drop/(fluid_viscosity*core_length)"
+      ],
+      "ratio": 0.00639995669525232
+    },
+    {
+      "id": "growth/Bacterial colony count/518104347",
+      "formulas": [
+        "starting_cells*sq(incubation_hours)",
+        "log(incubation_hours + 1) * starting_cells"
+      ],
+      "ratio": 0.24597544673868332
+    },
+    {
+      "id": "growth/Savings account balance/1193060766",
+      "formulas": [
+        "deposit*exp(0.03*years_held)"
+      ],
+      "ratio": 0.1667138053421334
+    },
+    {
+      "id": "growth/Early outbreak case count/1433252710",
+      "formulas": [
+        "index_cases*exp(0.15*(days_elapsed-reporting_lag))",
+        "exp(0.15*days_elapsed)",
+        "days_elapsed / (reporting_lag + 1)"
+      ],
+      "ratio": 0.09541102138132113
+    },
+    {
+      "id": "cosine/Solar panel output/234735881",
+      "formulas": [
+        "irradiance*panel_area*cos(incidence_deg*3.14159/180)"
+      ],
+      "ratio": 0.024783053937267964
+    },
+    {
+      "id": "cosine/Projectile range on flat ground/940228227",
+      "formulas": [
+        "sq(launch_velocity)*sin(0.0349066*launch_deg)/9.81"
+      ],
+      "ratio": 0.005832371045236038
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/424024428",
+      "formulas": [
+        "emissivity*area*sq(sq(plate_temp))"
+      ],
+      "ratio": 0.02445694789060123
+    },
+    {
+      "id": "power/Jet exhaust noise/2064349989",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/556858943",
+      "formulas": [
+        "air_density*rpm_hundreds*rpm_hundreds*rpm_hundreds*sq(sq(blade_diameter))*blade_diameter"
+      ],
+      "ratio": 0.03365569467701674
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/1313759266",
+      "formulas": [
+        "catalyst_load*exp(-5000/reactor_temp)",
+        "sin(reactor_temp / 100)"
+      ],
+      "ratio": 0.13831910919946672
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/624904003",
+      "formulas": [
+        "exp(-5000/storage_temp)*charge_state",
+        "exp(-5000/storage_temp)"
+      ],
+      "ratio": 0.0822140609550298
+    },
+    {
+      "id": "logtime/Polymer creep strain/2076031178",
+      "formulas": [
+        "sq(stress)*log(1+hours)"
+      ],
+      "ratio": 0.23210702398015468
+    },
+    {
+      "id": "logtime/Tempered steel hardness/664413473",
+      "formulas": [
+        "temper_temp*log(temper_hours)"
+      ],
+      "ratio": 0.04071128046439965
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/824223379",
+      "formulas": [
+        "intensity/sq(distance)"
+      ],
+      "ratio": 0.00040164501643471997
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/1090826548",
+      "formulas": [
+        "charge_a*charge_b/sq(separation)"
+      ],
+      "ratio": 0.00031555656337026465
+    },
+    {
+      "id": "decay/Radioactive source activity/1875949219",
+      "formulas": [
+        "sq(elapsed_days)"
+      ],
+      "ratio": 0.6756174306330041
+    },
+    {
+      "id": "decay/Drug plasma concentration/1391669411",
+      "formulas": [
+        "dose*exp(-0.3*hours_after)/body_mass"
+      ],
+      "ratio": 0.000230168947392698
+    },
+    {
+      "id": "product/Pipe pressure drop/539441085",
+      "formulas": [
+        "pipe_length*sq(flow_rate)/(sq(sq(pipe_diameter))*pipe_diameter)"
+      ],
+      "ratio": 0.0015304721743468858
+    },
+    {
+      "id": "product/Cantilever beam deflection/1689209632",
+      "formulas": [
+        "load*span*sq(span)"
+      ],
+      "ratio": 0.8284055266200303
+    },
+    {
+      "id": "power/Wind turbine output/1585049725",
+      "formulas": [
+        "air_density*rotor_area*wind_velocity*wind_velocity*wind_velocity"
+      ],
+      "ratio": 0.2054195272810691
+    },
+    {
+      "id": "power/Vehicle drag force/54064425",
+      "formulas": [
+        "drag_coeff*frontal_area*sq(vehicle_velocity)"
+      ],
+      "ratio": 0.3531875931990735
+    },
+    {
+      "id": "power/Projectile kinetic energy/690812032",
+      "formulas": [
+        "sq(launch_velocity) * projectile_mass"
+      ],
+      "ratio": 0.15872517817427143
+    },
+    {
+      "id": "power/Star luminosity/567499703",
+      "formulas": [
+        "sq(star_radius)*sq(sq(star_temp/5772))"
+      ],
+      "ratio": 0.12572992116677012
+    },
+    {
+      "id": "power/Spring stored energy/1746982525",
+      "formulas": [
+        "stiffness*sq(compression)"
+      ],
+      "ratio": 0.1185085222325755
+    },
+    {
+      "id": "power/Cornering grip demand/1936363725",
+      "formulas": [
+        "car_mass*sq(tangential_velocity)/turn_radius/1000"
+      ],
+      "ratio": 0.1535215250994952
+    },
+    {
+      "id": "arrhenius/Diode leakage current/353567669",
+      "formulas": [
+        "exp(0.07*(junction_temp-300))"
+      ],
+      "ratio": 0.4843995977830139
+    },
+    {
+      "id": "arrhenius/Food spoilage rate/1537728292",
+      "formulas": [
+        "initial_count*exp(25 - 7000/storage_kelvin)"
+      ],
+      "ratio": 0.08085974305772461
+    },
+    {
+      "id": "arrhenius/Solvent vapour pressure/1849198219",
+      "formulas": [
+        "exp(18-4500/liquid_temp)"
+      ],
+      "ratio": 0.2635720506768546
+    },
+    {
+      "id": "logtime/Sound level from a machine/738957521",
+      "formulas": [
+        "4.3429*log(source_watts) - 8.6859*log(listener_distance)"
+      ],
+      "ratio": 0.015650607482470946
+    },
+    {
+      "id": "logtime/Clay layer settlement/213218861",
+      "formulas": [
+        "applied_load * log(1 + days_loaded)",
+        "layer_depth*log(1+days_loaded)"
+      ],
+      "ratio": 0.26761315448206974
+    },
+    {
+      "id": "logtime/Assembly learning curve/71410681",
+      "formulas": [
+        "first_time*exp(-0.322*log(repetitions+1))",
+        "sq(first_time - repetitions)"
+      ],
+      "ratio": 0.019589626340084525
+    },
+    {
+      "id": "logtime/Rocket stage velocity gain/1492444412",
+      "formulas": [
+        "exhaust_velocity*log(launch_mass/dry_mass)"
+      ],
+      "ratio": 0.8399172797084907
+    },
+    {
+      "id": "inverse_square/Gravitational pull between masses/1313585834",
+      "formulas": [
+        "mass_one*mass_two/sq(centre_gap)"
+      ],
+      "ratio": 0.002560586620797325
+    },
+    {
+      "id": "inverse_square/Dose rate near a source/1155361603",
+      "formulas": [
+        "source_activity/sq(source_distance)"
+      ],
+      "ratio": 0.0003209152440263014
+    },
+    {
+      "id": "inverse_square/Loudspeaker sound intensity/820211939",
+      "formulas": [
+        "speaker_watts/(4*3.14159*sq(listener_range))"
+      ],
+      "ratio": 0.0001740971705718174
+    },
+    {
+      "id": "decay/Capacitor discharge voltage/1545171742",
+      "formulas": [
+        "start_volts * (1 - exp(-elapsed_ms / time_constant))",
+        "start_volts / (1 + elapsed_ms / time_constant)"
+      ],
+      "ratio": 0.024253390407441833
+    },
+    {
+      "id": "decay/Light through a dye solution/2107484963",
+      "formulas": [
+        "lamp_power*exp(-1*dye_conc*path_length)",
+        "lamp_power*exp(-0.3*dye_conc*path_length)"
+      ],
+      "ratio": 0.25776855671773774
+    },
+    {
+      "id": "decay/Air pressure at altitude/1061445001",
+      "formulas": [
+        "sq(1-0.0000225577*altitude_m)*sq(sq(1-0.0000225577*altitude_m))*sqrt(abs(1-0.0000225577*altitude_m))"
+      ],
+      "ratio": 0.1475659396138719
+    },
+    {
+      "id": "decay/Cooling of a hot casting/588333367",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "product/Gas pressure in a vessel/1039117145",
+      "formulas": [
+        "moles*gas_temp/vessel_volume"
+      ],
+      "ratio": 0.11789964924957068
+    },
+    {
+      "id": "product/Heat flow through a slab/1564403905",
+      "formulas": [
+        "conductivity*slab_area*temp_drop/slab_depth"
+      ],
+      "ratio": 0.02688336635135958
+    },
+    {
+      "id": "product/Heater coil dissipation/579502848",
+      "formulas": [
+        "sq(current_amps)*coil_ohms"
+      ],
+      "ratio": 0.16807578319593044
+    },
+    {
+      "id": "product/Motor shaft output/87292874",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "product/Flow through a rock core/469206525",
+      "formulas": [
+        "permeability*core_area*pressure_drop/(fluid_viscosity*core_length)"
+      ],
+      "ratio": 0.012299677996720083
+    },
+    {
+      "id": "growth/Bacterial colony count/1693045142",
+      "formulas": [
+        "starting_cells*exp(0.3*incubation_hours)"
+      ],
+      "ratio": 0.25922655587569127
+    },
+    {
+      "id": "growth/Savings account balance/1333745192",
+      "formulas": [
+        "deposit*sq(years_held)"
+      ],
+      "ratio": 0.6870290278459014
+    },
+    {
+      "id": "growth/Early outbreak case count/531785437",
+      "formulas": [
+        "index_cases*exp(0.2*days_elapsed)",
+        "index_cases*sq(days_elapsed)"
+      ],
+      "ratio": 0.045416145078220324
+    },
+    {
+      "id": "cosine/Solar panel output/1626073615",
+      "formulas": [
+        "irradiance*panel_area*cos(incidence_deg*3.14159/180)"
+      ],
+      "ratio": 0.033034914782376225
+    },
+    {
+      "id": "cosine/Projectile range on flat ground/1328379462",
+      "formulas": [
+        "sq(launch_velocity)*sin(2*launch_deg*3.14159/180)/9.81"
+      ],
+      "ratio": 0.007927706792780601
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/2015192572",
+      "formulas": [
+        "emissivity*area*sq(sq(plate_temp))"
+      ],
+      "ratio": 0.028114092593782804
+    },
+    {
+      "id": "power/Jet exhaust noise/1480548833",
+      "formulas": [
+        "density*sq(nozzle_diameter)*sq(sq(sq(exit_velocity/340)))"
+      ],
+      "ratio": 0.0318012953056494
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/90332890",
+      "formulas": [
+        "air_density*rpm_hundreds*rpm_hundreds*rpm_hundreds*sq(blade_diameter)*sq(blade_diameter)*blade_diameter"
+      ],
+      "ratio": 0.005635467756450628
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/1814495037",
+      "formulas": [
+        "catalyst_load*exp(-5000/reactor_temp)",
+        "catalyst_load / (reactor_temp - 273.15)",
+        "catalyst_load*pressure*exp(-5000/reactor_temp)"
+      ],
+      "ratio": 0.09612525063087494
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/1474016398",
+      "formulas": [
+        "charge_state*exp(6000*(1/298 - 1/storage_temp))"
+      ],
+      "ratio": 0.37676542987057765
+    },
+    {
+      "id": "logtime/Polymer creep strain/660087963",
+      "formulas": [
+        "sq(stress)*sqrt(hours)"
+      ],
+      "ratio": 0.07035266047489006
+    },
+    {
+      "id": "logtime/Tempered steel hardness/1388761729",
+      "formulas": [
+        "temper_temp*(20+log(temper_hours)/2.302585)"
+      ],
+      "ratio": 0.21032119582721848
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/692785938",
+      "formulas": [
+        "intensity/sq(distance)"
+      ],
+      "ratio": 0.0009652461783239465
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/1558778637",
+      "formulas": [
+        "charge_a*charge_b/sq(separation)"
+      ],
+      "ratio": 0.00678469654839909
+    },
+    {
+      "id": "decay/Radioactive source activity/2074574955",
+      "formulas": [
+        "log(1+elapsed_days)*initial_activity",
+        "initial_activity*exp(-0.002*elapsed_days)"
+      ],
+      "ratio": 0.009899022569815648
+    },
+    {
+      "id": "decay/Drug plasma concentration/96551312",
+      "formulas": [
+        "dose/body_mass*exp(-0.3*hours_after)",
+        "dose/body_mass*exp(-1*hours_after)"
+      ],
+      "ratio": 0.01938217445075336
+    },
+    {
+      "id": "product/Pipe pressure drop/999154878",
+      "formulas": [
+        "160*pipe_length*sq(flow_rate)/(sq(sq(pipe_diameter))*pipe_diameter)"
+      ],
+      "ratio": 0.003370928609096638
+    },
+    {
+      "id": "product/Cantilever beam deflection/1964244739",
+      "formulas": [
+        "4*load*sq(span)*span/(modulus*width*sq(depth)*depth)"
+      ],
+      "ratio": 0.0008098252773300023
+    },
+    {
+      "id": "power/Wind turbine output/456550218",
+      "formulas": [
+        "0.0005*air_density*rotor_area*wind_velocity*wind_velocity*wind_velocity"
+      ],
+      "ratio": 0.29580207378046086
+    },
+    {
+      "id": "power/Vehicle drag force/733051209",
+      "formulas": [
+        "drag_coeff*frontal_area*sq(vehicle_velocity)"
+      ],
+      "ratio": 0.4880240950524902
+    },
+    {
+      "id": "power/Projectile kinetic energy/528229587",
+      "formulas": [
+        "projectile_mass*launch_velocity*launch_velocity"
+      ],
+      "ratio": 0.5040301775940386
+    },
+    {
+      "id": "power/Star luminosity/279458163",
+      "formulas": [
+        "sq(star_radius)*sq(sq(star_temp/5772))"
+      ],
+      "ratio": 0.07671370535311334
+    },
+    {
+      "id": "power/Spring stored energy/1292459908",
+      "formulas": [
+        "stiffness*sq(compression)"
+      ],
+      "ratio": 0.3218575427989018
+    },
+    {
+      "id": "power/Cornering grip demand/958265863",
+      "formulas": [
+        "car_mass*sq(tangential_velocity)/turn_radius/1000"
+      ],
+      "ratio": 0.05904543671860426
+    },
+    {
+      "id": "arrhenius/Diode leakage current/446839075",
+      "formulas": [
+        "exp(0.0693*(junction_temp-300))"
+      ],
+      "ratio": 0.8011329209794409
+    },
+    {
+      "id": "arrhenius/Food spoilage rate/446844244",
+      "formulas": [
+        "initial_count*exp(0.1*(storage_kelvin-273))",
+        "initial_count*sq(storage_kelvin-263)"
+      ],
+      "ratio": 0.05893442550214531
+    },
+    {
+      "id": "arrhenius/Solvent vapour pressure/2127832557",
+      "formulas": [
+        "exp(10 - 4000/liquid_temp)"
+      ],
+      "ratio": 0.07285244569323271
+    },
+    {
+      "id": "logtime/Sound level from a machine/1540661058",
+      "formulas": [
+        "log(source_watts/sq(listener_distance))"
+      ],
+      "ratio": 0.22370153611520655
+    },
+    {
+      "id": "logtime/Clay layer settlement/3098796",
+      "formulas": [
+        "applied_load*sqrt(days_loaded)",
+        "layer_depth*log(1+applied_load/(10*layer_depth+1))*(1-exp(-days_loaded/(5*sq(layer_depth)+1)))",
+        "sqrt(applied_load + 1)"
+      ],
+      "ratio": 0.12968327211711514
+    },
+    {
+      "id": "logtime/Assembly learning curve/1268202083",
+      "formulas": [
+        "first_time*log(repetitions+1)"
+      ],
+      "ratio": 0.0008463543750432465
+    },
+    {
+      "id": "logtime/Rocket stage velocity gain/1355857963",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "inverse_square/Gravitational pull between masses/930715595",
+      "formulas": [
+        "mass_one*mass_two/sq(centre_gap)"
+      ],
+      "ratio": 0.003093903923807559
+    },
+    {
+      "id": "inverse_square/Dose rate near a source/186745238",
+      "formulas": [
+        "source_activity/sq(source_distance)"
+      ],
+      "ratio": 0.0039750212708679926
+    },
+    {
+      "id": "inverse_square/Loudspeaker sound intensity/1081345454",
+      "formulas": [
+        "speaker_watts/(4*3.14159*sq(listener_range))"
+      ],
+      "ratio": 0.00011221762345139867
+    },
+    {
+      "id": "decay/Capacitor discharge voltage/772685120",
+      "formulas": [
+        "start_volts*exp(-elapsed_ms/time_constant)",
+        "start_volts * (1 - exp(-elapsed_ms / time_constant))"
+      ],
+      "ratio": 0.03548856052503099
+    },
+    {
+      "id": "decay/Light through a dye solution/1751418734",
+      "formulas": [
+        "lamp_power*exp(-0.5*dye_conc*path_length)",
+        "lamp_power*exp(-0.1*dye_conc*path_length)",
+        "sq(path_length) * log(dye_conc)"
+      ],
+      "ratio": 0.18984787022304273
+    },
+    {
+      "id": "decay/Air pressure at altitude/1965308188",
+      "formulas": [
+        "log(altitude_m + 1000)"
+      ],
+      "ratio": 0.780224549561358
+    },
+    {
+      "id": "decay/Cooling of a hot casting/402770712",
+      "formulas": [
+        "start_excess*exp(-0.03*minutes_cooling)"
+      ],
+      "ratio": 0.007508295918998212
+    },
+    {
+      "id": "product/Gas pressure in a vessel/2136579861",
+      "formulas": [
+        "moles*gas_temp/vessel_volume"
+      ],
+      "ratio": 0.6147865866646771
+    },
+    {
+      "id": "product/Heat flow through a slab/1425524479",
+      "formulas": [
+        "conductivity*slab_area*temp_drop/slab_depth"
+      ],
+      "ratio": 0.1288204361119498
+    },
+    {
+      "id": "product/Heater coil dissipation/1113480041",
+      "formulas": [
+        "sq(current_amps)*coil_ohms"
+      ],
+      "ratio": 0.30420439174103947
+    },
+    {
+      "id": "product/Motor shaft output/653579079",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "product/Flow through a rock core/254112204",
+      "formulas": [
+        "permeability*core_area*pressure_drop/(fluid_viscosity*core_length)"
+      ],
+      "ratio": 0.014563376428701673
+    },
+    {
+      "id": "growth/Bacterial colony count/911111012",
+      "formulas": [
+        "starting_cells*exp(0.3*incubation_hours)"
+      ],
+      "ratio": 0.009478271619206668
+    },
+    {
+      "id": "growth/Savings account balance/1237372124",
+      "formulas": [
+        "deposit*exp(0.05*years_held)"
+      ],
+      "ratio": 0.3340200495275206
+    },
+    {
+      "id": "growth/Early outbreak case count/1425292633",
+      "formulas": [
+        "index_cases*exp(0.15*days_elapsed)",
+        "index_cases*sq(days_elapsed)"
+      ],
+      "ratio": 0.185657587166055
+    },
+    {
+      "id": "cosine/Solar panel output/2099257663",
+      "formulas": [
+        "irradiance*panel_area*cos(incidence_deg*3.14159/180)"
+      ],
+      "ratio": 0.027864855787426333
+    },
+    {
+      "id": "cosine/Projectile range on flat ground/1601715104",
+      "formulas": [
+        "sq(launch_velocity)*sin(2*launch_deg*3.14159/180)/9.81"
+      ],
+      "ratio": 0.00732458027735171
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/180014139",
+      "formulas": [
+        "emissivity*area*5.67e-8*(sq(sq(plate_temp))-sq(sq(ambient_temp)))"
+      ],
+      "ratio": 0.11823054829136805
+    },
+    {
+      "id": "power/Jet exhaust noise/1264060658",
+      "formulas": [
+        "density*sq(nozzle_diameter)*sq(sq(sq(exit_velocity)))"
+      ],
+      "ratio": 0.01637941571386099
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1494957439",
+      "formulas": [
+        "air_density*rpm_hundreds*rpm_hundreds*rpm_hundreds*sq(sq(blade_diameter))*blade_diameter"
+      ],
+      "ratio": 0.05897597541155252
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/335077348",
+      "formulas": [
+        "catalyst_load*exp(12-5000/reactor_temp)",
+        "exp(12-5000/reactor_temp)",
+        "sq(reactor_temp)*catalyst_load"
+      ],
+      "ratio": 0.05493716006490081
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/610822933",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "logtime/Polymer creep strain/1552300499",
+      "formulas": [
+        "log(1+hours)*stress",
+        "stress*sqrt(hours)"
+      ],
+      "ratio": 0.05051914279166862
+    },
+    {
+      "id": "logtime/Tempered steel hardness/251465010",
+      "formulas": [
+        "temper_temp*log(temper_hours)",
+        "log(temper_hours)"
+      ],
+      "ratio": 0.6021976429033078
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/46604591",
+      "formulas": [
+        "intensity/sq(distance)"
+      ],
+      "ratio": 0.0026868172715268364
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/888314593",
+      "formulas": [
+        "charge_a*charge_b/sq(separation)"
+      ],
+      "ratio": 0.00011021796222278866
+    },
+    {
+      "id": "decay/Radioactive source activity/866648954",
+      "formulas": [
+        "initial_activity*exp(-elapsed_days/30)",
+        "initial_activity*exp(-elapsed_days/100)"
+      ],
+      "ratio": 0.01208383416422787
+    },
+    {
+      "id": "decay/Drug plasma concentration/999210016",
+      "formulas": [
+        "dose/body_mass*exp(-0.3*hours_after)",
+        "dose/body_mass*exp(-0.1*hours_after)",
+        "hours_after*dose/body_mass"
+      ],
+      "ratio": 0.026429907267976654
+    },
+    {
+      "id": "product/Pipe pressure drop/1770956213",
+      "formulas": [
+        "pipe_length*exp(1.852*log(flow_rate)-4.87*log(pipe_diameter))",
+        "pipe_length*sq(flow_rate)*pipe_age/(sq(sq(pipe_diameter))*pipe_diameter)"
+      ],
+      "ratio": 0.009477335403047241
+    },
+    {
+      "id": "product/Cantilever beam deflection/2026488318",
+      "formulas": [
+        "load*span*span*span/(modulus*width*depth*depth*depth)"
+      ],
+      "ratio": 0.005074494959304787
+    },
+    {
+      "id": "power/Wind turbine output/343760904",
+      "formulas": [
+        "air_density*rotor_area*sq(wind_velocity)",
+        "air_density*rotor_area",
+        "(wind_velocity - 10) * air_density"
+      ],
+      "ratio": 0.10703219933499672
+    },
+    {
+      "id": "power/Vehicle drag force/1241492796",
+      "formulas": [
+        "drag_coeff*frontal_area*sq(vehicle_velocity)"
+      ],
+      "ratio": 0.2898329595823665
+    },
+    {
+      "id": "power/Projectile kinetic energy/238459760",
+      "formulas": [
+        "projectile_mass*sq(launch_velocity)"
+      ],
+      "ratio": 0.1182950520458438
+    },
+    {
+      "id": "power/Star luminosity/705456379",
+      "formulas": [
+        "sq(star_radius)*sq(sq(star_temp/5772))"
+      ],
+      "ratio": 0.21216286428939085
+    },
+    {
+      "id": "power/Spring stored energy/297634238",
+      "formulas": [
+        "0.5*stiffness*sq(compression)"
+      ],
+      "ratio": 0.34756133379070714
+    },
+    {
+      "id": "power/Cornering grip demand/1364363591",
+      "formulas": [
+        "car_mass*sq(tangential_velocity)/turn_radius/1000",
+        "sq(tangential_velocity/turn_radius)"
+      ],
+      "ratio": 0.05236034736598855
+    },
+    {
+      "id": "arrhenius/Diode leakage current/1485477300",
+      "formulas": [
+        "junction_area*(junction_temp/300)*sqrt(junction_temp/300)*exp(21.67-6500/junction_temp)"
+      ],
+      "ratio": 0.08309188102933096
+    },
+    {
+      "id": "arrhenius/Food spoilage rate/1737549668",
+      "formulas": [
+        "initial_count*exp(0.1*(storage_kelvin-277))"
+      ],
+      "ratio": 0.08074757129628533
+    },
+    {
+      "id": "arrhenius/Solvent vapour pressure/1054129757",
+      "formulas": [
+        "exp(20-5000/liquid_temp)"
+      ],
+      "ratio": 0.31204537526054715
+    },
+    {
+      "id": "logtime/Sound level from a machine/650107552",
+      "formulas": [
+        "log(source_watts/sq(listener_distance))"
+      ],
+      "ratio": 0.09801393862964257
+    },
+    {
+      "id": "logtime/Clay layer settlement/1273433542",
+      "formulas": [
+        "layer_depth*applied_load*sqrt(days_loaded)/(sqrt(days_loaded)+layer_depth)",
+        "layer_depth*log(1+applied_load)*log(1+days_loaded)"
+      ],
+      "ratio": 0.04031476882418092
+    },
+    {
+      "id": "logtime/Assembly learning curve/1078218925",
+      "formulas": [
+        "first_time*exp(-0.322*log(repetitions))",
+        "first_time / repetitions"
+      ],
+      "ratio": 0.021485434849018364
+    },
+    {
+      "id": "logtime/Rocket stage velocity gain/1430495760",
+      "formulas": [
+        "exhaust_velocity*log(launch_mass/dry_mass)"
+      ],
+      "ratio": 0.6546997420500204
+    },
+    {
+      "id": "inverse_square/Gravitational pull between masses/1287439292",
+      "formulas": [
+        "mass_one*mass_two/sq(centre_gap)"
+      ],
+      "ratio": 0.0001867215701129109
+    },
+    {
+      "id": "inverse_square/Dose rate near a source/1541395103",
+      "formulas": [
+        "source_activity/sq(source_distance)"
+      ],
+      "ratio": 0.0002625568468820903
+    },
+    {
+      "id": "inverse_square/Loudspeaker sound intensity/1243108384",
+      "formulas": [
+        "speaker_watts/sq(listener_range)"
+      ],
+      "ratio": 0.00013708722482936634
+    },
+    {
+      "id": "decay/Capacitor discharge voltage/143895965",
+      "formulas": [
+        "start_volts*exp(-elapsed_ms/time_constant)"
+      ],
+      "ratio": 0.004244988652790005
+    },
+    {
+      "id": "decay/Light through a dye solution/1168199885",
+      "formulas": [
+        "lamp_power*exp(-1*dye_conc*path_length)",
+        "lamp_power*exp(-0.3*dye_conc*path_length)"
+      ],
+      "ratio": 0.022500311036189716
+    },
+    {
+      "id": "decay/Air pressure at altitude/1636416600",
+      "formulas": [
+        "abs(altitude_m - 5000)"
+      ],
+      "ratio": 0.2726562551766401
+    },
+    {
+      "id": "decay/Cooling of a hot casting/34802369",
+      "formulas": [
+        "start_excess*exp(-0.02*minutes_cooling)",
+        "start_excess*exp(-0.05*minutes_cooling)"
+      ],
+      "ratio": 0.03834006059210075
+    },
+    {
+      "id": "product/Gas pressure in a vessel/687322551",
+      "formulas": [
+        "8.314*moles*gas_temp/vessel_volume"
+      ],
+      "ratio": 0.051168837826918216
+    },
+    {
+      "id": "product/Heat flow through a slab/1237551847",
+      "formulas": [
+        "conductivity*slab_area*temp_drop/slab_depth"
+      ],
+      "ratio": 0.007967489957355455
+    },
+    {
+      "id": "product/Heater coil dissipation/165902791",
+      "formulas": [
+        "sq(current_amps)*coil_ohms"
+      ],
+      "ratio": 0.06967904697594847
+    },
+    {
+      "id": "product/Motor shaft output/1944194518",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "product/Flow through a rock core/262055393",
+      "formulas": [
+        "permeability*core_area*pressure_drop/(fluid_viscosity*core_length)"
+      ],
+      "ratio": 0.00926640722152237
+    },
+    {
+      "id": "growth/Bacterial colony count/1515567692",
+      "formulas": [
+        "starting_cells*exp(0.35*incubation_hours)"
+      ],
+      "ratio": 0.0291013642299346
+    },
+    {
+      "id": "growth/Savings account balance/1552653803",
+      "formulas": [
+        "deposit*exp(0.05*years_held)"
+      ],
+      "ratio": 0.04648228374028807
+    },
+    {
+      "id": "growth/Early outbreak case count/629849857",
+      "formulas": [
+        "index_cases*exp(0.1*days_elapsed)",
+        "index_cases*exp(0.2*days_elapsed)"
+      ],
+      "ratio": 0.10373533018570424
+    },
+    {
+      "id": "cosine/Solar panel output/432317433",
+      "formulas": [
+        "irradiance*panel_area*cos(incidence_deg*3.14159/180)"
+      ],
+      "ratio": 0.009335309204482216
+    },
+    {
+      "id": "cosine/Projectile range on flat ground/561811007",
+      "formulas": [
+        "sq(launch_velocity)*sin(2*launch_deg*3.14159/180)/9.81"
+      ],
+      "ratio": 0.0038962890360870975
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/547710838",
+      "formulas": [
+        "emissivity*area*sq(sq(plate_temp))*0.0000000567"
+      ],
+      "ratio": 0.010322654882720628
+    },
+    {
+      "id": "power/Jet exhaust noise/1253789737",
+      "formulas": [
+        "density*sq(nozzle_diameter)*sq(sq(sq(exit_velocity/340)))"
+      ],
+      "ratio": 0.009415374653263366
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1338373840",
+      "formulas": [
+        "air_density*rpm_hundreds*rpm_hundreds*rpm_hundreds*sq(sq(blade_diameter))*blade_diameter"
+      ],
+      "ratio": 0.009988024649615674
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/991533912",
+      "formulas": [
+        "catalyst_load*exp(-5000/reactor_temp)",
+        "catalyst_load / (reactor_temp - 273.15)",
+        "exp(-5000/reactor_temp)"
+      ],
+      "ratio": 0.08854386995736725
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/1412727283",
+      "formulas": [
+        "sqrt(charge_state)*exp(20 - 6000/storage_temp)"
+      ],
+      "ratio": 0.4387279707758056
+    },
+    {
+      "id": "logtime/Polymer creep strain/196516684",
+      "formulas": [
+        "sq(stress)*exp(0.3*log(hours+1))"
+      ],
+      "ratio": 0.014905863226178814
+    },
+    {
+      "id": "logtime/Tempered steel hardness/395598495",
+      "formulas": [
+        "temper_temp*(20+0.4343*log(temper_hours))"
+      ],
+      "ratio": 0.2830886769820036
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/2027969373",
+      "formulas": [
+        "intensity/sq(distance)"
+      ],
+      "ratio": 0.0013014389105835192
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/1870931556",
+      "formulas": [
+        "charge_a*charge_b/sq(separation)"
+      ],
+      "ratio": 0.008658276680106335
+    },
+    {
+      "id": "decay/Radioactive source activity/2113303117",
+      "formulas": [
+        "initial_activity*exp(-0.0365*elapsed_days)"
+      ],
+      "ratio": 0.030953148911841633
+    },
+    {
+      "id": "decay/Drug plasma concentration/1676338875",
+      "formulas": [
+        "dose/body_mass*exp(-0.3*hours_after)",
+        "dose/body_mass*exp(-0.1*hours_after)",
+        "dose/body_mass*exp(-0.03*hours_after)"
+      ],
+      "ratio": 0.023456989415097957
+    },
+    {
+      "id": "product/Pipe pressure drop/1091263117",
+      "formulas": [
+        "pipe_length*sq(flow_rate)/(pipe_diameter*sq(sq(pipe_diameter)))*sq(log(pipe_diameter/(0.001+0.0005*pipe_age)))/(1+sq(log(pipe_diameter/(0.001+0.0005*pipe_age))))"
+      ],
+      "ratio": 0.01868954565513401
+    },
+    {
+      "id": "product/Cantilever beam deflection/1124790861",
+      "formulas": [
+        "load*span*sq(span)/(modulus*width*depth*sq(depth))"
+      ],
+      "ratio": 0.01976013330201905
+    },
+    {
+      "id": "power/Wind turbine output/1288994530",
+      "formulas": [
+        "air_density*rotor_area*wind_velocity*sq(wind_velocity)"
+      ],
+      "ratio": 0.26593536872050816
+    },
+    {
+      "id": "power/Vehicle drag force/1286308337",
+      "formulas": [
+        "drag_coeff*frontal_area*sq(vehicle_velocity)"
+      ],
+      "ratio": 0.2733582383503375
+    },
+    {
+      "id": "power/Projectile kinetic energy/36885122",
+      "formulas": [
+        "projectile_mass*sq(launch_velocity)/1000"
+      ],
+      "ratio": 0.23349406310586665
+    },
+    {
+      "id": "power/Star luminosity/2081419484",
+      "formulas": [
+        "sq(star_radius)*sq(sq(star_temp/5772))"
+      ],
+      "ratio": 0.2002958741272419
+    },
+    {
+      "id": "power/Spring stored energy/975078599",
+      "formulas": [
+        "0.5*stiffness*sq(compression)"
+      ],
+      "ratio": 0.040773729064452396
+    },
+    {
+      "id": "power/Cornering grip demand/1753729836",
+      "formulas": [
+        "car_mass*sq(tangential_velocity)/turn_radius"
+      ],
+      "ratio": 0.14478435722066116
+    },
+    {
+      "id": "arrhenius/Diode leakage current/1936740467",
+      "formulas": [
+        "junction_area*exp(6500*(0.00333333-1/junction_temp))"
+      ],
+      "ratio": 0.024273117377772022
+    },
+    {
+      "id": "arrhenius/Food spoilage rate/790905000",
+      "formulas": [
+        "exp(9600 * (0.00361 - 1 / storage_kelvin)) * initial_count",
+        "sq(storage_kelvin - 263) * initial_count"
+      ],
+      "ratio": 0.018585512333338557
+    },
+    {
+      "id": "arrhenius/Solvent vapour pressure/727418212",
+      "formulas": [
+        "exp(20 - 4000/liquid_temp)"
+      ],
+      "ratio": 0.1286385015253098
+    },
+    {
+      "id": "logtime/Sound level from a machine/837471614",
+      "formulas": [
+        "log(source_watts/sq(listener_distance))"
+      ],
+      "ratio": 0.23922708701174367
+    },
+    {
+      "id": "logtime/Clay layer settlement/953233193",
+      "formulas": [
+        "applied_load*sqrt(days_loaded)",
+        "applied_load*layer_depth/days_loaded"
+      ],
+      "ratio": 0.3929918114902855
+    },
+    {
+      "id": "logtime/Assembly learning curve/1649778857",
+      "formulas": [
+        "first_time*exp(-0.322*log(repetitions))",
+        "first_time / repetitions"
+      ],
+      "ratio": 0.01172208048871164
+    },
+    {
+      "id": "logtime/Rocket stage velocity gain/1702304305",
+      "formulas": [
+        "exhaust_velocity*log(launch_mass)"
+      ],
+      "ratio": 0.827171648964034
+    },
+    {
+      "id": "inverse_square/Gravitational pull between masses/583897080",
+      "formulas": [
+        "mass_one*mass_two/sq(centre_gap)"
+      ],
+      "ratio": 0.0008322371011380126
+    },
+    {
+      "id": "inverse_square/Dose rate near a source/960988589",
+      "formulas": [
+        "source_activity/sq(source_distance)"
+      ],
+      "ratio": 0.000813514128889269
+    },
+    {
+      "id": "inverse_square/Loudspeaker sound intensity/1217165309",
+      "formulas": [
+        "speaker_watts/sq(listener_range)"
+      ],
+      "ratio": 0.00022388088485965222
+    },
+    {
+      "id": "decay/Capacitor discharge voltage/433215909",
+      "formulas": [
+        "start_volts*exp(-elapsed_ms/time_constant)",
+        "exp(-elapsed_ms/time_constant)"
+      ],
+      "ratio": 0.025300086099661168
+    },
+    {
+      "id": "decay/Light through a dye solution/2106059335",
+      "formulas": [
+        "lamp_power/(dye_conc + 1)"
+      ],
+      "ratio": 0.8593294106738917
+    },
+    {
+      "id": "decay/Air pressure at altitude/2070144188",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "decay/Cooling of a hot casting/204808234",
+      "formulas": [
+        "start_excess*exp(-0.05*minutes_cooling)",
+        "start_excess*exp(-0.02*minutes_cooling)"
+      ],
+      "ratio": 0.0149666156305164
+    },
+    {
+      "id": "product/Gas pressure in a vessel/1209409033",
+      "formulas": [
+        "8.314*moles*gas_temp/vessel_volume"
+      ],
+      "ratio": 0.176498564346966
+    },
+    {
+      "id": "product/Heat flow through a slab/680429864",
+      "formulas": [
+        "conductivity*slab_area*temp_drop/slab_depth"
+      ],
+      "ratio": 0.006111331040232882
+    },
+    {
+      "id": "product/Heater coil dissipation/410254944",
+      "formulas": [
+        "sq(current_amps)*coil_ohms"
+      ],
+      "ratio": 0.10049273504313233
+    },
+    {
+      "id": "product/Motor shaft output/1152492494",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "product/Flow through a rock core/1419936656",
+      "formulas": [
+        "permeability*core_area*pressure_drop/(fluid_viscosity*core_length)"
+      ],
+      "ratio": 0.02287262949292223
+    },
+    {
+      "id": "growth/Bacterial colony count/705899273",
+      "formulas": [
+        "starting_cells*exp(0.3*incubation_hours)"
+      ],
+      "ratio": 0.016605171869266765
+    },
+    {
+      "id": "growth/Savings account balance/861419062",
+      "formulas": [
+        "deposit*exp(0.05*years_held)"
+      ],
+      "ratio": 0.21733992312358927
+    },
+    {
+      "id": "growth/Early outbreak case count/373621024",
+      "formulas": [
+        "index_cases*exp(0.15*(days_elapsed-reporting_lag))",
+        "days_elapsed * exp(reporting_lag / 100)"
+      ],
+      "ratio": 0.30208949372282856
+    },
+    {
+      "id": "cosine/Solar panel output/889495804",
+      "formulas": [
+        "irradiance*panel_area*cos(incidence_deg*3.14159/180)"
+      ],
+      "ratio": 0.005292849726980086
+    },
+    {
+      "id": "cosine/Projectile range on flat ground/724519765",
+      "formulas": [
+        "sq(launch_velocity)*sin(2*launch_deg*3.14159/180)/9.81"
+      ],
+      "ratio": 0.0037617314756121607
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/2117600810",
+      "formulas": [
+        "emissivity*area*(sq(sq(plate_temp/100))-sq(sq(ambient_temp/100)))"
+      ],
+      "ratio": 0.09570651474469638
+    },
+    {
+      "id": "power/Jet exhaust noise/1254440112",
+      "formulas": [
+        "density*sq(sq(sq(exit_velocity)))*sq(nozzle_diameter)"
+      ],
+      "ratio": 0.009567677285454877
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1708936770",
+      "formulas": [
+        "air_density*rpm_hundreds*rpm_hundreds*rpm_hundreds*sq(blade_diameter)*sq(blade_diameter)*blade_diameter"
+      ],
+      "ratio": 0.05443370032457254
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/1746583474",
+      "formulas": [
+        "catalyst_load*exp(-5000/reactor_temp)"
+      ],
+      "ratio": 0.03504629292296371
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/1377524682",
+      "formulas": [
+        "sqrt(charge_state)*exp(5000*(1/298 - 1/storage_temp))",
+        "sq(charge_state)"
+      ],
+      "ratio": 0.24195768843928966
+    },
+    {
+      "id": "logtime/Polymer creep strain/866663354",
+      "formulas": [
+        "sq(stress)*sqrt(hours)"
+      ],
+      "ratio": 0.051541244766612336
+    },
+    {
+      "id": "logtime/Tempered steel hardness/251668129",
+      "formulas": [
+        "temper_temp*log(temper_hours)"
+      ],
+      "ratio": 0.16627829135862357
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/202303982",
+      "formulas": [
+        "intensity/sq(distance)"
+      ],
+      "ratio": 0.0004499239990682724
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/1588963735",
+      "formulas": [
+        "charge_a*charge_b/sq(separation)"
+      ],
+      "ratio": 0.00020952918013471982
+    },
+    {
+      "id": "decay/Radioactive source activity/1824201367",
+      "formulas": [
+        "initial_activity*exp(-elapsed_days/10)"
+      ],
+      "ratio": 0.01102217332949905
+    },
+    {
+      "id": "decay/Drug plasma concentration/1902894898",
+      "formulas": [
+        "dose/body_mass*exp(-0.4*hours_after)",
+        "dose/body_mass*exp(-0.15*hours_after)"
+      ],
+      "ratio": 0.009644597401257138
+    },
+    {
+      "id": "product/Pipe pressure drop/470511470",
+      "formulas": [
+        "pipe_length*sq(flow_rate)/(sq(sq(pipe_diameter))*pipe_diameter)"
+      ],
+      "ratio": 0.00040649701541520006
+    },
+    {
+      "id": "product/Cantilever beam deflection/404778045",
+      "formulas": [
+        "load*span*span*span/(modulus*width*depth*depth*depth)"
+      ],
+      "ratio": 0.011890969929046208
+    },
+    {
+      "id": "power/Wind turbine output/83331161",
+      "formulas": [
+        "air_density*rotor_area*wind_velocity*sq(wind_velocity)"
+      ],
+      "ratio": 0.21248674388269592
+    },
+    {
+      "id": "power/Vehicle drag force/714753088",
+      "formulas": [
+        "sq(vehicle_velocity)*drag_coeff*frontal_area"
+      ],
+      "ratio": 0.2614222604892358
+    },
+    {
+      "id": "power/Projectile kinetic energy/649968664",
+      "formulas": [
+        "projectile_mass*sq(launch_velocity)/1000"
+      ],
+      "ratio": 0.28303789351869607
+    },
+    {
+      "id": "power/Star luminosity/290052735",
+      "formulas": [
+        "sq(star_radius)*sq(sq(star_temp/5772))"
+      ],
+      "ratio": 0.26953708085381317
+    },
+    {
+      "id": "power/Spring stored energy/365648272",
+      "formulas": [
+        "0.5*stiffness*sq(compression)"
+      ],
+      "ratio": 0.3201682884496657
+    },
+    {
+      "id": "power/Cornering grip demand/954367390",
+      "formulas": [
+        "car_mass*sq(tangential_velocity)/turn_radius/1000"
+      ],
+      "ratio": 0.15284888435114366
+    },
+    {
+      "id": "arrhenius/Diode leakage current/47105528",
+      "formulas": [
+        "exp(43.333-(10000+3000)/junction_temp)"
+      ],
+      "ratio": 0.40497303649476085
+    },
+    {
+      "id": "arrhenius/Food spoilage rate/160459150",
+      "formulas": [
+        "initial_count*exp(0.1*(storage_kelvin-277))",
+        "initial_count*sq(storage_kelvin-263)"
+      ],
+      "ratio": 0.06982948612914781
+    },
+    {
+      "id": "arrhenius/Solvent vapour pressure/984604457",
+      "formulas": [
+        "exp(15-4500/liquid_temp)"
+      ],
+      "ratio": 0.16589994109742184
+    },
+    {
+      "id": "logtime/Sound level from a machine/1927412799",
+      "formulas": [
+        "log(source_watts/(4*3.14159*sq(listener_distance)))",
+        "listener_distance / source_watts"
+      ],
+      "ratio": 0.06141287402586253
+    },
+    {
+      "id": "logtime/Clay layer settlement/376275823",
+      "formulas": [
+        "layer_depth*applied_load*log(1+days_loaded)",
+        "applied_load*sqrt(days_loaded)",
+        "layer_depth*applied_load"
+      ],
+      "ratio": 0.040134001415550624
+    },
+    {
+      "id": "logtime/Assembly learning curve/1874403046",
+      "formulas": [
+        "first_time*log(repetitions+1)"
+      ],
+      "ratio": 0.004341835674776551
+    },
+    {
+      "id": "logtime/Rocket stage velocity gain/928551852",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "inverse_square/Gravitational pull between masses/1405357943",
+      "formulas": [
+        "mass_one*mass_two/sq(centre_gap)"
+      ],
+      "ratio": 0.002836147854444288
+    },
+    {
+      "id": "inverse_square/Dose rate near a source/1895174789",
+      "formulas": [
+        "source_activity/source_distance"
+      ],
+      "ratio": 0.001604975845604386
+    },
+    {
+      "id": "inverse_square/Loudspeaker sound intensity/1094380438",
+      "formulas": [
+        "speaker_watts/(4*3.14159*sq(listener_range))"
+      ],
+      "ratio": 0.0006562649048847491
+    },
+    {
+      "id": "decay/Capacitor discharge voltage/1053800834",
+      "formulas": [
+        "start_volts*exp(-elapsed_ms/time_constant)"
+      ],
+      "ratio": 0.007929695314796485
+    },
+    {
+      "id": "decay/Light through a dye solution/102546102",
+      "formulas": [
+        "lamp_power*exp(-0.5*path_length*dye_conc)",
+        "lamp_power*exp(-path_length*dye_conc)"
+      ],
+      "ratio": 0.03663464992721613
+    },
+    {
+      "id": "decay/Air pressure at altitude/1951805328",
+      "formulas": [
+        "sin(altitude_m*3.14159/10000)"
+      ],
+      "ratio": 0.8200198414906729
+    },
+    {
+      "id": "decay/Cooling of a hot casting/1735753883",
+      "formulas": [
+        "log(1 + minutes_cooling) * start_excess"
+      ],
+      "ratio": 0.014306819631700806
+    },
+    {
+      "id": "product/Gas pressure in a vessel/1424264298",
+      "formulas": [
+        "8.314*moles*gas_temp/vessel_volume"
+      ],
+      "ratio": 0.1692304417745762
+    },
+    {
+      "id": "product/Heat flow through a slab/1711021791",
+      "formulas": [
+        "conductivity*slab_area*temp_drop/slab_depth"
+      ],
+      "ratio": 0.037924891296288996
+    },
+    {
+      "id": "product/Heater coil dissipation/789182998",
+      "formulas": [
+        "sq(current_amps)*coil_ohms"
+      ],
+      "ratio": 0.0959377946607169
+    },
+    {
+      "id": "product/Motor shaft output/621374417",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "product/Flow through a rock core/968635296",
+      "formulas": [
+        "permeability*core_area*pressure_drop/(fluid_viscosity*core_length)"
+      ],
+      "ratio": 0.02611196688993931
+    },
+    {
+      "id": "growth/Bacterial colony count/1269860834",
+      "formulas": [
+        "starting_cells*sq(incubation_hours)",
+        "starting_cells*exp(0.35*incubation_hours)"
+      ],
+      "ratio": 0.048106384240777844
+    },
+    {
+      "id": "growth/Savings account balance/92931087",
+      "formulas": [
+        "deposit*exp(0.05*years_held)"
+      ],
+      "ratio": 0.11789578827432218
+    },
+    {
+      "id": "growth/Early outbreak case count/1202927199",
+      "formulas": [
+        "index_cases*exp(0.2*pos(days_elapsed-reporting_lag))",
+        "days_elapsed * reporting_lag"
+      ],
+      "ratio": 0.1860529210671523
+    },
+    {
+      "id": "cosine/Solar panel output/857354893",
+      "formulas": [
+        "irradiance*panel_area*cos(incidence_deg*3.14159/180)"
+      ],
+      "ratio": 0.04323774453431288
+    },
+    {
+      "id": "cosine/Projectile range on flat ground/1037419130",
+      "formulas": [
+        "sq(launch_velocity)*sin(2*launch_deg*3.14159/180)/9.81"
+      ],
+      "ratio": 0.014422442208721447
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/635706594",
+      "formulas": [
+        "(plate_temp - ambient_temp) * emissivity * area",
+        "sqrt(plate_temp) * emissivity"
+      ],
+      "ratio": 0.5125439164093181
+    },
+    {
+      "id": "power/Jet exhaust noise/734854636",
+      "formulas": [
+        "density*sq(nozzle_diameter)*sq(sq(sq(exit_velocity/340)))"
+      ],
+      "ratio": 0.005964467527838748
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1643763994",
+      "formulas": [
+        "rpm_hundreds*sq(rpm_hundreds)*sq(sq(blade_diameter))*blade_diameter"
+      ],
+      "ratio": 0.09818157446754686
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/93570990",
+      "formulas": [
+        "catalyst_load*exp(-6000/reactor_temp)"
+      ],
+      "ratio": 0.02964979555302557
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/784494821",
+      "formulas": [
+        "charge_state*exp(-6000/storage_temp)*10000",
+        "charge_state * (storage_temp - 298.15)"
+      ],
+      "ratio": 0.3477141474839778
+    },
+    {
+      "id": "logtime/Polymer creep strain/1563659076",
+      "formulas": [
+        "sq(stress)*sqrt(hours)"
+      ],
+      "ratio": 0.5358238681371454
+    },
+    {
+      "id": "logtime/Tempered steel hardness/1227689812",
+      "formulas": [
+        "log(temper_hours)",
+        "temper_temp*(20+0.4343*log(temper_hours))"
+      ],
+      "ratio": 0.39241704002432265
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1666154865",
+      "formulas": [
+        "intensity/sq(distance)"
+      ],
+      "ratio": 0.00010149150597181369
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/750179656",
+      "formulas": [
+        "charge_a*charge_b/sq(separation)"
+      ],
+      "ratio": 0.001418208323197165
+    },
+    {
+      "id": "decay/Radioactive source activity/224328169",
+      "formulas": [
+        "initial_activity*exp(-0.03*elapsed_days)",
+        "initial_activity*exp(-0.01*elapsed_days)"
+      ],
+      "ratio": 0.005204478739867684
+    },
+    {
+      "id": "decay/Drug plasma concentration/319130379",
+      "formulas": [
+        "dose/body_mass*exp(-0.3*hours_after)"
+      ],
+      "ratio": 0.008190556740399252
+    },
+    {
+      "id": "product/Pipe pressure drop/1775490561",
+      "formulas": [
+        "pipe_length*sq(flow_rate)/(sq(sq(pipe_diameter))*pipe_diameter)"
+      ],
+      "ratio": 0.0012089978444264787
+    },
+    {
+      "id": "product/Cantilever beam deflection/792267082",
+      "formulas": [
+        "load*span*span*span/(modulus*width*depth*depth*depth)"
+      ],
+      "ratio": 0.01616063192097663
+    },
+    {
+      "id": "power/Wind turbine output/143144373",
+      "formulas": [
+        "air_density*rotor_area*wind_velocity*wind_velocity*wind_velocity"
+      ],
+      "ratio": 0.15847907515732654
+    },
+    {
+      "id": "power/Vehicle drag force/1310806149",
+      "formulas": [
+        "drag_coeff*frontal_area*sq(vehicle_velocity)"
+      ],
+      "ratio": 0.4281555630714083
+    },
+    {
+      "id": "power/Projectile kinetic energy/85242777",
+      "formulas": [
+        "0.0005*projectile_mass*sq(launch_velocity)"
+      ],
+      "ratio": 0.3591415443190068
+    },
+    {
+      "id": "power/Star luminosity/647916678",
+      "formulas": [
+        "sq(star_radius)*sq(sq(star_temp/5772))"
+      ],
+      "ratio": 0.10910582731492668
+    },
+    {
+      "id": "power/Spring stored energy/1263222399",
+      "formulas": [
+        "stiffness*sq(compression)"
+      ],
+      "ratio": 0.5111260935389806
+    },
+    {
+      "id": "power/Cornering grip demand/391690065",
+      "formulas": [
+        "car_mass*sq(tangential_velocity)",
+        "car_mass * (tangential_velocity / turn_radius)"
+      ],
+      "ratio": 0.32589608145547927
+    },
+    {
+      "id": "arrhenius/Diode leakage current/1621361699",
+      "formulas": [
+        "sq(junction_temp - 300)",
+        "pos(junction_temp - 350)",
+        "pos(junction_temp - 350) * junction_area"
+      ],
+      "ratio": 0.40485295637230906
+    },
+    {
+      "id": "arrhenius/Food spoilage rate/862056471",
+      "formulas": [
+        "initial_count*sq(pos(storage_kelvin-263))",
+        "initial_count*exp(10000*(0.0035971-1/storage_kelvin))"
+      ],
+      "ratio": 0.18925363696055994
+    },
+    {
+      "id": "arrhenius/Solvent vapour pressure/1714677254",
+      "formulas": [
+        "exp(20-4000/liquid_temp)"
+      ],
+      "ratio": 0.03554457886299276
+    },
+    {
+      "id": "logtime/Sound level from a machine/880476450",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "logtime/Clay layer settlement/1095817111",
+      "formulas": [
+        "applied_load * log(days_loaded + 1)",
+        "days_loaded * log(1 + applied_load)"
+      ],
+      "ratio": 0.6722994497778206
+    },
+    {
+      "id": "logtime/Assembly learning curve/272786267",
+      "formulas": [
+        "first_time*exp(-0.152*log(repetitions+1))"
+      ],
+      "ratio": 0.012413917616671419
+    },
+    {
+      "id": "logtime/Rocket stage velocity gain/334438097",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "inverse_square/Gravitational pull between masses/2017459378",
+      "formulas": [
+        "mass_one*mass_two/sq(centre_gap)"
+      ],
+      "ratio": 0.0035230157204313287
+    },
+    {
+      "id": "inverse_square/Dose rate near a source/1483327170",
+      "formulas": [
+        "source_activity/sq(source_distance)"
+      ],
+      "ratio": 0.00018045661090990495
+    },
+    {
+      "id": "inverse_square/Loudspeaker sound intensity/333265584",
+      "formulas": [
+        "speaker_watts/(listener_range*listener_range)"
+      ],
+      "ratio": 0.0004823916437232596
+    },
+    {
+      "id": "decay/Capacitor discharge voltage/856631393",
+      "formulas": [
+        "start_volts*exp(-elapsed_ms/time_constant)"
+      ],
+      "ratio": 0.013371863534773112
+    },
+    {
+      "id": "decay/Light through a dye solution/1885395040",
+      "formulas": [
+        "lamp_power*exp(-0.5*dye_conc*path_length)",
+        "lamp_power*dye_conc*path_length"
+      ],
+      "ratio": 0.02769380267920094
+    },
+    {
+      "id": "decay/Air pressure at altitude/925664240",
+      "formulas": [
+        "101.325*exp(-altitude_m/8400)"
+      ],
+      "ratio": 0.13835125498659284
+    },
+    {
+      "id": "decay/Cooling of a hot casting/1095584754",
+      "formulas": [
+        "start_excess*exp(-0.02*minutes_cooling)",
+        "start_excess*exp(-0.05*minutes_cooling)"
+      ],
+      "ratio": 0.020261485222268564
+    },
+    {
+      "id": "product/Gas pressure in a vessel/1975658394",
+      "formulas": [
+        "8.314*moles*gas_temp/vessel_volume"
+      ],
+      "ratio": 0.27162022124373014
+    },
+    {
+      "id": "product/Heat flow through a slab/722811946",
+      "formulas": [
+        "conductivity*slab_area*temp_drop/slab_depth"
+      ],
+      "ratio": 0.035986202931970634
+    },
+    {
+      "id": "product/Heater coil dissipation/1907021422",
+      "formulas": [
+        "sq(current_amps)*coil_ohms"
+      ],
+      "ratio": 0.227395721495916
+    },
+    {
+      "id": "product/Motor shaft output/87940063",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "product/Flow through a rock core/2015467490",
+      "formulas": [
+        "permeability*core_area*pressure_drop/(fluid_viscosity*core_length)"
+      ],
+      "ratio": 0.036386785582851994
+    },
+    {
+      "id": "growth/Bacterial colony count/1495896181",
+      "formulas": [
+        "starting_cells*exp(0.35*incubation_hours)"
+      ],
+      "ratio": 0.0076791278532867
+    },
+    {
+      "id": "growth/Savings account balance/1351610613",
+      "formulas": [
+        "deposit*exp(0.05*years_held)"
+      ],
+      "ratio": 0.583750066430963
+    },
+    {
+      "id": "growth/Early outbreak case count/629208007",
+      "formulas": [
+        "index_cases*exp(0.2*(days_elapsed-reporting_lag))",
+        "days_elapsed*reporting_lag"
+      ],
+      "ratio": 0.09121013097397349
+    },
+    {
+      "id": "cosine/Solar panel output/1250622727",
+      "formulas": [
+        "irradiance*panel_area*cos(incidence_deg*(3.14159/180))"
+      ],
+      "ratio": 0.006614260269519509
+    },
+    {
+      "id": "cosine/Projectile range on flat ground/877125517",
+      "formulas": [
+        "launch_velocity*launch_velocity*cos(launch_deg*3.14159/180.0)*sin(launch_deg*3.14159/180.0)"
+      ],
+      "ratio": 0.0023427004112855647
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/475249194",
+      "formulas": [
+        "emissivity*area*sq(sq(plate_temp))"
+      ],
+      "ratio": 0.0315126781193673
+    },
+    {
+      "id": "power/Jet exhaust noise/1748188518",
+      "formulas": [
+        "density*sq(nozzle_diameter)*sq(sq(sq(exit_velocity/340)))"
+      ],
+      "ratio": 0.00799080480975766
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/69243741",
+      "formulas": [
+        "air_density*rpm_hundreds*rpm_hundreds*rpm_hundreds*sq(sq(blade_diameter))*blade_diameter"
+      ],
+      "ratio": 0.08733076233949948
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/197576063",
+      "formulas": [
+        "catalyst_load*exp(15-5000/reactor_temp)",
+        "sq(reactor_temp-350)*catalyst_load",
+        "catalyst_load / (reactor_temp - 273.15)"
+      ],
+      "ratio": 0.11136023774141791
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/134402882",
+      "formulas": [
+        "exp(-6000/storage_temp)*charge_state*10000",
+        "1/storage_temp"
+      ],
+      "ratio": 0.2239371716645816
+    },
+    {
+      "id": "logtime/Polymer creep strain/1524224789",
+      "formulas": [
+        "log(hours + 1)"
+      ],
+      "ratio": 0.10098517858760622
+    },
+    {
+      "id": "logtime/Tempered steel hardness/656210618",
+      "formulas": [
+        "temper_temp*(20+log(temper_hours)/2.30259)"
+      ],
+      "ratio": 0.8103961259467384
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/307463002",
+      "formulas": [
+        "intensity/sq(distance)"
+      ],
+      "ratio": 0.001277561567514997
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/1602497701",
+      "formulas": [
+        "charge_a*charge_b/sq(separation)"
+      ],
+      "ratio": 0.0001341779433512552
+    },
+    {
+      "id": "decay/Radioactive source activity/321949293",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "decay/Drug plasma concentration/986379786",
+      "formulas": [
+        "dose/body_mass*exp(-0.3*hours_after*(1.4-0.008*patient_age))",
+        "dose/body_mass*exp(-0.1*hours_after)",
+        "hours_after * log(dose)"
+      ],
+      "ratio": 0.06355598469836235
+    },
+    {
+      "id": "product/Pipe pressure drop/828330618",
+      "formulas": [
+        "pipe_length*sq(flow_rate)/sq(sq(pipe_diameter))/pipe_diameter"
+      ],
+      "ratio": 0.000891629234036456
+    },
+    {
+      "id": "product/Cantilever beam deflection/1704955509",
+      "formulas": [
+        "load*span*span*span/(width*depth*depth*depth)"
+      ],
+      "ratio": 0.12547380183629991
+    },
+    {
+      "id": "power/Wind turbine output/1994830431",
+      "formulas": [
+        "air_density*rotor_area*wind_velocity*sq(wind_velocity)"
+      ],
+      "ratio": 0.21768227596366657
+    },
+    {
+      "id": "power/Vehicle drag force/1763725085",
+      "formulas": [
+        "vehicle_velocity*frontal_area*drag_coeff",
+        "sq(vehicle_velocity)/frontal_area"
+      ],
+      "ratio": 0.6909134053024255
+    },
+    {
+      "id": "power/Projectile kinetic energy/713722090",
+      "formulas": [
+        "projectile_mass*sq(launch_velocity)"
+      ],
+      "ratio": 0.24364943365430297
+    },
+    {
+      "id": "power/Star luminosity/775650846",
+      "formulas": [
+        "sq(star_radius)*sq(sq(star_temp/5772))"
+      ],
+      "ratio": 0.032588120622136285
+    },
+    {
+      "id": "power/Spring stored energy/879512836",
+      "formulas": [
+        "stiffness*sq(compression)"
+      ],
+      "ratio": 0.13035123530359866
+    },
+    {
+      "id": "power/Cornering grip demand/309579183",
+      "formulas": [
+        "car_mass*tangential_velocity/turn_radius",
+        "car_mass/turn_radius"
+      ],
+      "ratio": 0.1823502477640397
+    },
+    {
+      "id": "arrhenius/Diode leakage current/136541973",
+      "formulas": [
+        "junction_area*exp(21.67-65*(100/junction_temp))"
+      ],
+      "ratio": 0.027228635457589027
+    },
+    {
+      "id": "arrhenius/Food spoilage rate/1905760970",
+      "formulas": [
+        "initial_count*exp(0.1*(storage_kelvin-278))"
+      ],
+      "ratio": 0.03250252740710947
+    },
+    {
+      "id": "arrhenius/Solvent vapour pressure/1070943325",
+      "formulas": [
+        "exp(25 - 5000/liquid_temp)"
+      ],
+      "ratio": 0.1035720782914627
+    },
+    {
+      "id": "logtime/Sound level from a machine/185832774",
+      "formulas": [
+        "log(source_watts)",
+        "log(listener_distance)"
+      ],
+      "ratio": 0.42677933872995527
+    },
+    {
+      "id": "logtime/Clay layer settlement/1716333211",
+      "formulas": [
+        "layer_depth*applied_load*log(1+days_loaded)"
+      ],
+      "ratio": 0.04355294736538331
+    },
+    {
+      "id": "logtime/Assembly learning curve/1725138008",
+      "formulas": [
+        "first_time*log(repetitions+1)"
+      ],
+      "ratio": 0.010594191812757519
+    },
+    {
+      "id": "logtime/Rocket stage velocity gain/1612974763",
+      "formulas": [
+        "exhaust_velocity*log(launch_mass/dry_mass)"
+      ],
+      "ratio": 0.7676586706190658
+    },
+    {
+      "id": "inverse_square/Gravitational pull between masses/1052572324",
+      "formulas": [
+        "mass_one*mass_two/sq(centre_gap)"
+      ],
+      "ratio": 1.0807340109283666e-05
+    },
+    {
+      "id": "inverse_square/Dose rate near a source/338906307",
+      "formulas": [
+        "source_activity/sq(source_distance)"
+      ],
+      "ratio": 0.0008403471749963339
+    },
+    {
+      "id": "inverse_square/Loudspeaker sound intensity/1453980592",
+      "formulas": [
+        "speaker_watts/(4*3.14159*sq(listener_range))"
+      ],
+      "ratio": 4.940376646335797e-05
+    },
+    {
+      "id": "decay/Capacitor discharge voltage/440747064",
+      "formulas": [
+        "start_volts*exp(-elapsed_ms/time_constant)"
+      ],
+      "ratio": 0.04883941103197423
+    },
+    {
+      "id": "decay/Light through a dye solution/1025213768",
+      "formulas": [
+        "lamp_power*exp(-0.3*dye_conc*path_length)",
+        "lamp_power*exp(-dye_conc*path_length)"
+      ],
+      "ratio": 0.19562983894837727
+    },
+    {
+      "id": "decay/Air pressure at altitude/756698407",
+      "formulas": [
+        "exp(-altitude_m/8000)"
+      ],
+      "ratio": 0.6902021781055846
+    },
+    {
+      "id": "decay/Cooling of a hot casting/350152597",
+      "formulas": [
+        "log(1 + minutes_cooling) * start_excess"
+      ],
+      "ratio": 0.021311837577552978
+    },
+    {
+      "id": "product/Gas pressure in a vessel/761811201",
+      "formulas": [
+        "moles*gas_temp/vessel_volume"
+      ],
+      "ratio": 0.17268614046983297
+    },
+    {
+      "id": "product/Heat flow through a slab/1709558742",
+      "formulas": [
+        "conductivity*slab_area*temp_drop/slab_depth"
+      ],
+      "ratio": 0.07658907755748583
+    },
+    {
+      "id": "product/Heater coil dissipation/961212448",
+      "formulas": [
+        "sq(current_amps)*coil_ohms"
+      ],
+      "ratio": 0.07965367563716812
+    },
+    {
+      "id": "product/Motor shaft output/629833210",
+      "formulas": [],
+      "ratio": 1.0
+    },
+    {
+      "id": "product/Flow through a rock core/851026764",
+      "formulas": [
+        "permeability*core_area*pressure_drop/(fluid_viscosity*core_length)"
+      ],
+      "ratio": 0.003971850529799196
+    },
+    {
+      "id": "growth/Bacterial colony count/1631487420",
+      "formulas": [
+        "starting_cells*sq(incubation_hours)*incubation_hours",
+        "starting_cells*exp(0.3*incubation_hours)"
+      ],
+      "ratio": 0.0864611461065156
+    },
+    {
+      "id": "growth/Savings account balance/1440556791",
+      "formulas": [
+        "deposit*exp(0.05*years_held)"
+      ],
+      "ratio": 0.04197682497942728
+    },
+    {
+      "id": "growth/Early outbreak case count/719143219",
+      "formulas": [
+        "index_cases*exp(0.1*days_elapsed)",
+        "days_elapsed*index_cases*sqrt(days_elapsed)",
+        "index_cases*exp(0.2*days_elapsed)"
+      ],
+      "ratio": 0.027010381050110274
+    }
+  ]
+}

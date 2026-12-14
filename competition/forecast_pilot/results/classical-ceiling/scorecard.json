@@ -1,0 +1,2926 @@
+{
+  "schema": "classical_ceiling_v1",
+  "selection_sha256": "f5f84feb67e2164fce8e9788a911c2e28ab5aa889591388bc271dbbec780c490",
+  "primary": [
+    "codex_policy_vs_strong_champion",
+    "qwen_policy_vs_strong_champion"
+  ],
+  "bonferroni_family_size": 13,
+  "summary": {
+    "codex": {
+      "active_proposed_formula": 2,
+      "point_gain_positive": 0,
+      "gain_at_least_10pct": 0,
+      "lower_95_positive": 0,
+      "familywise_lower_positive": 0,
+      "material_at_95": 0,
+      "viable": 0,
+      "halved_mse": 0
+    },
+    "qwen": {
+      "active_proposed_formula": 1,
+      "point_gain_positive": 0,
+      "gain_at_least_10pct": 0,
+      "lower_95_positive": 0,
+      "familywise_lower_positive": 0,
+      "material_at_95": 0,
+      "viable": 0,
+      "halved_mse": 0
+    }
+  },
+  "tasks": {
+    "auto": {
+      "n_test": 77,
+      "n_groups": 61,
+      "methods": {
+        "classical_champion": {
+          "candidate": "hgb",
+          "kind": "hgb",
+          "arm": null,
+          "validation_mse": 5.158365572623834,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 7.273773583114435
+        },
+        "strong_champion": {
+          "candidate": "boost_2",
+          "kind": "boost",
+          "arm": null,
+          "validation_mse": 5.046916690413299,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 7.4304629949580825
+        },
+        "search_plan": {
+          "candidate": "search_1_full",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 6.061914328900298,
+          "formula_coefficients": {
+            "(1/weight)*(sq(year)*sq(sq(year)))": 0.38991387734717514,
+            "(1/disp)*(sq(accel)*sq(sq(accel)))": 0.0,
+            "(sq(hp))*(1/disp)": 0.0
+          },
+          "active_formulas": [
+            "(1/weight)*(sq(year)*sq(sq(year)))"
+          ],
+          "mse": 10.012578777777659
+        },
+        "codex_plan": {
+          "candidate": "codex_1_full",
+          "kind": "lasso",
+          "arm": "codex",
+          "validation_mse": 6.083668779374409,
+          "formula_coefficients": {
+            "1000/weight": 0.0,
+            "hp/weight": 0.0,
+            "(year-70)*1000/weight": 0.12462184285501554
+          },
+          "active_formulas": [
+            "(year-70)*1000/weight"
+          ],
+          "mse": 9.870486904281417
+        },
+        "qwen_plan": {
+          "candidate": "qwen_2_full",
+          "kind": "lasso",
+          "arm": "qwen",
+          "validation_mse": 6.090671377476015,
+          "formula_coefficients": {
+            "log(disp + 100)": 0.0,
+            "sqrt(weight) - sqrt(hp)": 0.0,
+            "abs(year - 30) * (europe + japan) / 2": 0.03157951566226305
+          },
+          "active_formulas": [
+            "abs(year - 30) * (europe + japan) / 2"
+          ],
+          "mse": 9.721636919829898
+        },
+        "search_policy": {
+          "candidate": "hgb",
+          "kind": "hgb",
+          "arm": null,
+          "validation_mse": 5.158365572623834,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 7.273773583114435
+        },
+        "codex_policy": {
+          "candidate": "boost_2",
+          "kind": "boost",
+          "arm": null,
+          "validation_mse": 5.046916690413299,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 7.4304629949580825
+        },
+        "qwen_policy": {
+          "candidate": "boost_2",
+          "kind": "boost",
+          "arm": null,
+          "validation_mse": 5.046916690413299,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 7.4304629949580825
+        }
+      },
+      "comparisons": {
+        "codex_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "strong_champion_vs_classical_champion": {
+          "gain": -0.021541694974859915,
+          "percent": -2.1541694974859915,
+          "lower": -0.08883369271166258,
+          "upper": 0.03787648533353855,
+          "familywise_lower": -0.13256591829036776,
+          "familywise_upper": 0.06272096320592317,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_search_plan": {
+          "gain": 0.01419133638295067,
+          "percent": 1.419133638295067,
+          "lower": -0.022167061260688552,
+          "upper": 0.06461924789184506,
+          "familywise_lower": -0.03927346040168889,
+          "familywise_upper": 0.09533657791907003,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_search_plan": {
+          "gain": 0.029057634841633706,
+          "percent": 2.9057634841633706,
+          "lower": -0.032790321944612275,
+          "upper": 0.1105956487748177,
+          "familywise_lower": -0.06399672438261182,
+          "familywise_upper": 0.15919455619085326,
+          "undefined_draws": 0
+        },
+        "search_policy_vs_classical_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_policy_vs_classical_champion": {
+          "gain": -0.021541694974859915,
+          "percent": -2.1541694974859915,
+          "lower": -0.08883369271166258,
+          "upper": 0.03787648533353855,
+          "familywise_lower": -0.13256591829036776,
+          "familywise_upper": 0.06272096320592317,
+          "undefined_draws": 0
+        },
+        "qwen_policy_vs_classical_champion": {
+          "gain": -0.021541694974859915,
+          "percent": -2.1541694974859915,
+          "lower": -0.08883369271166258,
+          "upper": 0.03787648533353855,
+          "familywise_lower": -0.13256591829036776,
+          "familywise_upper": 0.06272096320592317,
+          "undefined_draws": 0
+        },
+        "codex_policy_vs_search_policy": {
+          "gain": -0.021541694974859915,
+          "percent": -2.1541694974859915,
+          "lower": -0.08883369271166258,
+          "upper": 0.03787648533353855,
+          "familywise_lower": -0.13256591829036776,
+          "familywise_upper": 0.06272096320592317,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_strong_champion": {
+          "gain": -0.3283811400418801,
+          "percent": -32.838114004188014,
+          "lower": -0.9172188013227419,
+          "upper": 0.14713901610726834,
+          "familywise_lower": -1.2938067933113806,
+          "familywise_upper": 0.2730939121211448,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": -0.3083487430630487,
+          "percent": -30.834874306304872,
+          "lower": -0.894942975823585,
+          "upper": 0.17090601148745077,
+          "familywise_lower": -1.271500504831195,
+          "familywise_upper": 0.2945829465484789,
+          "undefined_draws": 0
+        }
+      },
+      "gates": {
+        "codex": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        },
+        "qwen": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        }
+      },
+      "predictions_file": "auto-predictions.csv.gz",
+      "predictions_sha256": "7b880d0ccd558be44cedf4f2fbef406900f1b805053acba26767959bfc751095"
+    },
+    "abalone": {
+      "n_test": 836,
+      "n_groups": 836,
+      "methods": {
+        "classical_champion": {
+          "candidate": "greedy",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 4.6424427804418045,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 3.907687694576458
+        },
+        "strong_champion": {
+          "candidate": "kernel_5",
+          "kind": "kernel",
+          "arm": null,
+          "validation_mse": 4.536422120448956,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 3.8943389323397755
+        },
+        "search_plan": {
+          "candidate": "search_1_full",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 5.08470027606693,
+          "formula_coefficients": {
+            "(sqrt(whole))*(log(meat))": 0.0,
+            "log(whole)": 0.0,
+            "(height*sq(height))*(log(meat))": 0.0
+          },
+          "active_formulas": [],
+          "mse": 4.408989644471361
+        },
+        "codex_plan": {
+          "candidate": "codex_1_full",
+          "kind": "lasso",
+          "arm": "codex",
+          "validation_mse": 4.812543375393736,
+          "formula_coefficients": {
+            "shell/(0.001+length*diam)": 0.0,
+            "log(0.001+shell)": 0.0,
+            "whole/(0.001+length*diam*height)": 0.0
+          },
+          "active_formulas": [],
+          "mse": 4.044925714327419
+        },
+        "qwen_plan": {
+          "candidate": "conditioned_2_full",
+          "kind": "lasso",
+          "arm": "conditioned",
+          "validation_mse": 4.655558042601718,
+          "formula_coefficients": {
+            "log(diam + 1) - log(length - 1)": 0.0,
+            "sqrt(whole - meat) * (female + 1)": 0.0,
+            "abs(height - (length + diam) / 2.0) / (sqrt(whole) + 1)": -0.05977373342182271
+          },
+          "active_formulas": [
+            "abs(height - (length + diam) / 2.0) / (sqrt(whole) + 1)"
+          ],
+          "mse": 3.9619982550457324
+        },
+        "search_policy": {
+          "candidate": "greedy",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 4.6424427804418045,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 3.907687694576458
+        },
+        "codex_policy": {
+          "candidate": "kernel_5",
+          "kind": "kernel",
+          "arm": null,
+          "validation_mse": 4.536422120448956,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 3.8943389323397755
+        },
+        "qwen_policy": {
+          "candidate": "kernel_5",
+          "kind": "kernel",
+          "arm": null,
+          "validation_mse": 4.536422120448956,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 3.8943389323397755
+        }
+      },
+      "comparisons": {
+        "codex_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "strong_champion_vs_classical_champion": {
+          "gain": 0.0034160258649170716,
+          "percent": 0.34160258649170716,
+          "lower": -0.04800897250106816,
+          "upper": 0.0523456771343859,
+          "familywise_lower": -0.07265918754859312,
+          "familywise_upper": 0.0748624960565657,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_search_plan": {
+          "gain": 0.08257309712678995,
+          "percent": 8.257309712678996,
+          "lower": 0.046615320168155,
+          "upper": 0.11528572479752432,
+          "familywise_lower": 0.027993413284986078,
+          "familywise_upper": 0.12972914660461907,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_search_plan": {
+          "gain": 0.1013818188450778,
+          "percent": 10.13818188450778,
+          "lower": 0.016964298344337058,
+          "upper": 0.1743699418197524,
+          "familywise_lower": -0.029764868032504055,
+          "familywise_upper": 0.20489883158752228,
+          "undefined_draws": 0
+        },
+        "search_policy_vs_classical_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_policy_vs_classical_champion": {
+          "gain": 0.0034160258649170716,
+          "percent": 0.34160258649170716,
+          "lower": -0.04800897250106816,
+          "upper": 0.0523456771343859,
+          "familywise_lower": -0.07265918754859312,
+          "familywise_upper": 0.0748624960565657,
+          "undefined_draws": 0
+        },
+        "qwen_policy_vs_classical_champion": {
+          "gain": 0.0034160258649170716,
+          "percent": 0.34160258649170716,
+          "lower": -0.04800897250106816,
+          "upper": 0.0523456771343859,
+          "familywise_lower": -0.07265918754859312,
+          "familywise_upper": 0.0748624960565657,
+          "undefined_draws": 0
+        },
+        "codex_policy_vs_search_policy": {
+          "gain": 0.0034160258649170716,
+          "percent": 0.34160258649170716,
+          "lower": -0.04800897250106816,
+          "upper": 0.0523456771343859,
+          "familywise_lower": -0.07265918754859312,
+          "familywise_upper": 0.0748624960565657,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_strong_champion": {
+          "gain": -0.03866812432197908,
+          "percent": -3.866812432197908,
+          "lower": -0.11441650929557945,
+          "upper": 0.036299741702913044,
+          "familywise_lower": -0.14861413435801865,
+          "familywise_upper": 0.07691189720691317,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": -0.017373763270602804,
+          "percent": -1.7373763270602804,
+          "lower": -0.07257772599988725,
+          "upper": 0.031879459911701984,
+          "familywise_lower": -0.10510179283463829,
+          "familywise_upper": 0.051509084829349724,
+          "undefined_draws": 0
+        }
+      },
+      "gates": {
+        "codex": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        },
+        "qwen": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        }
+      },
+      "predictions_file": "abalone-predictions.csv.gz",
+      "predictions_sha256": "511391797bcab2da7ac5faeb2a3947b3db3ba2edc0c4bd41c3efa35bbb8c77dd"
+    },
+    "wine": {
+      "n_test": 327,
+      "n_groups": 272,
+      "methods": {
+        "classical_champion": {
+          "candidate": "full",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 0.3203536639370182,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 0.3964981208932667
+        },
+        "strong_champion": {
+          "candidate": "forest_3",
+          "kind": "forest",
+          "arm": null,
+          "validation_mse": 0.3138483160508327,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 0.3831091640828034
+        },
+        "search_plan": {
+          "candidate": "search_2_full",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 0.32003358929037495,
+          "formula_coefficients": {
+            "(sqrt(fixed))*(sq(free_so2))": 0.0,
+            "(log(free_so2))*(volatile*sq(volatile))": -0.022215295189328334,
+            "log(fixed)": 0.0
+          },
+          "active_formulas": [
+            "(log(free_so2))*(volatile*sq(volatile))"
+          ],
+          "mse": 0.39616951805746214
+        },
+        "codex_plan": {
+          "candidate": "codex_2_full",
+          "kind": "lasso",
+          "arm": "codex",
+          "validation_mse": 0.3202696751926672,
+          "formula_coefficients": {
+            "log(1+sugar)": 0.0,
+            "sulphate/(0.1+volatile)": 0.004547369160026457,
+            "free_so2/(1+total_so2)": 0.0884383310537253
+          },
+          "active_formulas": [
+            "sulphate/(0.1+volatile)",
+            "free_so2/(1+total_so2)"
+          ],
+          "mse": 0.39674533478570695
+        },
+        "qwen_plan": {
+          "candidate": "qwen_1_full",
+          "kind": "lasso",
+          "arm": "qwen",
+          "validation_mse": 0.3202743795795156,
+          "formula_coefficients": {
+            "log(volatile + 1) + sqrt(citric)": 0.0,
+            "abs(ph - 3.5) * (alcohol / 10)": 0.0,
+            "free_so2 / (total_so2 + 1)": 0.08864941681783096
+          },
+          "active_formulas": [
+            "free_so2 / (total_so2 + 1)"
+          ],
+          "mse": 0.39675880723559676
+        },
+        "search_policy": {
+          "candidate": "search_2_full",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 0.32003358929037495,
+          "formula_coefficients": {
+            "(sqrt(fixed))*(sq(free_so2))": 0.0,
+            "(log(free_so2))*(volatile*sq(volatile))": -0.022215295189328334,
+            "log(fixed)": 0.0
+          },
+          "active_formulas": [
+            "(log(free_so2))*(volatile*sq(volatile))"
+          ],
+          "mse": 0.39616951805746214
+        },
+        "codex_policy": {
+          "candidate": "forest_3",
+          "kind": "forest",
+          "arm": null,
+          "validation_mse": 0.3138483160508327,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 0.3831091640828034
+        },
+        "qwen_policy": {
+          "candidate": "forest_3",
+          "kind": "forest",
+          "arm": null,
+          "validation_mse": 0.3138483160508327,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 0.3831091640828034
+        }
+      },
+      "comparisons": {
+        "codex_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "strong_champion_vs_classical_champion": {
+          "gain": 0.03376802084282171,
+          "percent": 3.376802084282171,
+          "lower": -0.03624694830601798,
+          "upper": 0.1013612205210532,
+          "familywise_lower": -0.0692397411252218,
+          "familywise_upper": 0.1304565480917541,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_search_plan": {
+          "gain": -0.001453460455685729,
+          "percent": -0.1453460455685729,
+          "lower": -0.003732891707195551,
+          "upper": 0.0008566622858983123,
+          "familywise_lower": -0.00476587754096825,
+          "familywise_upper": 0.0019928124915810233,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_search_plan": {
+          "gain": -0.001487467236306994,
+          "percent": -0.1487467236306994,
+          "lower": -0.0038535453241181237,
+          "upper": 0.0008861712036738633,
+          "familywise_lower": -0.00488317066561918,
+          "familywise_upper": 0.0021112433469831,
+          "undefined_draws": 0
+        },
+        "search_policy_vs_classical_champion": {
+          "gain": 0.0008287626560853356,
+          "percent": 0.08287626560853356,
+          "lower": -0.0007358480535122114,
+          "upper": 0.0023780659735401664,
+          "familywise_lower": -0.0015788957496855394,
+          "familywise_upper": 0.003135228405040726,
+          "undefined_draws": 0
+        },
+        "codex_policy_vs_classical_champion": {
+          "gain": 0.03376802084282171,
+          "percent": 3.376802084282171,
+          "lower": -0.03624694830601798,
+          "upper": 0.1013612205210532,
+          "familywise_lower": -0.0692397411252218,
+          "familywise_upper": 0.1304565480917541,
+          "undefined_draws": 0
+        },
+        "qwen_policy_vs_classical_champion": {
+          "gain": 0.03376802084282171,
+          "percent": 3.376802084282171,
+          "lower": -0.03624694830601798,
+          "upper": 0.1013612205210532,
+          "familywise_lower": -0.0692397411252218,
+          "familywise_upper": 0.1304565480917541,
+          "undefined_draws": 0
+        },
+        "codex_policy_vs_search_policy": {
+          "gain": 0.0329665796568549,
+          "percent": 3.29665796568549,
+          "lower": -0.036859675987263016,
+          "upper": 0.10025955525018784,
+          "familywise_lower": -0.07034720825121127,
+          "familywise_upper": 0.12952540478126565,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_strong_champion": {
+          "gain": -0.035593433886004666,
+          "percent": -3.5593433886004666,
+          "lower": -0.11381214024539635,
+          "upper": 0.034980831812983545,
+          "familywise_lower": -0.1497939888990894,
+          "familywise_upper": 0.06503399114878448,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": -0.03562859997220791,
+          "percent": -3.562859997220791,
+          "lower": -0.11396561606180047,
+          "upper": 0.034973541095623145,
+          "familywise_lower": -0.15006864597302766,
+          "familywise_upper": 0.06517399112541429,
+          "undefined_draws": 0
+        }
+      },
+      "gates": {
+        "codex": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        },
+        "qwen": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        }
+      },
+      "predictions_file": "wine-predictions.csv.gz",
+      "predictions_sha256": "95a1bff844645dc247fe195ab66d9de43ec815f9d4a68842dfab6ae97f8f0563"
+    },
+    "forest": {
+      "n_test": 130,
+      "n_groups": 8,
+      "methods": {
+        "classical_champion": {
+          "candidate": "greedy",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 1.4426749357819004,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 2.105727255803801
+        },
+        "strong_champion": {
+          "candidate": "greedy",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 1.4426749357819004,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 2.105727255803801
+        },
+        "search_plan": {
+          "candidate": "search_1_raw",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 1.5940414290471037,
+          "formula_coefficients": {
+            "(log(x))*(sq(dmc))": -0.30303941293942355,
+            "(sqrt(rain))*(sqrt(x))": -0.33723851619499673,
+            "(sqrt(dc))*(sqrt(y))": 0.7065842648470847
+          },
+          "active_formulas": [
+            "(log(x))*(sq(dmc))",
+            "(sqrt(rain))*(sqrt(x))",
+            "(sqrt(dc))*(sqrt(y))"
+          ],
+          "mse": 2.114366433912379
+        },
+        "codex_plan": {
+          "candidate": "codex_1_raw",
+          "kind": "lasso",
+          "arm": "codex",
+          "validation_mse": 1.6753996921366694,
+          "formula_coefficients": {
+            "log(1+isi)*log(1+dmc)": -0.08836184557121184,
+            "wind*(1-rh/100)*pos(temp)": -0.08735660160208135,
+            "log(1+dc)/(1+rain)": 0.422749318238973
+          },
+          "active_formulas": [
+            "log(1+isi)*log(1+dmc)",
+            "wind*(1-rh/100)*pos(temp)",
+            "log(1+dc)/(1+rain)"
+          ],
+          "mse": 2.1343544595717576
+        },
+        "qwen_plan": {
+          "candidate": "conditioned_2_raw",
+          "kind": "lasso",
+          "arm": "conditioned",
+          "validation_mse": 1.6547575609547631,
+          "formula_coefficients": {
+            "log(1 + ffmc) * sin(month_sin)": 1.7209435290379114,
+            "sqrt(dmc + 100) / (1 + exp(-0.1 * (temp - 20)))": 0.9544860597563789,
+            "abs(wind - 10) * (month_cos + 0.1) * (1 + log(rain + 1))": -0.12412642173422032
+          },
+          "active_formulas": [
+            "log(1 + ffmc) * sin(month_sin)",
+            "sqrt(dmc + 100) / (1 + exp(-0.1 * (temp - 20)))",
+            "abs(wind - 10) * (month_cos + 0.1) * (1 + log(rain + 1))"
+          ],
+          "mse": 2.0508958894434235
+        },
+        "search_policy": {
+          "candidate": "greedy",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 1.4426749357819004,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 2.105727255803801
+        },
+        "codex_policy": {
+          "candidate": "greedy",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 1.4426749357819004,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 2.105727255803801
+        },
+        "qwen_policy": {
+          "candidate": "greedy",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 1.4426749357819004,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 2.105727255803801
+        }
+      },
+      "comparisons": {
+        "codex_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "strong_champion_vs_classical_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_plan_vs_search_plan": {
+          "gain": -0.009453435004827204,
+          "percent": -0.9453435004827204,
+          "lower": -0.06445253679712228,
+          "upper": 0.032084849445832786,
+          "familywise_lower": -0.09674542916115242,
+          "familywise_upper": 0.06691982777194072,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_search_plan": {
+          "gain": 0.030018706053477895,
+          "percent": 3.0018706053477895,
+          "lower": -0.03405276073631011,
+          "upper": 0.06952116275144515,
+          "familywise_lower": -0.11048362457851806,
+          "familywise_upper": 0.08152055430688063,
+          "undefined_draws": 0
+        },
+        "search_policy_vs_classical_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_policy_vs_classical_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "qwen_policy_vs_classical_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_policy_vs_search_policy": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_plan_vs_strong_champion": {
+          "gain": -0.013594924836088929,
+          "percent": -1.3594924836088929,
+          "lower": -0.12022010263270166,
+          "upper": 0.12743233098030401,
+          "familywise_lower": -0.192264440024431,
+          "familywise_upper": 0.2620566918140564,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": 0.026039158779586513,
+          "percent": 2.6039158779586513,
+          "lower": -0.04458768978253591,
+          "upper": 0.13455294927193145,
+          "familywise_lower": -0.09166550709979172,
+          "familywise_upper": 0.1885774953152397,
+          "undefined_draws": 0
+        }
+      },
+      "gates": {
+        "codex": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        },
+        "qwen": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        }
+      },
+      "predictions_file": "forest-predictions.csv.gz",
+      "predictions_sha256": "3aa07a4971b0d3dc2c426416bb094e2c97b48f7cbccf9065e2ff10bf86483ce3"
+    },
+    "power": {
+      "n_test": 1912,
+      "n_groups": 1906,
+      "methods": {
+        "classical_champion": {
+          "candidate": "hgb",
+          "kind": "hgb",
+          "arm": null,
+          "validation_mse": 11.48476051082731,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 10.855712760834848
+        },
+        "strong_champion": {
+          "candidate": "boost_7",
+          "kind": "boost",
+          "arm": null,
+          "validation_mse": 10.370325852894306,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 9.701161771385621
+        },
+        "search_plan": {
+          "candidate": "search_1_full",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 17.601338381411086,
+          "formula_coefficients": {
+            "(sq(sq(temp)))*(sq(pressure)*sq(sq(pressure)))": 0.0,
+            "(1/pressure)*(temp)": -0.7261115444504906,
+            "(temp*sq(sq(temp)))*(sqrt(rh))": 0.1924554306114101
+          },
+          "active_formulas": [
+            "(1/pressure)*(temp)",
+            "(temp*sq(sq(temp)))*(sqrt(rh))"
+          ],
+          "mse": 17.731758212453137
+        },
+        "codex_plan": {
+          "candidate": "codex_1_full",
+          "kind": "lasso",
+          "arm": "codex",
+          "validation_mse": 17.63900430261739,
+          "formula_coefficients": {
+            "pressure/(273.15+temp)": 0.0,
+            "rh*exp(17.27*temp/(237.3+temp))/(273.15+temp)": 0.0,
+            "vacuum/(273.15+temp)": 0.0
+          },
+          "active_formulas": [],
+          "mse": 17.882070783289816
+        },
+        "qwen_plan": {
+          "candidate": "conditioned_1_full",
+          "kind": "lasso",
+          "arm": "conditioned",
+          "validation_mse": 17.59667676531001,
+          "formula_coefficients": {
+            "log(1 + abs(temp)) + sqrt(vacuum) * sin(0.01745 * pressure)": 0.17356843643645045,
+            "abs(rh - 50) / (1 + exp(-0.05 * (temp - 20)))": 0.0,
+            "sqrt(pressure * rh / 100) + exp(-0.001 * vacuum)": 0.0
+          },
+          "active_formulas": [
+            "log(1 + abs(temp)) + sqrt(vacuum) * sin(0.01745 * pressure)"
+          ],
+          "mse": 17.860585020245846
+        },
+        "search_policy": {
+          "candidate": "hgb",
+          "kind": "hgb",
+          "arm": null,
+          "validation_mse": 11.48476051082731,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 10.855712760834848
+        },
+        "codex_policy": {
+          "candidate": "boost_7",
+          "kind": "boost",
+          "arm": null,
+          "validation_mse": 10.370325852894306,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 9.701161771385621
+        },
+        "qwen_policy": {
+          "candidate": "boost_7",
+          "kind": "boost",
+          "arm": null,
+          "validation_mse": 10.370325852894306,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 9.701161771385621
+        }
+      },
+      "comparisons": {
+        "codex_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "strong_champion_vs_classical_champion": {
+          "gain": 0.10635423162766444,
+          "percent": 10.635423162766443,
+          "lower": 0.059862109985643466,
+          "upper": 0.15975426891053057,
+          "familywise_lower": 0.03713019133248335,
+          "familywise_upper": 0.1828095900432464,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_search_plan": {
+          "gain": -0.008477025743062194,
+          "percent": -0.8477025743062194,
+          "lower": -0.013037527110550418,
+          "upper": -0.0043202972877006696,
+          "familywise_lower": -0.01521909931248268,
+          "familywise_upper": -0.0024794190843649352,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_search_plan": {
+          "gain": -0.007265314936580447,
+          "percent": -0.7265314936580447,
+          "lower": -0.012486824704404754,
+          "upper": -0.002417465531444963,
+          "familywise_lower": -0.014790477918251615,
+          "familywise_upper": -0.0004295162340581084,
+          "undefined_draws": 0
+        },
+        "search_policy_vs_classical_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_policy_vs_classical_champion": {
+          "gain": 0.10635423162766444,
+          "percent": 10.635423162766443,
+          "lower": 0.059862109985643466,
+          "upper": 0.15975426891053057,
+          "familywise_lower": 0.03713019133248335,
+          "familywise_upper": 0.1828095900432464,
+          "undefined_draws": 0
+        },
+        "qwen_policy_vs_classical_champion": {
+          "gain": 0.10635423162766444,
+          "percent": 10.635423162766443,
+          "lower": 0.059862109985643466,
+          "upper": 0.15975426891053057,
+          "familywise_lower": 0.03713019133248335,
+          "familywise_upper": 0.1828095900432464,
+          "undefined_draws": 0
+        },
+        "codex_policy_vs_search_policy": {
+          "gain": 0.10635423162766444,
+          "percent": 10.635423162766443,
+          "lower": 0.059862109985643466,
+          "upper": 0.15975426891053057,
+          "familywise_lower": 0.03713019133248335,
+          "familywise_upper": 0.1828095900432464,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_strong_champion": {
+          "gain": -0.8432916803876485,
+          "percent": -84.32916803876485,
+          "lower": -1.1056999497822957,
+          "upper": -0.6136682098536341,
+          "familywise_lower": -1.2187907486397065,
+          "familywise_upper": -0.5204080503796132,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": -0.8410769185322877,
+          "percent": -84.10769185322877,
+          "lower": -1.1022712724921113,
+          "upper": -0.611978760772334,
+          "familywise_lower": -1.2182790012269784,
+          "familywise_upper": -0.5201758157794717,
+          "undefined_draws": 0
+        }
+      },
+      "gates": {
+        "codex": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        },
+        "qwen": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        }
+      },
+      "predictions_file": "power-predictions.csv.gz",
+      "predictions_sha256": "7c93b8824cb1baa0402bc445644c74e4e4080310862510d966d25e5ecb838f04"
+    },
+    "yacht": {
+      "n_test": 56,
+      "n_groups": 4,
+      "methods": {
+        "classical_champion": {
+          "candidate": "full",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 4.137855586735388,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 2.150080276150924
+        },
+        "strong_champion": {
+          "candidate": "poly_3",
+          "kind": "poly",
+          "arm": null,
+          "validation_mse": 0.5235510275847197,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 5703.31283726046
+        },
+        "search_plan": {
+          "candidate": "search_2_full",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 1.2316237598137436,
+          "formula_coefficients": {
+            "(froude*sq(sq(froude)))*(1/prism)": 1.1592442254786635,
+            "(sq(froude)*sq(sq(froude)))*(1/beam_draft)": 0.3576913056477594,
+            "(sq(froude))*(sq(buoy)*sq(sq(buoy)))": 0.034919785747851095
+          },
+          "active_formulas": [
+            "(froude*sq(sq(froude)))*(1/prism)",
+            "(sq(froude)*sq(sq(froude)))*(1/beam_draft)",
+            "(sq(froude))*(sq(buoy)*sq(sq(buoy)))"
+          ],
+          "mse": 0.9466620839460296
+        },
+        "codex_plan": {
+          "candidate": "codex_1_full",
+          "kind": "lasso",
+          "arm": "codex",
+          "validation_mse": 2.2413409937403936,
+          "formula_coefficients": {
+            "sq(sq(froude))*sq(froude)": 1.7324561179028641,
+            "exp(12*froude)": 0.0,
+            "sq(sq(froude))*prism": -1.1219529917466975
+          },
+          "active_formulas": [
+            "sq(sq(froude))*sq(froude)",
+            "sq(sq(froude))*prism"
+          ],
+          "mse": 0.9436958334679029
+        },
+        "qwen_plan": {
+          "candidate": "qwen_1_full",
+          "kind": "lasso",
+          "arm": "qwen",
+          "validation_mse": 4.065253650022896,
+          "formula_coefficients": {
+            "log(1 + buoy * (slender + beam_draft))": -0.04295214523741119,
+            "abs(froude - (prism / (length_beam + 0.1))) * sqrt(slender)": -0.08646300223462904
+          },
+          "active_formulas": [
+            "log(1 + buoy * (slender + beam_draft))",
+            "abs(froude - (prism / (length_beam + 0.1))) * sqrt(slender)"
+          ],
+          "mse": 2.1958545198358754
+        },
+        "search_policy": {
+          "candidate": "search_2_full",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 1.2316237598137436,
+          "formula_coefficients": {
+            "(froude*sq(sq(froude)))*(1/prism)": 1.1592442254786635,
+            "(sq(froude)*sq(sq(froude)))*(1/beam_draft)": 0.3576913056477594,
+            "(sq(froude))*(sq(buoy)*sq(sq(buoy)))": 0.034919785747851095
+          },
+          "active_formulas": [
+            "(froude*sq(sq(froude)))*(1/prism)",
+            "(sq(froude)*sq(sq(froude)))*(1/beam_draft)",
+            "(sq(froude))*(sq(buoy)*sq(sq(buoy)))"
+          ],
+          "mse": 0.9466620839460296
+        },
+        "codex_policy": {
+          "candidate": "poly_3",
+          "kind": "poly",
+          "arm": null,
+          "validation_mse": 0.5235510275847197,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 5703.31283726046
+        },
+        "qwen_policy": {
+          "candidate": "poly_3",
+          "kind": "poly",
+          "arm": null,
+          "validation_mse": 0.5235510275847197,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 5703.31283726046
+        }
+      },
+      "comparisons": {
+        "codex_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "strong_champion_vs_classical_champion": {
+          "gain": -2651.604602964191,
+          "percent": -265160.4602964191,
+          "lower": -7376.890432308887,
+          "upper": 0.39833550290200814,
+          "familywise_lower": -9290.850632450472,
+          "familywise_upper": 0.8113898932940932,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_search_plan": {
+          "gain": 0.00313337834949734,
+          "percent": 0.313337834949734,
+          "lower": -0.22188304799087533,
+          "upper": 0.21800959999192204,
+          "familywise_lower": -0.287545320968279,
+          "familywise_upper": 0.27847625415070953,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_search_plan": {
+          "gain": -1.3195758624690668,
+          "percent": -131.9575862469067,
+          "lower": -2.554987701543292,
+          "upper": -0.6545855027684688,
+          "familywise_lower": -5.64281779275597,
+          "familywise_upper": -0.6097927217085026,
+          "undefined_draws": 0
+        },
+        "search_policy_vs_classical_champion": {
+          "gain": 0.5597084934704182,
+          "percent": 55.97084934704182,
+          "lower": 0.3492054093644099,
+          "upper": 0.7113940842570217,
+          "familywise_lower": 0.3123852650451968,
+          "familywise_upper": 0.8463394331729648,
+          "undefined_draws": 0
+        },
+        "codex_policy_vs_classical_champion": {
+          "gain": -2651.604602964191,
+          "percent": -265160.4602964191,
+          "lower": -7376.890432308887,
+          "upper": 0.39833550290200814,
+          "familywise_lower": -9290.850632450472,
+          "familywise_upper": 0.8113898932940932,
+          "undefined_draws": 0
+        },
+        "qwen_policy_vs_classical_champion": {
+          "gain": -2651.604602964191,
+          "percent": -265160.4602964191,
+          "lower": -7376.890432308887,
+          "upper": 0.39833550290200814,
+          "familywise_lower": -9290.850632450472,
+          "familywise_upper": 0.8113898932940932,
+          "undefined_draws": 0
+        },
+        "codex_policy_vs_search_policy": {
+          "gain": -6023.655401309613,
+          "percent": -602365.5401309613,
+          "lower": -12846.20699106009,
+          "upper": -1.0026029971926116,
+          "familywise_lower": -15391.021674572266,
+          "familywise_upper": -0.22744638133615513,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_strong_champion": {
+          "gain": 0.9998345354953524,
+          "percent": 99.98345354953524,
+          "lower": 0.3898525820126125,
+          "upper": 0.9999313452557574,
+          "familywise_lower": 0.3881438920882371,
+          "familywise_upper": 0.999940630496578,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": 0.9996149861348145,
+          "percent": 99.96149861348145,
+          "lower": -0.6361504464434395,
+          "upper": 0.9998597642325971,
+          "familywise_lower": -4.411900587889494,
+          "familywise_upper": 0.9998882621485521,
+          "undefined_draws": 0
+        }
+      },
+      "gates": {
+        "codex": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        },
+        "qwen": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        }
+      },
+      "predictions_file": "yacht-predictions.csv.gz",
+      "predictions_sha256": "37a7799bd5631ef494501ca6b0fdeae0564d5c0fbeefff763bd48ef30c2cd849"
+    },
+    "building": {
+      "n_test": 192,
+      "n_groups": 3,
+      "methods": {
+        "classical_champion": {
+          "candidate": "greedy",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 11.583595828992149,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 3.6405021927960104
+        },
+        "strong_champion": {
+          "candidate": "greedy",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 11.583595828992149,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 3.6405021927960104
+        },
+        "search_plan": {
+          "candidate": "search_1_full",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 14.734417838782031,
+          "formula_coefficients": {
+            "(1/surface)*(log(wall))": 0.0,
+            "(sq(compact)*sq(sq(compact)))*(wall)": 0.0,
+            "(sqrt(glass))*(roof)": 0.0
+          },
+          "active_formulas": [],
+          "mse": 16.903516570094812
+        },
+        "codex_plan": {
+          "candidate": "codex_1_raw",
+          "kind": "lasso",
+          "arm": "codex",
+          "validation_mse": 12.689211572939342,
+          "formula_coefficients": {
+            "surface/height": -0.7238406649650557,
+            "glass*wall": 0.24714638752627355
+          },
+          "active_formulas": [
+            "surface/height",
+            "glass*wall"
+          ],
+          "mse": 3.4882052764726468
+        },
+        "qwen_plan": {
+          "candidate": "qwen_1_full",
+          "kind": "lasso",
+          "arm": "qwen",
+          "validation_mse": 14.734417838782031,
+          "formula_coefficients": {
+            "log(glass + 0.01) * (surface - wall - roof) / (height + 1)": 0.0,
+            "abs(orient3 - orient4) * (dist1 + dist3) * sqrt(wall * roof)": 0.0,
+            "exp(-0.01 * (compact + glass)) * (surface + wall + roof) / (height * (orient5 + 1))": 0.0
+          },
+          "active_formulas": [],
+          "mse": 16.903516570094812
+        },
+        "search_policy": {
+          "candidate": "greedy",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 11.583595828992149,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 3.6405021927960104
+        },
+        "codex_policy": {
+          "candidate": "greedy",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 11.583595828992149,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 3.6405021927960104
+        },
+        "qwen_policy": {
+          "candidate": "greedy",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 11.583595828992149,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 3.6405021927960104
+        }
+      },
+      "comparisons": {
+        "codex_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "strong_champion_vs_classical_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_plan_vs_search_plan": {
+          "gain": 0.793640260474328,
+          "percent": 79.3640260474328,
+          "lower": 0.6785738711354624,
+          "upper": 0.8214658288515599,
+          "familywise_lower": 0.6785738711354624,
+          "familywise_upper": 0.8214658288515599,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_search_plan": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0,
+          "undefined_draws": 0
+        },
+        "search_policy_vs_classical_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_policy_vs_classical_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "qwen_policy_vs_classical_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_policy_vs_search_policy": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_plan_vs_strong_champion": {
+          "gain": 0.0418340405410923,
+          "percent": 4.18340405410923,
+          "lower": -0.11051776959858728,
+          "upper": 0.13708664475345778,
+          "familywise_lower": -0.11051776959858728,
+          "familywise_upper": 0.13708664475345778,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": -3.6431826366000415,
+          "percent": -364.31826366000416,
+          "lower": -4.144848505441474,
+          "upper": -2.4549704267091674,
+          "familywise_lower": -4.144848505441474,
+          "familywise_upper": -2.4549704267091674,
+          "undefined_draws": 0
+        }
+      },
+      "gates": {
+        "codex": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        },
+        "qwen": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        }
+      },
+      "predictions_file": "building-predictions.csv.gz",
+      "predictions_sha256": "c004ff9eb9192856fcff00eedb8da94fd892cfa111749a146341e3784f5ce6d1"
+    },
+    "appliances": {
+      "n_test": 3853,
+      "n_groups": 27,
+      "methods": {
+        "classical_champion": {
+          "candidate": "full",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 4346.386596685696,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 3391.918095939447
+        },
+        "strong_champion": {
+          "candidate": "forest_3",
+          "kind": "forest",
+          "arm": null,
+          "validation_mse": 4274.631768992462,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 3626.451883301797
+        },
+        "search_plan": {
+          "candidate": "search_2_full",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 4337.332916467263,
+          "formula_coefficients": {
+            "(lag1*sq(lag1))*(sday*sq(sday))": 0.0,
+            "(sqrt(lag1))*(sqrt(lag6))": 0.0,
+            "(log(lag1))*(sday*sq(sq(sday)))": -0.05242983969799386
+          },
+          "active_formulas": [
+            "(log(lag1))*(sday*sq(sq(sday)))"
+          ],
+          "mse": 3387.2239178995947
+        },
+        "codex_plan": {
+          "candidate": "codex_1_full",
+          "kind": "lasso",
+          "arm": "codex",
+          "validation_mse": 4346.386596685696,
+          "formula_coefficients": {
+            "log(1+lag1)": 0.0,
+            "light1*(1+cday)": 0.0,
+            "pos(lag1-lag6)": 0.0
+          },
+          "active_formulas": [],
+          "mse": 3391.918095939447
+        },
+        "qwen_plan": {
+          "candidate": "qwen_1_full",
+          "kind": "lasso",
+          "arm": "qwen",
+          "validation_mse": 4346.386596685696,
+          "formula_coefficients": {
+            "log(lag1 + 1) - log(lag6 + 1)": 0.0
+          },
+          "active_formulas": [],
+          "mse": 3391.918095939447
+        },
+        "search_policy": {
+          "candidate": "search_2_full",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 4337.332916467263,
+          "formula_coefficients": {
+            "(lag1*sq(lag1))*(sday*sq(sday))": 0.0,
+            "(sqrt(lag1))*(sqrt(lag6))": 0.0,
+            "(log(lag1))*(sday*sq(sq(sday)))": -0.05242983969799386
+          },
+          "active_formulas": [
+            "(log(lag1))*(sday*sq(sq(sday)))"
+          ],
+          "mse": 3387.2239178995947
+        },
+        "codex_policy": {
+          "candidate": "forest_3",
+          "kind": "forest",
+          "arm": null,
+          "validation_mse": 4274.631768992462,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 3626.451883301797
+        },
+        "qwen_policy": {
+          "candidate": "forest_3",
+          "kind": "forest",
+          "arm": null,
+          "validation_mse": 4274.631768992462,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 3626.451883301797
+        }
+      },
+      "comparisons": {
+        "codex_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "strong_champion_vs_classical_champion": {
+          "gain": -0.06914488520318818,
+          "percent": -6.914488520318818,
+          "lower": -0.141412469475743,
+          "upper": -0.015409691213142998,
+          "familywise_lower": -0.17822685853710038,
+          "familywise_upper": 0.0063957774787458295,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_search_plan": {
+          "gain": -0.001385848161689296,
+          "percent": -0.1385848161689296,
+          "lower": -0.004210564833748614,
+          "upper": 0.0008346291091543654,
+          "familywise_lower": -0.005985362433434922,
+          "familywise_upper": 0.0018848393932691656,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_search_plan": {
+          "gain": -0.001385848161689296,
+          "percent": -0.1385848161689296,
+          "lower": -0.004210564833748614,
+          "upper": 0.0008346291091543654,
+          "familywise_lower": -0.005985362433434922,
+          "familywise_upper": 0.0018848393932691656,
+          "undefined_draws": 0
+        },
+        "search_policy_vs_classical_champion": {
+          "gain": 0.0013839302445041168,
+          "percent": 0.13839302445041168,
+          "lower": -0.0008353262971572905,
+          "upper": 0.004192910312863428,
+          "familywise_lower": -0.0018883993566440496,
+          "familywise_upper": 0.005949750957125733,
+          "undefined_draws": 0
+        },
+        "codex_policy_vs_classical_champion": {
+          "gain": -0.06914488520318818,
+          "percent": -6.914488520318818,
+          "lower": -0.141412469475743,
+          "upper": -0.015409691213142998,
+          "familywise_lower": -0.17822685853710038,
+          "familywise_upper": 0.0063957774787458295,
+          "undefined_draws": 0
+        },
+        "qwen_policy_vs_classical_champion": {
+          "gain": -0.06914488520318818,
+          "percent": -6.914488520318818,
+          "lower": -0.141412469475743,
+          "upper": -0.015409691213142998,
+          "familywise_lower": -0.17822685853710038,
+          "familywise_upper": 0.0063957774787458295,
+          "undefined_draws": 0
+        },
+        "codex_policy_vs_search_policy": {
+          "gain": -0.0706265576769265,
+          "percent": -7.062655767692649,
+          "lower": -0.1434894852115553,
+          "upper": -0.015675900698863023,
+          "familywise_lower": -0.18134581199993363,
+          "familywise_upper": 0.005659979553898161,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_strong_champion": {
+          "gain": 0.06467307299519776,
+          "percent": 6.467307299519776,
+          "lower": 0.015175836261520942,
+          "upper": 0.12389252198814957,
+          "familywise_lower": -0.006436952842120496,
+          "familywise_upper": 0.15126688504433464,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": 0.06467307299519776,
+          "percent": 6.467307299519776,
+          "lower": 0.015175836261520942,
+          "upper": 0.12389252198814957,
+          "familywise_lower": -0.006436952842120496,
+          "familywise_upper": 0.15126688504433464,
+          "undefined_draws": 0
+        }
+      },
+      "gates": {
+        "codex": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        },
+        "qwen": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        }
+      },
+      "predictions_file": "appliances-predictions.csv.gz",
+      "predictions_sha256": "91dc6951ea297c8b69cbf2a0e31f09f0f00c31dcae00abad3433b3ce17114650"
+    },
+    "traffic": {
+      "n_test": 273,
+      "n_groups": 40,
+      "methods": {
+        "classical_champion": {
+          "candidate": "greedy",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 70485.7879017466,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 88494.6572859492
+        },
+        "strong_champion": {
+          "candidate": "search_1_raw",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 67901.66033097275,
+          "formula_coefficients": {
+            "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))": -0.34052293575821796,
+            "(sq(lag1))*(pos(sweek))": 0.37063303038872863,
+            "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))": 0.089241867616303
+          },
+          "active_formulas": [
+            "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))",
+            "(sq(lag1))*(pos(sweek))",
+            "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))"
+          ],
+          "mse": 86488.33543624498
+        },
+        "search_plan": {
+          "candidate": "search_1_raw",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 67901.66033097275,
+          "formula_coefficients": {
+            "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))": -0.34052293575821796,
+            "(sq(lag1))*(pos(sweek))": 0.37063303038872863,
+            "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))": 0.089241867616303
+          },
+          "active_formulas": [
+            "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))",
+            "(sq(lag1))*(pos(sweek))",
+            "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))"
+          ],
+          "mse": 86488.33543624498
+        },
+        "codex_plan": {
+          "candidate": "codex_1_full",
+          "kind": "lasso",
+          "arm": "codex",
+          "validation_mse": 71081.71053589242,
+          "formula_coefficients": {
+            "weekend*(lag168-lag24)": 0.004174801398190135,
+            "(lag24-lag1)*(1-weekend)": 0.0,
+            "lag1*rain1/(1+rain1)": 0.0
+          },
+          "active_formulas": [
+            "weekend*(lag168-lag24)"
+          ],
+          "mse": 82821.30677410278
+        },
+        "qwen_plan": {
+          "candidate": "qwen_1_full",
+          "kind": "lasso",
+          "arm": "qwen",
+          "validation_mse": 70469.18395232341,
+          "formula_coefficients": {
+            "lag1 * cos(sweek)": 0.03497645719931613,
+            "sqrt(lag1 - lag2) + sin(syear)": 0.05930159753072164
+          },
+          "active_formulas": [
+            "lag1 * cos(sweek)",
+            "sqrt(lag1 - lag2) + sin(syear)"
+          ],
+          "mse": 81102.9035171396
+        },
+        "search_policy": {
+          "candidate": "search_1_raw",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 67901.66033097275,
+          "formula_coefficients": {
+            "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))": -0.34052293575821796,
+            "(sq(lag1))*(pos(sweek))": 0.37063303038872863,
+            "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))": 0.089241867616303
+          },
+          "active_formulas": [
+            "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))",
+            "(sq(lag1))*(pos(sweek))",
+            "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))"
+          ],
+          "mse": 86488.33543624498
+        },
+        "codex_policy": {
+          "candidate": "search_1_raw",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 67901.66033097275,
+          "formula_coefficients": {
+            "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))": -0.34052293575821796,
+            "(sq(lag1))*(pos(sweek))": 0.37063303038872863,
+            "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))": 0.089241867616303
+          },
+          "active_formulas": [
+            "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))",
+            "(sq(lag1))*(pos(sweek))",
+            "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))"
+          ],
+          "mse": 86488.33543624498
+        },
+        "qwen_policy": {
+          "candidate": "search_1_raw",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 67901.66033097275,
+          "formula_coefficients": {
+            "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))": -0.34052293575821796,
+            "(sq(lag1))*(pos(sweek))": 0.37063303038872863,
+            "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))": 0.089241867616303
+          },
+          "active_formulas": [
+            "(sq(lag1)*sq(sq(lag1)))*(abs(sweek))",
+            "(sq(lag1))*(pos(sweek))",
+            "(sq(temp1)*sq(sq(temp1)))*(sweek*sq(sweek))"
+          ],
+          "mse": 86488.33543624498
+        }
+      },
+      "comparisons": {
+        "codex_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "strong_champion_vs_classical_champion": {
+          "gain": 0.02267167206740217,
+          "percent": 2.267167206740217,
+          "lower": -0.0801833920885273,
+          "upper": 0.10498235739709297,
+          "familywise_lower": -0.1287187347547877,
+          "familywise_upper": 0.14021454810202127,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_search_plan": {
+          "gain": 0.042399112477373824,
+          "percent": 4.239911247737382,
+          "lower": -0.03795820457866881,
+          "upper": 0.12474306234297923,
+          "familywise_lower": -0.08013299044531724,
+          "familywise_upper": 0.16264230939091184,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_search_plan": {
+          "gain": 0.06226772537523584,
+          "percent": 6.226772537523583,
+          "lower": -0.042112231516796855,
+          "upper": 0.1562768234489051,
+          "familywise_lower": -0.08414274319667252,
+          "familywise_upper": 0.19606864756241488,
+          "undefined_draws": 0
+        },
+        "search_policy_vs_classical_champion": {
+          "gain": 0.02267167206740217,
+          "percent": 2.267167206740217,
+          "lower": -0.0801833920885273,
+          "upper": 0.10498235739709297,
+          "familywise_lower": -0.1287187347547877,
+          "familywise_upper": 0.14021454810202127,
+          "undefined_draws": 0
+        },
+        "codex_policy_vs_classical_champion": {
+          "gain": 0.02267167206740217,
+          "percent": 2.267167206740217,
+          "lower": -0.0801833920885273,
+          "upper": 0.10498235739709297,
+          "familywise_lower": -0.1287187347547877,
+          "familywise_upper": 0.14021454810202127,
+          "undefined_draws": 0
+        },
+        "qwen_policy_vs_classical_champion": {
+          "gain": 0.02267167206740217,
+          "percent": 2.267167206740217,
+          "lower": -0.0801833920885273,
+          "upper": 0.10498235739709297,
+          "familywise_lower": -0.1287187347547877,
+          "familywise_upper": 0.14021454810202127,
+          "undefined_draws": 0
+        },
+        "codex_policy_vs_search_policy": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_plan_vs_strong_champion": {
+          "gain": 0.042399112477373824,
+          "percent": 4.239911247737382,
+          "lower": -0.03795820457866881,
+          "upper": 0.12474306234297923,
+          "familywise_lower": -0.08013299044531724,
+          "familywise_upper": 0.16264230939091184,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": 0.06226772537523584,
+          "percent": 6.226772537523583,
+          "lower": -0.042112231516796855,
+          "upper": 0.1562768234489051,
+          "familywise_lower": -0.08414274319667252,
+          "familywise_upper": 0.19606864756241488,
+          "undefined_draws": 0
+        }
+      },
+      "gates": {
+        "codex": {
+          "active_proposed_formula": true,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        },
+        "qwen": {
+          "active_proposed_formula": true,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        }
+      },
+      "predictions_file": "traffic-predictions.csv.gz",
+      "predictions_sha256": "3c90ad308396e8dab3d995819afd173ffc9238152676d3f83f04cddbfcd7b9c5"
+    },
+    "co2": {
+      "n_test": 470,
+      "n_groups": 37,
+      "methods": {
+        "classical_champion": {
+          "candidate": "greedy",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 0.1622352360939216,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 0.15222543353710613
+        },
+        "strong_champion": {
+          "candidate": "greedy",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 0.1622352360939216,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 0.15222543353710613
+        },
+        "search_plan": {
+          "candidate": "search_1_raw",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 0.16395219322356344,
+          "formula_coefficients": {
+            "(syear*sq(syear))*(pos(cyear))": -0.02357860225907837,
+            "(syear*sq(sq(syear)))*(pos(cyear))": 0.005937036876001784,
+            "(syear*sq(syear))*(abs(cyear))": 0.009118389076441795
+          },
+          "active_formulas": [
+            "(syear*sq(syear))*(pos(cyear))",
+            "(syear*sq(sq(syear)))*(pos(cyear))",
+            "(syear*sq(syear))*(abs(cyear))"
+          ],
+          "mse": 0.15719300754125876
+        },
+        "codex_plan": {
+          "candidate": "codex_1_raw",
+          "kind": "lasso",
+          "arm": "codex",
+          "validation_mse": 0.16098366998267827,
+          "formula_coefficients": {
+            "2*syear*cyear": -0.014721635976047916,
+            "sq(cyear)-sq(syear)": -0.00022475330792937369,
+            "trend*syear": 0.00332532745914122
+          },
+          "active_formulas": [
+            "2*syear*cyear",
+            "sq(cyear)-sq(syear)",
+            "trend*syear"
+          ],
+          "mse": 0.15430049215376423
+        },
+        "qwen_plan": {
+          "candidate": "conditioned_1_full",
+          "kind": "lasso",
+          "arm": "conditioned",
+          "validation_mse": 0.16507156155974573,
+          "formula_coefficients": {
+            "sqrt(lag1 - lag2)": 0.0,
+            "sin(trend) * log(lag13 + 100)": -8.776162717701879e-05,
+            "abs(lag52 - lag53) / (trend + 1)": 0.0
+          },
+          "active_formulas": [
+            "sin(trend) * log(lag13 + 100)"
+          ],
+          "mse": 0.15456734027975239
+        },
+        "search_policy": {
+          "candidate": "greedy",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 0.1622352360939216,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 0.15222543353710613
+        },
+        "codex_policy": {
+          "candidate": "codex_1_raw",
+          "kind": "lasso",
+          "arm": "codex",
+          "validation_mse": 0.16098366998267827,
+          "formula_coefficients": {
+            "2*syear*cyear": -0.014721635976047916,
+            "sq(cyear)-sq(syear)": -0.00022475330792937369,
+            "trend*syear": 0.00332532745914122
+          },
+          "active_formulas": [
+            "2*syear*cyear",
+            "sq(cyear)-sq(syear)",
+            "trend*syear"
+          ],
+          "mse": 0.15430049215376423
+        },
+        "qwen_policy": {
+          "candidate": "greedy",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 0.1622352360939216,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 0.15222543353710613
+        }
+      },
+      "comparisons": {
+        "codex_policy_vs_strong_champion": {
+          "gain": -0.013631484361332769,
+          "percent": -1.3631484361332769,
+          "lower": -0.031777753835114116,
+          "upper": 0.0011896987421968887,
+          "familywise_lower": -0.04148616920481423,
+          "familywise_upper": 0.007043459732780071,
+          "undefined_draws": 0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "strong_champion_vs_classical_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_plan_vs_search_plan": {
+          "gain": 0.018401043613439638,
+          "percent": 1.8401043613439638,
+          "lower": -0.011379510409041881,
+          "upper": 0.04528229906497854,
+          "familywise_lower": -0.029741403944180463,
+          "familywise_upper": 0.05802182378230608,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_search_plan": {
+          "gain": 0.016703460939998638,
+          "percent": 1.6703460939998638,
+          "lower": -0.031339912874560207,
+          "upper": 0.06086297623212889,
+          "familywise_lower": -0.054203705627848354,
+          "familywise_upper": 0.08225596932150371,
+          "undefined_draws": 0
+        },
+        "search_policy_vs_classical_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_policy_vs_classical_champion": {
+          "gain": -0.013631484361332769,
+          "percent": -1.3631484361332769,
+          "lower": -0.031777753835114116,
+          "upper": 0.0011896987421968887,
+          "familywise_lower": -0.04148616920481423,
+          "familywise_upper": 0.007043459732780071,
+          "undefined_draws": 0
+        },
+        "qwen_policy_vs_classical_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_policy_vs_search_policy": {
+          "gain": -0.013631484361332769,
+          "percent": -1.3631484361332769,
+          "lower": -0.031777753835114116,
+          "upper": 0.0011896987421968887,
+          "familywise_lower": -0.04148616920481423,
+          "familywise_upper": 0.007043459732780071,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_strong_champion": {
+          "gain": -0.013631484361332769,
+          "percent": -1.3631484361332769,
+          "lower": -0.031777753835114116,
+          "upper": 0.0011896987421968887,
+          "familywise_lower": -0.04148616920481423,
+          "familywise_upper": 0.007043459732780071,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": -0.015384464266120279,
+          "percent": -1.538446426612028,
+          "lower": -0.05826565339002865,
+          "upper": 0.021552977096857176,
+          "familywise_lower": -0.07774841118786296,
+          "familywise_upper": 0.036736066271361285,
+          "undefined_draws": 0
+        }
+      },
+      "gates": {
+        "codex": {
+          "active_proposed_formula": true,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        },
+        "qwen": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        }
+      },
+      "predictions_file": "co2-predictions.csv.gz",
+      "predictions_sha256": "736b91801ece76c2b06e79365ce158895dcdaa39c0ff2cf71352eff63b3a98bc"
+    },
+    "airfoil": {
+      "n_test": 311,
+      "n_groups": 22,
+      "methods": {
+        "classical_champion": {
+          "candidate": "hgb",
+          "kind": "hgb",
+          "arm": null,
+          "validation_mse": 8.275581249483164,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 4.985737529965067
+        },
+        "strong_champion": {
+          "candidate": "mlp_2",
+          "kind": "mlp",
+          "arm": null,
+          "validation_mse": 5.672373423574453,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 7.328353301700462
+        },
+        "search_plan": {
+          "candidate": "search_2_full",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 9.674321536235313,
+          "formula_coefficients": {
+            "(log(frequency))*(log(thickness))": -6.8497706716893845,
+            "(log(frequency))*(1/chord)": 4.12038896776893,
+            "(sq(frequency))*(chord*sq(chord))": -0.12959191946394594
+          },
+          "active_formulas": [
+            "(log(frequency))*(log(thickness))",
+            "(log(frequency))*(1/chord)",
+            "(sq(frequency))*(chord*sq(chord))"
+          ],
+          "mse": 9.105249354360007
+        },
+        "codex_plan": {
+          "candidate": "codex_1_full",
+          "kind": "lasso",
+          "arm": "codex",
+          "validation_mse": 8.996677259354728,
+          "formula_coefficients": {
+            "log(thickness) + 5 * log(speed)": -0.03300513289343337,
+            "log(frequency * thickness / speed)": 0.0,
+            "sq(log(frequency * thickness / (0.15 * speed)))": -1.2247787269816652
+          },
+          "active_formulas": [
+            "log(thickness) + 5 * log(speed)",
+            "sq(log(frequency * thickness / (0.15 * speed)))"
+          ],
+          "mse": 7.566363573847591
+        },
+        "qwen_plan": {
+          "candidate": "qwen_1_full",
+          "kind": "lasso",
+          "arm": "qwen",
+          "validation_mse": 18.589140551350066,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 13.692264046551017
+        },
+        "search_policy": {
+          "candidate": "hgb",
+          "kind": "hgb",
+          "arm": null,
+          "validation_mse": 8.275581249483164,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 4.985737529965067
+        },
+        "codex_policy": {
+          "candidate": "mlp_2",
+          "kind": "mlp",
+          "arm": null,
+          "validation_mse": 5.672373423574453,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 7.328353301700462
+        },
+        "qwen_policy": {
+          "candidate": "mlp_2",
+          "kind": "mlp",
+          "arm": null,
+          "validation_mse": 5.672373423574453,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 7.328353301700462
+        }
+      },
+      "comparisons": {
+        "codex_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "strong_champion_vs_classical_champion": {
+          "gain": -0.46986343698518174,
+          "percent": -46.986343698518176,
+          "lower": -1.096820370713582,
+          "upper": -0.009163227174134684,
+          "familywise_lower": -1.5150693389415528,
+          "familywise_upper": 0.21546452607280245,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_search_plan": {
+          "gain": 0.1690108332700988,
+          "percent": 16.90108332700988,
+          "lower": -0.01218398794782911,
+          "upper": 0.3037102812977299,
+          "familywise_lower": -0.0951875398041285,
+          "familywise_upper": 0.3627753963073609,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_search_plan": {
+          "gain": -0.503776943790621,
+          "percent": -50.3776943790621,
+          "lower": -1.1827828350292497,
+          "upper": -0.08063755805854537,
+          "familywise_lower": -1.6467529107006897,
+          "familywise_upper": 0.07038595944861997,
+          "undefined_draws": 0
+        },
+        "search_policy_vs_classical_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_policy_vs_classical_champion": {
+          "gain": -0.46986343698518174,
+          "percent": -46.986343698518176,
+          "lower": -1.096820370713582,
+          "upper": -0.009163227174134684,
+          "familywise_lower": -1.5150693389415528,
+          "familywise_upper": 0.21546452607280245,
+          "undefined_draws": 0
+        },
+        "qwen_policy_vs_classical_champion": {
+          "gain": -0.46986343698518174,
+          "percent": -46.986343698518176,
+          "lower": -1.096820370713582,
+          "upper": -0.009163227174134684,
+          "familywise_lower": -1.5150693389415528,
+          "familywise_upper": 0.21546452607280245,
+          "undefined_draws": 0
+        },
+        "codex_policy_vs_search_policy": {
+          "gain": -0.46986343698518174,
+          "percent": -46.986343698518176,
+          "lower": -1.096820370713582,
+          "upper": -0.009163227174134684,
+          "familywise_lower": -1.5150693389415528,
+          "familywise_upper": 0.21546452607280245,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_strong_champion": {
+          "gain": -0.03247800185778482,
+          "percent": -3.247800185778482,
+          "lower": -0.36180234048179083,
+          "upper": 0.16166437048898966,
+          "familywise_lower": -0.5641338923330022,
+          "familywise_upper": 0.22283924118094395,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": -0.8683957340558186,
+          "percent": -86.83957340558186,
+          "lower": -1.7706117114168847,
+          "upper": -0.34966926317325847,
+          "familywise_lower": -2.2660314563487973,
+          "familywise_upper": -0.1865552771623568,
+          "undefined_draws": 0
+        }
+      },
+      "gates": {
+        "codex": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        },
+        "qwen": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        }
+      },
+      "predictions_file": "airfoil-predictions.csv.gz",
+      "predictions_sha256": "230e100a2a59f37b3d6e3f39f85dc4d5ed19f57a0f9be6441b230eb805599233"
+    },
+    "concrete": {
+      "n_test": 215,
+      "n_groups": 86,
+      "methods": {
+        "classical_champion": {
+          "candidate": "hgb",
+          "kind": "hgb",
+          "arm": null,
+          "validation_mse": 35.82699513862302,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 37.50886191616261
+        },
+        "strong_champion": {
+          "candidate": "forest_1",
+          "kind": "forest",
+          "arm": null,
+          "validation_mse": 31.755297237486054,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 30.450629601782975
+        },
+        "search_plan": {
+          "candidate": "search_2_full",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 46.83408306126664,
+          "formula_coefficients": {
+            "(sq(ash))*(sq(cement))": 0.11673109923832964,
+            "(sq(sq(plastic)))*(slag*sq(sq(slag)))": 0.04800584556076272,
+            "(sqrt(plastic))*(ash*sq(sq(ash)))": 0.0
+          },
+          "active_formulas": [
+            "(sq(ash))*(sq(cement))",
+            "(sq(sq(plastic)))*(slag*sq(sq(slag)))"
+          ],
+          "mse": 50.79714682668482
+        },
+        "codex_plan": {
+          "candidate": "codex_1_full",
+          "kind": "lasso",
+          "arm": "codex",
+          "validation_mse": 43.04858247969768,
+          "formula_coefficients": {
+            "(cement / water) * age / (age + 5)": 0.5458833471328473,
+            "(slag / water) * age / (age + 18)": 0.2970649583815739,
+            "(ash / water) * age / (age + 35)": 0.0
+          },
+          "active_formulas": [
+            "(cement / water) * age / (age + 5)",
+            "(slag / water) * age / (age + 18)"
+          ],
+          "mse": 45.08800166877189
+        },
+        "qwen_plan": {
+          "candidate": "qwen_1_full",
+          "kind": "lasso",
+          "arm": "qwen",
+          "validation_mse": 45.01734990462841,
+          "formula_coefficients": {
+            "sqrt(cement + slag) * log(1 + (water / (cement + slag)))": -0.3986530145479071,
+            "abs(sin(age * 0.01)) * (cement - ash) / (1 + exp(-0.001 * (plastic + coarse + fine)))": 0.06597071326915784,
+            "sqrt(cement * (1 + (coarse / fine))) * exp(-0.001 * age) + log(1 + (plastic / (cement + slag)))": 0.0
+          },
+          "active_formulas": [
+            "sqrt(cement + slag) * log(1 + (water / (cement + slag)))",
+            "abs(sin(age * 0.01)) * (cement - ash) / (1 + exp(-0.001 * (plastic + coarse + fine)))"
+          ],
+          "mse": 46.45239473704265
+        },
+        "search_policy": {
+          "candidate": "hgb",
+          "kind": "hgb",
+          "arm": null,
+          "validation_mse": 35.82699513862302,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 37.50886191616261
+        },
+        "codex_policy": {
+          "candidate": "forest_1",
+          "kind": "forest",
+          "arm": null,
+          "validation_mse": 31.755297237486054,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 30.450629601782975
+        },
+        "qwen_policy": {
+          "candidate": "forest_1",
+          "kind": "forest",
+          "arm": null,
+          "validation_mse": 31.755297237486054,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 30.450629601782975
+        }
+      },
+      "comparisons": {
+        "codex_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "strong_champion_vs_classical_champion": {
+          "gain": 0.18817505927414546,
+          "percent": 18.817505927414548,
+          "lower": -0.06895835717280252,
+          "upper": 0.3761912065214347,
+          "familywise_lower": -0.17677275935322026,
+          "familywise_upper": 0.44061320894533884,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_search_plan": {
+          "gain": 0.11239105962766038,
+          "percent": 11.239105962766038,
+          "lower": -0.25853337397046716,
+          "upper": 0.3370913615448676,
+          "familywise_lower": -0.4612614837354066,
+          "familywise_upper": 0.40864715766967735,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_search_plan": {
+          "gain": 0.08553141979540857,
+          "percent": 8.553141979540857,
+          "lower": -0.26994799756733956,
+          "upper": 0.34736095084907487,
+          "familywise_lower": -0.409703550357386,
+          "familywise_upper": 0.4397738386059336,
+          "undefined_draws": 0
+        },
+        "search_policy_vs_classical_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_policy_vs_classical_champion": {
+          "gain": 0.18817505927414546,
+          "percent": 18.817505927414548,
+          "lower": -0.06895835717280252,
+          "upper": 0.3761912065214347,
+          "familywise_lower": -0.17677275935322026,
+          "familywise_upper": 0.44061320894533884,
+          "undefined_draws": 0
+        },
+        "qwen_policy_vs_classical_champion": {
+          "gain": 0.18817505927414546,
+          "percent": 18.817505927414548,
+          "lower": -0.06895835717280252,
+          "upper": 0.3761912065214347,
+          "familywise_lower": -0.17677275935322026,
+          "familywise_upper": 0.44061320894533884,
+          "undefined_draws": 0
+        },
+        "codex_policy_vs_search_policy": {
+          "gain": 0.18817505927414546,
+          "percent": 18.817505927414548,
+          "lower": -0.06895835717280252,
+          "upper": 0.3761912065214347,
+          "familywise_lower": -0.17677275935322026,
+          "familywise_upper": 0.44061320894533884,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_strong_champion": {
+          "gain": -0.48069193505712726,
+          "percent": -48.069193505712725,
+          "lower": -1.0385175079229534,
+          "upper": -0.0884895184103214,
+          "familywise_lower": -1.3991747756066666,
+          "familywise_upper": 0.07387464288535847,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": -0.5254986627377558,
+          "percent": -52.54986627377558,
+          "lower": -1.1130999769610088,
+          "upper": -0.08930750354807519,
+          "familywise_lower": -1.3868863425922386,
+          "familywise_upper": 0.08390010278107107,
+          "undefined_draws": 0
+        }
+      },
+      "gates": {
+        "codex": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        },
+        "qwen": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        }
+      },
+      "predictions_file": "concrete-predictions.csv.gz",
+      "predictions_sha256": "95c376dda51210d5a79f044915a0ee95e99dcc16c2489570e73a797a0288f362"
+    },
+    "bike": {
+      "n_test": 3550,
+      "n_groups": 23,
+      "methods": {
+        "classical_champion": {
+          "candidate": "full",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 2597.844332898736,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 2112.240225039787
+        },
+        "strong_champion": {
+          "candidate": "spline_0",
+          "kind": "spline",
+          "arm": null,
+          "validation_mse": 2062.386439905382,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 4749.957811942383
+        },
+        "search_plan": {
+          "candidate": "search_1_full",
+          "kind": "lasso",
+          "arm": "search",
+          "validation_mse": 2612.4954485835,
+          "formula_coefficients": {
+            "(1/lag1)*(sq(lag168))": -0.0053360809973340435,
+            "(sq(lag24))*(1/lag1)": 0.0,
+            "(sq(lag169))*(1/lag1)": 0.01869766613133999
+          },
+          "active_formulas": [
+            "(1/lag1)*(sq(lag168))",
+            "(sq(lag169))*(1/lag1)"
+          ],
+          "mse": 2131.358488314574
+        },
+        "codex_plan": {
+          "candidate": "codex_2_full",
+          "kind": "lasso",
+          "arm": "codex",
+          "validation_mse": 2526.7296942833045,
+          "formula_coefficients": {
+            "workday * (pos(1 - abs(hour - 8) / 2.5) - 0.6 * pos(1 - abs(hour - 13) / 4))": 0.08574847136145043,
+            "(lag168 - lag169) * (lag1 - lag169) / (lag1 + lag169 + 40)": 0.04492048981319473,
+            "(lag24 - lag25) * (lag1 - lag25) / (lag1 + lag25 + 40)": 0.02563211391931689
+          },
+          "active_formulas": [
+            "workday * (pos(1 - abs(hour - 8) / 2.5) - 0.6 * pos(1 - abs(hour - 13) / 4))",
+            "(lag168 - lag169) * (lag1 - lag169) / (lag1 + lag169 + 40)",
+            "(lag24 - lag25) * (lag1 - lag25) / (lag1 + lag25 + 40)"
+          ],
+          "mse": 2072.6085709225094
+        },
+        "qwen_plan": {
+          "candidate": "qwen_1_full",
+          "kind": "lasso",
+          "arm": "qwen",
+          "validation_mse": 2563.118317450757,
+          "formula_coefficients": {
+            "abs(lag1 - lag2) * (temp1 - hum1) / (1 + abs(lag24 - lag25))": 0.0007503061513008954,
+            "log(1 + lag168) * sin(temp1) + cos(hum1) * sqrt(abs(lag2 - lag1))": 0.029572178600013092,
+            "(workday * trend + lag169) / (1 + exp(-0.5 * (temp1 - 20)))": 0.0
+          },
+          "active_formulas": [
+            "abs(lag1 - lag2) * (temp1 - hum1) / (1 + abs(lag24 - lag25))",
+            "log(1 + lag168) * sin(temp1) + cos(hum1) * sqrt(abs(lag2 - lag1))"
+          ],
+          "mse": 2108.1006509591853
+        },
+        "search_policy": {
+          "candidate": "full",
+          "kind": "lasso",
+          "arm": null,
+          "validation_mse": 2597.844332898736,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 2112.240225039787
+        },
+        "codex_policy": {
+          "candidate": "spline_0",
+          "kind": "spline",
+          "arm": null,
+          "validation_mse": 2062.386439905382,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 4749.957811942383
+        },
+        "qwen_policy": {
+          "candidate": "spline_0",
+          "kind": "spline",
+          "arm": null,
+          "validation_mse": 2062.386439905382,
+          "formula_coefficients": {},
+          "active_formulas": [],
+          "mse": 4749.957811942383
+        }
+      },
+      "comparisons": {
+        "codex_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "strong_champion_vs_classical_champion": {
+          "gain": -1.2487772724112909,
+          "percent": -124.8777272411291,
+          "lower": -2.4037309619117795,
+          "upper": -0.41861263012182054,
+          "familywise_lower": -3.041615806397221,
+          "familywise_upper": -0.15176181404424893,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_search_plan": {
+          "gain": 0.02756454050980528,
+          "percent": 2.756454050980528,
+          "lower": -0.0022293620247354814,
+          "upper": 0.07982553926969123,
+          "familywise_lower": -0.007362750432064734,
+          "familywise_upper": 0.1132687328377155,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_search_plan": {
+          "gain": 0.010912212789590536,
+          "percent": 1.0912212789590536,
+          "lower": -0.0030484477693106357,
+          "upper": 0.03577994738014393,
+          "familywise_lower": -0.0052418603680196955,
+          "familywise_upper": 0.05089765279898897,
+          "undefined_draws": 0
+        },
+        "search_policy_vs_classical_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0
+        },
+        "codex_policy_vs_classical_champion": {
+          "gain": -1.2487772724112909,
+          "percent": -124.8777272411291,
+          "lower": -2.4037309619117795,
+          "upper": -0.41861263012182054,
+          "familywise_lower": -3.041615806397221,
+          "familywise_upper": -0.15176181404424893,
+          "undefined_draws": 0
+        },
+        "qwen_policy_vs_classical_champion": {
+          "gain": -1.2487772724112909,
+          "percent": -124.8777272411291,
+          "lower": -2.4037309619117795,
+          "upper": -0.41861263012182054,
+          "familywise_lower": -3.041615806397221,
+          "familywise_upper": -0.15176181404424893,
+          "undefined_draws": 0
+        },
+        "codex_policy_vs_search_policy": {
+          "gain": -1.2487772724112909,
+          "percent": -124.8777272411291,
+          "lower": -2.4037309619117795,
+          "upper": -0.41861263012182054,
+          "familywise_lower": -3.041615806397221,
+          "familywise_upper": -0.15176181404424893,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_strong_champion": {
+          "gain": 0.5636574780282173,
+          "percent": 56.36574780282173,
+          "lower": 0.30772188359370434,
+          "upper": 0.7119645351867976,
+          "familywise_lower": 0.14714704663249809,
+          "familywise_upper": 0.7582630713786584,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": 0.5561853948136168,
+          "percent": 55.61853948136169,
+          "lower": 0.29619677405165085,
+          "upper": 0.7068250026687394,
+          "familywise_lower": 0.13264085674414186,
+          "familywise_upper": 0.7532035108390341,
+          "undefined_draws": 0
+        }
+      },
+      "gates": {
+        "codex": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        },
+        "qwen": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false
+        }
+      },
+      "predictions_file": "bike-predictions.csv.gz",
+      "predictions_sha256": "cd8080c9dc29a2a48ae49b39068938b05be0755367d8d8a6d3e3495790465f5e"
+    }
+  }
+}

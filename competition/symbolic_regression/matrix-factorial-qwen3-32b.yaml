@@ -1,0 +1,14 @@
+model: Qwen/Qwen3-32B
+revision: 9216db5781bf21249d130ec9da846c4624c16137
+numeracy_adapter: /model-cache/convergence/32b-4e46fa7372354a7b8eb3f732dbdca1c4/adapter
+seed: 20261214
+max_steps: 256
+max_prompt_tokens: 24576
+max_completion_tokens: 8192
+learning_rate: 5.0e-6
+validation_interval: 32
+early_stopping_patience: 4
+min_steps: 64
+export_reserve_seconds: 180
+preflight_min_valid_fraction: 0.25
+preflight_min_mixed_groups: 1

@@ -1,0 +1,34 @@
+{
+  "labels": [
+    "ols-s0-prefill",
+    "ols-s1-prefill",
+    "ols-s2-prefill"
+  ],
+  "reference": "base-prefill",
+  "pooled_minus_reference": {
+    "held_out_synthetic": {
+      "mean_log_ratio": {
+        "mean": -0.1654714416319184,
+        "lower": -0.3076658938376904,
+        "upper": -0.02876687413481406
+      },
+      "pass_rate": {
+        "mean": 0.045833333333333344,
+        "lower": -0.0006944444444444401,
+        "upper": 0.09722222222222222
+      }
+    },
+    "real": {
+      "mean_log_ratio": {
+        "mean": -0.017838784734568965,
+        "lower": -0.29512305818393625,
+        "upper": 0.1870840541603959
+      },
+      "pass_rate": {
+        "mean": 0.125,
+        "lower": -0.020833333333333336,
+        "upper": 0.375
+      }
+    }
+  }
+}

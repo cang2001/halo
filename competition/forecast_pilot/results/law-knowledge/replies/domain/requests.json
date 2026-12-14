@@ -1,0 +1,1189 @@
+{
+  "experiment": "feature_sampling_domain_v1",
+  "checkpoint": {
+    "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "quantized_repo": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "quantized_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "filename": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "bytes": 2497280736,
+    "sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+    "quantization": "Q4_K_M"
+  },
+  "runtime": {
+    "tag": "b13056",
+    "revision": "d7e1e799b8d5c0c510b6656e079df62fe4f889ac",
+    "macos_arm64_archive_sha256": "e85d607fc55a8bc051df0238c930c7432756f93bf31623ad06a346dea1fc86b1",
+    "macos_arm64_server_sha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6"
+  },
+  "sampling": {
+    "n_predict": 190,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "samplers": [
+      "top_k",
+      "top_p",
+      "temperature"
+    ],
+    "ignore_eos": false,
+    "cache_prompt": false,
+    "return_tokens": true
+  },
+  "tasks": [
+    {
+      "id": "concrete/qwen_demo/1001",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1001,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1001",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1001,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1002",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1002,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1002",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1002,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1003",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1003,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1003",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1003,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1004",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1004,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1004",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1004,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1005",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1005,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1005",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1005,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1006",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1006,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1006",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1006,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1007",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1007,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1007",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1007,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1008",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1008,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1008",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1008,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1009",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1009,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1009",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1009,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1010",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1010,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1010",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1010,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1011",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1011,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1011",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1011,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1012",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1012,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1012",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1012,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1013",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1013,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1013",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1013,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1014",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1014,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1014",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1014,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1015",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1015,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1015",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1015,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1016",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1016,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1016",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1016,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1017",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1017,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1017",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1017,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1018",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1018,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1018",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1018,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1019",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1019,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1019",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1019,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1020",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1020,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1020",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1020,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1021",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1021,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1021",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1021,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1022",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1022,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1022",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1022,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1023",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1023,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1023",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1023,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1024",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1024,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1024",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1024,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1025",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1025,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1025",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1025,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1026",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1026,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1026",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1026,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1027",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1027,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1027",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1027,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1028",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1028,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1028",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1028,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1029",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1029,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1029",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1029,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1030",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1030,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1030",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1030,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1031",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1031,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1031",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1031,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    },
+    {
+      "id": "concrete/qwen_demo/1032",
+      "kind": "concrete",
+      "arm": "qwen_demo",
+      "format": "array",
+      "seed": 1032,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12.\nExamples: wall paint area (w,h) [\"w*h\"]; tank emptying time (volume,flow) [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a112678ed3556f47a4ee1d3fff2e2ae250639f94e7cfb3125408ff6c00d56c97"
+    },
+    {
+      "id": "concrete/qwen/1032",
+      "kind": "concrete",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1032,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design up to 3 useful derived Lasso features. JSON array of formula strings only."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength (MPa). Ingredients cement,slag,ash,water,plastic,coarse,fine are kg/m³; plastic is superplasticizer, coarse and fine are aggregates. age is days.\nUse listed names, numbers within ±10000, + - * / (), unary sq,pos,abs,log,sqrt,exp,sin,cos. Protected /, positive-clipped natural log, nonnegative sqrt, clipped exp. No **. Max 63 nodes, depth 12."
+        }
+      ],
+      "messages_sha256": "4e445729691f52d79f768922ba9e2b1ed8c126110dab43be205388f7a93379f6"
+    }
+  ]
+}

@@ -1,0 +1,889 @@
+{
+  "schema": "finance_regimes_v1",
+  "selection_sha256": "7591039919f664dbd1b1ac885a28081e1912dbe6ea290a9712d5a2dae313d71c",
+  "family_size": 6,
+  "splits": {
+    "regime": {
+      "n_rows": 5010,
+      "n_months": 44,
+      "test_dates": [
+        "1990-08-31",
+        "2022-06-28"
+      ],
+      "pooled_mse": {
+        "classical_champion": 0.4000001959153189,
+        "strong_champion": 0.813052680933232,
+        "har_vix": 0.4773762287304725,
+        "search_plan": 12.57088028240987,
+        "codex_plan": 0.41967391826798184,
+        "codex_policy": 0.8450409351728089,
+        "qwen_plan": 0.4618653917110926,
+        "qwen_policy": 0.813052680933232,
+        "frontier_plan": 0.4764859872635624,
+        "frontier_policy": 0.813052680933232
+      },
+      "by_industry": {
+        "Aero": {
+          "classical_champion": {
+            "candidate": "dictionary",
+            "mse": 0.2822446061587591
+          },
+          "strong_champion": {
+            "candidate": "dictionary",
+            "mse": 0.2822446061587591
+          },
+          "har_vix": {
+            "candidate": "har_vix",
+            "mse": 0.37110319676254583
+          },
+          "search_plan": {
+            "candidate": "search_1_full",
+            "mse": 0.2827812022402739
+          },
+          "codex_plan": {
+            "candidate": "codex_1_full",
+            "mse": 0.36883742058576113
+          },
+          "codex_policy": {
+            "candidate": "codex_1_full",
+            "mse": 0.36883742058576113
+          },
+          "qwen_plan": {
+            "candidate": "qwen_1_full",
+            "mse": 0.3627149483054562
+          },
+          "qwen_policy": {
+            "candidate": "dictionary",
+            "mse": 0.2822446061587591
+          },
+          "frontier_plan": {
+            "candidate": "frontier_2_full",
+            "mse": 0.3659043124229011
+          },
+          "frontier_policy": {
+            "candidate": "dictionary",
+            "mse": 0.2822446061587591
+          }
+        },
+        "Chems": {
+          "classical_champion": {
+            "candidate": "dictionary",
+            "mse": 0.481004118674281
+          },
+          "strong_champion": {
+            "candidate": "kernel_1",
+            "mse": 0.4860335197925375
+          },
+          "har_vix": {
+            "candidate": "har_vix",
+            "mse": 0.3823696234761017
+          },
+          "search_plan": {
+            "candidate": "search_1_raw",
+            "mse": 0.2624851927583158
+          },
+          "codex_plan": {
+            "candidate": "codex_1_full",
+            "mse": 0.43679549661542294
+          },
+          "codex_policy": {
+            "candidate": "kernel_1",
+            "mse": 0.4860335197925375
+          },
+          "qwen_plan": {
+            "candidate": "qwen_1_full",
+            "mse": 0.37042712840946723
+          },
+          "qwen_policy": {
+            "candidate": "kernel_1",
+            "mse": 0.4860335197925375
+          },
+          "frontier_plan": {
+            "candidate": "frontier_1_full",
+            "mse": 0.37270327341425497
+          },
+          "frontier_policy": {
+            "candidate": "kernel_1",
+            "mse": 0.4860335197925375
+          }
+        },
+        "Insur": {
+          "classical_champion": {
+            "candidate": "dictionary",
+            "mse": 0.3719868352978952
+          },
+          "strong_champion": {
+            "candidate": "dictionary",
+            "mse": 0.3719868352978952
+          },
+          "har_vix": {
+            "candidate": "har_vix",
+            "mse": 0.5954238955314628
+          },
+          "search_plan": {
+            "candidate": "search_2_full",
+            "mse": 0.473936097015838
+          },
+          "codex_plan": {
+            "candidate": "codex_1_full",
+            "mse": 0.46084651221127637
+          },
+          "codex_policy": {
+            "candidate": "codex_1_full",
+            "mse": 0.46084651221127637
+          },
+          "qwen_plan": {
+            "candidate": "qwen_1_full",
+            "mse": 0.5691406005561547
+          },
+          "qwen_policy": {
+            "candidate": "dictionary",
+            "mse": 0.3719868352978952
+          },
+          "frontier_plan": {
+            "candidate": "frontier_1_full",
+            "mse": 0.5898108444279985
+          },
+          "frontier_policy": {
+            "candidate": "dictionary",
+            "mse": 0.3719868352978952
+          }
+        },
+        "Mach": {
+          "classical_champion": {
+            "candidate": "dictionary",
+            "mse": 0.2525772522530318
+          },
+          "strong_champion": {
+            "candidate": "search_1_full",
+            "mse": 0.31449185953013703
+          },
+          "har_vix": {
+            "candidate": "har_vix",
+            "mse": 0.41238009500681977
+          },
+          "search_plan": {
+            "candidate": "search_1_full",
+            "mse": 0.31449185953013703
+          },
+          "codex_plan": {
+            "candidate": "codex_1_full",
+            "mse": 0.3309688936272146
+          },
+          "codex_policy": {
+            "candidate": "codex_1_full",
+            "mse": 0.3309688936272146
+          },
+          "qwen_plan": {
+            "candidate": "qwen_1_full",
+            "mse": 0.39884101897318236
+          },
+          "qwen_policy": {
+            "candidate": "search_1_full",
+            "mse": 0.31449185953013703
+          },
+          "frontier_plan": {
+            "candidate": "frontier_1_full",
+            "mse": 0.41529423990781567
+          },
+          "frontier_policy": {
+            "candidate": "search_1_full",
+            "mse": 0.31449185953013703
+          }
+        },
+        "Steel": {
+          "classical_champion": {
+            "candidate": "dictionary",
+            "mse": 0.4940625198736045
+          },
+          "strong_champion": {
+            "candidate": "kernel_1",
+            "mse": 0.7554537638228211
+          },
+          "har_vix": {
+            "candidate": "har_vix",
+            "mse": 0.4213478273265248
+          },
+          "search_plan": {
+            "candidate": "search_2_full",
+            "mse": 0.5426165233269884
+          },
+          "codex_plan": {
+            "candidate": "codex_1_full",
+            "mse": 0.37406583069510574
+          },
+          "codex_policy": {
+            "candidate": "kernel_1",
+            "mse": 0.7554537638228211
+          },
+          "qwen_plan": {
+            "candidate": "qwen_1_raw",
+            "mse": 0.45106841826688004
+          },
+          "qwen_policy": {
+            "candidate": "kernel_1",
+            "mse": 0.7554537638228211
+          },
+          "frontier_plan": {
+            "candidate": "frontier_1_full",
+            "mse": 0.4169230315718827
+          },
+          "frontier_policy": {
+            "candidate": "kernel_1",
+            "mse": 0.7554537638228211
+          }
+        },
+        "Util": {
+          "classical_champion": {
+            "candidate": "dictionary",
+            "mse": 0.5181258432343417
+          },
+          "strong_champion": {
+            "candidate": "kernel_3",
+            "mse": 2.668105500997242
+          },
+          "har_vix": {
+            "candidate": "har_vix",
+            "mse": 0.6816327342793802
+          },
+          "search_plan": {
+            "candidate": "search_2_full",
+            "mse": 73.54897081958767
+          },
+          "codex_plan": {
+            "candidate": "codex_1_raw",
+            "mse": 0.5465293558731099
+          },
+          "codex_policy": {
+            "candidate": "kernel_3",
+            "mse": 2.668105500997242
+          },
+          "qwen_plan": {
+            "candidate": "qwen_1_raw",
+            "mse": 0.6190002357554155
+          },
+          "qwen_policy": {
+            "candidate": "kernel_3",
+            "mse": 2.668105500997242
+          },
+          "frontier_plan": {
+            "candidate": "frontier_1_raw",
+            "mse": 0.6982802218365207
+          },
+          "frontier_policy": {
+            "candidate": "kernel_3",
+            "mse": 2.668105500997242
+          }
+        }
+      },
+      "comparisons": {
+        "codex_policy_vs_strong_champion": {
+          "gain": -0.03934339679300969,
+          "percent": -3.934339679300969,
+          "lower": -0.103184893197785,
+          "upper": -0.0038818118073984447,
+          "familywise_lower": -0.13836438805691637,
+          "familywise_upper": 0.006791225331073488,
+          "undefined_draws": 0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0,
+          "undefined_draws": 0
+        },
+        "frontier_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0,
+          "undefined_draws": 0
+        },
+        "strong_champion_vs_classical_champion": {
+          "gain": -1.032630706774348,
+          "percent": -103.26307067743481,
+          "lower": -1.77403751826693,
+          "upper": -0.35829763570933687,
+          "familywise_lower": -2.029199087869969,
+          "familywise_upper": -0.25192500026156334,
+          "undefined_draws": 0
+        },
+        "search_plan_vs_strong_champion": {
+          "gain": -14.461335504091638,
+          "percent": -1446.1335504091637,
+          "lower": -23.402468829124885,
+          "upper": -0.5670655912918846,
+          "familywise_lower": -25.65156580756624,
+          "familywise_upper": -0.19709867710786938,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_strong_champion": {
+          "gain": 0.48382936541544275,
+          "percent": 48.382936541544275,
+          "lower": 0.17380536311593006,
+          "upper": 0.6474609931215285,
+          "familywise_lower": 0.04679539288441875,
+          "familywise_upper": 0.6870449756534865,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_search_plan": {
+          "gain": 0.9666153913775457,
+          "percent": 96.66153913775457,
+          "lower": 0.5108895693273929,
+          "upper": 0.9847420498114262,
+          "familywise_lower": 0.31225624413720504,
+          "familywise_upper": 0.9874551649500692,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_har_vix": {
+          "gain": 0.12087386633377895,
+          "percent": 12.087386633377895,
+          "lower": 0.005777356863036598,
+          "upper": 0.20562569683792187,
+          "familywise_lower": -0.030921860689498887,
+          "familywise_upper": 0.23380326316979314,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": 0.43193669667141643,
+          "percent": 43.19366966714164,
+          "lower": 0.12665117183321886,
+          "upper": 0.5942867913044048,
+          "familywise_lower": 0.011452981166615741,
+          "familywise_upper": 0.6344379324782334,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_search_plan": {
+          "gain": 0.9632591050638379,
+          "percent": 96.32591050638379,
+          "lower": 0.49094274018214507,
+          "upper": 0.9822060131609262,
+          "familywise_lower": 0.2934459654029125,
+          "familywise_upper": 0.9849493596457517,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_har_vix": {
+          "gain": 0.03249185042294456,
+          "percent": 3.2491850422944557,
+          "lower": -0.0001533528989652473,
+          "upper": 0.05879998411134859,
+          "familywise_lower": -0.00952020180921637,
+          "familywise_upper": 0.06718183927514211,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_strong_champion": {
+          "gain": 0.4139543495304072,
+          "percent": 41.39543495304072,
+          "lower": 0.1017714401735635,
+          "upper": 0.5813391116369783,
+          "familywise_lower": -0.018436523173968482,
+          "familywise_upper": 0.6223064971619695,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_search_plan": {
+          "gain": 0.9620960524196307,
+          "percent": 96.20960524196308,
+          "lower": 0.4774990869630774,
+          "upper": 0.9815696931849656,
+          "familywise_lower": 0.27195408722136105,
+          "familywise_upper": 0.9843565718400964,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_har_vix": {
+          "gain": 0.0018648634207818482,
+          "percent": 0.18648634207818482,
+          "lower": -0.025736911622218965,
+          "upper": 0.023175504473510453,
+          "familywise_lower": -0.03492610685061362,
+          "familywise_upper": 0.029647173567441287,
+          "undefined_draws": 0
+        }
+      },
+      "gates": {
+        "codex": {
+          "active_proposed_formula": true,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false,
+          "industries_with_active_formula": [
+            "Aero",
+            "Insur",
+            "Mach"
+          ]
+        },
+        "qwen": {
+          "active_proposed_formula": true,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false,
+          "industries_with_active_formula": [
+            "Mach"
+          ]
+        },
+        "frontier": {
+          "active_proposed_formula": true,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false,
+          "industries_with_active_formula": [
+            "Mach"
+          ]
+        }
+      }
+    },
+    "forward": {
+      "n_rows": 4002,
+      "n_months": 32,
+      "test_dates": [
+        "2024-01-02",
+        "2026-08-28"
+      ],
+      "pooled_mse": {
+        "classical_champion": 0.3233028158798709,
+        "strong_champion": 0.32548577313795085,
+        "har_vix": 0.346553532736699,
+        "search_plan": 0.34304207698207917,
+        "codex_plan": 0.323939749565114,
+        "codex_policy": 0.32548577313795085,
+        "qwen_plan": 0.3439830893699669,
+        "qwen_policy": 0.32548577313795085,
+        "frontier_plan": 0.34420052640158105,
+        "frontier_policy": 0.32548577313795085
+      },
+      "by_industry": {
+        "Aero": {
+          "classical_champion": {
+            "candidate": "dictionary",
+            "mse": 0.37413514477292276
+          },
+          "strong_champion": {
+            "candidate": "dictionary",
+            "mse": 0.37413514477292276
+          },
+          "har_vix": {
+            "candidate": "har_vix",
+            "mse": 0.370202332247193
+          },
+          "search_plan": {
+            "candidate": "search_2_raw",
+            "mse": 0.370202332247193
+          },
+          "codex_plan": {
+            "candidate": "codex_1_full",
+            "mse": 0.36317192044672825
+          },
+          "codex_policy": {
+            "candidate": "dictionary",
+            "mse": 0.37413514477292276
+          },
+          "qwen_plan": {
+            "candidate": "qwen_1_full",
+            "mse": 0.370202332247193
+          },
+          "qwen_policy": {
+            "candidate": "dictionary",
+            "mse": 0.37413514477292276
+          },
+          "frontier_plan": {
+            "candidate": "frontier_1_full",
+            "mse": 0.370202332247193
+          },
+          "frontier_policy": {
+            "candidate": "dictionary",
+            "mse": 0.37413514477292276
+          }
+        },
+        "Chems": {
+          "classical_champion": {
+            "candidate": "dictionary",
+            "mse": 0.257909455268715
+          },
+          "strong_champion": {
+            "candidate": "dictionary",
+            "mse": 0.257909455268715
+          },
+          "har_vix": {
+            "candidate": "har_vix",
+            "mse": 0.27590800706729707
+          },
+          "search_plan": {
+            "candidate": "search_2_full",
+            "mse": 0.27383083468927566
+          },
+          "codex_plan": {
+            "candidate": "codex_1_full",
+            "mse": 0.27357691414151164
+          },
+          "codex_policy": {
+            "candidate": "dictionary",
+            "mse": 0.257909455268715
+          },
+          "qwen_plan": {
+            "candidate": "qwen_1_full",
+            "mse": 0.28235001371244295
+          },
+          "qwen_policy": {
+            "candidate": "dictionary",
+            "mse": 0.257909455268715
+          },
+          "frontier_plan": {
+            "candidate": "frontier_1_full",
+            "mse": 0.2820264680611837
+          },
+          "frontier_policy": {
+            "candidate": "dictionary",
+            "mse": 0.257909455268715
+          }
+        },
+        "Insur": {
+          "classical_champion": {
+            "candidate": "dictionary",
+            "mse": 0.3371755084192816
+          },
+          "strong_champion": {
+            "candidate": "dictionary",
+            "mse": 0.3371755084192816
+          },
+          "har_vix": {
+            "candidate": "har_vix",
+            "mse": 0.3413878641622423
+          },
+          "search_plan": {
+            "candidate": "search_1_full",
+            "mse": 0.34138786416224226
+          },
+          "codex_plan": {
+            "candidate": "codex_1_full",
+            "mse": 0.3415884581489454
+          },
+          "codex_policy": {
+            "candidate": "dictionary",
+            "mse": 0.3371755084192816
+          },
+          "qwen_plan": {
+            "candidate": "qwen_1_full",
+            "mse": 0.3413878641622423
+          },
+          "qwen_policy": {
+            "candidate": "dictionary",
+            "mse": 0.3371755084192816
+          },
+          "frontier_plan": {
+            "candidate": "frontier_1_full",
+            "mse": 0.3413878641622423
+          },
+          "frontier_policy": {
+            "candidate": "dictionary",
+            "mse": 0.3371755084192816
+          }
+        },
+        "Mach": {
+          "classical_champion": {
+            "candidate": "dictionary",
+            "mse": 0.4392575686290359
+          },
+          "strong_champion": {
+            "candidate": "dictionary",
+            "mse": 0.4392575686290359
+          },
+          "har_vix": {
+            "candidate": "har_vix",
+            "mse": 0.48914484900069666
+          },
+          "search_plan": {
+            "candidate": "search_2_full",
+            "mse": 0.4798646304165674
+          },
+          "codex_plan": {
+            "candidate": "codex_1_full",
+            "mse": 0.39036606445534
+          },
+          "codex_policy": {
+            "candidate": "dictionary",
+            "mse": 0.4392575686290359
+          },
+          "qwen_plan": {
+            "candidate": "qwen_1_full",
+            "mse": 0.4752258367109175
+          },
+          "qwen_policy": {
+            "candidate": "dictionary",
+            "mse": 0.4392575686290359
+          },
+          "frontier_plan": {
+            "candidate": "frontier_1_full",
+            "mse": 0.4791706785653406
+          },
+          "frontier_policy": {
+            "candidate": "dictionary",
+            "mse": 0.4392575686290359
+          }
+        },
+        "Steel": {
+          "classical_champion": {
+            "candidate": "dictionary",
+            "mse": 0.3236695483483549
+          },
+          "strong_champion": {
+            "candidate": "forest_3",
+            "mse": 0.33637576054167806
+          },
+          "har_vix": {
+            "candidate": "har_vix",
+            "mse": 0.3858694352301181
+          },
+          "search_plan": {
+            "candidate": "search_2_full",
+            "mse": 0.3795417109290713
+          },
+          "codex_plan": {
+            "candidate": "codex_1_raw",
+            "mse": 0.3649610159132582
+          },
+          "codex_policy": {
+            "candidate": "forest_3",
+            "mse": 0.33637576054167806
+          },
+          "qwen_plan": {
+            "candidate": "qwen_1_full",
+            "mse": 0.3789125866900414
+          },
+          "qwen_policy": {
+            "candidate": "forest_3",
+            "mse": 0.33637576054167806
+          },
+          "frontier_plan": {
+            "candidate": "frontier_1_full",
+            "mse": 0.3765959126765624
+          },
+          "frontier_policy": {
+            "candidate": "forest_3",
+            "mse": 0.33637576054167806
+          }
+        },
+        "Util": {
+          "classical_champion": {
+            "candidate": "dictionary",
+            "mse": 0.20766966984091542
+          },
+          "strong_champion": {
+            "candidate": "kernel_1",
+            "mse": 0.20806120119607177
+          },
+          "har_vix": {
+            "candidate": "har_vix",
+            "mse": 0.21680870871264651
+          },
+          "search_plan": {
+            "candidate": "search_1_full",
+            "mse": 0.21342508944812552
+          },
+          "codex_plan": {
+            "candidate": "codex_1_full",
+            "mse": 0.2099741242849003
+          },
+          "codex_policy": {
+            "candidate": "kernel_1",
+            "mse": 0.20806120119607177
+          },
+          "qwen_plan": {
+            "candidate": "qwen_1_full",
+            "mse": 0.2158199026969642
+          },
+          "qwen_policy": {
+            "candidate": "kernel_1",
+            "mse": 0.20806120119607177
+          },
+          "frontier_plan": {
+            "candidate": "frontier_1_full",
+            "mse": 0.2158199026969642
+          },
+          "frontier_policy": {
+            "candidate": "kernel_1",
+            "mse": 0.20806120119607177
+          }
+        }
+      },
+      "comparisons": {
+        "codex_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0,
+          "undefined_draws": 0
+        },
+        "qwen_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0,
+          "undefined_draws": 0
+        },
+        "frontier_policy_vs_strong_champion": {
+          "gain": 0.0,
+          "percent": 0.0,
+          "lower": 0.0,
+          "upper": 0.0,
+          "familywise_lower": 0.0,
+          "familywise_upper": 0.0,
+          "undefined_draws": 0
+        },
+        "strong_champion_vs_classical_champion": {
+          "gain": -0.006752051485041877,
+          "percent": -0.6752051485041877,
+          "lower": -0.03862630895490132,
+          "upper": 0.014781930436995189,
+          "familywise_lower": -0.05101459104438709,
+          "familywise_upper": 0.021719903976282352,
+          "undefined_draws": 0
+        },
+        "search_plan_vs_strong_champion": {
+          "gain": -0.0539387748806075,
+          "percent": -5.39387748806075,
+          "lower": -0.12074734706966314,
+          "upper": 0.005653044339272312,
+          "familywise_lower": -0.14594209576860953,
+          "familywise_upper": 0.029106905044465364,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_strong_champion": {
+          "gain": 0.004749896002924636,
+          "percent": 0.4749896002924636,
+          "lower": -0.05609429987558407,
+          "upper": 0.0713544392554642,
+          "familywise_lower": -0.07871207300857959,
+          "familywise_upper": 0.0981094992132711,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_search_plan": {
+          "gain": 0.05568508558780427,
+          "percent": 5.568508558780428,
+          "lower": 0.022260950022579034,
+          "upper": 0.10135036967491776,
+          "familywise_lower": 0.014928218073297975,
+          "familywise_upper": 0.11702348768013456,
+          "undefined_draws": 0
+        },
+        "codex_plan_vs_har_vix": {
+          "gain": 0.06525336213717436,
+          "percent": 6.525336213717436,
+          "lower": 0.02910152964949473,
+          "upper": 0.1137010444523197,
+          "familywise_lower": 0.021100433001147875,
+          "familywise_upper": 0.13167890355797474,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_strong_champion": {
+          "gain": -0.0568298763220485,
+          "percent": -5.68298763220485,
+          "lower": -0.12347654707572987,
+          "upper": 0.0022221435943734313,
+          "familywise_lower": -0.14938080634377288,
+          "familywise_upper": 0.025012556304701658,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_search_plan": {
+          "gain": -0.002743139839189057,
+          "percent": -0.2743139839189057,
+          "lower": -0.008309161706793994,
+          "upper": 0.0034414961719009957,
+          "familywise_lower": -0.010606901872425866,
+          "familywise_upper": 0.006097632563616777,
+          "undefined_draws": 0
+        },
+        "qwen_plan_vs_har_vix": {
+          "gain": 0.007417161055706112,
+          "percent": 0.7417161055706112,
+          "lower": -0.00494255452160896,
+          "upper": 0.019295159774359052,
+          "familywise_lower": -0.009960525396879975,
+          "familywise_upper": 0.023740021779821662,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_strong_champion": {
+          "gain": -0.05749791483420208,
+          "percent": -5.749791483420208,
+          "lower": -0.12574789155130175,
+          "upper": 0.0018026279929707174,
+          "familywise_lower": -0.15102703177494356,
+          "familywise_upper": 0.02464904497975792,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_search_plan": {
+          "gain": -0.003376989288583543,
+          "percent": -0.3376989288583543,
+          "lower": -0.008299211946902734,
+          "upper": 0.00024403524977144797,
+          "familywise_lower": -0.010493438058031343,
+          "familywise_upper": 0.0014043477315884242,
+          "undefined_draws": 0
+        },
+        "frontier_plan_vs_har_vix": {
+          "gain": 0.006789734089669541,
+          "percent": 0.6789734089669541,
+          "lower": -0.005791386087374922,
+          "upper": 0.017018558083486842,
+          "familywise_lower": -0.010466019637120077,
+          "familywise_upper": 0.020362957046327443,
+          "undefined_draws": 0
+        }
+      },
+      "gates": {
+        "codex": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false,
+          "industries_with_active_formula": []
+        },
+        "qwen": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false,
+          "industries_with_active_formula": []
+        },
+        "frontier": {
+          "active_proposed_formula": false,
+          "point_gain_positive": false,
+          "gain_at_least_10pct": false,
+          "lower_95_positive": false,
+          "familywise_lower_positive": false,
+          "material_at_95": false,
+          "viable": false,
+          "halved_mse": false,
+          "industries_with_active_formula": []
+        }
+      }
+    }
+  }
+}

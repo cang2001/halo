@@ -1,0 +1,1717 @@
+{
+  "experiment": "feature_sampling_v1",
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019,
+    1020,
+    1021,
+    1022,
+    1023,
+    1024,
+    1025,
+    1026,
+    1027,
+    1028,
+    1029,
+    1030,
+    1031,
+    1032
+  ],
+  "reference_tolerance": 1.1,
+  "amplifiable_min": 2,
+  "tasks": {
+    "yacht": {
+      "regime": "range",
+      "n_train": 189,
+      "n_valid": 63,
+      "search_validation_mse": 35.87903428257735,
+      "reference_validation_mse": 11.296816778709937,
+      "strong_champion": "poly_3",
+      "strong_champion_validation_mse": 34.04057535213504,
+      "lock_sha256": "c2ea5e1fbdcd8a88f7dba5a7acc2c1bd4ba2143f1da3207bd130be71126149b3",
+      "prompts": {
+        "qwen": {
+          "n": 32,
+          "active": 18,
+          "beats_search": 0,
+          "reaches_reference": 0,
+          "law_shaped": 0,
+          "pass_at_k": {
+            "beats_search": {
+              "1": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0,
+              "32": 0.0
+            },
+            "reaches_reference": {
+              "1": 0.0,
+              "4": 0.0,
+              "8": 0.0,
+              "16": 0.0,
+              "32": 0.0
+            }
+          },
+          "amplifiable": false,
+          "samples": [
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(froude + 1) * (beam_draft - 1)",
+                "abs(prism - 0.5) * sqrt(slender + 1)"
+              ],
+              "validation_mse": 65.52208609117156,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "log(prism + 0.01) + sqrt(slender - 1.0)",
+                "abs(froude - 1.5) * (beam_draft - 1.0) * 0.1",
+                "exp(-0.5 * (length_beam - 2.0) * (prism - 0.4))"
+              ],
+              "validation_mse": 65.51498433838432,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "log(prism + 0.01) + sqrt(slender - 1.0)",
+                "abs(froude - 0.5) * (beam_draft + 1.0)",
+                "exp(-0.1 * (length_beam - 2.0)) * (prism + 0.1)"
+              ],
+              "validation_mse": 65.51508582918348,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "log(prism + 0.01) * (slender - 1.0)",
+                "sqrt(abs(froude - 1.5)) + (beam_draft / (length_beam + 1.0))",
+                "exp(-0.1 * (prism - 0.5)) * (buoy + 0.001)"
+              ],
+              "validation_mse": 65.52208609117152,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + (beam_draft + length_beam) / (prism + 1))",
+                "abs(froude - (slender / (length_beam + 1)))"
+              ],
+              "validation_mse": 65.52208609117139,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism*slender)",
+                "log(1 + buoy + prismatic_coefficient)",
+                "abs(froude - 0.5) * (beam_draft + length_beam)"
+              ],
+              "validation_mse": 65.51623595320466,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + buoy * (prism + slender))",
+                "abs(froude - (beam_draft / length_beam)) * sqrt(prism)"
+              ],
+              "validation_mse": 65.53382962367886,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + (beam_draft + length_beam) / (froude + 1))",
+                "abs(prism - (slender / (buoy + 1))) * (1 + sin(froude * 0.1))"
+              ],
+              "validation_mse": 65.52208609117139,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "log(prism + 0.01) * (slender - 1.0)",
+                "sqrt(abs(froude - 1.5)) + (beam_draft / (length_beam + 1.0))",
+                "exp(-0.5 * (buoy - 0.5)) * (prism + 0.1)"
+              ],
+              "validation_mse": 65.52253868643241,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + buoy * (slender + beam_draft))",
+                "abs(froude - (prism / (length_beam * (1 + sqrt(beam_draft)))))"
+              ],
+              "validation_mse": 65.52208609117135,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + froude * beam_draft)",
+                "abs(sin(3.14159 * buoy)) * (prism + 0.1 * slender)"
+              ],
+              "validation_mse": 65.51969744112202,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + froude * beam_draft)",
+                "abs(prism - (slender / (length_beam + 1))) * (1 + exp(-froude))"
+              ],
+              "validation_mse": 65.52208609117129,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + (beam_draft * Froude))",
+                "abs(prism - (slender / (length_beam + 1)))"
+              ],
+              "validation_mse": 65.5220860911717,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "log(prism + 0.01) + sin(froude * 3.14159) * (slender - 1.0)",
+                "sqrt(abs(prism - 0.5)) * (beam_draft - 1.0) + exp(-froude * 0.5)",
+                "(length_beam - 1.5) * (buoy - 0.5) + log(1 + froude)"
+              ],
+              "validation_mse": 65.50459441997842,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "log(prism + 0.1) + sqrt(slender * 0.01)",
+                "abs(froude - 0.5) * (beam_draft + 1.0)",
+                "exp(-0.1 * (length_beam - 1.0)) * (buoy + 0.2)"
+              ],
+              "validation_mse": 65.52925090312921,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + abs(froude - 0.5)) * (beam_draft + 1.0)",
+                "exp(-0.1 * (length_beam - 1.0)) * (prism + 0.1)"
+              ],
+              "validation_mse": 65.21265782848221,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + buoy * (prism + slender))",
+                "abs(froude - 0.5) * (beam_draft + length_beam)"
+              ],
+              "validation_mse": 65.52208609117177,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + buoy * (froude * 0.5))",
+                "abs(sin(froude * 3.14159) + (beam_draft - length_beam) * 0.1)"
+              ],
+              "validation_mse": 51.07373193288237,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + Froude * beam_draft)",
+                "abs(prism - (slender / (length_beam + 1)))"
+              ],
+              "validation_mse": 65.5220860911717,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "log(prism + 0.01) * (slender - 1.0)",
+                "sqrt(abs(froude - 0.5)) * (beam_draft + 0.1)",
+                "exp(-0.1 * (length_beam - 3.0)) * (prism * 0.1 + 0.01)"
+              ],
+              "validation_mse": 63.57862876471877,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "log(prism + 0.01) + sqrt(slender - 1.0)",
+                "cos(froude * 3.14159) * (beam_draft + 0.1)",
+                "abs(length_beam - 1.5) * (prism * 0.1 + 0.05)"
+              ],
+              "validation_mse": 64.24260425051459,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + beam_draft * sin(froude * 3.14159))",
+                "abs(prism - (slender / (length_beam + 1))) * (1 + exp(-froude))"
+              ],
+              "validation_mse": 64.69513638773645,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + buoy * Froude)",
+                "abs(sin(0.5 * pi * (beam_draft - length_beam)))"
+              ],
+              "validation_mse": 65.52208609117135,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism*slender) + log(abs(froude - 1.0))",
+                "prism * (1.0 - (beam_draft / length_beam)) * exp(-0.1 * (buoy - 0.5))",
+                "abs(sin(3.14159 * froude)) / (1.0 + sqrt(prism + 0.01))"
+              ],
+              "validation_mse": 51.5414320854608,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + prismatic_coefficient * (buoy + 0.1))",
+                "abs(froude - slender * 0.5) * beam_draft"
+              ],
+              "validation_mse": 65.52208609117143,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + froude * beam_draft)",
+                "abs(prism - (slender / (length_beam + 1)))"
+              ],
+              "validation_mse": 65.52208609117116,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + buoy + (beam_draft / length_beam))",
+                "abs(froude - 0.3) * (prism + 0.1) / (slender + 0.01)"
+              ],
+              "validation_mse": 47.755617244702194,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "log(prism + 0.1) + sqrt(slender - 1.0)",
+                "abs(froude - 0.5) * (beam_draft + 1.0)",
+                "exp(-0.1 * (length_beam - 2.0)) * (prism + 0.05)"
+              ],
+              "validation_mse": 65.51622264718671,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism*slender + 0.1)",
+                "log(1 + froude*beam_draft)",
+                "abs(prism - (buoy + 0.05)) * sqrt(length_beam)"
+              ],
+              "validation_mse": 65.51676252643239,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + buoy * (beam_draft + length_beam))",
+                "abs(froude - 0.5) * (prism + slender * 0.1)"
+              ],
+              "validation_mse": 65.52208609117135,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + buoy * (slender + beam_draft))",
+                "abs(froude - 0.5) * (length_beam / (prism + 0.1))"
+              ],
+              "validation_mse": 65.52098360879499,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(prism * (1 - slender))",
+                "log(1 + buoy * (slender + 0.1))",
+                "abs(froude - 0.5) * (beam_draft + length_beam)"
+              ],
+              "validation_mse": 65.52208609117177,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            }
+          ]
+        }
+      }
+    },
+    "building": {
+      "regime": "original",
+      "n_train": 448,
+      "n_valid": 128,
+      "search_validation_mse": 14.734417838782074,
+      "reference_validation_mse": 6.0841356404265134,
+      "strong_champion": "greedy",
+      "strong_champion_validation_mse": 11.583595828991452,
+      "lock_sha256": "282ab6996f0dcae44d4dc259e5d868acd274e0bc2cc1b13c488940566dcd380f",
+      "prompts": {
+        "qwen": {
+          "n": 32,
+          "active": 2,
+          "beats_search": 2,
+          "reaches_reference": 1,
+          "law_shaped": null,
+          "pass_at_k": {
+            "beats_search": {
+              "1": 0.0625,
+              "4": 0.23790322580645162,
+              "8": 0.44354838709677424,
+              "16": 0.7580645161290323,
+              "32": 1.0
+            },
+            "reaches_reference": {
+              "1": 0.03125,
+              "4": 0.125,
+              "8": 0.25,
+              "16": 0.5,
+              "32": 1.0
+            }
+          },
+          "amplifiable": false,
+          "samples": [
+            {
+              "formulas": [
+                "log(glass + 1e-6) * (orient3 + orient4 + orient5)",
+                "sqrt(wall + roof) * (dist1 + dist2 + dist3)",
+                "abs(height - 10) * (glass * (dist4 + dist5))"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 0.01) * (surface - wall - roof) / (height + 1)",
+                "abs(orient3 - orient4) * sqrt(dist1 + dist2 + dist3)",
+                "(wall + roof) * sin(3.14159 * (orient5 - 1) / 4.0)"
+              ],
+              "validation_mse": 14.734417838782065,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 0.001) * (surface - wall - roof)",
+                "abs(orient3 - orient4) * (height / (wall + roof))",
+                "sqrt(wall * roof) * (dist1 + dist2 + dist3 + dist4 + dist5 - 5)"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 1e-6) * (surface - wall - roof) / (height + 1e-6)",
+                "abs(orient3 - orient4) * (dist1 + dist2 + dist3) * sqrt(wall + 1e-6)",
+                "exp(-0.1 * (height - 30)) * (wall * roof) / (surface + 1e-6)"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 0.01) * (surface - wall - roof) / (height + 1)",
+                "abs(orient3 - orient4) * (dist1 + dist3) * sqrt(wall * roof)",
+                "(wall + roof) / (surface + 1) * exp(-0.1 * height)"
+              ],
+              "validation_mse": 6.665585512500807,
+              "active": true,
+              "beats_search": true,
+              "reaches_reference": true,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass * surface)",
+                "sqrt(wall + roof) * (orient3 + orient4 + orient5)",
+                "abs(glass - 0.2) * (dist1 + dist2 + dist3 + dist4 + dist5)"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 1e-6) * (surface - wall - roof) / (height + 1)",
+                "sqrt(abs(orient3 - orient4) + 1) * (dist1 + dist2 + dist3 + dist4 + dist5)",
+                "exp(-0.1 * (wall + roof)) * (surface * glass / (height * height + 1))"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 1e-6) * (surface - wall - roof) / (height + 1)",
+                "abs(sqrt(orient3 * orient4 + orient5)) * (wall + roof) / (surface + 1)",
+                "exp(-0.1 * (dist1 + dist2 + dist3 + dist4 + dist5)) * (compact + 0.1)"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass * surface)",
+                "sqrt(wall + roof) * (orient3 + orient4 + orient5)",
+                "abs(glass - 0.5) * (dist1 + dist2 + dist3 + dist4 + dist5)"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(wall + roof + surface)",
+                "sqrt(glass * (orient3 + orient4 + orient5))",
+                "abs(dist1 - dist2) * (height / (wall + surface))"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 1e-5) * (orient3 + orient4 + orient5)",
+                "sqrt(wall * roof) / (surface + 1)",
+                "abs(dist1 - dist2) * (glass * 0.1)"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 1e-5) * (surface - wall - roof) / (height + 1)",
+                "abs(orient3 - orient4) * (dist1 + dist2 + dist3) * sqrt(glass)",
+                "exp(-0.1 * (wall + roof)) * (surface / (height * sq(glass)))"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 1e-6) * (surface - wall - roof) / (height + 1)",
+                "sqrt(abs(orient3 - orient4) + orient5) * (dist1 + dist2 + dist3 + dist4 + dist5)",
+                "exp(-0.1 * (compact + glass)) * (wall + roof) / (surface + 1)"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass * surface)",
+                "abs(wall - roof) / (height + 1)",
+                "sqrt(orient3 * orient4 + orient5 * dist1)"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 1) + sqrt(wall + roof)",
+                "abs(orient3 - orient4) * (surface / (height + 1))",
+                "exp(-0.1 * (dist1 + dist2 + dist3 + dist4 + dist5)) * (surface * 0.01)"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 0.01) * (surface - wall - roof) / (height + 1)",
+                "abs(orient3 - orient4) * (wall + roof) * 0.1",
+                "sqrt(glass * (dist1 + dist2 + dist3 + dist4 + dist5)) / (surface + 1)"
+              ],
+              "validation_mse": 14.734417838782065,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 1) * (surface - wall - roof) / (height + 1)",
+                "abs(orient3 - orient4) * sqrt(wall * roof) + (dist1 + dist2) * 0.1",
+                "exp(-0.01 * (surface + wall + roof)) * (glass * (orient5 + 1))"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 1e-5) * (surface - wall - roof) / height",
+                "abs(orient3 - orient4) * (dist1 + dist2 + dist3) * sqrt(wall + roof)",
+                "exp(-0.1 * (height - 10)) * (wall * roof) / (surface + 100)"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 1e-5) * (surface - wall - roof) / (height + 1)",
+                "abs(orient3 - orient4) * (dist1 + dist2) * sqrt(wall * roof)",
+                "(wall + roof) * (surface / (wall + roof + 1)) * exp(-0.01 * height)"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 0.01) * (surface - wall - roof) / (height + 1)",
+                "sqrt(abs(orient3 - orient4)) * (wall + roof) * (dist1 + dist2)",
+                "exp(-0.01 * (wall - roof)) * (glass * orient5) / (surface + 1)"
+              ],
+              "validation_mse": 14.734417838782065,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 1e-5) * (surface - wall - roof) / (height + 1)",
+                "abs(sqrt(wall - roof)) * (orient3 + orient4 + orient5) * (dist1 + dist2 + dist3)",
+                "exp(-0.1 * (height * glass)) * (surface / (wall + roof + 1e-5))"
+              ],
+              "validation_mse": 10.653198198042368,
+              "active": true,
+              "beats_search": true,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 0.01) * (surface - wall - roof) / (height + 1)",
+                "sqrt(abs(orient3 - orient4) * (dist1 + dist2)) + (wall * orient5)",
+                "exp(-0.1 * (wall + roof)) * (surface * glass / (height * height + 1))"
+              ],
+              "validation_mse": 14.734417838782065,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 1) * (surface - wall - roof) / (height + 1)",
+                "abs(orient3 - orient4) * (dist1 + dist2) * sqrt(glass)",
+                "(wall + roof) * (orient5 - orient3) / (surface + 1)"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass * surface)",
+                "sqrt(wall + roof) * (orient3 + orient4 + orient5)",
+                "abs(glass - 0.5) * (dist1 + dist2 + dist3 + dist4 + dist5)"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass * surface)",
+                "abs(wall - roof) * orient3",
+                "sqrt(height) * (dist1 + dist2 + dist3 + dist4 + dist5)"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 0.01) * (surface - wall - roof) / (height + 1)",
+                "sqrt(abs(orient3 - orient4)) * (dist1 + dist2 + dist3) * (wall + roof) / (surface + 1)",
+                "exp(-0.1 * (wall - roof)) * (glass * (orient5 + 1)) / (surface + 0.1)"
+              ],
+              "validation_mse": 14.734417838782065,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 0.01) * (surface - wall - roof)",
+                "abs(orient3 - orient4) * sqrt(wall * roof) / (height + 1)",
+                "exp(-0.01 * (dist1 + dist2 + dist3 + dist4 + dist5)) * (compact + 0.1)"
+              ],
+              "validation_mse": 14.734417838782065,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass * surface)",
+                "sqrt(wall + roof) * (orient3 + orient4 + orient5)",
+                "abs(dist1 - dist2) * (glass + height) / 100"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass*surface)",
+                "sqrt(wall + roof) * (orient3 + orient4 + orient5)",
+                "abs(glass - 0.1) * (dist1 + dist2 + dist3 + dist4 + dist5)"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass * surface)",
+                "sqrt(wall + roof) * (orient3 + orient4 + orient5)",
+                "abs(dist1 - dist2) * (glass * height) / 1000"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 0.01) * (surface - wall - roof) / (height + 1)",
+                "abs(sin(orient3 * 3.14159 / 6)) * (dist1 + dist2 + dist3)",
+                "(wall + roof) * sqrt(1 - (glass * glass)) / (height * 1.1)"
+              ],
+              "validation_mse": 14.734417838782065,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            },
+            {
+              "formulas": [
+                "log(glass + 1e-6) * (surface - wall - roof)",
+                "sqrt(abs(orient3 - orient4) + 1) * (wall + roof) * 0.1",
+                "exp(-0.1 * (dist1 + dist2 + dist3 + dist4 + dist5)) * (height * surface)"
+              ],
+              "validation_mse": 14.734417838782074,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": null
+            }
+          ]
+        }
+      }
+    },
+    "concrete": {
+      "regime": "range",
+      "n_train": 749,
+      "n_valid": 91,
+      "search_validation_mse": 33.240105767595686,
+      "reference_validation_mse": 33.141365947390334,
+      "strong_champion": "search_2_full",
+      "strong_champion_validation_mse": 33.240105767595686,
+      "lock_sha256": "ebc32c924af368b8b24cae401164bb83091d78681d6482a089d71ea1b4d3de00",
+      "prompts": {
+        "qwen": {
+          "n": 32,
+          "active": 22,
+          "beats_search": 4,
+          "reaches_reference": 18,
+          "law_shaped": 16,
+          "pass_at_k": {
+            "beats_search": {
+              "1": 0.125,
+              "4": 0.43061735261401557,
+              "8": 0.7045050055617352,
+              "16": 0.9493882091212458,
+              "32": 1.0
+            },
+            "reaches_reference": {
+              "1": 0.5625,
+              "4": 0.9721635150166852,
+              "8": 0.9997144975899147,
+              "16": 1.0,
+              "32": 1.0
+            }
+          },
+          "amplifiable": true,
+          "samples": [
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + abs(ash - water)) / (1 + exp(-0.01 * (plastic + age)))",
+                "abs(cement - (slag + ash)) * sin(0.01 * (water + fine)) + sqrt(coarse) * exp(-0.001 * age)",
+                "(cement + slag + ash) / (1 + exp(-0.01 * (plastic + age))) + sqrt(fine) * cos(0.01 * age)"
+              ],
+              "validation_mse": 32.638903878503555,
+              "active": true,
+              "beats_search": true,
+              "reaches_reference": true,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (cement + slag)))",
+                "abs(sin(age * 0.01)) * (cement - ash) / (1 + exp(-0.001 * (plastic + coarse + fine)))",
+                "(cement + slag + ash) / (1 + exp(-0.01 * (age + plastic))) * sqrt(abs(log(1 + water / 100)))"
+              ],
+              "validation_mse": 33.611513886897974,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(abs(1 + (age / 1000.0)))",
+                "exp(-0.001 * (water - 200)) * (cement * 0.01 + ash * 0.005 + fine * 0.002)",
+                "sin(age / 100.0) * (plastic * 0.01 + coarse * 0.003) + sqrt(cement - 100)"
+              ],
+              "validation_mse": 34.13430841991536,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (cement + slag)))",
+                "abs(sin(age * 0.01)) * (cement + ash + coarse + fine) / 1000",
+                "exp(-0.001 * age) * (sqrt(cement) + sqrt(fine)) * (1 + log(1 + plastic / 100))"
+              ],
+              "validation_mse": 34.134308420042686,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * (1 + 0.001 * age) / (1 + exp(-0.001 * (water - 200)))",
+                "abs(log(cement - 200) - log(ash + 50)) + 0.1 * (fine - coarse) * sin(0.01 * age)",
+                "sqrt(cement * (1 + 0.01 * slag)) + exp(-0.001 * (plastic - 100)) * (age / 30)"
+              ],
+              "validation_mse": 34.03459277640294,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (coarse + fine)))",
+                "abs(sin(age * 0.01)) * (cement - ash) / (1 + exp(-0.001 * (plastic + coarse)))",
+                "sqrt(cement * (1 + exp(-0.0001 * age))) + log(1 + (fine / (coarse + 100)))"
+              ],
+              "validation_mse": 34.134308420079016,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (coarse + fine))) + sin(age / 10) * (ash + plastic) / 1000",
+                "abs(cement - (slag + ash)) * exp(-0.001 * age) + sqrt(plastic * (coarse + fine)) * cos(age / 30)",
+                "(cement + slag + ash) / (coarse + fine + 100) * sqrt(age) + log(1 + plastic / 100) * (water / 1000)"
+              ],
+              "validation_mse": 34.223203109493056,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (cement + ash)))",
+                "abs(sin(age * 0.01)) * (cement - (fine + coarse) / 2.0) / 1000",
+                "exp(-0.001 * (plastic - 100)) * sqrt(cement * (1 + (slag / cement)))"
+              ],
+              "validation_mse": 32.790691106914494,
+              "active": true,
+              "beats_search": true,
+              "reaches_reference": true,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (cement + slag)))",
+                "abs(sin(age * 0.01)) * (cement - ash) / (1 + exp(-0.001 * (plastic + coarse + fine)))",
+                "(cement + slag + ash) / (1 + exp(-0.001 * (age + plastic))) * sqrt(abs(log(1 + water / 100)))"
+              ],
+              "validation_mse": 34.227922918472,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (cement + slag)))",
+                "abs(sin(age * 0.01)) * (cement - ash) / (1 + exp(-0.001 * (plastic + coarse + fine)))",
+                "(cement + slag + ash) / (1 + exp(-0.001 * age)) + sqrt(abs(log(1 + (plastic / (coarse + fine)))))"
+              ],
+              "validation_mse": 34.2279229183846,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (coarse + fine)))",
+                "abs(sin(age * 0.01)) * (cement - ash) / (1 + exp(-0.001 * (plastic + coarse)))",
+                "sqrt(cement * (1 + cos(age * 0.001))) + log(1 + abs(plastic - 100)) / (1 + sqrt(coarse / fine))"
+              ],
+              "validation_mse": 34.134308420079016,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(abs(ages + 1)) / (sqrt(fine + coarse) + 1)",
+                "exp(-0.001 * (water - 100)) * (cement * 0.1 + slag * 0.2 + ash * 0.1 + plastic * 0.05 + fine * 0.02 + coarse * 0.03) + sin(age * 0.01)",
+                "abs(cement - 300) / (1 + exp(-0.001 * (age - 28))) * (sqrt(ash + plastic) + 0.1 * (fine - coarse))"
+              ],
+              "validation_mse": 37.797728364479575,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (cement + slag))) + sin(age / 10) * (ash + plastic) / 1000",
+                "abs(cement - (slag + ash)) * exp(-0.001 * age) + sqrt(fine + coarse) * (plastic / 100) * cos(age / 30)",
+                "(cement + slag + ash) / 1000 * sqrt(water + plastic) + (coarse - fine) * 0.01 * exp(age / 365)"
+              ],
+              "validation_mse": 34.04689660258318,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(abs(age) + 100)",
+                "sqrt(ash + water) * sin(age / 100.0) + exp(plastic / 100.0)",
+                "sqrt(coarse + fine) * cos(age / 100.0) + abs(log(age + 1000)) * 0.1"
+              ],
+              "validation_mse": 34.13430841995655,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (cement + ash)))",
+                "abs(sin(age * 0.01)) * (cement - (fine + coarse) * 0.01) + sqrt(plastic)",
+                "exp(-0.001 * (age * age)) * (cement + slag + ash) / (1 + exp(-0.01 * (plastic - 50)))"
+              ],
+              "validation_mse": 33.995368207666836,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + abs(ash - water)) / (1 + exp(-0.01 * (age + plastic)))",
+                "abs(cement - (fine + coarse)) * sin(0.01 * age) + sqrt(1000 * (plastic + water)) / (1 + exp(-0.001 * (slag + ash)))",
+                "exp(-0.001 * age) * (cement + slag + ash) / (1 + abs(fine - coarse)) + sqrt(plastic * (water + age))"
+              ],
+              "validation_mse": 31.725197466716153,
+              "active": true,
+              "beats_search": true,
+              "reaches_reference": true,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(abs(1 + (age / 100)))",
+                "sqrt(ash + water) * sin(age / 100) + exp(plastic / 1000)",
+                "(cement - 300) / (coarse + fine) * sqrt(age) + abs(log(1 + plastic / 100))"
+              ],
+              "validation_mse": 34.1343084199626,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(abs(1 + (age / 100)))",
+                "exp(-0.001 * (water - 200)) * (cement + ash + coarse + fine) / (1 + abs(sin(age / 30)))",
+                "sqrt(abs(cement - (slag + ash))) * (1 + exp(-0.0001 * (plastic - 50))) * (1 + cos(age / 100))"
+              ],
+              "validation_mse": 34.169749805805715,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(abs(age) + 100)",
+                "exp(-0.001 * (water - 200)) * (cement + ash + coarse + fine) / (age + 1)",
+                "sin(0.01 * age) * sqrt(abs(cement - 200)) + cos(0.01 * (plastic + coarse)) * (slag + ash)"
+              ],
+              "validation_mse": 43.076152056079344,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * log(abs(water + plastic)) / (age + 1)",
+                "exp(-0.001 * (coarse + fine)) * (cement * 0.1 + slag * 0.05 + ash * 0.02 + water * 0.01 + plastic * 0.03) + sin(age * 0.01)",
+                "sqrt(cement - slag) + sqrt(ash + water) * exp(-0.001 * age) + abs(plastic - 100) * 0.001"
+              ],
+              "validation_mse": 37.2494946264034,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(abs(aggregate_total) + 1000)",
+                "sin(age * 0.01) * (cement - ash) + exp(-0.001 * (water - 200))",
+                "sqrt(cement * (1 + 0.001 * age)) + abs(log(plastic + 1)) * (fine / (coarse + 1))"
+              ],
+              "validation_mse": 34.37600507240071,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (cement + slag))) + exp(-0.01 * age) * (ash + plastic) / sqrt(fine + coarse)",
+                "abs(sin(age / 100)) * (cement / (fine + coarse)) + sqrt(ash * plastic) * exp(-0.001 * age)",
+                "log(1 + cement) + sqrt(cement - slag) * cos(age / 30) + (plastic / (fine + coarse)) * (age / 100)"
+              ],
+              "validation_mse": 36.716110982829434,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (cement + ash)))",
+                "abs(sin(age / 100)) * (cement - (fine + coarse) / 2) * 0.1",
+                "exp(-0.001 * (plastic * age)) + sqrt(cement) * (1 + cos(age / 30)) / 10"
+              ],
+              "validation_mse": 32.79069110693318,
+              "active": true,
+              "beats_search": true,
+              "reaches_reference": true,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (cement + ash)))",
+                "abs(sin(age * 0.01)) * (cement - (fine + coarse) * 0.1) + exp(-0.001 * (plastic + age))",
+                "(cement + slag + ash) / (fine + coarse + 100) * sqrt(abs(log(1 + age / 30)))"
+              ],
+              "validation_mse": 33.40616313078521,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(abs(1 + (age / 1000)))",
+                "exp(-0.001 * (water - 200)) * (cement - ash) / (1 + abs(sin(age / 30)))",
+                "sqrt(cement * (1 + (plastic / 100))) + sqrt(coarse + fine) * cos(age / 100)"
+              ],
+              "validation_mse": 38.64974975648021,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(abs(1 + (age / 1000)))",
+                "exp(-0.001 * (water - 300)) * (cement + ash + fine) / (coarse + 100)",
+                "sqrt(abs(sin(age / 100) * (plastic + 50))) + log(1 + age / 365)"
+              ],
+              "validation_mse": 34.13430842000961,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (cement + slag)))",
+                "abs(sin(age * 0.01)) * (cement - ash) / (1 + exp(-0.001 * (plastic + coarse + fine)))",
+                "sqrt((coarse + fine) / (cement + slag + ash)) * exp(-0.0001 * age) + log(1 + cement / 1000)"
+              ],
+              "validation_mse": 34.227922918417946,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * log(1 + water / 1000) / (1 + exp(-0.01 * age))",
+                "abs(sin(0.01 * plastic)) * sqrt(coarse + fine) * (1 + 0.001 * age)",
+                "log(1 + cement / 1000) + sqrt(ash * (1 + cos(0.01 * age))) * (plastic / 100)"
+              ],
+              "validation_mse": 34.134308419980535,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (cement + slag)))",
+                "abs(sin(age * 0.01)) * (cement - (fine + coarse) * 0.01) + exp(-0.001 * (plastic + ash))",
+                "(cement + slag + ash) / (fine + coarse + 100) * sqrt(1 + exp(-0.01 * age)) * (1 + cos(age * 0.001))"
+              ],
+              "validation_mse": 34.090002088679256,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (cement + slag)))",
+                "abs(sin(age * 0.01)) * (cement + ash + coarse + fine) / 1000",
+                "exp(-0.001 * age) * sqrt(cement * (plastic + 10)) + sqrt(coarse + fine)"
+              ],
+              "validation_mse": 34.13430841998601,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (cement + slag)))",
+                "abs(sin(age * 0.01)) * (cement - ash) / (1 + exp(-0.001 * (plastic + coarse + fine)))",
+                "sqrt((cement + slag + ash) / (coarse + fine)) * exp(-0.0001 * age) + log(1 + (plastic / 1000))"
+              ],
+              "validation_mse": 34.22792291826618,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * log(1 + (water / (cement + ash)))",
+                "abs(sin(age * 0.01)) * (cement - (fine + coarse)) / 1000 + exp(-0.001 * age)",
+                "(cement + slag + ash) / (water + plastic + coarse + fine) * sqrt(age)"
+              ],
+              "validation_mse": 33.876728327868435,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": true
+            }
+          ]
+        },
+        "qwen_demo": {
+          "n": 32,
+          "active": 30,
+          "beats_search": 4,
+          "reaches_reference": 18,
+          "law_shaped": 8,
+          "pass_at_k": {
+            "beats_search": {
+              "1": 0.125,
+              "4": 0.43061735261401557,
+              "8": 0.7045050055617352,
+              "16": 0.9493882091212458,
+              "32": 1.0
+            },
+            "reaches_reference": {
+              "1": 0.5625,
+              "4": 0.9721635150166852,
+              "8": 0.9997144975899147,
+              "16": 1.0,
+              "32": 1.0
+            }
+          },
+          "amplifiable": true,
+          "samples": [
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (plastic + 1)) * (age / 100)",
+                "log(abs(cement - (slag + ash))) + sqrt(fine + coarse) * (plastic / 10)",
+                "(cement + slag) / (fine + coarse + 1) * exp(age / 100)"
+              ],
+              "validation_mse": 39.28451790978314,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "cement * 0.1 + slag * 0.05 + ash * 0.02 + water * 0.01 + plastic * 0.005 + coarse * 0.002 + fine * 0.003 + age * 0.001",
+                "sqrt(cement + slag + ash + water + plastic + coarse + fine) * log(age + 1)",
+                "exp(-0.001 * (age - 28) * (age - 28)) * (cement * 0.08 + slag * 0.04 + ash * 0.01 + water * 0.005 + plastic * 0.002 + coarse * 0.001 + fine * 0.001)"
+              ],
+              "validation_mse": 34.301775750168936,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "cement * 0.1 + slag * 0.05 + ash * 0.02 + water * 0.01 + plastic * 0.005 + (coarse + fine) * 0.001 + age * 0.0003",
+                "sqrt(cement + slag + ash + water + plastic + coarse + fine) * 0.01 + age * 0.0005",
+                "log(abs(cement - (slag + ash)) + 1) * 0.02 + sqrt(coarse * fine) * 0.0001 + age * 0.0004"
+              ],
+              "validation_mse": 35.98204414121877,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "cement * 0.1 + slag * 0.05 + ash * 0.02 + water * 0.01 + plastic * 0.005 + coarse * 0.003 + fine * 0.002 + age * 0.001",
+                "sqrt(cement + slag + ash + water + plastic + coarse + fine) * (1 + 0.001 * age)",
+                "log(1 + cement) + sqrt(ash + plastic) * (0.01 * age) + abs(coarse - fine) * 0.0005"
+              ],
+              "validation_mse": 36.77132263785325,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * (water / (fine + coarse)) * exp(-0.001 * age)",
+                "log(1 + cement) + sin(age * 0.01) * (ash + plastic) / (fine + coarse)",
+                "abs(cement - (slag + ash)) * sqrt(1 + (plastic / (water + coarse))) * exp(-0.0001 * age)"
+              ],
+              "validation_mse": 34.227186959058244,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * (1 + (ash / (water + plastic)))",
+                "log(1 + cement) + (age / 10) * (fine - coarse) * 0.1",
+                "abs(cement - (slag + ash)) * exp(-0.001 * age) + sqrt(water * plastic)"
+              ],
+              "validation_mse": 38.701942313820815,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (plastic + 1)) * (1 + exp(-0.01 * age))",
+                "log(abs(cement - (slag + ash))) * sqrt(fine + coarse) / (1 + exp(-0.005 * age))",
+                "sqrt(cement * (1 + sin(age / 30))) + (fine - coarse) * exp(-0.001 * age) * (1 + abs(plastic - 100))"
+              ],
+              "validation_mse": 38.67476365333717,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (plastic + 1)) * (1 + 0.01 * age)",
+                "exp(-0.001 * age) * (cement * 0.5 + slag * 0.3 + ash * 0.2) * sqrt(water / (plastic + 1))",
+                "log(abs(cement - (slag + ash))) * (1 + sin(age * 0.01)) / (1 + exp(-0.005 * age))"
+              ],
+              "validation_mse": 38.61442460597303,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (coarse + fine)) * exp(-0.001 * age)",
+                "log(1 + cement) + sin(age * 0.01) * (plastic / (coarse + fine))",
+                "abs(cement - (slag + ash)) * sqrt(1 + (water / (coarse + fine))) * exp(-0.0001 * age)"
+              ],
+              "validation_mse": 34.29746892270617,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (coarse + fine)) * exp(-0.001 * age)",
+                "log(1 + cement) + sin(0.01 * (plastic + coarse + fine)) * sqrt(age)",
+                "abs(cement - (slag + ash)) / (sqrt(water) + 1) * exp(0.0005 * age)"
+              ],
+              "validation_mse": 33.82228108264003,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (coarse + fine)) * exp(-0.001 * age)",
+                "log(abs(cement - (slag + ash))) + sqrt(plastic * (coarse - fine)) * cos(0.01 * age)",
+                "(cement + slag + ash + water) / (coarse + fine) * exp(-0.0001 * age) + sqrt(plastic)"
+              ],
+              "validation_mse": 33.15793084043695,
+              "active": true,
+              "beats_search": true,
+              "reaches_reference": true,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (coarse + fine)) * exp(-0.001 * age)",
+                "log(1 + cement) + sin(age * 0.01) * (plastic / (coarse + fine))",
+                "abs(cement - (slag + ash)) * sqrt(1 + (water / (coarse + fine))) * exp(-0.0001 * age)"
+              ],
+              "validation_mse": 34.29746892270617,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (plastic + 1)) * (1 + (age / 100))",
+                "log(abs(cement - (slag + ash))) + sqrt((coarse + fine) / 1000) * (age / 30)",
+                "(cement + slag + ash + water) / (coarse + fine + plastic) * exp(-0.001 * age)"
+              ],
+              "validation_mse": 38.67332022399411,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (coarse + fine)) * exp(-0.001 * age)",
+                "log(1 + cement) + sin(age * 0.01) * (plastic / (coarse + fine))",
+                "abs(cement - (slag + ash)) * sqrt(1 + (water / (coarse + fine))) * exp(-0.0001 * age)"
+              ],
+              "validation_mse": 34.29746892270617,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "cement * 0.1 + slag * 0.05 + ash * 0.02 + water * 0.01 + plastic * 0.005 + coarse * 0.003 + fine * 0.002 + age * 0.001",
+                "sqrt(cement + slag + ash + water + plastic + coarse + fine) * (1 + log(1 + age / 100))",
+                "exp(-0.001 * (age - 28) * (age - 28)) * (cement + 0.5 * (slag + ash)) / (water + plastic + coarse + fine + 1)"
+              ],
+              "validation_mse": 34.934638999229676,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * (1 + log(1 + ash / water))",
+                "(cement + fine + coarse) / (age + 1) * exp(-0.001 * age)",
+                "abs(sin(age * 0.01)) * (cement * 0.01 + sqrt(ash + plastic)) + sqrt(water)"
+              ],
+              "validation_mse": 35.06204595408411,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (coarse + fine)) * exp(-0.001 * age)",
+                "log(1 + cement) + sin(age * 0.01) * (plastic / (coarse + fine))",
+                "abs(cement - (slag + ash)) * sqrt(water / (coarse + fine)) * exp(-0.0005 * age)"
+              ],
+              "validation_mse": 34.51703211398843,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (plastic + 1))",
+                "log(abs(cement - (slag + ash))) * sqrt(age + 1)",
+                "(cement + coarse + fine) / (water + plastic + 1)"
+              ],
+              "validation_mse": 40.315054834294315,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (coarse + fine)) * exp(-0.001 * age)",
+                "log(cement + slag) + sqrt(abs(plastic - 100)) + sin(age / 100) * (coarse / fine)",
+                "sqrt(cement * (slag + ash)) + (plastic / (coarse + fine)) * exp(-0.0005 * age)"
+              ],
+              "validation_mse": 37.915974037695754,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "cement * 0.1 + slag * 0.05 + ash * 0.02 + water * 0.01 + plastic * 0.005 + coarse * 0.002 + fine * 0.003 + age * 0.001",
+                "sqrt(cement + slag + ash + water + plastic + coarse + fine) * (1 + 0.001 * age)",
+                "log(1 + cement) + sqrt(ash + water) * exp(-0.001 * age)"
+              ],
+              "validation_mse": 36.77132263779302,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "cement * 0.1 + slag * 0.05 + ash * 0.03 + water * 0.02 + plastic * 0.01 + coarse * 0.005 + fine * 0.003 + age * 0.001",
+                "sqrt(cement + slag + ash + water + plastic + coarse + fine) * 0.05 + age * 0.002",
+                "log(abs(cement - 300)) + sqrt(water + plastic) * 0.01 + age * 0.0015"
+              ],
+              "validation_mse": 35.90915371155974,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * (1 + exp(-0.001 * age)) / (1 + abs(ash - water) / 1000)",
+                "log(cement + fine + coarse) * sin(age / 30) + sqrt(100 * (plastic / (water + 100)))",
+                "sqrt(cement * (1 - exp(-0.0001 * age))) + (slag + ash) / (1 + abs(coarse - fine) / 500)"
+              ],
+              "validation_mse": 30.839815488865064,
+              "active": true,
+              "beats_search": true,
+              "reaches_reference": true,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (coarse + fine)) * exp(-0.001 * age)",
+                "log(cement + 1000) - log(abs(plastic - 50)) + sqrt(coarse * fine) * sin(age * 0.01)",
+                "abs(cement - (slag + ash)) / (sqrt(water) + 1) * exp(0.0001 * age)"
+              ],
+              "validation_mse": 33.8650346908581,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (plastic + 1)) * (1 + exp(-0.001 * age))",
+                "log(abs(cement - (slag + ash))) + sqrt(fine + coarse) * (1 - exp(-0.002 * age))",
+                "(cement + slag + ash + water) / (plastic + 1) * sqrt(1 + (age / 30) * (fine - coarse))"
+              ],
+              "validation_mse": 38.853390382480555,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (coarse + fine)) * exp(-0.001 * age)",
+                "log(abs(cement - (slag + ash))) + sqrt(plastic * (coarse + fine)) * sin(age / 100)",
+                "sqrt(cement * (slag + ash)) / (sqrt(water) + sqrt(plastic)) + exp(-0.0005 * age) * (coarse + fine)"
+              ],
+              "validation_mse": 40.38459887924151,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * (water / (coarse + fine)) * exp(-0.001 * age)",
+                "log(abs(cement - slag)) + sqrt(ash * plastic) * sin(age * 0.01)",
+                "sqrt(cement * (coarse + fine)) / (1 + exp(-0.001 * (age + 100)))"
+              ],
+              "validation_mse": 39.47708567207863,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * (1 + log(1 + (age / 100)))",
+                "abs(cement - (ash + fine)) * (0.1 + exp(-0.01 * age))",
+                "(cement + slag + fine) / (water + plastic + coarse) * sqrt(age)"
+              ],
+              "validation_mse": 33.89754145724948,
+              "active": false,
+              "beats_search": false,
+              "reaches_reference": false,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "cement * (1 + 0.001 * age) + slag * 0.01 + ash * 0.005 + water * 0.002 + plastic * 0.008 + (coarse + fine) * 0.0005",
+                "sqrt(cement + slag + ash + water + plastic + coarse + fine) * (1 + 0.0001 * age)",
+                "exp(-0.0005 * age) * (cement * 0.8 + slag * 0.3 + ash * 0.2 + water * 0.1 + plastic * 0.4 + (coarse + fine) * 0.05)"
+              ],
+              "validation_mse": 33.43985854563451,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (coarse + fine)) * exp(-0.001 * age)",
+                "log(1 + cement) + sqrt(ash * plastic) * sin(age * 0.01)",
+                "abs(cement - (coarse + fine)) / (1 + exp(-0.01 * (age + plastic)))"
+              ],
+              "validation_mse": 31.773448461075088,
+              "active": true,
+              "beats_search": true,
+              "reaches_reference": true,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (coarse + fine)) * exp(-0.001 * age)",
+                "log(abs(cement - (slag + ash))) + sqrt(plastic * (coarse - fine)) * sin(0.01 * age)",
+                "sqrt(cement * (1 + 0.001 * age)) + (plastic / (coarse + fine)) * exp(0.005 * age)"
+              ],
+              "validation_mse": 34.597031837386176,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": false
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag) * (1 + (ash / (water + plastic))) * (1 + (age / 1000))",
+                "log(cement + fine) + sqrt(abs(ash - water)) * (1 + exp(-age / 1000))",
+                "(cement + slag + ash) / (water + plastic + coarse) * sqrt(age) * (1 + cos(age / 100))"
+              ],
+              "validation_mse": 32.263389453957146,
+              "active": true,
+              "beats_search": true,
+              "reaches_reference": true,
+              "law_shaped": true
+            },
+            {
+              "formulas": [
+                "sqrt(cement + slag + ash) * (water / (plastic + 1)) * (age / 100.0)",
+                "log(cement + fine + coarse) + sqrt(ash * (plastic + 1)) * (age / 100.0)",
+                "(cement - 1000) / (1000 + (fine - coarse)) * sqrt(age) * (1 + sin(age / 30.0))"
+              ],
+              "validation_mse": 33.639102086399014,
+              "active": true,
+              "beats_search": false,
+              "reaches_reference": true,
+              "law_shaped": false
+            }
+          ]
+        }
+      }
+    }
+  }
+}

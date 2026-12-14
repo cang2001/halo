@@ -1,0 +1,7 @@
+base       mean useless features per reply 1.71; replies with all three useful 6.5%
+credit-s0  mean useless features per reply 1.69; replies with all three useful 7.1%
+credit-s1  mean useless features per reply 1.68; replies with all three useful 7.3%
+credit-s2  mean useless features per reply 1.67; replies with all three useful 7.7%
+grpo       mean useless features per reply 1.62; replies with all three useful 8.3%
+grpo-s1    mean useless features per reply 2.00; replies with all three useful 7.7%
+tuned      mean useless features per reply 1.74; replies with all three useful 10.0%

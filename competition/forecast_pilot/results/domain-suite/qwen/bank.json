@@ -1,0 +1,142 @@
+{
+  "auto": {
+    "qwen": [
+      [
+        "log(disp + 100)",
+        "sqrt(weight) - sqrt(hp)",
+        "abs(year - 20) * (europe + japan) / 2"
+      ],
+      [
+        "log(disp + 100)",
+        "sqrt(weight) - sqrt(hp)",
+        "abs(year - 30) * (europe + japan) / 2"
+      ]
+    ]
+  },
+  "abalone": {
+    "qwen": [
+      [
+        "log(length + diam + height)",
+        "sqrt((whole - meat) * (viscera / shell))",
+        "abs(length - diam) * (female ? 1 : 0) + (infant ? 0.5 : 0.1)"
+      ],
+      [
+        "log(length + diam + height)",
+        "sqrt((whole - meat) * (viscera / shell))",
+        "abs(length - (diam + height)) / (1 + exp(-0.1 * (meat - whole)))"
+      ]
+    ]
+  },
+  "wine": {
+    "qwen": [
+      [
+        "log(volatile + 1) + sqrt(citric)",
+        "abs(ph - 3.5) * (alcohol / 10)",
+        "free_so2 / (total_so2 + 1)"
+      ],
+      [
+        "log(volatile + 1) + sqrt(citric * 0.1)",
+        "abs(ph - 3.5) * (free_so2 / total_so2 + 1)",
+        "alcohol * (sulphate / 100 + 0.1) * (density - 0.99)"
+      ]
+    ]
+  },
+  "forest": {
+    "qwen": [
+      [
+        "log(1 + ffmc) + sin(month_sin) * cos(month_cos)",
+        "sqrt(wind * temp) - abs(rh - 50) * 0.1",
+        "exp(-0.01 * (ffmc + dmc)) * (1 + sin(month_sin)) * (1 + weekend)"
+      ],
+      [
+        "log(1 + ffmc) + sin(month_sin) * cos(month_cos)",
+        "sqrt(abs(wind - temp) * (ffmc + dmc)) / (1 + exp(-0.01 * (temp - 20)))",
+        "log(1 + (ffmc * dmc) / (isi + 1)) * (weekend ? 1.2 : 1.0)"
+      ]
+    ]
+  },
+  "power": {
+    "qwen": [
+      [
+        "log(vacuum + 10)",
+        "sqrt(pressure * rh / 100)",
+        "abs(temp - 20) * (pressure / 1000)"
+      ],
+      [
+        "sqrt(temp + 273.15) * log(abs(vacuum) + 1)",
+        "pressure / (rh + 1) * (temp + 273.15) / 1000",
+        "exp(-0.001 * (temp - 20) * (pressure - 1013)) + abs(vacuum) * 0.01"
+      ]
+    ]
+  },
+  "yacht": {
+    "qwen": [
+      [
+        "sqrt(prism * (1 - slender))",
+        "log(1 + buoy * (slender + beam_draft))",
+        "abs(froude - (prism / (length_beam + 0.1))) * sqrt(slender)"
+      ],
+      [
+        "sqrt(prism * (1 - slender))",
+        "log(1 + froude * beam_draft)",
+        "abs(prism - slender * length_beam) / (1 + froude)"
+      ]
+    ]
+  },
+  "building": {
+    "qwen": [
+      [
+        "log(glass + 0.01) * (surface - wall - roof) / (height + 1)",
+        "abs(orient3 - orient4) * (dist1 + dist3) * sqrt(wall * roof)",
+        "exp(-0.01 * (compact + glass)) * (surface + wall + roof) / (height * (orient5 + 1))"
+      ],
+      [
+        "log(glass + 1e-5) * (surface - wall - roof) / (height + 1)",
+        "abs(orient3 - orient4) * (dist1 + dist3) * sqrt(glass)",
+        "exp(-0.1 * (wall + roof)) * (surface * 0.01 + orient5 * 0.1)"
+      ]
+    ]
+  },
+  "appliances": {
+    "qwen": [
+      [
+        "sday * cday",
+        "log(lag1 + 1) - log(lag6 + 1)",
+        "abs(ktemp1 - out1) * (weekend == 1 ? 1 : 0.5)"
+      ],
+      [
+        "sin(sday) * cos(cday) + lag1 * 0.3 - lag6 * 0.1",
+        "abs(ktemp1 - krh1) * log(1 + abs(out1 - ktemp1))",
+        "sqrt(lag144 * lag1008) + sin(weekend * 3.14159)"
+      ]
+    ]
+  },
+  "traffic": {
+    "qwen": [
+      [
+        "lag1 * cos(sweek)",
+        "sqrt(lag1 - lag2) + sin(syear)",
+        "exp(-0.01 * (temp1 - 293.15)) * (rain1 > 0 ? 1 : 0)"
+      ],
+      [
+        "lag1 * cos(sweek)",
+        "sqrt(lag1 - lag2) + sin(syear)",
+        "exp(-0.01 * (temp1 - 293.15)) * (rain1 > 0 ? 1 : 0)"
+      ]
+    ]
+  },
+  "co2": {
+    "qwen": [
+      [
+        "lag1 - lag2 + lag4",
+        "syear * cos(trend * 0.01)",
+        "sqrt(lag13 * lag26) / (lag52 + 1)"
+      ],
+      [
+        "lag1 - lag2 + lag4",
+        "syear * cos(trend * 0.01)",
+        "sqrt(lag13 * lag26) + abs(lag52 - lag53)"
+      ]
+    ]
+  }
+}

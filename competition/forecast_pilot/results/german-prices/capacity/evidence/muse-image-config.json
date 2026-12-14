@@ -1,0 +1,11 @@
+{
+  "workspace": "pilanci-78609",
+  "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "checkpoint": "meta-models/Muse-Glimmer-30B",
+  "revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+  "transformers": "5.24.1",
+  "model_type": "muse_glimmer",
+  "halo_auto_class": "AutoModelForImageTextToText",
+  "transformers_class": "MuseGlimmerForConditionalGeneration",
+  "scope": "Resolved the pinned public configuration with Halo on the CPU verification allocation."
+}

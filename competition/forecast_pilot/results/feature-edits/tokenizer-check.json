@@ -1,0 +1,113 @@
+{
+  "trace_sha256": "6b9e924df3e2e5a593324d65758d61fddca6af793978f5c8b07e4401cb82889a",
+  "upstream_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "public_asset_hashes": {
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+    "generation_config.json": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48"
+  },
+  "upstream_eos_ids": [
+    151645,
+    151643
+  ],
+  "assigned": 16,
+  "returned": 16,
+  "exactly_matched_native_renders_prompt_ids_completions_and_stop_tokens": {
+    "bike/add/17": {
+      "input_ids": 512,
+      "output_ids": 58,
+      "last_id": 151645,
+      "stop": "eos"
+    },
+    "bike/edit/17": {
+      "input_ids": 523,
+      "output_ids": 70,
+      "last_id": 151645,
+      "stop": "eos"
+    },
+    "concrete/edit/17": {
+      "input_ids": 443,
+      "output_ids": 42,
+      "last_id": 151645,
+      "stop": "eos"
+    },
+    "concrete/add/17": {
+      "input_ids": 432,
+      "output_ids": 39,
+      "last_id": 151645,
+      "stop": "eos"
+    },
+    "airfoil/add/17": {
+      "input_ids": 421,
+      "output_ids": 43,
+      "last_id": 151645,
+      "stop": "eos"
+    },
+    "airfoil/edit/17": {
+      "input_ids": 432,
+      "output_ids": 38,
+      "last_id": 151645,
+      "stop": "eos"
+    },
+    "seoul/edit/17": {
+      "input_ids": 581,
+      "output_ids": 97,
+      "last_id": 151645,
+      "stop": "eos"
+    },
+    "seoul/add/17": {
+      "input_ids": 570,
+      "output_ids": 37,
+      "last_id": 151645,
+      "stop": "eos"
+    },
+    "bike/edit/83": {
+      "input_ids": 523,
+      "output_ids": 70,
+      "last_id": 151645,
+      "stop": "eos"
+    },
+    "bike/add/83": {
+      "input_ids": 512,
+      "output_ids": 32,
+      "last_id": 151645,
+      "stop": "eos"
+    },
+    "concrete/add/83": {
+      "input_ids": 432,
+      "output_ids": 34,
+      "last_id": 151645,
+      "stop": "eos"
+    },
+    "concrete/edit/83": {
+      "input_ids": 443,
+      "output_ids": 42,
+      "last_id": 151645,
+      "stop": "eos"
+    },
+    "airfoil/edit/83": {
+      "input_ids": 432,
+      "output_ids": 58,
+      "last_id": 151645,
+      "stop": "eos"
+    },
+    "airfoil/add/83": {
+      "input_ids": 421,
+      "output_ids": 44,
+      "last_id": 151645,
+      "stop": "eos"
+    },
+    "seoul/add/83": {
+      "input_ids": 570,
+      "output_ids": 49,
+      "last_id": 151645,
+      "stop": "eos"
+    },
+    "seoul/edit/83": {
+      "input_ids": 581,
+      "output_ids": 40,
+      "last_id": 151645,
+      "stop": "eos"
+    }
+  }
+}

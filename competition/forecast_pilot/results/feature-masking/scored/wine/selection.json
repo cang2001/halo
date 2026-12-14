@@ -1,0 +1,1544 @@
+{
+  "sha256": "a058c4c75b8fa84106ba850b1cf46b6c020a46f658395a53d727388e9ee59124",
+  "payload": {
+    "pretest_sha256": "d1b659101257af82fc39a77b36bca7a35e18a1b7848fa27a7459037c42a95537",
+    "n_train": 956,
+    "n_valid": 316,
+    "n_train_groups": 815,
+    "n_valid_groups": 272,
+    "training_columns": {
+      "raw": [
+        "raw/fixed",
+        "raw/volatile",
+        "raw/citric",
+        "raw/sugar",
+        "raw/chloride",
+        "raw/free_so2",
+        "raw/total_so2",
+        "raw/density",
+        "raw/ph",
+        "raw/sulphate",
+        "raw/alcohol"
+      ],
+      "full": [
+        "raw/fixed",
+        "raw/volatile",
+        "raw/citric",
+        "raw/sugar",
+        "raw/chloride",
+        "raw/free_so2",
+        "raw/total_so2",
+        "raw/density",
+        "raw/ph",
+        "raw/sulphate",
+        "raw/alcohol",
+        "square/fixed",
+        "signed_log1p/fixed",
+        "signed_sqrt/fixed",
+        "hinge25/fixed",
+        "hinge50/fixed",
+        "hinge75/fixed",
+        "square/volatile",
+        "signed_log1p/volatile",
+        "signed_sqrt/volatile",
+        "hinge25/volatile",
+        "hinge50/volatile",
+        "hinge75/volatile",
+        "square/citric",
+        "signed_log1p/citric",
+        "signed_sqrt/citric",
+        "hinge25/citric",
+        "hinge50/citric",
+        "hinge75/citric",
+        "square/sugar",
+        "signed_log1p/sugar",
+        "signed_sqrt/sugar",
+        "hinge25/sugar",
+        "hinge50/sugar",
+        "hinge75/sugar",
+        "square/chloride",
+        "signed_log1p/chloride",
+        "signed_sqrt/chloride",
+        "hinge25/chloride",
+        "hinge50/chloride",
+        "hinge75/chloride",
+        "square/free_so2",
+        "signed_log1p/free_so2",
+        "signed_sqrt/free_so2",
+        "hinge25/free_so2",
+        "hinge50/free_so2",
+        "hinge75/free_so2",
+        "square/total_so2",
+        "signed_log1p/total_so2",
+        "signed_sqrt/total_so2",
+        "hinge25/total_so2",
+        "hinge50/total_so2",
+        "hinge75/total_so2",
+        "square/density",
+        "signed_log1p/density",
+        "signed_sqrt/density",
+        "hinge25/density",
+        "hinge50/density",
+        "hinge75/density",
+        "square/ph",
+        "signed_log1p/ph",
+        "signed_sqrt/ph",
+        "hinge25/ph",
+        "hinge50/ph",
+        "hinge75/ph",
+        "square/sulphate",
+        "signed_log1p/sulphate",
+        "signed_sqrt/sulphate",
+        "hinge25/sulphate",
+        "hinge50/sulphate",
+        "hinge75/sulphate",
+        "square/alcohol",
+        "signed_log1p/alcohol",
+        "signed_sqrt/alcohol",
+        "hinge25/alcohol",
+        "hinge50/alcohol",
+        "hinge75/alcohol",
+        "product/fixed/volatile",
+        "ratio/fixed/volatile",
+        "ratio/volatile/fixed",
+        "product/fixed/citric",
+        "ratio/fixed/citric",
+        "ratio/citric/fixed",
+        "product/fixed/sugar",
+        "ratio/fixed/sugar",
+        "ratio/sugar/fixed",
+        "product/fixed/chloride",
+        "ratio/fixed/chloride",
+        "ratio/chloride/fixed",
+        "product/fixed/free_so2",
+        "ratio/fixed/free_so2",
+        "ratio/free_so2/fixed",
+        "product/fixed/total_so2",
+        "ratio/fixed/total_so2",
+        "ratio/total_so2/fixed",
+        "product/fixed/density",
+        "ratio/fixed/density",
+        "ratio/density/fixed",
+        "product/fixed/ph",
+        "ratio/fixed/ph",
+        "ratio/ph/fixed",
+        "product/fixed/sulphate",
+        "ratio/fixed/sulphate",
+        "ratio/sulphate/fixed",
+        "product/fixed/alcohol",
+        "ratio/fixed/alcohol",
+        "ratio/alcohol/fixed",
+        "product/volatile/citric",
+        "ratio/volatile/citric",
+        "ratio/citric/volatile",
+        "product/volatile/sugar",
+        "ratio/volatile/sugar",
+        "ratio/sugar/volatile",
+        "product/volatile/chloride",
+        "ratio/volatile/chloride",
+        "ratio/chloride/volatile",
+        "product/volatile/free_so2",
+        "ratio/volatile/free_so2",
+        "ratio/free_so2/volatile",
+        "product/volatile/total_so2",
+        "ratio/volatile/total_so2",
+        "ratio/total_so2/volatile",
+        "product/volatile/density",
+        "ratio/volatile/density",
+        "ratio/density/volatile",
+        "product/volatile/ph",
+        "ratio/volatile/ph",
+        "ratio/ph/volatile",
+        "product/volatile/sulphate",
+        "ratio/volatile/sulphate",
+        "ratio/sulphate/volatile",
+        "product/volatile/alcohol",
+        "ratio/volatile/alcohol",
+        "ratio/alcohol/volatile",
+        "product/citric/sugar",
+        "ratio/citric/sugar",
+        "ratio/sugar/citric",
+        "product/citric/chloride",
+        "ratio/citric/chloride",
+        "ratio/chloride/citric",
+        "product/citric/free_so2",
+        "ratio/citric/free_so2",
+        "ratio/free_so2/citric",
+        "product/citric/total_so2",
+        "ratio/citric/total_so2",
+        "ratio/total_so2/citric",
+        "product/citric/density",
+        "ratio/citric/density",
+        "ratio/density/citric",
+        "product/citric/ph",
+        "ratio/citric/ph",
+        "ratio/ph/citric",
+        "product/citric/sulphate",
+        "ratio/citric/sulphate",
+        "ratio/sulphate/citric",
+        "product/citric/alcohol",
+        "ratio/citric/alcohol",
+        "ratio/alcohol/citric",
+        "product/sugar/chloride",
+        "ratio/sugar/chloride",
+        "ratio/chloride/sugar",
+        "product/sugar/free_so2",
+        "ratio/sugar/free_so2",
+        "ratio/free_so2/sugar",
+        "product/sugar/total_so2",
+        "ratio/sugar/total_so2",
+        "ratio/total_so2/sugar",
+        "product/sugar/density",
+        "ratio/sugar/density",
+        "ratio/density/sugar",
+        "product/sugar/ph",
+        "ratio/sugar/ph",
+        "ratio/ph/sugar",
+        "product/sugar/sulphate",
+        "ratio/sugar/sulphate",
+        "ratio/sulphate/sugar",
+        "product/sugar/alcohol",
+        "ratio/sugar/alcohol",
+        "ratio/alcohol/sugar",
+        "product/chloride/free_so2",
+        "ratio/chloride/free_so2",
+        "ratio/free_so2/chloride",
+        "product/chloride/total_so2",
+        "ratio/chloride/total_so2",
+        "ratio/total_so2/chloride",
+        "product/chloride/density",
+        "ratio/chloride/density",
+        "ratio/density/chloride",
+        "product/chloride/ph",
+        "ratio/chloride/ph",
+        "ratio/ph/chloride",
+        "product/chloride/sulphate",
+        "ratio/chloride/sulphate",
+        "ratio/sulphate/chloride",
+        "product/chloride/alcohol",
+        "ratio/chloride/alcohol",
+        "ratio/alcohol/chloride",
+        "product/free_so2/total_so2",
+        "ratio/free_so2/total_so2",
+        "ratio/total_so2/free_so2",
+        "product/free_so2/density",
+        "ratio/free_so2/density",
+        "ratio/density/free_so2",
+        "product/free_so2/ph",
+        "ratio/free_so2/ph",
+        "ratio/ph/free_so2",
+        "product/free_so2/sulphate",
+        "ratio/free_so2/sulphate",
+        "ratio/sulphate/free_so2",
+        "product/free_so2/alcohol",
+        "ratio/free_so2/alcohol",
+        "ratio/alcohol/free_so2",
+        "product/total_so2/density",
+        "ratio/total_so2/density",
+        "ratio/density/total_so2",
+        "product/total_so2/ph",
+        "ratio/total_so2/ph",
+        "ratio/ph/total_so2",
+        "product/total_so2/sulphate",
+        "ratio/total_so2/sulphate",
+        "ratio/sulphate/total_so2",
+        "product/total_so2/alcohol",
+        "ratio/total_so2/alcohol",
+        "ratio/alcohol/total_so2",
+        "product/density/ph",
+        "ratio/density/ph",
+        "ratio/ph/density",
+        "product/density/sulphate",
+        "ratio/density/sulphate",
+        "ratio/sulphate/density",
+        "product/density/alcohol",
+        "ratio/density/alcohol",
+        "ratio/alcohol/density",
+        "product/ph/sulphate",
+        "ratio/ph/sulphate",
+        "ratio/sulphate/ph",
+        "product/ph/alcohol",
+        "ratio/ph/alcohol",
+        "ratio/alcohol/ph",
+        "product/sulphate/alcohol",
+        "ratio/sulphate/alcohol",
+        "ratio/alcohol/sulphate"
+      ]
+    },
+    "search_sets": [
+      [
+        "(1/sulphate)*(1/fixed)",
+        "(1/total_so2)*(sq(volatile))",
+        "(log(sulphate))*(1/free_so2)"
+      ],
+      [
+        "(sqrt(fixed))*(sq(free_so2))",
+        "(log(free_so2))*(volatile*sq(volatile))",
+        "log(fixed)"
+      ]
+    ],
+    "skipped_candidates": [
+      {
+        "candidate": "poly_3",
+        "columns": 12375
+      }
+    ],
+    "candidates": {
+      "raw": {
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 11,
+        "columns_sha256": "01f172e0491e21c1a02d2bb8df65e1cd0cff54e66c45f2d1ba55105d0743162c",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.34405748045625856,
+        "validation_n_active": 10,
+        "validation_active_formulas": []
+      },
+      "full": {
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 242,
+        "columns_sha256": "2de33ea84aa3593c8a9de96406ceac1d09e2d0097790eebb6aa3a30502ebc6d1",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.3203536639370193,
+        "validation_n_active": 41,
+        "validation_active_formulas": []
+      },
+      "greedy": {
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [
+          "ratio/alcohol/sulphate"
+        ],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 12,
+        "columns_sha256": "81da60997378db236c1fb3376314c5df638ad1c95a1108c89bca892c96659a51",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.3291045933457348,
+        "validation_n_active": 11,
+        "validation_active_formulas": []
+      },
+      "hgb": {
+        "kind": "hgb",
+        "max_leaf_nodes": 15,
+        "validation_mse": 0.33699151105836633
+      },
+      "forest_0": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "validation_mse": 0.32719947257383963,
+        "converged": true
+      },
+      "forest_1": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 1,
+          "max_features": 0.5
+        },
+        "validation_mse": 0.318537447257384,
+        "converged": true
+      },
+      "forest_2": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        "validation_mse": 0.3195143437785179,
+        "converged": true
+      },
+      "forest_3": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "validation_mse": 0.3138483160508327,
+        "converged": true
+      },
+      "boost_0": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 7,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 0.32623041656975654,
+        "converged": true
+      },
+      "boost_1": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 7,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 0.34291282092357045,
+        "converged": true
+      },
+      "boost_2": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 0.3425072319974439,
+        "converged": true
+      },
+      "boost_3": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 0.3802606646199919,
+        "converged": true
+      },
+      "boost_4": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 0.34686761644599484,
+        "converged": true
+      },
+      "boost_5": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 0.3700695599514193,
+        "converged": true
+      },
+      "boost_6": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 63,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 0.3517217481790259,
+        "converged": true
+      },
+      "boost_7": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 63,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 0.3744050638168773,
+        "converged": true
+      },
+      "mlp_0": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 0.0001
+        },
+        "validation_mse": 0.35943994255742756,
+        "converged": true
+      },
+      "mlp_1": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 0.01
+        },
+        "validation_mse": 0.3806433258570661,
+        "converged": true
+      },
+      "mlp_2": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 1.0
+        },
+        "validation_mse": 0.3353403331883056,
+        "converged": true
+      },
+      "kernel_0": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.03,
+          "alpha": 0.001
+        },
+        "validation_mse": 0.3471918366121756,
+        "converged": true
+      },
+      "kernel_1": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.03,
+          "alpha": 0.1
+        },
+        "validation_mse": 0.338454870178391,
+        "converged": true
+      },
+      "kernel_2": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.1,
+          "alpha": 0.001
+        },
+        "validation_mse": 0.4610960206737318,
+        "converged": true
+      },
+      "kernel_3": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.1,
+          "alpha": 0.1
+        },
+        "validation_mse": 0.3327520501641716,
+        "converged": true
+      },
+      "kernel_4": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.3,
+          "alpha": 0.001
+        },
+        "validation_mse": 0.6392626544181063,
+        "converged": true
+      },
+      "kernel_5": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.3,
+          "alpha": 0.1
+        },
+        "validation_mse": 0.33892379753264884,
+        "converged": true
+      },
+      "spline_0": {
+        "kind": "spline",
+        "params": {
+          "knots": 4
+        },
+        "alpha_ratio": 0.1,
+        "columns": 110,
+        "validation_mse": 0.3341125615079671,
+        "converged": false
+      },
+      "spline_1": {
+        "kind": "spline",
+        "params": {
+          "knots": 8
+        },
+        "alpha_ratio": 0.1,
+        "columns": 154,
+        "validation_mse": 0.345187048694088,
+        "converged": true
+      },
+      "poly_0": {
+        "kind": "poly",
+        "params": {
+          "degree": 2
+        },
+        "alpha_ratio": 0.03,
+        "columns": 77,
+        "validation_mse": 0.34000039008900185,
+        "converged": true
+      },
+      "poly_1": {
+        "kind": "poly",
+        "params": {
+          "degree": 3
+        },
+        "alpha_ratio": 0.1,
+        "columns": 363,
+        "validation_mse": 0.3583908855856825,
+        "converged": false
+      },
+      "poly_2": {
+        "kind": "poly",
+        "params": {
+          "degree": 4
+        },
+        "alpha_ratio": 0.1,
+        "columns": 1364,
+        "validation_mse": 0.3707342165741669,
+        "converged": false
+      },
+      "codex_1_raw": {
+        "arm": "codex",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "free_so2/(1+exp(2.30259*(ph-1.81)))",
+          "volatile/(0.1+alcohol)",
+          "alcohol*(1-density)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "free_so2/(1+exp(2.30259*(ph-1.81)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "volatile/(0.1+alcohol)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "alcohol*(1-density)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "b8b6de4f662d6aa946b6b06cd651cbd14e70393009abbf73cec86d9d8660f4fc",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.34300489754044033,
+        "validation_n_active": 11,
+        "validation_active_formulas": [
+          "free_so2/(1+exp(2.30259*(ph-1.81)))"
+        ]
+      },
+      "codex_1_full": {
+        "arm": "codex",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "free_so2/(1+exp(2.30259*(ph-1.81)))",
+          "volatile/(0.1+alcohol)",
+          "alcohol*(1-density)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "free_so2/(1+exp(2.30259*(ph-1.81)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "volatile/(0.1+alcohol)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "alcohol*(1-density)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 245,
+        "columns_sha256": "7b4bbac4806f925475968662cde3b03a7c719b066f6f1336c2dd494764c05176",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.32087000025679857,
+        "validation_n_active": 39,
+        "validation_active_formulas": [
+          "alcohol*(1-density)"
+        ]
+      },
+      "codex_2_raw": {
+        "arm": "codex",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(1+sugar)",
+          "sulphate/(0.1+volatile)",
+          "free_so2/(1+total_so2)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(1+sugar)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sulphate/(0.1+volatile)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "free_so2/(1+total_so2)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "06b49c41c0e812466aea62b0e1cd6ff5877459e36ba4b3739f5579185b33a6c3",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.3428005158461434,
+        "validation_n_active": 12,
+        "validation_active_formulas": [
+          "log(1+sugar)",
+          "free_so2/(1+total_so2)"
+        ]
+      },
+      "codex_2_full": {
+        "arm": "codex",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(1+sugar)",
+          "sulphate/(0.1+volatile)",
+          "free_so2/(1+total_so2)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(1+sugar)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sulphate/(0.1+volatile)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "free_so2/(1+total_so2)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 245,
+        "columns_sha256": "195139096f5ffdae4f3dac69a7220e573138d2cdcf0928d8659bb8898aed8e3c",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.32026967519266825,
+        "validation_n_active": 41,
+        "validation_active_formulas": [
+          "free_so2/(1+total_so2)"
+        ]
+      },
+      "qwen_1_raw": {
+        "arm": "qwen",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(volatile + 1) + sqrt(citric)",
+          "abs(ph - 3.5) * (alcohol / 10)",
+          "free_so2 / (total_so2 + 1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(volatile + 1) + sqrt(citric)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(ph - 3.5) * (alcohol / 10)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "free_so2 / (total_so2 + 1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "54e27948cb93d810e4c61435bc36049afcad819786f9a3b12f4730c36b80b5b2",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.341027163947052,
+        "validation_n_active": 13,
+        "validation_active_formulas": [
+          "abs(ph - 3.5) * (alcohol / 10)",
+          "free_so2 / (total_so2 + 1)"
+        ]
+      },
+      "qwen_1_full": {
+        "arm": "qwen",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(volatile + 1) + sqrt(citric)",
+          "abs(ph - 3.5) * (alcohol / 10)",
+          "free_so2 / (total_so2 + 1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(volatile + 1) + sqrt(citric)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(ph - 3.5) * (alcohol / 10)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "free_so2 / (total_so2 + 1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 245,
+        "columns_sha256": "29ca0c20f139248333b06d2572fabcfc1a4f8d705778e5a0309d60e0be3f4adc",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.3202743795795162,
+        "validation_n_active": 42,
+        "validation_active_formulas": [
+          "log(volatile + 1) + sqrt(citric)",
+          "free_so2 / (total_so2 + 1)"
+        ]
+      },
+      "qwen_2_raw": {
+        "arm": "qwen",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(volatile + 1) + sqrt(citric * 0.1)",
+          "abs(ph - 3.5) * (free_so2 / total_so2 + 1)",
+          "alcohol * (sulphate / 100 + 0.1) * (density - 0.99)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(volatile + 1) + sqrt(citric * 0.1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(ph - 3.5) * (free_so2 / total_so2 + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "alcohol * (sulphate / 100 + 0.1) * (density - 0.99)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "62eec51a3b6f5456045905da7afeb82ced128a9585b1eb8ba48008346d098262",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.34376835202411815,
+        "validation_n_active": 11,
+        "validation_active_formulas": [
+          "abs(ph - 3.5) * (free_so2 / total_so2 + 1)"
+        ]
+      },
+      "qwen_2_full": {
+        "arm": "qwen",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(volatile + 1) + sqrt(citric * 0.1)",
+          "abs(ph - 3.5) * (free_so2 / total_so2 + 1)",
+          "alcohol * (sulphate / 100 + 0.1) * (density - 0.99)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(volatile + 1) + sqrt(citric * 0.1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(ph - 3.5) * (free_so2 / total_so2 + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "alcohol * (sulphate / 100 + 0.1) * (density - 0.99)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 245,
+        "columns_sha256": "c5b7bc35e62ab5e6ce1a5b028e9d6d82f8de0ee218b296797a15285209d74e9a",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.32090850194925136,
+        "validation_n_active": 40,
+        "validation_active_formulas": [
+          "alcohol * (sulphate / 100 + 0.1) * (density - 0.99)"
+        ]
+      },
+      "qwen_masked_1_raw": {
+        "arm": "qwen_masked",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sqrt(fixed + volatile)",
+          "abs(citric - sugar) / (chloride + 1)",
+          "log(free_so2 + total_so2 + density)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(fixed + volatile)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(citric - sugar) / (chloride + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(free_so2 + total_so2 + density)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "7900b3e959ea535a0ecb6eba9c404918690da927d5a8df604913540e4e6b1190",
+        "alpha_ratio": 0.03,
+        "validation_mse": 0.34678043980599316,
+        "validation_n_active": 8,
+        "validation_active_formulas": [
+          "sqrt(fixed + volatile)",
+          "log(free_so2 + total_so2 + density)"
+        ]
+      },
+      "qwen_masked_1_full": {
+        "arm": "qwen_masked",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sqrt(fixed + volatile)",
+          "abs(citric - sugar) / (chloride + 1)",
+          "log(free_so2 + total_so2 + density)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(fixed + volatile)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(citric - sugar) / (chloride + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(free_so2 + total_so2 + density)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 245,
+        "columns_sha256": "b8e90c99ca490e5afe74635a6193218818e314711e89cac529179347e08a317f",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.3203536639370196,
+        "validation_n_active": 41,
+        "validation_active_formulas": []
+      },
+      "qwen_masked_2_raw": {
+        "arm": "qwen_masked",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sqrt(fixed + volatile)",
+          "abs(citric - sugar) * log(chloride + 1)",
+          "exp(-0.1 * (free_so2 + total_so2)) * (density + ph)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(fixed + volatile)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(citric - sugar) * log(chloride + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "exp(-0.1 * (free_so2 + total_so2)) * (density + ph)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "2fc7cfb6fcf8c62e90e1196b8bccef5df29fb0e8b51fdf65483b9442054dbefd",
+        "alpha_ratio": 0.001,
+        "validation_mse": 0.3450690491866673,
+        "validation_n_active": 14,
+        "validation_active_formulas": [
+          "sqrt(fixed + volatile)",
+          "abs(citric - sugar) * log(chloride + 1)",
+          "exp(-0.1 * (free_so2 + total_so2)) * (density + ph)"
+        ]
+      },
+      "qwen_masked_2_full": {
+        "arm": "qwen_masked",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sqrt(fixed + volatile)",
+          "abs(citric - sugar) * log(chloride + 1)",
+          "exp(-0.1 * (free_so2 + total_so2)) * (density + ph)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(fixed + volatile)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(citric - sugar) * log(chloride + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "exp(-0.1 * (free_so2 + total_so2)) * (density + ph)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 245,
+        "columns_sha256": "648d1732530f9a2a1954322ac780df348bd0d51e98a60af65a9ff6fdee5cc2a1",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.3203536639370196,
+        "validation_n_active": 41,
+        "validation_active_formulas": []
+      },
+      "frontier_1_raw": {
+        "arm": "frontier",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(sulphate/(volatile+0.1))",
+          "alcohol*sulphate/(volatile+0.1)",
+          "free_so2/(total_so2+1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(sulphate/(volatile+0.1))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "alcohol*sulphate/(volatile+0.1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "free_so2/(total_so2+1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "d5fe495f8ee2f81e9abea4eb239fbb08c276e9615c931431c324ccd6631df070",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.33608196227920667,
+        "validation_n_active": 14,
+        "validation_active_formulas": [
+          "log(sulphate/(volatile+0.1))",
+          "alcohol*sulphate/(volatile+0.1)",
+          "free_so2/(total_so2+1)"
+        ]
+      },
+      "frontier_1_full": {
+        "arm": "frontier",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(sulphate/(volatile+0.1))",
+          "alcohol*sulphate/(volatile+0.1)",
+          "free_so2/(total_so2+1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(sulphate/(volatile+0.1))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "alcohol*sulphate/(volatile+0.1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "free_so2/(total_so2+1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 245,
+        "columns_sha256": "07893a2bef3810fc22bcb6c6cca8076703fbb65707ce5f9956e8ab3f7faac689",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.3201850112740051,
+        "validation_n_active": 41,
+        "validation_active_formulas": [
+          "alcohol*sulphate/(volatile+0.1)",
+          "free_so2/(total_so2+1)"
+        ]
+      },
+      "frontier_2_raw": {
+        "arm": "frontier",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(sulphate/(volatile+0.1))",
+          "alcohol*sulphate/(volatile+0.2)",
+          "free_so2/(total_so2+1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(sulphate/(volatile+0.1))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "alcohol*sulphate/(volatile+0.2)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "free_so2/(total_so2+1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "046c2caf2f08b0c26c839eb311195bf1304ca712eea427617d3d5b4b1a0460a8",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.3364095831605053,
+        "validation_n_active": 14,
+        "validation_active_formulas": [
+          "log(sulphate/(volatile+0.1))",
+          "alcohol*sulphate/(volatile+0.2)",
+          "free_so2/(total_so2+1)"
+        ]
+      },
+      "frontier_2_full": {
+        "arm": "frontier",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(sulphate/(volatile+0.1))",
+          "alcohol*sulphate/(volatile+0.2)",
+          "free_so2/(total_so2+1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(sulphate/(volatile+0.1))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "alcohol*sulphate/(volatile+0.2)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "free_so2/(total_so2+1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 245,
+        "columns_sha256": "68c490b91f60d606b43ba802554b9f9b998e815fa3c82a16f60ebddc82b2bbe0",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.32003257725556333,
+        "validation_n_active": 41,
+        "validation_active_formulas": [
+          "alcohol*sulphate/(volatile+0.2)",
+          "free_so2/(total_so2+1)"
+        ]
+      },
+      "frontier_masked_1_raw": {
+        "arm": "frontier_masked",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "free_so2 / total_so2",
+          "alcohol * log(sulphate)",
+          "log(chloride) / alcohol"
+        ],
+        "formula_checks": [
+          {
+            "formula": "free_so2 / total_so2",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "alcohol * log(sulphate)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(chloride) / alcohol",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "c2f12c938872cd3003d6868ad04b6927010cb636b6ec782b1c1c12b00b7c85fe",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.32569973122610085,
+        "validation_n_active": 11,
+        "validation_active_formulas": [
+          "free_so2 / total_so2",
+          "alcohol * log(sulphate)"
+        ]
+      },
+      "frontier_masked_1_full": {
+        "arm": "frontier_masked",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "free_so2 / total_so2",
+          "alcohol * log(sulphate)",
+          "log(chloride) / alcohol"
+        ],
+        "formula_checks": [
+          {
+            "formula": "free_so2 / total_so2",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "alcohol * log(sulphate)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(chloride) / alcohol",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 245,
+        "columns_sha256": "1495cc1a05128efdd81d6b033e9cb3aa05e7195dcf0bf2211edd9abe02351c26",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.32025271771150743,
+        "validation_n_active": 41,
+        "validation_active_formulas": [
+          "free_so2 / total_so2"
+        ]
+      },
+      "frontier_masked_2_raw": {
+        "arm": "frontier_masked",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "fixed * volatile / (1 + abs(citric))",
+          "sin(sugar) * sqrt(abs(chloride * free_so2))",
+          "log(1 + abs(total_so2 * density)) - exp(-sq(ph - sulphate)) * alcohol"
+        ],
+        "formula_checks": [
+          {
+            "formula": "fixed * volatile / (1 + abs(citric))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sin(sugar) * sqrt(abs(chloride * free_so2))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(1 + abs(total_so2 * density)) - exp(-sq(ph - sulphate)) * alcohol",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "975bfcfab82cfc4e5ee9664812916af7e64145f75dc424e46e484b83a2c47518",
+        "alpha_ratio": 0.03,
+        "validation_mse": 0.34474098881296084,
+        "validation_n_active": 9,
+        "validation_active_formulas": [
+          "sin(sugar) * sqrt(abs(chloride * free_so2))",
+          "log(1 + abs(total_so2 * density)) - exp(-sq(ph - sulphate)) * alcohol"
+        ]
+      },
+      "frontier_masked_2_full": {
+        "arm": "frontier_masked",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "fixed * volatile / (1 + abs(citric))",
+          "sin(sugar) * sqrt(abs(chloride * free_so2))",
+          "log(1 + abs(total_so2 * density)) - exp(-sq(ph - sulphate)) * alcohol"
+        ],
+        "formula_checks": [
+          {
+            "formula": "fixed * volatile / (1 + abs(citric))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sin(sugar) * sqrt(abs(chloride * free_so2))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(1 + abs(total_so2 * density)) - exp(-sq(ph - sulphate)) * alcohol",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 245,
+        "columns_sha256": "c433eac1880df93f0e294f2723b337454cf1f2a3c18ac4a378327e8e00af09f1",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.3231532638097719,
+        "validation_n_active": 40,
+        "validation_active_formulas": [
+          "sin(sugar) * sqrt(abs(chloride * free_so2))",
+          "log(1 + abs(total_so2 * density)) - exp(-sq(ph - sulphate)) * alcohol"
+        ]
+      },
+      "search_1_raw": {
+        "arm": "search",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "(1/sulphate)*(1/fixed)",
+          "(1/total_so2)*(sq(volatile))",
+          "(log(sulphate))*(1/free_so2)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(1/sulphate)*(1/fixed)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(1/total_so2)*(sq(volatile))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(log(sulphate))*(1/free_so2)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "1e3f8fd5157f3b9bce8750253ebaadc3b84203ace8080cdee211c4ccaf83957b",
+        "alpha_ratio": 0.001,
+        "validation_mse": 0.34549471467814347,
+        "validation_n_active": 14,
+        "validation_active_formulas": [
+          "(1/sulphate)*(1/fixed)",
+          "(1/total_so2)*(sq(volatile))",
+          "(log(sulphate))*(1/free_so2)"
+        ]
+      },
+      "search_1_full": {
+        "arm": "search",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "(1/sulphate)*(1/fixed)",
+          "(1/total_so2)*(sq(volatile))",
+          "(log(sulphate))*(1/free_so2)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(1/sulphate)*(1/fixed)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(1/total_so2)*(sq(volatile))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(log(sulphate))*(1/free_so2)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 245,
+        "columns_sha256": "0dc481609a46da18d4057a2a8057df0ad3ed0b29917504872943aa81f53b80a0",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.3249372096167275,
+        "validation_n_active": 44,
+        "validation_active_formulas": [
+          "(1/sulphate)*(1/fixed)",
+          "(1/total_so2)*(sq(volatile))",
+          "(log(sulphate))*(1/free_so2)"
+        ]
+      },
+      "search_2_raw": {
+        "arm": "search",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "(sqrt(fixed))*(sq(free_so2))",
+          "(log(free_so2))*(volatile*sq(volatile))",
+          "log(fixed)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(sqrt(fixed))*(sq(free_so2))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(log(free_so2))*(volatile*sq(volatile))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(fixed)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "caa5b18ba3d2215457678e1e03f5fbba3b9593b0cdfb157ecefd2bd5996d0968",
+        "alpha_ratio": 0.03,
+        "validation_mse": 0.3468228352002928,
+        "validation_n_active": 8,
+        "validation_active_formulas": [
+          "log(fixed)"
+        ]
+      },
+      "search_2_full": {
+        "arm": "search",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "(sqrt(fixed))*(sq(free_so2))",
+          "(log(free_so2))*(volatile*sq(volatile))",
+          "log(fixed)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(sqrt(fixed))*(sq(free_so2))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(log(free_so2))*(volatile*sq(volatile))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(fixed)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 245,
+        "columns_sha256": "2bb24f7f1341a1a85611d49cebc00b0ae0fec1ad203bfd897332074f4465d20e",
+        "alpha_ratio": 0.01,
+        "validation_mse": 0.32003358929037523,
+        "validation_n_active": 37,
+        "validation_active_formulas": [
+          "(log(free_so2))*(volatile*sq(volatile))"
+        ]
+      }
+    },
+    "methods": {
+      "classical_champion": "full",
+      "strong_champion": "forest_3",
+      "search_plan": "search_2_full",
+      "codex_plan": "codex_2_full",
+      "qwen_plan": "qwen_1_full",
+      "search_policy": "search_2_full",
+      "codex_policy": "forest_3",
+      "qwen_policy": "forest_3",
+      "qwen_masked_plan": "qwen_masked_1_full",
+      "qwen_masked_policy": "forest_3",
+      "frontier_plan": "frontier_2_full",
+      "frontier_policy": "forest_3",
+      "frontier_masked_plan": "frontier_masked_1_full",
+      "frontier_masked_policy": "forest_3"
+    }
+  }
+}

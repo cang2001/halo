@@ -1,0 +1,9 @@
+{
+  "groups": {
+    "train": 270,
+    "test": 30
+  },
+  "completions": 2400,
+  "mean_reward": 0.649210520759687,
+  "tied_groups": 19
+}

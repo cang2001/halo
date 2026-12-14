@@ -1,0 +1,34 @@
+{
+  "labels": [
+    "credit-s0-prefill",
+    "credit-s1-prefill",
+    "credit-s2-prefill"
+  ],
+  "reference": "base-prefill",
+  "pooled_minus_reference": {
+    "held_out_synthetic": {
+      "mean_log_ratio": {
+        "mean": -0.17187026371237601,
+        "lower": -0.3085279852007909,
+        "upper": -0.04671204554785244
+      },
+      "pass_rate": {
+        "mean": 0.030555555555555558,
+        "lower": -0.001388888888888886,
+        "upper": 0.06458333333333334
+      }
+    },
+    "real": {
+      "mean_log_ratio": {
+        "mean": -0.05700226780134348,
+        "lower": -0.3339226745846096,
+        "upper": 0.2303307206405238
+      },
+      "pass_rate": {
+        "mean": 0.19791666666666666,
+        "lower": 0.020833333333333315,
+        "upper": 0.38541666666666663
+      }
+    }
+  }
+}

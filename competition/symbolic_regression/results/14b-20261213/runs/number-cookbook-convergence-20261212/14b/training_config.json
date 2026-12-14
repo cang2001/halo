@@ -1,0 +1,83 @@
+{
+  "model": "Qwen/Qwen3-14B",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "method": "completion-only supervised fine-tuning",
+  "config": {
+    "output_dir": "/model-cache/convergence/14b-1452ff8219d34cc7b6a5383f6969387e/checkpoints",
+    "num_train_epochs": 20,
+    "per_device_train_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "lr_scheduler_type": "constant_with_warmup",
+    "warmup_steps": 7,
+    "max_grad_norm": 1.0,
+    "bf16": true,
+    "optim": "adamw_torch",
+    "gradient_checkpointing": true,
+    "gradient_checkpointing_kwargs": {
+      "use_reentrant": false
+    },
+    "completion_only_loss": true,
+    "loss_type": "nll",
+    "assistant_only_loss": false,
+    "dataset_kwargs": {
+      "skip_prepare_dataset": true
+    },
+    "packing": false,
+    "padding_free": false,
+    "max_length": null,
+    "use_liger_kernel": false,
+    "seed": 20261213,
+    "data_seed": 20261213,
+    "eval_strategy": "no",
+    "save_strategy": "steps",
+    "save_steps": 64,
+    "save_total_limit": 2,
+    "save_only_model": false,
+    "load_best_model_at_end": false,
+    "logging_steps": 1,
+    "logging_first_step": true,
+    "logging_nan_inf_filter": false,
+    "report_to": "none",
+    "dataloader_num_workers": 0
+  },
+  "lora": {
+    "r": 128,
+    "lora_alpha": 32,
+    "lora_dropout": 0.1,
+    "bias": "none",
+    "task_type": "CAUSAL_LM",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18"
+  },
+  "criterion": {
+    "minimum_epochs": 4,
+    "window_points": 4,
+    "consecutive_windows": 2,
+    "relative_range": 0.005,
+    "absolute_range_floor": 0.0005,
+    "absolute_slope": 0.001
+  },
+  "probe_seed": 20261214,
+  "train_sha256": "0bbc2765e27a2b94d88bf5407574337eaa2103abc366c015ccab521271e7ba6e",
+  "validation_sha256": "8cdf853242e0d296dcb5d4fbcecf5ae463bd1861239be0f27ca261e6792481b0",
+  "source_sha256": "0fe511f331b372a91639db18e8a25e4459f32c1e02b8a13d913e036edca39829",
+  "sft_helpers_sha256": "cb940f36c2d041793178ac1f2c6039e12ece18a6bfb45157ccb6f241f9176d2f",
+  "data_adapter_sha256": "ba554bcb60b280897717a4e7af5db53cd50f3be35d4afa5e056bda5d660d7e4a",
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "trl": "1.14.2",
+    "peft": "0.22.0",
+    "halo": "1.3.0"
+  }
+}

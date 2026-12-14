@@ -1,0 +1,4 @@
+9f7364feebcfd5c2d56fb4c84769b8795c4bab29c59669a6d42fa6fe66e84a15  adapter-tuned-0.tar.gz
+5d3f9e2ee70cd4649c2ac6054bd687eeb7554bfde6be2e38f2f045ee5230884c  adapter-tuned-s1-1.tar.gz
+b28a51a3a6f62e9f842cb64833ce85d3b422688ca53ce0ec10578a4810f7bb74  adapter-ols-0.tar.gz
+d48b3792eb75f81ef17017478aa24d0cb768ead04185296e6ebfcc10a36d4467  adapter-ols-s1-1.tar.gz

@@ -1,0 +1,32 @@
+{
+  "completed": true,
+  "model": "Qwen/Qwen3-14B",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "stop_reason": "early_stopping_validation_deterioration",
+  "train_converged": false,
+  "early_stopped": true,
+  "steps": 640,
+  "completed_epochs": 10.0,
+  "steps_definition": "last fully recorded epoch checkpoint; any interrupted later updates are excluded",
+  "selected_best_step": 256,
+  "selected_best_epoch": 4.0,
+  "best_checkpoint_path": "/model-cache/convergence/14b-1452ff8219d34cc7b6a5383f6969387e/checkpoints/checkpoint-256",
+  "best_validation_loss": 0.3586273800383037,
+  "last_train_probe_loss": 0.20006377657492702,
+  "last_validation_loss": 0.501169816613275,
+  "validation_plateau": true,
+  "overfit_warning": true,
+  "max_epochs": 20,
+  "criterion": {
+    "minimum_epochs": 4,
+    "window_points": 4,
+    "consecutive_windows": 2,
+    "relative_range": 0.005,
+    "absolute_range_floor": 0.0005,
+    "absolute_slope": 0.001
+  },
+  "weights_changed": true,
+  "changed_tensor_verified_on_cpu": "base_model.model.model.layers.0.mlp.down_proj.lora_B.weight",
+  "finalization_source_sha256": "4270b7f2075f6aea7ab2098ddbb80553fc3f3bf123dc7de983ada7360bdb9604",
+  "finished_at": "2026-12-12T08:18:55.970064+00:00"
+}

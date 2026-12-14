@@ -1,0 +1,1352 @@
+{
+  "experiment": "feature_sampling_suite_v1",
+  "arm": "qwen",
+  "checkpoint": {
+    "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "quantized_repo": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "quantized_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "filename": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "bytes": 2497280736,
+    "sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+    "quantization": "Q4_K_M"
+  },
+  "runtime": {
+    "tag": "b13056",
+    "revision": "d7e1e799b8d5c0c510b6656e079df62fe4f889ac",
+    "macos_arm64_archive_sha256": "e85d607fc55a8bc051df0238c930c7432756f93bf31623ad06a346dea1fc86b1",
+    "macos_arm64_server_sha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6"
+  },
+  "sampling": {
+    "n_predict": 192,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "samplers": [
+      "top_k",
+      "top_p",
+      "temperature"
+    ],
+    "ignore_eos": false,
+    "cache_prompt": false,
+    "return_tokens": true
+  },
+  "task_cards": {
+    "auto": {
+      "title": "Vehicle fuel economy",
+      "description": "Predict US miles per gallon from the specifications of a vehicle whose name was held out.",
+      "inputs": {
+        "cyl": "cylinder count",
+        "disp": "engine displacement, cubic inches",
+        "hp": "horsepower",
+        "weight": "weight in pounds",
+        "accel": "acceleration time in seconds",
+        "year": "model year minus 1900",
+        "europe": "European origin indicator",
+        "japan": "Japanese origin indicator"
+      }
+    },
+    "abalone": {
+      "title": "Abalone ring count",
+      "description": "Predict shell ring count in an individual abalone using physical measurements. Sizes and masses are supplied on the archive's numeric scales.",
+      "inputs": {
+        "length": "longest shell length",
+        "diam": "shell diameter",
+        "height": "height with meat",
+        "whole": "whole weight",
+        "meat": "shucked meat weight",
+        "viscera": "viscera weight",
+        "shell": "dried shell weight",
+        "female": "adult female indicator",
+        "infant": "immature specimen indicator"
+      }
+    },
+    "wine": {
+      "title": "Red wine sensory score",
+      "description": "Predict an expert sensory quality score on a 0–10 scale from red Vinho Verde chemical measurements.",
+      "inputs": {
+        "fixed": "fixed acidity",
+        "volatile": "volatile acidity",
+        "citric": "citric acid",
+        "sugar": "residual sugar",
+        "chloride": "chlorides",
+        "free_so2": "free sulfur dioxide",
+        "total_so2": "total sulfur dioxide",
+        "density": "density",
+        "ph": "pH",
+        "sulphate": "sulphates",
+        "alcohol": "alcohol by volume, percent"
+      }
+    },
+    "forest": {
+      "title": "Burned area at an observed fire",
+      "description": "Predict log(1 + final area in hectares) for a reported fire in a held-out spatial cell in the Montesinho park. Weather and fire-danger indices describe the fire day.",
+      "inputs": {
+        "x": "east grid index",
+        "y": "north grid index",
+        "month_sin": "sine of calendar month",
+        "month_cos": "cosine of calendar month",
+        "weekend": "weekend flag",
+        "ffmc": "fine fuel moisture code",
+        "dmc": "duff moisture code",
+        "dc": "drought code",
+        "isi": "initial spread index",
+        "temp": "temperature Celsius",
+        "rh": "relative humidity percent",
+        "wind": "wind km/h",
+        "rain": "rain mm/m2"
+      }
+    },
+    "power": {
+      "title": "Power plant output",
+      "description": "Predict hourly net electrical output in megawatts for a combined-cycle plant at full load, conditional on four measured ambient and operating conditions.",
+      "inputs": {
+        "temp": "ambient air Celsius",
+        "vacuum": "exhaust vacuum in cm Hg",
+        "pressure": "ambient pressure mbar",
+        "rh": "relative humidity percent"
+      }
+    },
+    "yacht": {
+      "title": "Sailing yacht hull resistance",
+      "description": "Predict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.",
+      "inputs": {
+        "buoy": "dimensionless longitudinal centre of buoyancy",
+        "prism": "prismatic coefficient",
+        "slender": "length to displacement ratio",
+        "beam_draft": "beam to draught ratio",
+        "length_beam": "length to beam ratio",
+        "froude": "Froude number, dimensionless speed"
+      }
+    },
+    "building": {
+      "title": "Simulated heating load",
+      "description": "Predict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.",
+      "inputs": {
+        "compact": "relative compactness",
+        "surface": "surface area",
+        "wall": "wall area",
+        "roof": "roof area",
+        "height": "overall height",
+        "glass": "glazing area proportion",
+        "orient3": "orientation category 3 indicator",
+        "orient4": "orientation category 4 indicator",
+        "orient5": "orientation category 5 indicator",
+        "dist1": "glazing distribution category 1 indicator",
+        "dist2": "glazing distribution category 2 indicator",
+        "dist3": "glazing distribution category 3 indicator",
+        "dist4": "glazing distribution category 4 indicator",
+        "dist5": "glazing distribution category 5 indicator"
+      }
+    },
+    "appliances": {
+      "title": "Belgian household appliance energy",
+      "description": "Predict appliance energy (Wh) for the next ten-minute interval in one instrumented home. Meter and local sensor inputs end with the previous completed interval.",
+      "inputs": {
+        "sday": "sine of target local time of day, with midnight at phase zero",
+        "cday": "cosine of target local time of day, with midnight at phase zero",
+        "weekend": "1 on Saturday or Sunday at the target time, otherwise 0",
+        "lag1": "appliance energy (Wh) one ten-minute interval before the target",
+        "lag6": "appliance energy (Wh) six intervals before the target",
+        "lag144": "appliance energy (Wh) at the same local time one day earlier",
+        "lag1008": "appliance energy (Wh) at the same local time seven days earlier",
+        "light1": "lighting energy (Wh) in the previous interval",
+        "ktemp1": "kitchen temperature (°C) in the previous interval",
+        "krh1": "kitchen relative humidity (%) in the previous interval",
+        "out1": "north-side outdoor sensor temperature (°C) in the previous interval"
+      }
+    },
+    "traffic": {
+      "title": "Minneapolis–Saint Paul afternoon interstate traffic",
+      "description": "Predict the 16:00 local westbound I-94 traffic volume (vehicles in the hour) for each day using observations through the 15:00 hour at the same station.",
+      "inputs": {
+        "sweek": "sine of the target weekday, with Monday at phase zero",
+        "cweek": "cosine of the target weekday, with Monday at phase zero",
+        "weekend": "1 on Saturday or Sunday, otherwise 0",
+        "syear": "sine of the target date's fraction through its calendar year",
+        "cyear": "cosine of the target date's fraction through its calendar year",
+        "lag1": "westbound volume (vehicles/hour) at 15:00 on the target day",
+        "lag2": "westbound volume (vehicles/hour) at 14:00 on the target day",
+        "lag24": "westbound volume (vehicles/hour) at 16:00 one day earlier",
+        "lag168": "westbound volume (vehicles/hour) at 16:00 seven days earlier",
+        "temp1": "previous hour's mean temperature (K)",
+        "rain1": "previous hour's rainfall (mm)",
+        "cloud1": "previous hour's cloud cover (%)"
+      }
+    },
+    "co2": {
+      "title": "Mauna Loa weekly atmospheric carbon dioxide",
+      "description": "Predict the next weekly atmospheric CO₂ concentration (ppmv) at Mauna Loa from previous weekly observations and the target date. Missing weekly measurements are never interpolated.",
+      "inputs": {
+        "trend": "weeks elapsed since 1958-01-04",
+        "syear": "sine of the target date's fraction through its calendar year",
+        "cyear": "cosine of the target date's fraction through its calendar year",
+        "lag1": "CO₂ concentration (ppmv) exactly one week earlier",
+        "lag2": "CO₂ concentration (ppmv) exactly two weeks earlier",
+        "lag4": "CO₂ concentration (ppmv) exactly four weeks earlier",
+        "lag13": "CO₂ concentration (ppmv) exactly thirteen weeks earlier",
+        "lag26": "CO₂ concentration (ppmv) exactly twenty-six weeks earlier",
+        "lag52": "CO₂ concentration (ppmv) exactly fifty-two weeks earlier",
+        "lag53": "CO₂ concentration (ppmv) exactly fifty-three weeks earlier"
+      }
+    }
+  },
+  "task_cards_sha256": "4b18ecc9948994d97d898d58dcd46721611bb5613bdf757165c4cf88c2dab3bf",
+  "diagnostics": null,
+  "tasks": [
+    {
+      "id": "yacht/qwen/1001",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1001,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1001",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1001,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1002",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1002,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1002",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1002,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1003",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1003,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1003",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1003,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1004",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1004,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1004",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1004,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1005",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1005,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1005",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1005,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1006",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1006,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1006",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1006,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1007",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1007,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1007",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1007,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1008",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1008,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1008",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1008,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1009",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1009,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1009",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1009,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1010",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1010,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1010",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1010,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1011",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1011,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1011",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1011,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1012",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1012,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1012",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1012,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1013",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1013,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1013",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1013,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1014",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1014,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1014",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1014,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1015",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1015,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1015",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1015,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1016",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1016,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1016",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1016,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1017",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1017,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1017",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1017,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1018",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1018,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1018",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1018,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1019",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1019,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1019",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1019,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1020",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1020,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1020",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1020,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1021",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1021,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1021",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1021,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1022",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1022,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1022",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1022,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1023",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1023,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1023",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1023,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1024",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1024,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1024",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1024,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1025",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1025,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1025",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1025,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1026",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1026,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1026",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1026,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1027",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1027,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1027",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1027,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1028",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1028,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1028",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1028,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1029",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1029,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1029",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1029,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1030",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1030,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1030",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1030,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1031",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1031,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1031",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1031,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "yacht/qwen/1032",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1032,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/1032",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 1032,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    }
+  ]
+}

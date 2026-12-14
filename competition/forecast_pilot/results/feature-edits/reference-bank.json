@@ -1,0 +1,276 @@
+{
+  "bike": {
+    "add": [
+      [
+        [
+          "add",
+          "sqrt(lag1 + lag2)"
+        ],
+        [
+          "add",
+          "sin(temp1 * 0.0174533)"
+        ],
+        [
+          "add",
+          "exp(-0.1 * (hum1 - 50))"
+        ]
+      ],
+      [
+        [
+          "add",
+          "sqrt(lag1)"
+        ],
+        [
+          "add",
+          "sin(temp1)"
+        ],
+        [
+          "add",
+          "log(abs(lag24 - lag25))"
+        ]
+      ]
+    ],
+    "edit": [
+      [
+        [
+          "replace",
+          "lag1",
+          "log(lag1 + 1)"
+        ],
+        [
+          "replace",
+          "lag2",
+          "sqrt(lag2)"
+        ],
+        [
+          "replace",
+          "lag24",
+          "abs(lag24 - lag168)"
+        ],
+        [
+          "replace",
+          "temp1",
+          "sin(temp1 * 3.14159 / 180)"
+        ]
+      ],
+      [
+        [
+          "replace",
+          "lag1",
+          "log(lag1 + 1)"
+        ],
+        [
+          "replace",
+          "lag2",
+          "sqrt(lag2)"
+        ],
+        [
+          "replace",
+          "lag24",
+          "abs(lag24 - lag168)"
+        ],
+        [
+          "replace",
+          "temp1",
+          "sin(temp1 * 3.14159 / 180)"
+        ]
+      ]
+    ]
+  },
+  "concrete": {
+    "add": [
+      [
+        [
+          "add",
+          "sqrt(cement)"
+        ],
+        [
+          "add",
+          "log(coarse + 1)"
+        ],
+        [
+          "add",
+          "sin(age * 0.0174533)"
+        ]
+      ],
+      [
+        [
+          "add",
+          "sqrt(cement)"
+        ],
+        [
+          "add",
+          "log(coarse + 1)"
+        ],
+        [
+          "add",
+          "sin(age * 0.0172)"
+        ]
+      ]
+    ],
+    "edit": [
+      [
+        [
+          "replace",
+          "age",
+          "log(age + 1)"
+        ],
+        [
+          "replace",
+          "cement",
+          "cement / 100"
+        ],
+        [
+          "replace",
+          "plastic",
+          "plastic / 100"
+        ]
+      ],
+      [
+        [
+          "replace",
+          "age",
+          "log(age + 1)"
+        ],
+        [
+          "replace",
+          "cement",
+          "cement / 100"
+        ],
+        [
+          "replace",
+          "plastic",
+          "plastic / 100"
+        ]
+      ]
+    ]
+  },
+  "airfoil": {
+    "add": [
+      [
+        [
+          "add",
+          "sqrt(thickness * speed)"
+        ],
+        [
+          "add",
+          "sin(angle * 3.14159 / 180)"
+        ],
+        [
+          "add",
+          "log(chord + speed)"
+        ]
+      ],
+      [
+        [
+          "add",
+          "sqrt(thickness * speed)"
+        ],
+        [
+          "add",
+          "sin(angle * 3.14159 / 180)"
+        ],
+        [
+          "add",
+          "log(chord + 1)"
+        ]
+      ]
+    ],
+    "edit": [
+      [
+        [
+          "replace",
+          "thickness",
+          "sqrt(thickness)"
+        ],
+        [
+          "add",
+          "sin(angle * 3.14159 / 180)"
+        ],
+        [
+          "add",
+          "speed / chord"
+        ]
+      ],
+      [
+        [
+          "replace",
+          "thickness",
+          "sqrt(thickness)"
+        ],
+        [
+          "add",
+          "sin(angle * 3.14159 / 180)"
+        ],
+        [
+          "add",
+          "speed * chord * sin(angle * 3.14159 / 180)"
+        ]
+      ]
+    ]
+  },
+  "seoul": {
+    "add": [
+      [
+        [
+          "add",
+          "sqrt(lag1)"
+        ],
+        [
+          "add",
+          "sin(temp1 * 0.0172)"
+        ],
+        [
+          "add",
+          "log(hum1 + 1)"
+        ]
+      ],
+      [
+        [
+          "add",
+          "sqrt(lag1 + lag2)"
+        ],
+        [
+          "add",
+          "sin(temp1 * 0.0172)"
+        ],
+        [
+          "add",
+          "log(hum1 + 1)"
+        ]
+      ]
+    ],
+    "edit": [
+      [
+        [
+          "drop",
+          "trend"
+        ],
+        [
+          "add",
+          "workday*(lag168-lag169)"
+        ],
+        [
+          "add",
+          "(lag24-lag25)*lag1/(50+lag25+lag1)"
+        ]
+      ],
+      [
+        [
+          "replace",
+          "lag169",
+          "(lag168-lag169)*lag1/(50+lag169+lag1)"
+        ],
+        [
+          "replace",
+          "rain1",
+          "log(1+rain1)"
+        ],
+        [
+          "add",
+          "lag1*rain1/(1+rain1)"
+        ]
+      ]
+    ]
+  }
+}

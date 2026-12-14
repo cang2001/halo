@@ -1,0 +1,79 @@
+{
+  "task": "At the market close, forecast average squared industry returns over the next five sessions on a log scale.",
+  "inputs": "r is today's industry return. market is the equal-weight mean of industry returns.",
+  "rubric": "Compare the formula with its rationale. Mark it matches, partly matches, or does not match. Check the direction, operations and time window. Record one reason for each rating.",
+  "features": [
+    {
+      "id": "05f94f7d4105",
+      "industry": "Chips (Electronic Equipment)",
+      "formula": "zscore(market, 5)",
+      "name": "market_return_zscore_1",
+      "rationale": "The validation diagnostics show higher mean errors during high trailing variance periods. A z-score of the market return one day prior reflects the market's recent deviation from its mean, indicating potential regime shifts. Including this feature helps capture market stress or stability, which can influence the Chips industry's return volatility, especially during turbulent periods."
+    },
+    {
+      "id": "38d8285136e8",
+      "industry": "Chips (Electronic Equipment)",
+      "formula": "logabs(std(market, 5))",
+      "name": "market_vol_5",
+      "rationale": "The 5-day market volatility provides context about overall market stability. High market volatility often correlates with increased uncertainty in sector returns, especially for cyclical or sensitive industries like Chips. Including this feature helps account for systemic risk that may affect the forecast accuracy, particularly in periods of market stress observed in the validation diagnostics (e.g., 2020)."
+    },
+    {
+      "id": "41be6a584f16",
+      "industry": "Rtail (Retail)",
+      "formula": "logabs(lag(ext, 1))",
+      "name": "log_vix_lag1",
+      "rationale": "The VIX (volatility index) reflects market-wide uncertainty and often anticipates future volatility spikes. Using the lagged value of the latest VIX observation (ext) provides a leading signal of increased market stress, which can help explain higher-than-average squared returns in retail stocks during volatile periods. This feature captures a shift in investor sentiment that may correlate with higher downside risk in the Rtail industry.",
+      "ext": "VIX (VIX Index data for 1990 to present (Updated Daily)), observed before the forecast date"
+    },
+    {
+      "id": "45093198cf72",
+      "industry": "Chips (Electronic Equipment)",
+      "formula": "logabs(mean(market - r, 5))",
+      "name": "log_market_rv_5",
+      "rationale": "The market's 5-day squared return volatility (log(mean of squared excess returns)) may signal broad market instability that affects industry-specific returns. The Chips sector is often correlated with broader market sentiment, and the historical diagnostics show higher errors during negative returns. This feature captures the market's recent volatility dynamics, helping to adjust for systemic risk that may drive the Chips industry's next-day returns."
+    },
+    {
+      "id": "5828ae13120f",
+      "industry": "Rtail (Retail)",
+      "formula": "logabs(r) - logabs(lag(market, 1))",
+      "name": "log_rv_1_minus_log_rv_5",
+      "rationale": "The historical diagnostics show a persistent bias in negative return forecasts, particularly when trailing variance is high. The difference between short-term (1-day) and medium-term (5-day) volatility measures captures the volatility decay and potential regime shifts. A positive difference may signal increasing instability, which correlates with higher future squared returns, especially in retail where volatility can spike due to consumer sentiment shocks."
+    },
+    {
+      "id": "62f69afdaa0d",
+      "industry": "Chips (Electronic Equipment)",
+      "formula": "logabs(lag(ext, 1))",
+      "name": "log_vix_lag1",
+      "rationale": "The VIX (volatility index) reflects market-wide uncertainty. A lagged value of the latest VIX observation (ext) may capture rising volatility expectations before the forecast period, which is particularly relevant for the Chips industry\u2014known for sensitivity to supply chain and macroeconomic shocks. Since the model underperforms during high-variance periods (e.g., mean error in high-trailing-variance quartile is 0.29), incorporating volatility anticipation via log(VIX) helps improve forecast robustness in turbulent markets.",
+      "ext": "VIX (VIX Index data for 1990 to present (Updated Daily)), observed before the forecast date"
+    },
+    {
+      "id": "86475f8c25d1",
+      "industry": "Rtail (Retail)",
+      "formula": "zscore(market, 5)",
+      "name": "market_return_zscore_5",
+      "rationale": "The z-score of the market return over a 5-day window normalizes market volatility and helps identify whether the market is experiencing a strong up- or down-move. Since the validation diagnostics show larger errors after negative returns, this feature provides a signal about market regime shifts that may affect retail industry returns, especially during downturns."
+    },
+    {
+      "id": "9bf4ff0353ab",
+      "industry": "Rtail (Retail)",
+      "formula": "logabs(mean(logabs(r), 5))",
+      "name": "log_return_volatility_5",
+      "rationale": "The model shows a persistent bias in forecasting negative returns (mean error after negative return is 0.2835), and the target is the log of squared returns. A rolling 5-day log absolute return mean captures recent volatility trends, which are often predictive of future return magnitude. This feature may help correct the underestimation of downside risk."
+    },
+    {
+      "id": "c8988d570b15",
+      "industry": "Chips (Electronic Equipment)",
+      "formula": "logabs(r - market)",
+      "name": "log_rv_1_market",
+      "rationale": "The difference between the Chips industry return and the market return captures idiosyncratic volatility. Taking the log absolute value of this difference may help capture tail risks or regime shifts where the industry outperforms or underperforms the market, which historically has been associated with larger forecast errors, especially in negative returns."
+    },
+    {
+      "id": "cb3aa986980b",
+      "industry": "Rtail (Retail)",
+      "formula": "market - r",
+      "name": "market_minus_r",
+      "rationale": "The validation diagnostics show a mean error of 0.148, and the error increases in high-variance regimes. The spread between market and industry returns may signal exposure to systematic shocks. A large negative spread could indicate tail risk, and this feature helps capture relative mispricing dynamics that might drive future volatility in Rtail."
+    }
+  ]
+}

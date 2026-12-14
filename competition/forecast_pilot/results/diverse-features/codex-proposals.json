@@ -1,0 +1,44 @@
+{
+  "bike": {
+    "codex": [
+      [
+        "workday * pos(1 - abs(hour - 8) / 3)",
+        "workday * pos(1 - abs(hour - 17) / 3)",
+        "(1 - workday) * pos(1 - abs(hour - 14) / 5)"
+      ],
+      [
+        "workday * (pos(1 - abs(hour - 8) / 2.5) - 0.6 * pos(1 - abs(hour - 13) / 4))",
+        "(lag168 - lag169) * (lag1 - lag169) / (lag1 + lag169 + 40)",
+        "(lag24 - lag25) * (lag1 - lag25) / (lag1 + lag25 + 40)"
+      ]
+    ]
+  },
+  "concrete": {
+    "codex": [
+      [
+        "(cement / water) * age / (age + 5)",
+        "(slag / water) * age / (age + 18)",
+        "(ash / water) * age / (age + 35)"
+      ],
+      [
+        "exp(-2.5 * water / (cement + 0.65 * slag + 0.35 * ash)) * log(1 + age)",
+        "((slag + ash) / water) * log(1 + age / 14)",
+        "(sqrt(age) / (sqrt(age) + 3)) * sq((cement + 0.7 * slag + 0.4 * ash) / water)"
+      ]
+    ]
+  },
+  "airfoil": {
+    "codex": [
+      [
+        "log(thickness) + 5 * log(speed)",
+        "log(frequency * thickness / speed)",
+        "sq(log(frequency * thickness / (0.15 * speed)))"
+      ],
+      [
+        "log(thickness) + 5 * log(speed)",
+        "pos(log(frequency * thickness / (0.12 * speed)))",
+        "log(frequency / 1000) * log(1 + angle)"
+      ]
+    ]
+  }
+}

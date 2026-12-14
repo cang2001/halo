@@ -1,0 +1,6 @@
+{
+  "task": "At the market close, forecast average squared industry returns over the next five sessions on a log scale.",
+  "inputs": "r is today's industry return. market is the equal-weight mean of industry returns.",
+  "rubric": "Compare the formula with its rationale. Mark it matches, partly matches, or does not match. Check the direction, operations and time window. Record one reason for each rating.",
+  "features": []
+}

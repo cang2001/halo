@@ -1,0 +1,398 @@
+{
+  "experiment": "capacity_format_v1",
+  "models": [
+    {
+      "label": "april4b",
+      "hub_id": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+    },
+    {
+      "label": "april8b",
+      "hub_id": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+    },
+    {
+      "label": "july4b",
+      "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "relative_magnitude",
+      "kind": "translation",
+      "has_external": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write exactly one compact JSON expression for the requested financial time series. An input is a quoted series name. An operation is a JSON array starting with its quoted operator. The unary operators abs and logabs take one expression. logabs(x) is log(abs(x)+1e-12). The binary operators add, sub, mul and div take two expressions in left-to-right order. The time-series operators lag, mean, std and zscore take one expression followed by an unquoted integer window from 2, 5, 10 or 22. Rolling windows end today. Both std and zscore use population standard deviation. Compose up to three operators along any root-to-input path. Use only the listed input series. Reply with the expression alone, without prose or code fences."
+        },
+        {
+          "role": "user",
+          "content": "The input \"r\" is the daily industry return and \"market\" is the daily equal-weight industry market return. For each session subtract the market return from the industry return, then take the absolute value. Return the five-session trailing mean of those magnitudes."
+        }
+      ],
+      "reference_formula": "mean(abs(r-market),5)"
+    },
+    {
+      "id": "past_dispersion",
+      "kind": "translation",
+      "has_external": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write exactly one compact JSON expression for the requested financial time series. An input is a quoted series name. An operation is a JSON array starting with its quoted operator. The unary operators abs and logabs take one expression. logabs(x) is log(abs(x)+1e-12). The binary operators add, sub, mul and div take two expressions in left-to-right order. The time-series operators lag, mean, std and zscore take one expression followed by an unquoted integer window from 2, 5, 10 or 22. Rolling windows end today. Both std and zscore use population standard deviation. Compose up to three operators along any root-to-input path. Use only the listed input series. Reply with the expression alone, without prose or code fences."
+        },
+        {
+          "role": "user",
+          "content": "The input \"r\" is the daily industry return and \"market\" is the daily equal-weight industry market return. Compute the population standard deviation of the market-minus-industry spread over ten trading sessions. Use the ten-session window ending two sessions before today."
+        }
+      ],
+      "reference_formula": "lag(std(market-r,10),2)"
+    },
+    {
+      "id": "external_change",
+      "kind": "translation",
+      "has_external": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write exactly one compact JSON expression for the requested financial time series. An input is a quoted series name. An operation is a JSON array starting with its quoted operator. The unary operators abs and logabs take one expression. logabs(x) is log(abs(x)+1e-12). The binary operators add, sub, mul and div take two expressions in left-to-right order. The time-series operators lag, mean, std and zscore take one expression followed by an unquoted integer window from 2, 5, 10 or 22. Rolling windows end today. Both std and zscore use population standard deviation. Compose up to three operators along any root-to-input path. Use only the listed input series. Reply with the expression alone, without prose or code fences."
+        },
+        {
+          "role": "user",
+          "content": "The input \"r\" is the daily industry return and \"market\" is the daily equal-weight industry market return. The additional input \"ext\" is the latest Cboe VIX close dated strictly before the forecast day. Take the log magnitude of the VIX level available today and subtract the log magnitude of the VIX level that was available five sessions earlier. Preserve the newer-minus-older direction."
+        }
+      ],
+      "reference_formula": "logabs(ext)-logabs(lag(ext,5))"
+    },
+    {
+      "id": "standardized_spread",
+      "kind": "translation",
+      "has_external": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write exactly one compact JSON expression for the requested financial time series. An input is a quoted series name. An operation is a JSON array starting with its quoted operator. The unary operators abs and logabs take one expression. logabs(x) is log(abs(x)+1e-12). The binary operators add, sub, mul and div take two expressions in left-to-right order. The time-series operators lag, mean, std and zscore take one expression followed by an unquoted integer window from 2, 5, 10 or 22. Rolling windows end today. Both std and zscore use population standard deviation. Compose up to three operators along any root-to-input path. Use only the listed input series. Reply with the expression alone, without prose or code fences."
+        },
+        {
+          "role": "user",
+          "content": "The input \"r\" is the daily industry return and \"market\" is the daily equal-weight industry market return. Start with today's five-session industry-return z-score. Subtract the market-return z-score calculated two sessions ago using the 22-session window ending on that earlier date."
+        }
+      ],
+      "reference_formula": "zscore(r,5)-lag(zscore(market,22),2)"
+    },
+    {
+      "id": "food-raw",
+      "kind": "forecast",
+      "industry": "Food",
+      "has_external": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write exactly one compact JSON expression for the requested financial time series. An input is a quoted series name. An operation is a JSON array starting with its quoted operator. The unary operators abs and logabs take one expression. logabs(x) is log(abs(x)+1e-12). The binary operators add, sub, mul and div take two expressions in left-to-right order. The time-series operators lag, mean, std and zscore take one expression followed by an unquoted integer window from 2, 5, 10 or 22. Rolling windows end today. Both std and zscore use population standard deviation. Compose up to three operators along any root-to-input path. Use only the listed input series. Reply with the expression alone, without prose or code fences."
+        },
+        {
+          "role": "user",
+          "content": "The input \"r\" is the daily industry return and \"market\" is the daily equal-weight industry market return. Invent one feature for a Lasso that predicts next-five-session log realized variance in the food products industry at today's close. The fitted columns and error summaries below describe the existing model. Their names are context only. Compose a feature that could correct a forecast error. {\"baseline_features\": {\"log_rv_1\": \"log(mean of squared industry returns over 1 trading days ending at t, plus 1e-12)\", \"log_rv_22\": \"log(mean of squared industry returns over 22 trading days ending at t, plus 1e-12)\", \"log_rv_5\": \"log(mean of squared industry returns over 5 trading days ending at t, plus 1e-12)\"}, \"industry\": \"Food\", \"prediction_timing\": \"At the close of trading day t, after observing industry and market returns for t.\", \"target\": \"log(mean of squared decimal industry returns at t+1 through t+5, plus 1e-12)\", \"train_dates\": [\"2010-01-04\", \"2018-12-21\"], \"validation_dates\": [\"2019-01-02\", \"2020-12-23\"], \"validation_diagnostics\": {\"alpha_by_year\": {\"2019\": 0.1, \"2020\": 0.1}, \"largest_absolute_errors\": [{\"forecast_date\": \"2019-04-16\", \"label_available_on\": \"2019-04-24\", \"observed\": -14.381142657663734, \"prediction\": -10.160157661808002}, {\"forecast_date\": \"2020-03-11\", \"label_available_on\": \"2020-03-18\", \"observed\": -5.186749873909335, \"prediction\": -9.174823028179402}, {\"forecast_date\": \"2020-03-10\", \"label_available_on\": \"2020-03-17\", \"observed\": -5.210359970325741, \"prediction\": -9.183610703513635}], \"mean_error_actual_minus_prediction\": 0.17881829065671406, \"mean_error_after_negative_return\": 0.3421553348320061, \"mean_error_after_nonnegative_return\": 0.04270408717730397, \"mean_error_high_trailing_variance_quartile\": 0.6184031292152098, \"mean_error_low_trailing_variance_quartile\": -0.020884236091271817, \"mse\": 1.2730321049773885, \"n\": 495}}"
+        }
+      ]
+    },
+    {
+      "id": "food-vix",
+      "kind": "forecast",
+      "industry": "Food",
+      "has_external": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write exactly one compact JSON expression for the requested financial time series. An input is a quoted series name. An operation is a JSON array starting with its quoted operator. The unary operators abs and logabs take one expression. logabs(x) is log(abs(x)+1e-12). The binary operators add, sub, mul and div take two expressions in left-to-right order. The time-series operators lag, mean, std and zscore take one expression followed by an unquoted integer window from 2, 5, 10 or 22. Rolling windows end today. Both std and zscore use population standard deviation. Compose up to three operators along any root-to-input path. Use only the listed input series. Reply with the expression alone, without prose or code fences."
+        },
+        {
+          "role": "user",
+          "content": "The input \"r\" is the daily industry return and \"market\" is the daily equal-weight industry market return. The additional input \"ext\" is the latest Cboe VIX close dated strictly before the forecast day. Invent one feature for a Lasso that predicts next-five-session log realized variance in the food products industry at today's close. The fitted columns and error summaries below describe the existing model. Their names are context only. Compose a feature that could correct a forecast error. Incorporate the available VIX series into the feature. {\"baseline_features\": {\"log_rv_1\": \"log(mean of squared industry returns over 1 trading days ending at t, plus 1e-12)\", \"log_rv_22\": \"log(mean of squared industry returns over 22 trading days ending at t, plus 1e-12)\", \"log_rv_5\": \"log(mean of squared industry returns over 5 trading days ending at t, plus 1e-12)\"}, \"industry\": \"Food\", \"prediction_timing\": \"At the close of trading day t, after observing industry and market returns for t.\", \"target\": \"log(mean of squared decimal industry returns at t+1 through t+5, plus 1e-12)\", \"train_dates\": [\"2010-01-04\", \"2018-12-21\"], \"validation_dates\": [\"2019-01-02\", \"2020-12-23\"], \"validation_diagnostics\": {\"alpha_by_year\": {\"2019\": 0.1, \"2020\": 0.1}, \"largest_absolute_errors\": [{\"forecast_date\": \"2019-04-16\", \"label_available_on\": \"2019-04-24\", \"observed\": -14.381142657663734, \"prediction\": -10.160157661808002}, {\"forecast_date\": \"2020-03-11\", \"label_available_on\": \"2020-03-18\", \"observed\": -5.186749873909335, \"prediction\": -9.174823028179402}, {\"forecast_date\": \"2020-03-10\", \"label_available_on\": \"2020-03-17\", \"observed\": -5.210359970325741, \"prediction\": -9.183610703513635}], \"mean_error_actual_minus_prediction\": 0.17881829065671406, \"mean_error_after_negative_return\": 0.3421553348320061, \"mean_error_after_nonnegative_return\": 0.04270408717730397, \"mean_error_high_trailing_variance_quartile\": 0.6184031292152098, \"mean_error_low_trailing_variance_quartile\": -0.020884236091271817, \"mse\": 1.2730321049773885, \"n\": 495}}"
+        }
+      ]
+    },
+    {
+      "id": "trans-raw",
+      "kind": "forecast",
+      "industry": "Trans",
+      "has_external": false,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write exactly one compact JSON expression for the requested financial time series. An input is a quoted series name. An operation is a JSON array starting with its quoted operator. The unary operators abs and logabs take one expression. logabs(x) is log(abs(x)+1e-12). The binary operators add, sub, mul and div take two expressions in left-to-right order. The time-series operators lag, mean, std and zscore take one expression followed by an unquoted integer window from 2, 5, 10 or 22. Rolling windows end today. Both std and zscore use population standard deviation. Compose up to three operators along any root-to-input path. Use only the listed input series. Reply with the expression alone, without prose or code fences."
+        },
+        {
+          "role": "user",
+          "content": "The input \"r\" is the daily industry return and \"market\" is the daily equal-weight industry market return. Invent one feature for a Lasso that predicts next-five-session log realized variance in the transportation industry at today's close. The fitted columns and error summaries below describe the existing model. Their names are context only. Compose a feature that could correct a forecast error. {\"baseline_features\": {\"log_rv_1\": \"log(mean of squared industry returns over 1 trading days ending at t, plus 1e-12)\", \"log_rv_22\": \"log(mean of squared industry returns over 22 trading days ending at t, plus 1e-12)\", \"log_rv_5\": \"log(mean of squared industry returns over 5 trading days ending at t, plus 1e-12)\"}, \"industry\": \"Trans\", \"prediction_timing\": \"At the close of trading day t, after observing industry and market returns for t.\", \"target\": \"log(mean of squared decimal industry returns at t+1 through t+5, plus 1e-12)\", \"train_dates\": [\"2010-01-04\", \"2018-12-21\"], \"validation_dates\": [\"2019-01-02\", \"2020-12-23\"], \"validation_diagnostics\": {\"alpha_by_year\": {\"2019\": 0.001, \"2020\": 0.03}, \"largest_absolute_errors\": [{\"forecast_date\": \"2020-03-06\", \"label_available_on\": \"2020-03-13\", \"observed\": -5.012732190898493, \"prediction\": -8.323128952824256}, {\"forecast_date\": \"2019-04-01\", \"label_available_on\": \"2019-04-08\", \"observed\": -12.234471914290896, \"prediction\": -9.151160323201042}, {\"forecast_date\": \"2020-03-05\", \"label_available_on\": \"2020-03-12\", \"observed\": -5.247772552011657, \"prediction\": -8.308940446147247}], \"mean_error_actual_minus_prediction\": 0.13078829587425658, \"mean_error_after_negative_return\": 0.29633444794516217, \"mean_error_after_nonnegative_return\": -0.009431765767891039, \"mean_error_high_trailing_variance_quartile\": 0.5421429584448854, \"mean_error_low_trailing_variance_quartile\": 0.016659444395950535, \"mse\": 1.1311511382790036, \"n\": 495}}"
+        }
+      ]
+    },
+    {
+      "id": "trans-vix",
+      "kind": "forecast",
+      "industry": "Trans",
+      "has_external": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write exactly one compact JSON expression for the requested financial time series. An input is a quoted series name. An operation is a JSON array starting with its quoted operator. The unary operators abs and logabs take one expression. logabs(x) is log(abs(x)+1e-12). The binary operators add, sub, mul and div take two expressions in left-to-right order. The time-series operators lag, mean, std and zscore take one expression followed by an unquoted integer window from 2, 5, 10 or 22. Rolling windows end today. Both std and zscore use population standard deviation. Compose up to three operators along any root-to-input path. Use only the listed input series. Reply with the expression alone, without prose or code fences."
+        },
+        {
+          "role": "user",
+          "content": "The input \"r\" is the daily industry return and \"market\" is the daily equal-weight industry market return. The additional input \"ext\" is the latest Cboe VIX close dated strictly before the forecast day. Invent one feature for a Lasso that predicts next-five-session log realized variance in the transportation industry at today's close. The fitted columns and error summaries below describe the existing model. Their names are context only. Compose a feature that could correct a forecast error. Incorporate the available VIX series into the feature. {\"baseline_features\": {\"log_rv_1\": \"log(mean of squared industry returns over 1 trading days ending at t, plus 1e-12)\", \"log_rv_22\": \"log(mean of squared industry returns over 22 trading days ending at t, plus 1e-12)\", \"log_rv_5\": \"log(mean of squared industry returns over 5 trading days ending at t, plus 1e-12)\"}, \"industry\": \"Trans\", \"prediction_timing\": \"At the close of trading day t, after observing industry and market returns for t.\", \"target\": \"log(mean of squared decimal industry returns at t+1 through t+5, plus 1e-12)\", \"train_dates\": [\"2010-01-04\", \"2018-12-21\"], \"validation_dates\": [\"2019-01-02\", \"2020-12-23\"], \"validation_diagnostics\": {\"alpha_by_year\": {\"2019\": 0.001, \"2020\": 0.03}, \"largest_absolute_errors\": [{\"forecast_date\": \"2020-03-06\", \"label_available_on\": \"2020-03-13\", \"observed\": -5.012732190898493, \"prediction\": -8.323128952824256}, {\"forecast_date\": \"2019-04-01\", \"label_available_on\": \"2019-04-08\", \"observed\": -12.234471914290896, \"prediction\": -9.151160323201042}, {\"forecast_date\": \"2020-03-05\", \"label_available_on\": \"2020-03-12\", \"observed\": -5.247772552011657, \"prediction\": -8.308940446147247}], \"mean_error_actual_minus_prediction\": 0.13078829587425658, \"mean_error_after_negative_return\": 0.29633444794516217, \"mean_error_after_nonnegative_return\": -0.009431765767891039, \"mean_error_high_trailing_variance_quartile\": 0.5421429584448854, \"mean_error_low_trailing_variance_quartile\": 0.016659444395950535, \"mse\": 1.1311511382790036, \"n\": 495}}"
+        }
+      ]
+    }
+  ],
+  "order": [
+    {
+      "model": "april4b",
+      "task_id": "relative_magnitude",
+      "mode": "free"
+    },
+    {
+      "model": "april4b",
+      "task_id": "relative_magnitude",
+      "mode": "hard"
+    },
+    {
+      "model": "april4b",
+      "task_id": "past_dispersion",
+      "mode": "hard"
+    },
+    {
+      "model": "april4b",
+      "task_id": "past_dispersion",
+      "mode": "free"
+    },
+    {
+      "model": "april4b",
+      "task_id": "external_change",
+      "mode": "free"
+    },
+    {
+      "model": "april4b",
+      "task_id": "external_change",
+      "mode": "hard"
+    },
+    {
+      "model": "april4b",
+      "task_id": "standardized_spread",
+      "mode": "hard"
+    },
+    {
+      "model": "april4b",
+      "task_id": "standardized_spread",
+      "mode": "free"
+    },
+    {
+      "model": "april4b",
+      "task_id": "food-raw",
+      "mode": "free"
+    },
+    {
+      "model": "april4b",
+      "task_id": "food-raw",
+      "mode": "hard"
+    },
+    {
+      "model": "april4b",
+      "task_id": "food-vix",
+      "mode": "hard"
+    },
+    {
+      "model": "april4b",
+      "task_id": "food-vix",
+      "mode": "free"
+    },
+    {
+      "model": "april4b",
+      "task_id": "trans-raw",
+      "mode": "free"
+    },
+    {
+      "model": "april4b",
+      "task_id": "trans-raw",
+      "mode": "hard"
+    },
+    {
+      "model": "april4b",
+      "task_id": "trans-vix",
+      "mode": "hard"
+    },
+    {
+      "model": "april4b",
+      "task_id": "trans-vix",
+      "mode": "free"
+    },
+    {
+      "model": "april8b",
+      "task_id": "relative_magnitude",
+      "mode": "hard"
+    },
+    {
+      "model": "april8b",
+      "task_id": "relative_magnitude",
+      "mode": "free"
+    },
+    {
+      "model": "april8b",
+      "task_id": "past_dispersion",
+      "mode": "free"
+    },
+    {
+      "model": "april8b",
+      "task_id": "past_dispersion",
+      "mode": "hard"
+    },
+    {
+      "model": "april8b",
+      "task_id": "external_change",
+      "mode": "hard"
+    },
+    {
+      "model": "april8b",
+      "task_id": "external_change",
+      "mode": "free"
+    },
+    {
+      "model": "april8b",
+      "task_id": "standardized_spread",
+      "mode": "free"
+    },
+    {
+      "model": "april8b",
+      "task_id": "standardized_spread",
+      "mode": "hard"
+    },
+    {
+      "model": "april8b",
+      "task_id": "food-raw",
+      "mode": "hard"
+    },
+    {
+      "model": "april8b",
+      "task_id": "food-raw",
+      "mode": "free"
+    },
+    {
+      "model": "april8b",
+      "task_id": "food-vix",
+      "mode": "free"
+    },
+    {
+      "model": "april8b",
+      "task_id": "food-vix",
+      "mode": "hard"
+    },
+    {
+      "model": "april8b",
+      "task_id": "trans-raw",
+      "mode": "hard"
+    },
+    {
+      "model": "april8b",
+      "task_id": "trans-raw",
+      "mode": "free"
+    },
+    {
+      "model": "april8b",
+      "task_id": "trans-vix",
+      "mode": "free"
+    },
+    {
+      "model": "april8b",
+      "task_id": "trans-vix",
+      "mode": "hard"
+    },
+    {
+      "model": "july4b",
+      "task_id": "relative_magnitude",
+      "mode": "free"
+    },
+    {
+      "model": "july4b",
+      "task_id": "relative_magnitude",
+      "mode": "hard"
+    },
+    {
+      "model": "july4b",
+      "task_id": "past_dispersion",
+      "mode": "hard"
+    },
+    {
+      "model": "july4b",
+      "task_id": "past_dispersion",
+      "mode": "free"
+    },
+    {
+      "model": "july4b",
+      "task_id": "external_change",
+      "mode": "free"
+    },
+    {
+      "model": "july4b",
+      "task_id": "external_change",
+      "mode": "hard"
+    },
+    {
+      "model": "july4b",
+      "task_id": "standardized_spread",
+      "mode": "hard"
+    },
+    {
+      "model": "july4b",
+      "task_id": "standardized_spread",
+      "mode": "free"
+    },
+    {
+      "model": "july4b",
+      "task_id": "food-raw",
+      "mode": "free"
+    },
+    {
+      "model": "july4b",
+      "task_id": "food-raw",
+      "mode": "hard"
+    },
+    {
+      "model": "july4b",
+      "task_id": "food-vix",
+      "mode": "hard"
+    },
+    {
+      "model": "july4b",
+      "task_id": "food-vix",
+      "mode": "free"
+    },
+    {
+      "model": "july4b",
+      "task_id": "trans-raw",
+      "mode": "free"
+    },
+    {
+      "model": "july4b",
+      "task_id": "trans-raw",
+      "mode": "hard"
+    },
+    {
+      "model": "july4b",
+      "task_id": "trans-vix",
+      "mode": "hard"
+    },
+    {
+      "model": "july4b",
+      "task_id": "trans-vix",
+      "mode": "free"
+    }
+  ],
+  "max_new_tokens": 80,
+  "catalog_entry": {
+    "symbol": "VIX",
+    "title": "VIX Index data for 1990 to present (Updated Daily)",
+    "url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+  }
+}

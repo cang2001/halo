@@ -1,0 +1,1444 @@
+{
+  "sha256": "e82eb9b1981a7a7d3586890276a599133828cad0db22fed30087b299b3a42b47",
+  "payload": {
+    "pretest_sha256": "7e046e2af53f07778ea5ddcd565833221b42490afd282a378cecdcab98b9d539",
+    "n_train": 2506,
+    "n_valid": 835,
+    "n_train_groups": 2506,
+    "n_valid_groups": 835,
+    "training_columns": {
+      "raw": [
+        "raw/length",
+        "raw/diam",
+        "raw/height",
+        "raw/whole",
+        "raw/meat",
+        "raw/viscera",
+        "raw/shell",
+        "raw/female",
+        "raw/infant"
+      ],
+      "full": [
+        "raw/length",
+        "raw/diam",
+        "raw/height",
+        "raw/whole",
+        "raw/meat",
+        "raw/viscera",
+        "raw/shell",
+        "raw/female",
+        "raw/infant",
+        "square/length",
+        "signed_log1p/length",
+        "signed_sqrt/length",
+        "hinge25/length",
+        "hinge50/length",
+        "hinge75/length",
+        "square/diam",
+        "signed_log1p/diam",
+        "signed_sqrt/diam",
+        "hinge25/diam",
+        "hinge50/diam",
+        "hinge75/diam",
+        "square/height",
+        "signed_log1p/height",
+        "signed_sqrt/height",
+        "hinge25/height",
+        "hinge50/height",
+        "hinge75/height",
+        "square/whole",
+        "signed_log1p/whole",
+        "signed_sqrt/whole",
+        "hinge25/whole",
+        "hinge50/whole",
+        "hinge75/whole",
+        "square/meat",
+        "signed_log1p/meat",
+        "signed_sqrt/meat",
+        "hinge25/meat",
+        "hinge50/meat",
+        "hinge75/meat",
+        "square/viscera",
+        "signed_log1p/viscera",
+        "signed_sqrt/viscera",
+        "hinge25/viscera",
+        "hinge50/viscera",
+        "hinge75/viscera",
+        "square/shell",
+        "signed_log1p/shell",
+        "signed_sqrt/shell",
+        "hinge25/shell",
+        "hinge50/shell",
+        "hinge75/shell",
+        "product/length/diam",
+        "ratio/length/diam",
+        "ratio/diam/length",
+        "product/length/height",
+        "ratio/length/height",
+        "ratio/height/length",
+        "product/length/whole",
+        "ratio/length/whole",
+        "ratio/whole/length",
+        "product/length/meat",
+        "ratio/length/meat",
+        "ratio/meat/length",
+        "product/length/viscera",
+        "ratio/length/viscera",
+        "ratio/viscera/length",
+        "product/length/shell",
+        "ratio/length/shell",
+        "ratio/shell/length",
+        "product/length/female",
+        "ratio/length/female",
+        "ratio/female/length",
+        "product/length/infant",
+        "ratio/length/infant",
+        "ratio/infant/length",
+        "product/diam/height",
+        "ratio/diam/height",
+        "ratio/height/diam",
+        "product/diam/whole",
+        "ratio/diam/whole",
+        "ratio/whole/diam",
+        "product/diam/meat",
+        "ratio/diam/meat",
+        "ratio/meat/diam",
+        "product/diam/viscera",
+        "ratio/diam/viscera",
+        "ratio/viscera/diam",
+        "product/diam/shell",
+        "ratio/diam/shell",
+        "ratio/shell/diam",
+        "product/diam/female",
+        "ratio/diam/female",
+        "ratio/female/diam",
+        "product/diam/infant",
+        "ratio/diam/infant",
+        "ratio/infant/diam",
+        "product/height/whole",
+        "ratio/height/whole",
+        "ratio/whole/height",
+        "product/height/meat",
+        "ratio/height/meat",
+        "ratio/meat/height",
+        "product/height/viscera",
+        "ratio/height/viscera",
+        "ratio/viscera/height",
+        "product/height/shell",
+        "ratio/height/shell",
+        "ratio/shell/height",
+        "product/height/female",
+        "ratio/height/female",
+        "ratio/female/height",
+        "product/height/infant",
+        "ratio/height/infant",
+        "ratio/infant/height",
+        "product/whole/meat",
+        "ratio/whole/meat",
+        "ratio/meat/whole",
+        "product/whole/viscera",
+        "ratio/whole/viscera",
+        "ratio/viscera/whole",
+        "product/whole/shell",
+        "ratio/whole/shell",
+        "ratio/shell/whole",
+        "product/whole/female",
+        "ratio/whole/female",
+        "ratio/female/whole",
+        "product/whole/infant",
+        "ratio/whole/infant",
+        "ratio/infant/whole",
+        "product/meat/viscera",
+        "ratio/meat/viscera",
+        "ratio/viscera/meat",
+        "product/meat/shell",
+        "ratio/meat/shell",
+        "ratio/shell/meat",
+        "product/meat/female",
+        "ratio/meat/female",
+        "ratio/female/meat",
+        "product/meat/infant",
+        "ratio/meat/infant",
+        "ratio/infant/meat",
+        "product/viscera/shell",
+        "ratio/viscera/shell",
+        "ratio/shell/viscera",
+        "product/viscera/female",
+        "ratio/viscera/female",
+        "ratio/female/viscera",
+        "product/viscera/infant",
+        "ratio/viscera/infant",
+        "ratio/infant/viscera",
+        "product/shell/female",
+        "ratio/shell/female",
+        "ratio/female/shell",
+        "product/shell/infant",
+        "ratio/shell/infant",
+        "ratio/infant/shell"
+      ]
+    },
+    "search_sets": [
+      [
+        "(sqrt(whole))*(log(meat))",
+        "log(whole)",
+        "(height*sq(height))*(log(meat))"
+      ],
+      [
+        "(log(viscera))*(log(length))",
+        "(1/length)*(sq(sq(height)))",
+        "(sqrt(length))*(log(meat))"
+      ]
+    ],
+    "skipped_candidates": [],
+    "candidates": {
+      "raw": {
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 9,
+        "columns_sha256": "409338145d79c6c25d058d975172c92f096df98e679e9550d2f0af53fee20651",
+        "alpha_ratio": 0.003,
+        "validation_mse": 5.821706608900783,
+        "validation_n_active": 8,
+        "validation_active_formulas": []
+      },
+      "full": {
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 156,
+        "columns_sha256": "b209a1f095d47889dbfcb41d114d7371eb3b227f4f39658cf589ea78a4cb9817",
+        "alpha_ratio": 0.1,
+        "validation_mse": 4.812543375393731,
+        "validation_n_active": 5,
+        "validation_active_formulas": []
+      },
+      "greedy": {
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [
+          "ratio/whole/meat",
+          "product/meat/infant",
+          "ratio/infant/whole"
+        ],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 12,
+        "columns_sha256": "938d467933b8aa2f6a36d098d59de576135e89fc6ac386d043bad4e47610a947",
+        "alpha_ratio": 0.01,
+        "validation_mse": 4.642442780441784,
+        "validation_n_active": 9,
+        "validation_active_formulas": []
+      },
+      "hgb": {
+        "kind": "hgb",
+        "max_leaf_nodes": 15,
+        "validation_mse": 4.687078032712922
+      },
+      "forest_0": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "validation_mse": 4.690545575515635,
+        "converged": true
+      },
+      "forest_1": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 1,
+          "max_features": 0.5
+        },
+        "validation_mse": 4.702106786427146,
+        "converged": true
+      },
+      "forest_2": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        "validation_mse": 4.598649709941764,
+        "converged": true
+      },
+      "forest_3": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "validation_mse": 4.574626603075884,
+        "converged": true
+      },
+      "boost_0": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 7,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 4.6849492878346295,
+        "converged": true
+      },
+      "boost_1": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 7,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 4.923272330605343,
+        "converged": true
+      },
+      "boost_2": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 4.7013147506011626,
+        "converged": true
+      },
+      "boost_3": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 5.046885585936964,
+        "converged": true
+      },
+      "boost_4": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 5.005955596886782,
+        "converged": true
+      },
+      "boost_5": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 5.661401827563071,
+        "converged": true
+      },
+      "boost_6": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 63,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 5.097831362495797,
+        "converged": true
+      },
+      "boost_7": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 63,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 5.613505378922034,
+        "converged": true
+      },
+      "mlp_0": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 0.0001
+        },
+        "validation_mse": 5.010360277429614,
+        "converged": true
+      },
+      "mlp_1": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 0.01
+        },
+        "validation_mse": 5.162358661664747,
+        "converged": true
+      },
+      "mlp_2": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 1.0
+        },
+        "validation_mse": 4.961707959519958,
+        "converged": true
+      },
+      "kernel_0": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.03,
+          "alpha": 0.001
+        },
+        "validation_mse": 7.527332595211481,
+        "converged": true
+      },
+      "kernel_1": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.03,
+          "alpha": 0.1
+        },
+        "validation_mse": 4.787978005304713,
+        "converged": true
+      },
+      "kernel_2": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.1,
+          "alpha": 0.001
+        },
+        "validation_mse": 5.96981711029864,
+        "converged": true
+      },
+      "kernel_3": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.1,
+          "alpha": 0.1
+        },
+        "validation_mse": 4.692707455785194,
+        "converged": true
+      },
+      "kernel_4": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.3,
+          "alpha": 0.001
+        },
+        "validation_mse": 4.8990524832492435,
+        "converged": true
+      },
+      "kernel_5": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.3,
+          "alpha": 0.1
+        },
+        "validation_mse": 4.5364221595482075,
+        "converged": true
+      },
+      "spline_0": {
+        "kind": "spline",
+        "params": {
+          "knots": 4
+        },
+        "alpha_ratio": 0.003,
+        "columns": 73,
+        "validation_mse": 4.544649055275017,
+        "converged": true
+      },
+      "spline_1": {
+        "kind": "spline",
+        "params": {
+          "knots": 8
+        },
+        "alpha_ratio": 0.1,
+        "columns": 101,
+        "validation_mse": 6.012289539123428,
+        "converged": false
+      },
+      "poly_0": {
+        "kind": "poly",
+        "params": {
+          "degree": 2
+        },
+        "alpha_ratio": 0.01,
+        "columns": 37,
+        "validation_mse": 5.492461666793971,
+        "converged": true
+      },
+      "poly_1": {
+        "kind": "poly",
+        "params": {
+          "degree": 3
+        },
+        "alpha_ratio": 0.01,
+        "columns": 121,
+        "validation_mse": 5.580065522875586,
+        "converged": false
+      },
+      "poly_2": {
+        "kind": "poly",
+        "params": {
+          "degree": 4
+        },
+        "alpha_ratio": 0.03,
+        "columns": 331,
+        "validation_mse": 5.5491660317802936,
+        "converged": false
+      },
+      "poly_3": {
+        "kind": "poly",
+        "params": {
+          "degree": 6
+        },
+        "alpha_ratio": 0.03,
+        "columns": 1717,
+        "validation_mse": 5.5891665904392225,
+        "converged": false
+      },
+      "codex_1_raw": {
+        "arm": "codex",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "shell/(0.001+length*diam)",
+          "log(0.001+shell)",
+          "whole/(0.001+length*diam*height)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "shell/(0.001+length*diam)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(0.001+shell)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "whole/(0.001+length*diam*height)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 12,
+        "columns_sha256": "e761e7fd16f1e9605cfa7f9ac63b8159bef090de6ff45f5ad7547d45c49af9fe",
+        "alpha_ratio": 0.001,
+        "validation_mse": 5.287287465104137,
+        "validation_n_active": 12,
+        "validation_active_formulas": [
+          "shell/(0.001+length*diam)",
+          "log(0.001+shell)",
+          "whole/(0.001+length*diam*height)"
+        ]
+      },
+      "codex_1_full": {
+        "arm": "codex",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "shell/(0.001+length*diam)",
+          "log(0.001+shell)",
+          "whole/(0.001+length*diam*height)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "shell/(0.001+length*diam)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(0.001+shell)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "whole/(0.001+length*diam*height)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 159,
+        "columns_sha256": "bc5fab8e70385e151cf53a00759a82d3cc1ba88dc7cd66ad47d21ae7b2daec52",
+        "alpha_ratio": 0.1,
+        "validation_mse": 4.812543375393731,
+        "validation_n_active": 5,
+        "validation_active_formulas": []
+      },
+      "codex_2_raw": {
+        "arm": "codex",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "shell/(0.01+whole)",
+          "log(0.001+length*diam*height)",
+          "sqrt(shell/(0.01+meat))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "shell/(0.01+whole)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(0.001+length*diam*height)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(shell/(0.01+meat))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 12,
+        "columns_sha256": "08517fbbb87cc6c8ee84a391766fd4741381ad31f10e660e4e79db4ff3274d2e",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 4.828045791719585,
+        "validation_n_active": 12,
+        "validation_active_formulas": [
+          "shell/(0.01+whole)",
+          "log(0.001+length*diam*height)",
+          "sqrt(shell/(0.01+meat))"
+        ]
+      },
+      "codex_2_full": {
+        "arm": "codex",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "shell/(0.01+whole)",
+          "log(0.001+length*diam*height)",
+          "sqrt(shell/(0.01+meat))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "shell/(0.01+whole)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(0.001+length*diam*height)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(shell/(0.01+meat))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 159,
+        "columns_sha256": "c562dea89e3c35b7b8ee0c661eff1ab2c20df533761869dadd574384444f1e06",
+        "alpha_ratio": 0.1,
+        "validation_mse": 4.812543375393731,
+        "validation_n_active": 5,
+        "validation_active_formulas": []
+      },
+      "qwen_1_raw": {
+        "arm": "qwen",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(length + diam + height)",
+          "sqrt((whole - meat) * (viscera / shell))",
+          "abs(length - diam) * (female ? 1 : 0) + (infant ? 0.5 : 0.1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(length + diam + height)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt((whole - meat) * (viscera / shell))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(length - diam) * (female ? 1 : 0) + (infant ? 0.5 : 0.1)",
+            "compiled": false,
+            "reason": "Invalid scalar expression."
+          }
+        ],
+        "n_compiled": 2,
+        "n_retained": 2,
+        "n_columns": 11,
+        "columns_sha256": "4549194d8abe4b06eaf7c6f9b0d4018f8756cd30aaad3f46d96285a9da12aaf2",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 5.385399818940934,
+        "validation_n_active": 11,
+        "validation_active_formulas": [
+          "log(length + diam + height)",
+          "sqrt((whole - meat) * (viscera / shell))"
+        ]
+      },
+      "qwen_1_full": {
+        "arm": "qwen",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(length + diam + height)",
+          "sqrt((whole - meat) * (viscera / shell))",
+          "abs(length - diam) * (female ? 1 : 0) + (infant ? 0.5 : 0.1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(length + diam + height)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt((whole - meat) * (viscera / shell))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(length - diam) * (female ? 1 : 0) + (infant ? 0.5 : 0.1)",
+            "compiled": false,
+            "reason": "Invalid scalar expression."
+          }
+        ],
+        "n_compiled": 2,
+        "n_retained": 2,
+        "n_columns": 158,
+        "columns_sha256": "30aa036cd1f300a056638cd4206d9d5737c32fd2c75f72d5562d538406473b8f",
+        "alpha_ratio": 0.1,
+        "validation_mse": 4.812543375393731,
+        "validation_n_active": 5,
+        "validation_active_formulas": []
+      },
+      "qwen_2_raw": {
+        "arm": "qwen",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(length + diam + height)",
+          "sqrt((whole - meat) * (viscera / shell))",
+          "abs(length - (diam + height)) / (1 + exp(-0.1 * (meat - whole)))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(length + diam + height)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt((whole - meat) * (viscera / shell))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(length - (diam + height)) / (1 + exp(-0.1 * (meat - whole)))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 12,
+        "columns_sha256": "544dc4c0d7141e47e936ca566ebe6a3f79755b47e573e61a58e27f52e956b31b",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 5.482580019925267,
+        "validation_n_active": 12,
+        "validation_active_formulas": [
+          "log(length + diam + height)",
+          "sqrt((whole - meat) * (viscera / shell))",
+          "abs(length - (diam + height)) / (1 + exp(-0.1 * (meat - whole)))"
+        ]
+      },
+      "qwen_2_full": {
+        "arm": "qwen",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(length + diam + height)",
+          "sqrt((whole - meat) * (viscera / shell))",
+          "abs(length - (diam + height)) / (1 + exp(-0.1 * (meat - whole)))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(length + diam + height)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt((whole - meat) * (viscera / shell))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(length - (diam + height)) / (1 + exp(-0.1 * (meat - whole)))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 159,
+        "columns_sha256": "3220a2b54d75670c7c68100716d225871a4ecc9296b0b5b5f571d4e0442b32c8",
+        "alpha_ratio": 0.1,
+        "validation_mse": 4.826462815828401,
+        "validation_n_active": 6,
+        "validation_active_formulas": [
+          "abs(length - (diam + height)) / (1 + exp(-0.1 * (meat - whole)))"
+        ]
+      },
+      "qwen_masked_1_raw": {
+        "arm": "qwen_masked",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "abs(length - diam)",
+          "sqrt(height * whole + meat)",
+          "log(viscera + shell + female + 100)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "abs(length - diam)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(height * whole + meat)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(viscera + shell + female + 100)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 12,
+        "columns_sha256": "dac12f60940f83e3686e4910316c5088ac32d4c6f628eb1a50c837ecd0d11a9b",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 5.719579018718088,
+        "validation_n_active": 10,
+        "validation_active_formulas": [
+          "abs(length - diam)",
+          "sqrt(height * whole + meat)"
+        ]
+      },
+      "qwen_masked_1_full": {
+        "arm": "qwen_masked",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "abs(length - diam)",
+          "sqrt(height * whole + meat)",
+          "log(viscera + shell + female + 100)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "abs(length - diam)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(height * whole + meat)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(viscera + shell + female + 100)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 159,
+        "columns_sha256": "0fd87b43ca6432189fc51f781235be931816b30a15466bb58ceb7d0a28028036",
+        "alpha_ratio": 0.1,
+        "validation_mse": 4.812543375393731,
+        "validation_n_active": 5,
+        "validation_active_formulas": []
+      },
+      "qwen_masked_2_raw": {
+        "arm": "qwen_masked",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sqrt(length + diam)",
+          "abs(height - whole) * log(meat + 1)",
+          "exp(-0.1 * (viscera + shell + female)) * (infant + 1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(length + diam)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(height - whole) * log(meat + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "exp(-0.1 * (viscera + shell + female)) * (infant + 1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 12,
+        "columns_sha256": "84af634c50494de494ba876747bfca793237e6075ea32540fb198272b81d1bbd",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 5.404138265471457,
+        "validation_n_active": 12,
+        "validation_active_formulas": [
+          "sqrt(length + diam)",
+          "abs(height - whole) * log(meat + 1)",
+          "exp(-0.1 * (viscera + shell + female)) * (infant + 1)"
+        ]
+      },
+      "qwen_masked_2_full": {
+        "arm": "qwen_masked",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sqrt(length + diam)",
+          "abs(height - whole) * log(meat + 1)",
+          "exp(-0.1 * (viscera + shell + female)) * (infant + 1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(length + diam)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(height - whole) * log(meat + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "exp(-0.1 * (viscera + shell + female)) * (infant + 1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 159,
+        "columns_sha256": "13df039cf1e4377f1fc22e8e8b5b1312cda75f5a6236bf9f9b0f77d1774c7c17",
+        "alpha_ratio": 0.1,
+        "validation_mse": 4.812543375393731,
+        "validation_n_active": 5,
+        "validation_active_formulas": []
+      },
+      "frontier_1_raw": {
+        "arm": "frontier",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "shell/(whole+0.01)",
+          "log(shell+0.001)*(1-infant)",
+          "meat/(shell+0.01)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "shell/(whole+0.01)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(shell+0.001)*(1-infant)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "meat/(shell+0.01)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 12,
+        "columns_sha256": "bbb212aafc4ea073f97bf7482ba874eac15e812af3f2139f4ae320fe6a019d7e",
+        "alpha_ratio": 0.003,
+        "validation_mse": 5.844297704474988,
+        "validation_n_active": 11,
+        "validation_active_formulas": [
+          "shell/(whole+0.01)",
+          "log(shell+0.001)*(1-infant)",
+          "meat/(shell+0.01)"
+        ]
+      },
+      "frontier_1_full": {
+        "arm": "frontier",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "shell/(whole+0.01)",
+          "log(shell+0.001)*(1-infant)",
+          "meat/(shell+0.01)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "shell/(whole+0.01)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(shell+0.001)*(1-infant)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "meat/(shell+0.01)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 159,
+        "columns_sha256": "f827283e10b3ac1a57c95c4de8e32e4250f24014d5f2fe01a59e6273ba9719be",
+        "alpha_ratio": 0.1,
+        "validation_mse": 4.812543375393731,
+        "validation_n_active": 5,
+        "validation_active_formulas": []
+      },
+      "frontier_2_raw": {
+        "arm": "frontier",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(shell)",
+          "shell/(meat+0.01)",
+          "log(whole/(length*diam*height+0.001))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(shell)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "shell/(meat+0.01)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(whole/(length*diam*height+0.001))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 12,
+        "columns_sha256": "2f5f9dd473770ea0b68487b4da7cfe3e0e67b3fea9c9d27a45d27d2632d80385",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 5.195573707791588,
+        "validation_n_active": 12,
+        "validation_active_formulas": [
+          "log(shell)",
+          "shell/(meat+0.01)",
+          "log(whole/(length*diam*height+0.001))"
+        ]
+      },
+      "frontier_2_full": {
+        "arm": "frontier",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(shell)",
+          "shell/(meat+0.01)",
+          "log(whole/(length*diam*height+0.001))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(shell)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "shell/(meat+0.01)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(whole/(length*diam*height+0.001))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 159,
+        "columns_sha256": "f2f4872937916fc18f650d39afb730f3e434edb617acac132f92c654b5bf872b",
+        "alpha_ratio": 0.001,
+        "validation_mse": 4.549091667852107,
+        "validation_n_active": 52,
+        "validation_active_formulas": [
+          "log(whole/(length*diam*height+0.001))"
+        ]
+      },
+      "frontier_masked_1_raw": {
+        "arm": "frontier_masked",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "length * diam / (abs(height) + 1)",
+          "sin(3.14159 * whole * meat) + log(abs(viscera * shell) + 1)",
+          "sqrt(abs(female)) * exp(-sq(infant))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "length * diam / (abs(height) + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sin(3.14159 * whole * meat) + log(abs(viscera * shell) + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(abs(female)) * exp(-sq(infant))",
+            "compiled": true,
+            "reason": "affine_duplicate:raw/female"
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 2,
+        "n_columns": 11,
+        "columns_sha256": "e1fce3bfa0dcc6b4648b5782c4af75c14e7003304385fae4dec7376b1f9d08f5",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 5.2542565769109455,
+        "validation_n_active": 11,
+        "validation_active_formulas": [
+          "length * diam / (abs(height) + 1)",
+          "sin(3.14159 * whole * meat) + log(abs(viscera * shell) + 1)"
+        ]
+      },
+      "frontier_masked_1_full": {
+        "arm": "frontier_masked",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "length * diam / (abs(height) + 1)",
+          "sin(3.14159 * whole * meat) + log(abs(viscera * shell) + 1)",
+          "sqrt(abs(female)) * exp(-sq(infant))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "length * diam / (abs(height) + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sin(3.14159 * whole * meat) + log(abs(viscera * shell) + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(abs(female)) * exp(-sq(infant))",
+            "compiled": true,
+            "reason": "affine_duplicate:raw/female"
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 2,
+        "n_columns": 158,
+        "columns_sha256": "8e873e4b5326bcf538a0de68fc52b92ff6febc4cc3e42a8ce1a407d02a51ca50",
+        "alpha_ratio": 0.1,
+        "validation_mse": 4.812543375393731,
+        "validation_n_active": 5,
+        "validation_active_formulas": []
+      },
+      "frontier_masked_2_raw": {
+        "arm": "frontier_masked",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "length * diam / (abs(height) + 1)",
+          "sin(3.14159 * whole) * log(abs(meat) + 1)",
+          "sqrt(abs(viscera * shell)) - sq(female - infant)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "length * diam / (abs(height) + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sin(3.14159 * whole) * log(abs(meat) + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(abs(viscera * shell)) - sq(female - infant)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 12,
+        "columns_sha256": "2c25391a90c42e46b6f1ee10f6ad696a20bfea371982ed3e2c100ea0aab261c8",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 5.285356212685352,
+        "validation_n_active": 11,
+        "validation_active_formulas": [
+          "length * diam / (abs(height) + 1)",
+          "sin(3.14159 * whole) * log(abs(meat) + 1)",
+          "sqrt(abs(viscera * shell)) - sq(female - infant)"
+        ]
+      },
+      "frontier_masked_2_full": {
+        "arm": "frontier_masked",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "length * diam / (abs(height) + 1)",
+          "sin(3.14159 * whole) * log(abs(meat) + 1)",
+          "sqrt(abs(viscera * shell)) - sq(female - infant)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "length * diam / (abs(height) + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sin(3.14159 * whole) * log(abs(meat) + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(abs(viscera * shell)) - sq(female - infant)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 159,
+        "columns_sha256": "1c7866f44936209ed64d5e9d6c347a75ec6cef30b785056ca3aeef64fb85a91d",
+        "alpha_ratio": 0.1,
+        "validation_mse": 4.812543375393731,
+        "validation_n_active": 5,
+        "validation_active_formulas": []
+      },
+      "search_1_raw": {
+        "arm": "search",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "(sqrt(whole))*(log(meat))",
+          "log(whole)",
+          "(height*sq(height))*(log(meat))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(sqrt(whole))*(log(meat))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(whole)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(height*sq(height))*(log(meat))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 12,
+        "columns_sha256": "22bd7da244e03d4fa7b00441844acbad736d9064b00a61a0fd86075b596d6f55",
+        "alpha_ratio": 1.0,
+        "validation_mse": 10.03233961914476,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "search_1_full": {
+        "arm": "search",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "(sqrt(whole))*(log(meat))",
+          "log(whole)",
+          "(height*sq(height))*(log(meat))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(sqrt(whole))*(log(meat))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(whole)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(height*sq(height))*(log(meat))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 159,
+        "columns_sha256": "d7f58fc2bd2083121748cd8c15715ae11002eff7f1a9b73fd2c0acce9fc4ad2c",
+        "alpha_ratio": 0.3,
+        "validation_mse": 5.0847002760669255,
+        "validation_n_active": 2,
+        "validation_active_formulas": []
+      },
+      "search_2_raw": {
+        "arm": "search",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "(log(viscera))*(log(length))",
+          "(1/length)*(sq(sq(height)))",
+          "(sqrt(length))*(log(meat))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(log(viscera))*(log(length))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(1/length)*(sq(sq(height)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sqrt(length))*(log(meat))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 12,
+        "columns_sha256": "42c33f524662de77b0cc6a758314807463ff68fe3bcfcfe092c56947bdb294a1",
+        "alpha_ratio": 0.01,
+        "validation_mse": 5.643594397417371,
+        "validation_n_active": 9,
+        "validation_active_formulas": [
+          "(log(viscera))*(log(length))",
+          "(sqrt(length))*(log(meat))"
+        ]
+      },
+      "search_2_full": {
+        "arm": "search",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "(log(viscera))*(log(length))",
+          "(1/length)*(sq(sq(height)))",
+          "(sqrt(length))*(log(meat))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(log(viscera))*(log(length))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(1/length)*(sq(sq(height)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sqrt(length))*(log(meat))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 159,
+        "columns_sha256": "6622bfc6ff906f67c243aaf344a44d80b09d6c4553dad0b60bd97285257904fe",
+        "alpha_ratio": 0.3,
+        "validation_mse": 5.084700276066927,
+        "validation_n_active": 2,
+        "validation_active_formulas": []
+      }
+    },
+    "methods": {
+      "classical_champion": "greedy",
+      "strong_champion": "kernel_5",
+      "search_plan": "search_1_full",
+      "codex_plan": "codex_1_full",
+      "qwen_plan": "qwen_1_full",
+      "search_policy": "greedy",
+      "codex_policy": "kernel_5",
+      "qwen_policy": "kernel_5",
+      "qwen_masked_plan": "qwen_masked_1_full",
+      "qwen_masked_policy": "kernel_5",
+      "frontier_plan": "frontier_2_full",
+      "frontier_policy": "kernel_5",
+      "frontier_masked_plan": "frontier_masked_1_full",
+      "frontier_masked_policy": "kernel_5"
+    }
+  }
+}

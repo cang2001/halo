@@ -1,0 +1,112 @@
+{
+  "protocol_commit": "e1d161d1373132b9227a0daf6a4312baaf394601",
+  "pretest_commit": "9c894c604be598bf35d1d0bce9fa76c816dcd914",
+  "host": {
+    "python": "3.11.13",
+    "platform": "arm64",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "scipy": "1.16.3",
+    "scikit_learn": "1.8.0"
+  },
+  "clean_pretest_checkout": {
+    "design": {
+      "fit.json.gz": true,
+      "validation.json": true,
+      "format-audit.json": true
+    },
+    "score": {
+      "scorecard.json": true,
+      "predictions.csv.gz": true
+    }
+  },
+  "full_trace_and_forecast_prefix": {
+    "fit.json.gz": true,
+    "validation.json": true
+  },
+  "official_image": {
+    "name": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+    "digest": "sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+    "platform": "linux/amd64 on local CPU",
+    "refits": {
+      "image-score": {
+        "max_absolute_forecast_difference_at_stored_precision": 1.000017846308765e-10,
+        "max_abs_mse_difference": 2.7284841053187847e-12,
+        "winners_equal": true,
+        "practical_decision_equal": true,
+        "primary_gain": 0.014748266328161836
+      },
+      "image-frozen-score": {
+        "max_absolute_forecast_difference_at_stored_precision": 0.0,
+        "max_abs_mse_difference": 9.094947017729282e-13,
+        "winners_equal": true,
+        "practical_decision_equal": true,
+        "primary_gain": 0.014748266328161744
+      }
+    },
+    "all_penalty_choices_equal": true,
+    "ruff_exit": 0,
+    "ruff_summary": "All checks passed!",
+    "format_exit": 0,
+    "format_summary": "8 files already formatted",
+    "pilot_exit": 0,
+    "pilot_summary": "195 passed, 203 subtests passed in 384.21s (0:06:24)",
+    "ruff_version": "ruff 0.9.10",
+    "framework_conventions": {
+      "exit_code": 1,
+      "summary": "1 failed, 762 passed, 4 skipped, 59 warnings, 4083 subtests passed in 1413.06s (0:23:33)",
+      "failed_or_errored_ids": [
+        "tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing[gpt_oss]"
+      ],
+      "log_sha256": "122b53e0a6cc8401a131354bbd9f77e13e468ab346a7b93dec31972c4f0af45b",
+      "pytest_xdist_workers": 2,
+      "prior_clean_competition_base": "2ffbfc15639dc288163214618e17a2e76d63c1fa",
+      "prior_clean_base_failures": [
+        "tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing[gpt_oss]"
+      ],
+      "current_failures_absent_from_prior_clean_base": [],
+      "prior_reproduction": "competition/forecast_pilot/results/belgian-prices/replay-checks.json"
+    }
+  },
+  "independent_verification": {
+    "source_archive_sha256": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
+    "source_inner_sha256": "d1b9261c54132f04c374f762f1e5e512af19f95c95fd6bfa1e8ac7e927e3b0b8",
+    "fit_payload_sha256": "a39008c323b40c668d4e728a1969d865cf31cd27187b0731478e782de7201d05",
+    "predictions_sha256": "ef0a11334501226df73836207df9c34c08fb7851c25a3786d35e53001f64ea6c",
+    "scorecard_sha256": "41bc58fb2bb93594456eec8b93153bf3e614a24b242cc337f3974d08bcf2ccb9",
+    "source_observed_pm_hours": {
+      "Aotizhongxin": 8581,
+      "Changping": 8646,
+      "Dingling": 8477
+    },
+    "source_complete_targets_by_station": {
+      "Aotizhongxin": 310,
+      "Changping": 309,
+      "Dingling": 299
+    },
+    "calendar_days": 365,
+    "expected_rows": 1095,
+    "values_and_missing_masks_accounted": 1095,
+    "max_target_absolute_difference": 3.333298081997782e-10,
+    "forecast_methods_checked": 27,
+    "paired_comparisons_verified": 10,
+    "station_counts_per_pair": 3,
+    "half_years_per_pair": 2,
+    "replicates": 10000,
+    "block_calendar_days": 14,
+    "primary_decision_reproduced": true,
+    "max_abs_difference": {
+      "mse": 1.3351382222026587e-09,
+      "mae": 1.1382894626876805e-11,
+      "relative_gain": 2.0594637106796654e-12,
+      "interval_endpoint": 1.6456974671896774e-12
+    },
+    "method": "Source targets recomputed from complete hourly records using 19 explicit windows. Candidate and comparator squared losses are jointly resampled by individual calendar indices."
+  },
+  "formatting_replay": {
+    "requests_sha256": "235671654b8e928c0296a2cef4512cdbe119f37d2a17afbe88307a25e51407eb",
+    "generation_trace_sha256": "bc5ba4e18d7e2e6adf937c7f7f1f52ccf9c1db869daa05354347673266079e56",
+    "native_vs_upstream_token_receipt": "036de48c5ce538c7c2d384c3f09ec1fe53ee6e6387fa6bb13ae2b280c2bbf4d4",
+    "strict_audit_identical_to_independent_run": true
+  }
+}

@@ -1,0 +1,5823 @@
+{
+  "tasks": 300,
+  "tasks_with_target": 246,
+  "rows": {
+    "train": 402,
+    "test": 49
+  },
+  "sources": {
+    "qwen": 451,
+    "claude": 0
+  },
+  "excluded_families": [],
+  "candidate_sources": [
+    "qwen"
+  ],
+  "tasks_detail": [
+    {
+      "id": "power/Radiant heat from a hot plate/918494364",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * sqrt(area)",
+            "abs(plate_temp - ambient_temp) * emissivity * sq(area)",
+            "exp((plate_temp - ambient_temp) / 100) * emissivity * area"
+          ],
+          "ratio": 0.16858727911409394
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(plate_temp - ambient_temp)",
+            "sqrt(area)",
+            "sq(plate_temp) / (ambient_temp + 100)"
+          ],
+          "ratio": 0.6672171470956942
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/37357312",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "fuel_flow * exit_velocity * nozzle_diameter * sqrt(density)",
+            "abs(exit_velocity - 343.0)",
+            "log(fuel_flow + 1.0) * (nozzle_diameter / 2.0) * sq(exit_velocity)"
+          ],
+          "ratio": 0.6497578187668092
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter * fuel_flow / 100",
+            "log(density) + sin(exit_velocity / 100) * 2.5",
+            "abs(exit_velocity - 343) * sqrt(nozzle_diameter)"
+          ],
+          "ratio": 0.6800891304514036
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/107457243",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "blade_diameter*blade_diameter*rpm_hundreds*rpm_hundreds*air_density/1000",
+            "sqrt(air_density)*rpm_hundreds*blade_diameter",
+            "abs(sin(3.14159*rpm_hundreds/100)) * motor_age"
+          ],
+          "ratio": 0.15638755105609087
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "blade_diameter*blade_diameter*air_density*rpm_hundreds*rpm_hundreds",
+            "sqrt(air_density)*sin(0.0174533*rpm_hundreds)*blade_diameter",
+            "exp(0.0001*motor_age)*abs(rpm_hundreds - 50)"
+          ],
+          "ratio": 0.17412888590951492
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/334050915",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load * stirrer)",
+            "log(reactor_temp) + sin(reactor_temp / 100)",
+            "abs(stirrer - (catalyst_load / 2.5))"
+          ],
+          "ratio": 0.3740721629484966
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load * stirrer)",
+            "log(reactor_temp) + sin(reactor_temp / 100)",
+            "abs(stirrer - (catalyst_load / 10))"
+          ],
+          "ratio": 0.3795244277054045
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/1416793372",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(storage_temp - 298.15)",
+            "sq(charge_state - 0.5)",
+            "(shelf + 1) * (storage_temp / 1000)"
+          ],
+          "ratio": 0.5038348853531791
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(storage_temp - 298.15)",
+            "charge_state * (1 - charge_state)",
+            "shelf * (storage_temp - 273.15)"
+          ],
+          "ratio": 0.5059673038953659
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/1947728403",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "stress*sqrt(hours)",
+            "abs(stress - 1000)",
+            "log(hours + 1) * stress"
+          ],
+          "ratio": 0.005580419438899893
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "stress * sqrt(hours)",
+            "abs(stress - 10)",
+            "log(hours + 1) * sq(stress)"
+          ],
+          "ratio": 0.007140307574124606
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/213239379",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "temper_hours * (temper_temp - 300)",
+            "abs(temper_temp - 293.15) / (temper_hours + 1)",
+            "sqrt(temper_hours) * log(temper_temp)"
+          ],
+          "ratio": 0.3501737213370638
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "temper_hours * (temper_temp - 300)",
+            "abs(temper_temp - 293)",
+            "sqrt(temper_hours) * log(temper_temp)"
+          ],
+          "ratio": 0.4108802769896188
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1585181972",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "distance*sqrt(intensity)",
+            "sqrt(distance*intensity)",
+            "log(1 + intensity/(distance*distance))"
+          ],
+          "ratio": 0.340396487368473
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "distance*sqrt(intensity)",
+            "sqrt(distance*intensity)",
+            "log(1+intensity/distance)"
+          ],
+          "ratio": 0.8272464374494947
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/1554450184",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/418358860",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/442216051",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(patient_age + 1)",
+            "abs(sin(3.14159 * clinic / 100))"
+          ],
+          "ratio": 0.3010233104988293
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(patient_age + 1.5)",
+            "abs(sin(3.14159 * clinic / 100))"
+          ],
+          "ratio": 0.3010233104988293
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/201324167",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(pipe_diameter)*flow_rate/(pipe_length + 100)",
+            "log(pipe_length + 1) * (pipe_diameter / 10)",
+            "abs((flow_rate / pipe_diameter) - (pipe_length * 3.14159))"
+          ],
+          "ratio": 0.6118856153485789
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(pipe_diameter)*flow_rate/(pipe_length + 10)",
+            "log(pipe_length + 1) * (pipe_diameter / 100)",
+            "abs(pipe_diameter - 5) + (flow_rate / 1000) * 3.14159"
+          ],
+          "ratio": 0.6997069241871022
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/1976867734",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1326849577",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * emissivity * area * 5.67e-8",
+            "abs(plate_temp - ambient_temp) * sqrt(humidity) * 0.01",
+            "sq(plate_temp - ambient_temp) * log(1 + emissivity) * 0.1"
+          ],
+          "ratio": 0.31307130617259615
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * emissivity * area * 5.67e-8",
+            "abs(plate_temp - ambient_temp) * sqrt(humidity) * 0.01",
+            "sq(plate_temp - ambient_temp) * (emissivity + 0.1) * 0.5"
+          ],
+          "ratio": 0.3161170984659029
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/1890064425",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "exit_velocity*nozzle_diameter*sqrt(density)",
+            "sq(exit_velocity)*nozzle_diameter/(sqrt(density)+1)",
+            "log(exit_velocity + 1) * (nozzle_diameter / (density * 3.14159))"
+          ],
+          "ratio": 0.6330419670553503
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "exit_velocity*nozzle_diameter*sqrt(density)",
+            "sq(exit_velocity) * log(nozzle_diameter + 1)",
+            "(exit_velocity / (nozzle_diameter * density)) + 3.14159"
+          ],
+          "ratio": 0.6386950035876151
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/358444715",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(blade_diameter)*rpm_hundreds*air_density",
+            "(rpm_hundreds/10)*sqrt(air_density)",
+            "abs(sin(3.14159*duct_label/100))"
+          ],
+          "ratio": 0.3750352595044808
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/370723994",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load + 100)",
+            "sin(reactor_temp / 100 - 3.14159)",
+            "abs(stirrer - 500) / (catalyst_load + 1)"
+          ],
+          "ratio": 0.6313755115081915
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load * reactor_temp) + sin(stirrer / 100)",
+            "log(reactor_temp + 100) * sq(stirrer - 500)",
+            "abs(catalyst_load - 200) / (reactor_temp / 300 + 1)"
+          ],
+          "ratio": 0.7099949528626089
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/2004227648",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_state - 0.5)",
+            "storage_temp - 298.15",
+            "sqrt((charge_state * 100) + (storage_temp - 298.15))"
+          ],
+          "ratio": 0.7462062561353623
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_state - 0.5)",
+            "storage_temp - 298.15",
+            "sqrt(charge_state) * (storage_temp - 298.15)"
+          ],
+          "ratio": 0.8410100128446055
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/1524411217",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * stress",
+            "abs(stress - 50)",
+            "log(1 + hours / 100)"
+          ],
+          "ratio": 0.10822066014705718
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * stress",
+            "abs(log(1 + stress))",
+            "sin(0.0174533 * hours)"
+          ],
+          "ratio": 0.10822066014705718
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/240631794",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "temper_hours * (temper_temp - 293.15)",
+            "sqrt(part_mass) * log(temper_temp)",
+            "abs(temper_hours - (temper_temp / 3.14159))"
+          ],
+          "ratio": 0.255403005002277
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/51459656",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "distance*sqrt(intensity)",
+            "abs(room_temp - 25.0)",
+            "(intensity / (distance*distance)) * 0.1"
+          ],
+          "ratio": 6.003686520291126e-05
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "distance*sqrt(intensity)",
+            "abs(room_temp - 25.0)",
+            "(intensity / (distance*distance)) * 0.5"
+          ],
+          "ratio": 6.003686520291238e-05
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/189710047",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation",
+            "sqrt(charge_a*charge_b)/separation",
+            "sq(charge_a + charge_b)/separation"
+          ],
+          "ratio": 0.7139085947043213
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation",
+            "sqrt(charge_a * charge_b)/separation",
+            "sq(charge_a + charge_b)/separation"
+          ],
+          "ratio": 0.7139085947043213
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/1902248945",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days / 100)",
+            "abs(detector - 2) * lab_temp",
+            "sqrt((lab_temp + 273.15) / 100)"
+          ],
+          "ratio": 0.5512947359584544
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days / 100)",
+            "abs(detector - 2) * lab_temp",
+            "sqrt((initial_activity + 500) / (lab_temp + 273.15))"
+          ],
+          "ratio": 0.5512947359584544
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/319263604",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*sqrt(hours_after))",
+            "abs(sin(3.14159*hours_after/24))",
+            "log(1 + dose/body_mass)"
+          ],
+          "ratio": 0.26313843513749574
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*sqrt(hours_after))",
+            "abs(sin(3.14159*hours_after/24))",
+            "log(1 + dose/(body_mass * patient_age))"
+          ],
+          "ratio": 0.26313843513749574
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/1792548267",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "pipe_age / (pipe_diameter * 0.1)",
+            "flow_rate / (pipe_diameter * pipe_diameter * 0.0001)",
+            "(pipe_length * 100) / (pipe_diameter * 3.14159)"
+          ],
+          "ratio": 0.2106628772483949
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "pipe_age * log(pipe_length + 1)",
+            "sqrt(pipe_diameter) * flow_rate / 100",
+            "(sin(3.14159 * flow_rate / pipe_diameter) + 1) / 2"
+          ],
+          "ratio": 0.6930088726926872
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/189863457",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*sqrt(width*depth*span))",
+            "sqrt((load*span*span*span)/(modulus*width*depth*depth))",
+            "load*span/(modulus*width*depth)"
+          ],
+          "ratio": 0.24881005829950206
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*sq(depth*width))",
+            "span/(sqrt(modulus)*depth)",
+            "load*span/(modulus*sq(depth))"
+          ],
+          "ratio": 0.3354687194330301
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1126472627",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * emissivity * area * 5.67e-8",
+            "abs(plate_temp - ambient_temp) * sqrt(humidity + 1)",
+            "sq(plate_temp) / (ambient_temp + 273.15)"
+          ],
+          "ratio": 0.22080037438044692
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * emissivity * area * 5.67e-8",
+            "sqrt((plate_temp + 273.15) / (ambient_temp + 273.15))",
+            "abs(plate_temp - ambient_temp) * (humidity / 100) * 0.1"
+          ],
+          "ratio": 0.2344192011367947
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/1367329023",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "exit_velocity*nozzle_diameter*sqrt(density)",
+            "sq(exit_velocity) * log(nozzle_diameter + 1)",
+            "(exit_velocity / (nozzle_diameter * density)) + 3.14159"
+          ],
+          "ratio": 0.6873520878253897
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "exit_velocity*nozzle_diameter*sqrt(density)",
+            "sq(exit_velocity) * log(nozzle_diameter + 1)",
+            "sqrt(density) * (exit_velocity / (nozzle_diameter * 3.14159))"
+          ],
+          "ratio": 0.6908218854182397
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/291273297",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "blade_diameter*blade_diameter*rpm_hundreds*rpm_hundreds*air_density*3.14159/1000",
+            "sqrt(air_density)*rpm_hundreds*blade_diameter",
+            "abs(rpm_hundreds - 50) * air_density * sq(blade_diameter)"
+          ],
+          "ratio": 0.15224619643504064
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "blade_diameter*blade_diameter*rpm_hundreds*rpm_hundreds*air_density*3.14159/10000",
+            "sqrt(air_density)*rpm_hundreds*blade_diameter",
+            "abs(rpm_hundreds - 50) * blade_diameter * blade_diameter"
+          ],
+          "ratio": 0.15522741753507066
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/467674656",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "pressure/(reactor_temp - 273.15)",
+            "sqrt(catalyst_load + 100)",
+            "sin(reactor_temp * 0.0174533)"
+          ],
+          "ratio": 0.39928226656761184
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/1089888018",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_state - 0.5)",
+            "storage_temp - 298.15",
+            "sq(charge_state) * (storage_temp - 298.15)"
+          ],
+          "ratio": 0.6454794770269653
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/2140960257",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "stress * log(hours + 1)",
+            "abs(sin(3.14159 * (rig / 10)))",
+            "sqrt(stress) * (hours / 100)"
+          ],
+          "ratio": 0.021437517012246384
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "stress * log(hours + 1)",
+            "abs(sin(0.01745 * rig))",
+            "sqrt(stress) / (hours + 100)"
+          ],
+          "ratio": 0.04608942324290372
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/1639010260",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1111814671",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "abs(room_temp - 25)",
+            "sqrt(intensity)"
+          ],
+          "ratio": 0.00048429774295618064
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(intensity/(distance*distance))",
+            "log(1 + intensity/room_temp)",
+            "abs(sin(3.14159 * (distance / 10)))"
+          ],
+          "ratio": 0.023542814294573295
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/1510662626",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation",
+            "charge_a*charge_b/(separation*separation)",
+            "sqrt((charge_a + charge_b) * humidity / 100)"
+          ],
+          "ratio": 0.0019759940502002576
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation/sq(1000)",
+            "log(1 + humidity/100)*abs(charge_a + charge_b)/separation",
+            "sin(3.14159 * humidity/100) * (charge_a * charge_b)/sq(separation)"
+          ],
+          "ratio": 0.06984654433390818
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/2000172371",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days / 1000)",
+            "abs(sin(3.14159 * detector / 10))",
+            "lab_temp / (1 + sqrt(elapsed_days + 1))"
+          ],
+          "ratio": 0.31197765606681527
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/1457956288",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt((dose + body_mass)/hours_after)",
+            "log(1 + (body_mass / (dose * hours_after)))"
+          ],
+          "ratio": 0.11270598166030783
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt((body_mass + 10)/hours_after)",
+            "log(dose + 100)/sin(0.1*body_mass)"
+          ],
+          "ratio": 0.14035415040475674
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/1253212698",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(pipe_diameter)*log(pipe_length + 100)",
+            "abs(flow_rate - (pipe_diameter * pipe_diameter * 3.14159 / 4))",
+            "pipe_length / (pipe_diameter * sq(3.14159))"
+          ],
+          "ratio": 0.8921813126640963
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/779120768",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1510497",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * area * emissivity * 5.67e-8",
+            "abs(plate_temp - ambient_temp) * sqrt(area)",
+            "log(plate_temp + 273.15) - log(ambient_temp + 273.15)"
+          ],
+          "ratio": 0.2011964838103922
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/1863668720",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "exit_velocity*nozzle_diameter*sqrt(density)",
+            "fuel_flow/(1+abs(exit_velocity-500))",
+            "sq(log(1+exit_velocity))"
+          ],
+          "ratio": 0.6231119781607374
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "exit_velocity*nozzle_diameter*sqrt(density)",
+            "fuel_flow/(exit_velocity + 100)",
+            "abs(sin(3.14159*exit_velocity/nozzle_diameter))"
+          ],
+          "ratio": 0.7826492464910411
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1187234866",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "blade_diameter*blade_diameter*rpm_hundreds*rpm_hundreds*air_density",
+            "(blade_diameter*sq(rpm_hundreds))/sqrt(air_density)",
+            "abs(sin(3.14159*rpm_hundreds/100)) * blade_diameter * air_density"
+          ],
+          "ratio": 0.11803465049454263
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "blade_diameter*blade_diameter*rpm_hundreds*rpm_hundreds*air_density",
+            "(blade_diameter*sq(rpm_hundreds))/sqrt(air_density)",
+            "abs(sin(3.14159*rpm_hundreds)) * blade_diameter * air_density"
+          ],
+          "ratio": 0.20775977017304406
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/764530587",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "pressure/(reactor_temp - 273.15)",
+            "sqrt(catalyst_load * stirrer)",
+            "log(reactor_temp) + sin(reactor_temp/100)"
+          ],
+          "ratio": 0.4522474507597129
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "pressure/(reactor_temp - 273.15)",
+            "sqrt(catalyst_load * stirrer)",
+            "log(reactor_temp) - sin(reactor_temp/100)"
+          ],
+          "ratio": 0.46423606739961687
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/2031692573",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_state - 0.5)",
+            "storage_temp - 298.15",
+            "sq(charge_state) * (storage_temp - 298.15)"
+          ],
+          "ratio": 0.8205270367793187
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/1246759720",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "stress * log(hours + 1)",
+            "abs(rig - 1.5) * sqrt(stress)",
+            "sin(0.0174533 * hours) / (stress + 1)"
+          ],
+          "ratio": 0.03694421252538024
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "stress * log(hours + 1)",
+            "abs(rig - 2.5) * sqrt(stress)",
+            "sin(0.0174533 * hours) / (stress + 1)"
+          ],
+          "ratio": 0.03694421252538024
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/2112167065",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(part_mass + temper_temp/temper_hours)",
+            "log(temper_hours + 1) * (temper_temp - 300)",
+            "abs(temper_temp - 293) / (part_mass + 1)"
+          ],
+          "ratio": 0.27280654612920247
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(temper_temp) - 2.718*temper_hours",
+            "abs(part_mass - 5.0) / (temper_temp / 1000.0)",
+            "log(temper_hours + 1.0) * sin(temper_temp / 1000.0)"
+          ],
+          "ratio": 0.3125266736640209
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1636966667",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "sqrt(intensity)/distance",
+            "intensity/(distance*sqrt(distance))"
+          ],
+          "ratio": 1.5109767603980215e-05
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(intensity/(distance*distance))",
+            "intensity/(distance*distance)",
+            "sqrt(3.14159)*sqrt(intensity)/distance"
+          ],
+          "ratio": 1.5109767603980486e-05
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/844903010",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation",
+            "sq(charge_a + charge_b)/separation",
+            "abs(charge_a - charge_b)/sq(separation)"
+          ],
+          "ratio": 0.7802165478043122
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/600119597",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * (0.001 * lab_temp + 0.0005))",
+            "abs(sin(2 * 3.14159 * elapsed_days / 7))",
+            "sqrt((initial_activity / 1000) + (lab_temp * 0.1))"
+          ],
+          "ratio": 0.04749622935583587
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days / 100)",
+            "abs(detector - 2) * log(1 + lab_temp)",
+            "sq(elapsed_days) / (initial_activity + 100)"
+          ],
+          "ratio": 0.4131757786336497
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/744954910",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(body_mass) * sin(0.1*hours_after)",
+            "log(1 + dose/body_mass) / (hours_after + 1)"
+          ],
+          "ratio": 0.18158058390956588
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(body_mass) * sin(3.14159 * hours_after / 24)",
+            "log(1 + dose/body_mass) / (hours_after + 1)"
+          ],
+          "ratio": 0.18158058390956588
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/1009302543",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(pipe_length) / (pipe_diameter * 3.14159)",
+            "flow_rate / (pipe_diameter * pipe_diameter)",
+            "(flow_rate * 1000) / (pipe_diameter * 3.14159)"
+          ],
+          "ratio": 0.08521463594884829
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(pipe_length) / (pipe_diameter * 3.14159)",
+            "flow_rate / (pipe_diameter * pipe_diameter)",
+            "abs(1000 - pipe_length) / (flow_rate + 1)"
+          ],
+          "ratio": 0.11843514645464517
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/1528447821",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*sq(depth*width))",
+            "span/(sqrt(modulus)*depth)",
+            "log(1 + load/(modulus*depth*width))"
+          ],
+          "ratio": 0.42366038027035563
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*sqrt(depth*width))",
+            "span/(depth*sqrt(1+load/(modulus*width)))",
+            "log(1+abs((load*span*span)/(modulus*depth*width)))"
+          ],
+          "ratio": 0.7732173732560459
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/869537113",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/1548268027",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(nozzle_diameter * exit_velocity / (density * fuel_flow))",
+            "log(abs(exit_velocity - (nozzle_diameter * 3.14159 / 2)))",
+            "sq((nozzle_diameter * exit_velocity) / (fuel_flow + 100))"
+          ],
+          "ratio": 0.5770861932397828
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter * density",
+            "log(fuel_flow + 1) * (nozzle_diameter / 2.0)",
+            "abs(exit_velocity - (3.14159 * nozzle_diameter * density))"
+          ],
+          "ratio": 0.6171312024129962
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1085341790",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(rpm_hundreds)*blade_diameter*air_density",
+            "(rpm_hundreds + 1.5)*sqrt(air_density)*sq(blade_diameter)",
+            "log(air_density + 1.0) * (blade_diameter * rpm_hundreds)"
+          ],
+          "ratio": 0.20718219891592138
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(rpm_hundreds)*blade_diameter*air_density",
+            "(rpm_hundreds + 1.5)*sqrt(air_density)*sq(blade_diameter)",
+            "abs(rpm_hundreds - 2.5)*log(air_density + 1.0)*blade_diameter"
+          ],
+          "ratio": 0.20876127639283126
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/2126678108",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(reactor_temp) * log(catalyst_load + 100)",
+            "sin(reactor_temp / 100) + cos(catalyst_load / 50)",
+            "exp(reactor_temp - 300) / (catalyst_load + 1)"
+          ],
+          "ratio": 0.3129165975177216
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(reactor_temp) * log(catalyst_load + 100)",
+            "abs(reactor_temp - 300) / (catalyst_load + 1)",
+            "sin(reactor_temp / 100) * sq(catalyst_load)"
+          ],
+          "ratio": 0.6116865705304074
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/1885936673",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_state - 0.5)",
+            "sqrt((storage_temp - 298.15) * (storage_temp - 308.15))",
+            "sin((shelf + 1) * 3.14159 / 4)"
+          ],
+          "ratio": 0.36118214841060875
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_state - 0.5)",
+            "sqrt((storage_temp - 298.15) * shelf)",
+            "sin(2 * 3.14159 * (storage_temp - 298.15) / 100)"
+          ],
+          "ratio": 0.5232798217724581
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/1228084318",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * stress / 100",
+            "abs(sin(0.0174533 * stress)) * hours",
+            "log(1 + stress) * sq(hours / 100)"
+          ],
+          "ratio": 0.0998163963116402
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(stress - 100)",
+            "hours * log(1 + stress)",
+            "sqrt((stress / 10) + (hours / 100))"
+          ],
+          "ratio": 0.12210381357056196
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/1464915004",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "temper_temp/temper_hours",
+            "abs(temper_temp - 1200)",
+            "sqrt(temper_hours + 1)"
+          ],
+          "ratio": 0.554844148645906
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "temper_temp / (temper_hours + 100)",
+            "abs(temper_temp - 1000)",
+            "sqrt(temper_hours) * sin(temper_temp / 1000)"
+          ],
+          "ratio": 0.6036603005646077
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1202594473",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(intensity/(distance*distance))",
+            "log(1 + intensity/1000)",
+            "sin(3.14159 * room_temp / 100)"
+          ],
+          "ratio": 0.10389047982728171
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(intensity/(distance*distance))",
+            "log(1 + intensity/1000)",
+            "abs(sin(3.14159 * room_temp / 100))"
+          ],
+          "ratio": 0.10389047982728171
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/1527836502",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/1302301365",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/639353083",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/368271810",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/1461444961",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1397668881",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * area * emissivity * 5.67e-8",
+            "abs(plate_temp - ambient_temp) * sqrt(area) * emissivity",
+            "log(plate_temp / ambient_temp + 1) * area * emissivity"
+          ],
+          "ratio": 0.47623837249845413
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(plate_temp - ambient_temp)",
+            "sqrt(area) * emissivity",
+            "log(plate_temp / ambient_temp)"
+          ],
+          "ratio": 0.5546345608528295
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/1257883972",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity)*density*nozzle_diameter",
+            "fuel_flow/(log(nozzle_diameter)+1.0)",
+            "abs(exit_velocity - 343.0)"
+          ],
+          "ratio": 0.7002672213386287
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity)*density*nozzle_diameter",
+            "fuel_flow*(log(exit_velocity)+1)",
+            "abs(exit_velocity - 343.0)"
+          ],
+          "ratio": 0.7024708557907758
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1388653425",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/1426042069",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(reactor_temp) / (catalyst_load + 100)",
+            "abs(reactor_temp - 300) * log(catalyst_load + 1)",
+            "exp((reactor_temp - 350) / 50)"
+          ],
+          "ratio": 0.2626539057611913
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(reactor_temp) * log(catalyst_load + 100)",
+            "sin(reactor_temp / 100) + cos(catalyst_load / 50)",
+            "exp(reactor_temp - 300) / (catalyst_load + 1)"
+          ],
+          "ratio": 0.3457450677169978
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/1065613596",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/361392580",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "stress/(hours+1000)",
+            "log(hours+1)*sqrt(stress)",
+            "abs(sin(0.01745*stress))"
+          ],
+          "ratio": 0.00909535807647671
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "stress * (hours / 1000)",
+            "abs(stress - 50)",
+            "log(1 + hours) * sin(stress / 10)"
+          ],
+          "ratio": 0.05066226763719703
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/940582202",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(part_mass) + temper_hours * (temper_temp - 1000)",
+            "abs(temper_temp - 1200) / (temper_hours + 1)",
+            "log(temper_hours + 1) * sin(temper_temp / 1000)"
+          ],
+          "ratio": 0.5494078652109308
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(temper_hours * temper_temp)",
+            "abs(temper_temp - 800)",
+            "part_mass / (temper_hours + 1)"
+          ],
+          "ratio": 0.6272826914982688
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1848946491",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "sqrt(abs(room_temp - 25))",
+            "sin(3.14159 * (sensor_id / 100))"
+          ],
+          "ratio": 6.599532834243518e-05
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "log(1 + intensity)",
+            "abs(sensor_id - 100)"
+          ],
+          "ratio": 6.601095044942763e-05
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/763206897",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation",
+            "sqrt(charge_a*charge_b)/separation",
+            "humidity/100 * (charge_a + charge_b)"
+          ],
+          "ratio": 0.25995446020056945
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation",
+            "sqrt(charge_a*charge_b)/separation",
+            "humidity/(100 + separation*1000)"
+          ],
+          "ratio": 0.25995447795220383
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/1943984675",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/348695132",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/913900591",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "pipe_diameter/2*sqrt(3.14159*flow_rate/pipe_diameter)",
+            "pipe_length/(pipe_diameter*sqrt(flow_rate))",
+            "abs(pipe_length*flow_rate/(pipe_diameter*pipe_diameter))"
+          ],
+          "ratio": 0.25303613719661655
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/871973964",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "span*load/(modulus*depth*sq(width))",
+            "sqrt((span*load)/(modulus*depth*width))",
+            "abs((span*load)/(modulus*depth*width))"
+          ],
+          "ratio": 0.3916505367375159
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "span*load/(modulus*depth*sq(width))",
+            "abs(log((depth*width)/span))",
+            "sqrt((load*span*span*span)/(modulus*depth*width))"
+          ],
+          "ratio": 0.8369004416441641
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/2100848633",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(plate_temp - ambient_temp)",
+            "sqrt(area * emissivity)",
+            "log(plate_temp / (ambient_temp + 100))"
+          ],
+          "ratio": 0.7172580405003454
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(plate_temp - ambient_temp)",
+            "sqrt(area * emissivity)",
+            "log(plate_temp) - log(ambient_temp)"
+          ],
+          "ratio": 0.7172680146171478
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/1202963877",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter * density",
+            "log(fuel_flow + 1) * (nozzle_diameter / 2.0)",
+            "abs(exit_velocity - (3.14159 * nozzle_diameter * 1000.0))"
+          ],
+          "ratio": 0.789237569989502
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(fuel_flow * density * exit_velocity * nozzle_diameter)",
+            "log((exit_velocity * nozzle_diameter) / (fuel_flow + 1.0))",
+            "sq((exit_velocity * nozzle_diameter) - (fuel_flow * density))"
+          ],
+          "ratio": 0.8918658836293464
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/2128720211",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(blade_diameter) * rpm_hundreds * air_density",
+            "(blade_diameter * rpm_hundreds) / motor_age",
+            "log(air_density + 1) * sin(3.14159 * rpm_hundreds / 100)"
+          ],
+          "ratio": 0.3552458144791446
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(rpm_hundreds) * blade_diameter / 100",
+            "log(air_density + 1) * motor_age",
+            "(blade_diameter * rpm_hundreds) / (air_density + 0.1)"
+          ],
+          "ratio": 0.3700237903371833
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/2005849506",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "pressure/(catalyst_load + 100)",
+            "sqrt(reactor_temp - 273.15)",
+            "log(catalyst_load + pressure)"
+          ],
+          "ratio": 0.6737644647920219
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "pressure/(catalyst_load + 1)",
+            "sqrt(reactor_temp - 273.15)",
+            "log(catalyst_load + pressure)"
+          ],
+          "ratio": 0.6741048558868565
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/885047418",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_state - 0.5)",
+            "(storage_temp - 298.15) * (charge_state - 0.5)",
+            "sq((storage_temp - 298.15) / 10)"
+          ],
+          "ratio": 0.17239514959279348
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_state - 0.5)",
+            "(storage_temp - 298.15) * (charge_state - 0.5)",
+            "sin(2 * 3.14159 * (shelf / 100))"
+          ],
+          "ratio": 0.7926329524762684
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/1828283067",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * stress",
+            "abs(sin(0.0174533 * rig))",
+            "log(1 + stress / 100)"
+          ],
+          "ratio": 0.4087130264627377
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * stress / 100",
+            "abs(sin(0.01745 * rig)) * log(1 + stress)",
+            "sq(hours) / (color + 1000)"
+          ],
+          "ratio": 0.4091259161639267
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/1624077007",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(temper_hours) + log(temper_temp)",
+            "abs(temper_temp - 1000) / temper_hours",
+            "sin(temper_hours * 0.0174533) * (temper_temp - 700)"
+          ],
+          "ratio": 0.6999795722397885
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1050347444",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(intensity/(distance*distance))",
+            "abs(sensor_id - 1000)",
+            "log(1 + room_temp)"
+          ],
+          "ratio": 0.05249458289679631
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "distance*sqrt(intensity)",
+            "abs(sensor_id - 100)/distance",
+            "log(1 + intensity/(distance*room_temp + 1))"
+          ],
+          "ratio": 0.12341983139256062
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/826311901",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation",
+            "sqrt(charge_a*charge_b)/separation",
+            "humidity/(100 + separation*100)"
+          ],
+          "ratio": 0.7402866557324673
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation",
+            "sqrt(charge_a*charge_b)/separation",
+            "humidity/(100 + separation*1000)"
+          ],
+          "ratio": 0.7402897889820705
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/1536776273",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * 0.001)",
+            "abs(lab_temp - 25)",
+            "sqrt(elapsed_days + 1)"
+          ],
+          "ratio": 0.10059176137363343
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * (0.001 * lab_temp + 0.0005))",
+            "sqrt(abs(initial_activity - (lab_temp + 50) * 0.1))",
+            "sin((elapsed_days * 0.1) + (lab_temp * 0.01))"
+          ],
+          "ratio": 0.27517345666367293
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/36519364",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(patient_age + 1.5)",
+            "log(1 + (body_mass / (dose * 0.1)))"
+          ],
+          "ratio": 0.8450501956046749
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/716079635",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "pipe_diameter/flow_rate",
+            "sqrt(pipe_length/(pipe_age + 1))",
+            "log(pipe_diameter * 3.14159)"
+          ],
+          "ratio": 0.7939025011614048
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/1939534250",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1891143696",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * area * emissivity * 5.67e-8",
+            "sqrt(plate_temp) - sqrt(ambient_temp)",
+            "abs(plate_temp - ambient_temp) * (humidity / 100) * 0.1"
+          ],
+          "ratio": 0.2238715541913205
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * area * emissivity * 5.67e-8",
+            "sqrt(plate_temp) - sqrt(ambient_temp)",
+            "abs(plate_temp - ambient_temp) * (1 + 0.01 * humidity)"
+          ],
+          "ratio": 0.22388994356816336
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/1799596612",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter * fuel_flow / 100",
+            "log(density * exit_velocity + 1)",
+            "abs(exit_velocity - 343) * sin(2 * 3.14159 * microphone / 10)"
+          ],
+          "ratio": 0.7657567318049976
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter * fuel_flow / 100",
+            "log(density * exit_velocity + 1)",
+            "abs(sin(2 * 3.14159 * exit_velocity / nozzle_diameter))"
+          ],
+          "ratio": 0.7676373735885822
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1869186453",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/635409477",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load) * sin(reactor_temp / 100)",
+            "abs(stirrer - 50) / (reactor_temp - 300)",
+            "log(catalyst_load + 1) * (reactor_temp - 298) / 10"
+          ],
+          "ratio": 0.2768549251923903
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load) * sin(reactor_temp / 100)",
+            "abs(stirrer - 500) / (reactor_temp - 300)",
+            "log(catalyst_load + 1) * (reactor_temp - 298) / 10"
+          ],
+          "ratio": 0.2768929349457649
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/243374585",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "charge_state * (storage_temp - 298.15)",
+            "abs(shelf - 1.5)",
+            "sqrt(charge_state) * log(storage_temp)"
+          ],
+          "ratio": 0.682244952678924
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(charge_state) * (storage_temp - 298.15)",
+            "abs(shelf - 1) * log(storage_temp)",
+            "sin(2 * 3.14159 * (storage_temp - 298.15) / 100)"
+          ],
+          "ratio": 0.7619545586490992
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/1140329133",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "stress * sqrt(hours)",
+            "abs(sin(0.01745 * hours))",
+            "log(1 + stress) * color"
+          ],
+          "ratio": 0.3557883434322493
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "stress*sqrt(hours)",
+            "abs(color - 100)/100",
+            "log(1 + stress/100)"
+          ],
+          "ratio": 0.3557883435652433
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/1542976091",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "temper_hours / (temper_temp - 293.15)",
+            "sqrt(part_mass) * log(temper_temp - 293.15)",
+            "abs(temper_temp - 1273.15) / (temper_hours + 1)"
+          ],
+          "ratio": 0.3435813787605256
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "temper_hours / (temper_temp - 293.15)",
+            "sqrt(part_mass) * (temper_temp / 1000)",
+            "abs(temper_temp - 1200) / (temper_hours + 1)"
+          ],
+          "ratio": 0.35556257344073344
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1828006820",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "sqrt(abs(room_temp - 25))",
+            "intensity*exp(-distance/10)"
+          ],
+          "ratio": 0.00016340623970750645
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "sqrt(abs(room_temp - 25))",
+            "intensity*sq(3.14159/(distance*2))"
+          ],
+          "ratio": 0.00018065403735158508
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/943171667",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/388414892",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * 0.001)",
+            "abs(lab_temp - 25) * 0.1",
+            "sq(elapsed_days) * 0.0001"
+          ],
+          "ratio": 0.7109493349489643
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/612861635",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(body_mass + patient_age)",
+            "log(hours_after + 1) * sin(0.1 * clinic)"
+          ],
+          "ratio": 0.33661229000487586
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/919457032",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(pipe_length * pipe_age)",
+            "flow_rate / (pipe_diameter * pipe_diameter)",
+            "(pipe_age + 1) * log(pipe_length + 1)"
+          ],
+          "ratio": 0.40664783519692443
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/36027940",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1024272695",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * emissivity * area * 5.67e-8",
+            "abs(plate_temp - ambient_temp) * sqrt(humidity + 1)",
+            "sq(plate_temp) / (ambient_temp + 273.15)"
+          ],
+          "ratio": 0.2534664760348073
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * emissivity * area * 5.67e-8",
+            "sqrt(plate_temp) - sqrt(ambient_temp)",
+            "abs(plate_temp - ambient_temp) * log(1 + emissivity)"
+          ],
+          "ratio": 0.28462195005360075
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/1411135304",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter * density",
+            "log(fuel_flow + 1) * (exit_velocity / (nozzle_diameter * 3.14159))",
+            "abs(exit_velocity - (nozzle_diameter * 1000)) / (density + 1)"
+          ],
+          "ratio": 0.6592507151633952
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter * fuel_flow / 100",
+            "log(density + 1) * (exit_velocity / (nozzle_diameter * 3.14159))",
+            "abs(exit_velocity - (nozzle_diameter * 1000)) / (density * fuel_flow)"
+          ],
+          "ratio": 0.8392596318139077
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/305258379",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/1548018437",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load * pressure)",
+            "(reactor_temp - 273.15) * sin(stirrer / 100)",
+            "log(abs(reactor_temp - 300)) + (pressure / catalyst_load)"
+          ],
+          "ratio": 0.8929996091944254
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/75293903",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(storage_temp - 298.15)",
+            "sq(charge_state - 0.5)",
+            "(storage_temp - 298.15) * (charge_state - 0.5)"
+          ],
+          "ratio": 0.39528905112627355
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/201118817",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(stress * hours) / 100",
+            "abs(sin(0.01745 * hours)) * stress",
+            "log(1 + stress) * (hours / 100)"
+          ],
+          "ratio": 0.20356045573110051
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "stress*sqrt(hours)",
+            "abs(sin(0.0174533*rig))",
+            "log(1 + stress/100)"
+          ],
+          "ratio": 0.5760157705781024
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/65978364",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1699285481",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "sqrt(intensity)/distance",
+            "intensity/(distance*sqrt(distance))"
+          ],
+          "ratio": 5.5263135169292984e-05
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(intensity/(distance*distance))",
+            "log(1 + intensity)",
+            "sin(3.14159 * sensor_id / 100)"
+          ],
+          "ratio": 0.027019568266804274
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/875664541",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/194360320",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * log(2) / 14.26)",
+            "abs(detector - 3) * initial_activity / 1000",
+            "sq(elapsed_days) * (initial_activity / 1000)"
+          ],
+          "ratio": 0.44076144635051795
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * log(2) / 14.26)",
+            "abs(detector - 3.14159)",
+            "sq(initial_activity) / (elapsed_days + 100)"
+          ],
+          "ratio": 0.7368619160870683
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/1930169743",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(body_mass) * sin(0.1*patient_age)",
+            "log(1 + dose) / (hours_after + 1)"
+          ],
+          "ratio": 0.36027936343232236
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(body_mass)*sin(0.1*patient_age)",
+            "log(1 + dose/(body_mass * hours_after))"
+          ],
+          "ratio": 0.399266651511231
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/2027931057",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(pipe_length / pipe_diameter) * (flow_rate / 1000)",
+            "sqrt(pipe_age + 1) * (flow_rate / pipe_diameter)",
+            "log(pipe_length + 1) + (pipe_age / (flow_rate + 1))"
+          ],
+          "ratio": 0.5999031562005442
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/2066983028",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*sq(depth*width))",
+            "span/(sqrt(depth*width))",
+            "load*span/(modulus*sq(depth))"
+          ],
+          "ratio": 0.32643105234761827
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*depth*sq(span))",
+            "sqrt((load*span)/(modulus*depth*sq(width)))",
+            "abs((span*load)/(modulus*depth*width))"
+          ],
+          "ratio": 0.3923220019300299
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1302367635",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * sqrt(area)",
+            "abs(plate_temp - ambient_temp) * emissivity * sq(area)",
+            "exp((plate_temp - ambient_temp) / 100) * emissivity * area"
+          ],
+          "ratio": 0.12438645935220463
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * sqrt(area)",
+            "abs(plate_temp - ambient_temp) * emissivity * sq(area)",
+            "exp((plate_temp - ambient_temp) / 100) * emissivity"
+          ],
+          "ratio": 0.16808990848614522
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/50708820",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter / density",
+            "fuel_flow * log(1 + exit_velocity / 100)",
+            "abs(exit_velocity - 343) * sqrt(nozzle_diameter)"
+          ],
+          "ratio": 0.79251290935508
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter / fuel_flow",
+            "log(density) + (exit_velocity / (nozzle_diameter * 3.14159))",
+            "abs(exit_velocity - (nozzle_diameter * 1000)) / density"
+          ],
+          "ratio": 0.799817434316419
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1227541636",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(blade_diameter)*rpm_hundreds*air_density/100",
+            "abs(motor_age - 5.0)*log(rpm_hundreds + 1.0)",
+            "sqrt(blade_diameter * rpm_hundreds) * sin(2*3.14159*rpm_hundreds/100)"
+          ],
+          "ratio": 0.23606839755878598
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(blade_diameter)*rpm_hundreds*air_density/100",
+            "abs(motor_age - 5.0)*log(rpm_hundreds + 1.0)",
+            "sin(3.14159 * rpm_hundreds / 100.0) * sqrt(blade_diameter)"
+          ],
+          "ratio": 0.3041235638790229
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/679220548",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load * pressure)",
+            "log(stirrer + 100)",
+            "sin(reactor_temp / 100)"
+          ],
+          "ratio": 0.6207628323113834
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load * pressure)",
+            "abs(reactor_temp - 300)",
+            "sin(reactor_temp / 100)"
+          ],
+          "ratio": 0.620889868897396
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/1127436597",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/699203366",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/974559429",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(part_mass) + temper_temp / 1000",
+            "abs(temper_hours - 24) * log(temper_temp - 293)",
+            "sin((temper_temp - 300) * 0.001) * sq(part_mass)"
+          ],
+          "ratio": 0.6505321147730537
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(part_mass) + temper_temp / 1000",
+            "abs(temper_hours - 24) * log(temper_temp - 293)",
+            "sin((temper_temp - 300) * 0.001) + cos(temper_hours / 10)"
+          ],
+          "ratio": 0.6505321147730537
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1194367759",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(intensity/(distance*distance))",
+            "log(1 + intensity/100)",
+            "abs(sin(3.14159 * room_temp / 100))"
+          ],
+          "ratio": 0.6038341541476723
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(intensity/(distance*distance))",
+            "log(1 + intensity/1000)",
+            "abs(sin(3.14159 * room_temp / 100))"
+          ],
+          "ratio": 0.6038341541476723
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/1925855083",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/777820502",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * 0.001)",
+            "abs(sin(2 * 3.14159 * elapsed_days / 365))",
+            "lab_temp / (1 + sqrt(elapsed_days + 1))"
+          ],
+          "ratio": 0.49624788090231825
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/1852971013",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt((body_mass + 10)/hours_after)",
+            "log(1 + (dose * 3.14159)/body_mass)"
+          ],
+          "ratio": 0.6281365375535424
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt((body_mass + 10)/hours_after)",
+            "log(1 + dose/(body_mass * 3.14159))"
+          ],
+          "ratio": 0.6817427531670766
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/738878848",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(pipe_diameter)/pipe_length",
+            "flow_rate/(pipe_diameter*pipe_diameter)",
+            "(pipe_length*flow_rate)/pipe_diameter"
+          ],
+          "ratio": 0.5317925083235019
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(pipe_diameter)*log(pipe_length/(pipe_diameter*flow_rate))",
+            "abs(pipe_length - (pipe_diameter * 100))",
+            "sq((flow_rate / pipe_diameter) + (pipe_length / 1000))"
+          ],
+          "ratio": 0.5910241211655474
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/1812508570",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*span*sq(depth*width))",
+            "sqrt((load*span)/(modulus*sq(depth*width)))",
+            "abs((load*span)/(modulus*sq(depth*width)))"
+          ],
+          "ratio": 0.3338543553468514
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*span*sq(depth*width))",
+            "sqrt((span*load)/(modulus*sq(depth*width)))",
+            "abs((span*load)/(modulus*sq(depth*width)))"
+          ],
+          "ratio": 0.3338543553468514
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1779460526",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * emissivity * area * 5.67e-8",
+            "abs(plate_temp - ambient_temp) * sqrt(humidity) * 0.01",
+            "sq(plate_temp - ambient_temp) * (emissivity + 0.1) * 0.5"
+          ],
+          "ratio": 0.25744114081939007
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(plate_temp - ambient_temp) * emissivity * area * 0.1",
+            "log(1 + humidity) * (plate_temp / 100)",
+            "sq(plate_temp - ambient_temp) * (emissivity / 0.5)"
+          ],
+          "ratio": 0.2731144958162988
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/406853266",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "exit_velocity*nozzle_diameter*sqrt(density)",
+            "log(fuel_flow + 1.0) * (nozzle_diameter / 2.0)",
+            "sq(exit_velocity) * (density / (nozzle_diameter * 3.14159))"
+          ],
+          "ratio": 0.7870624586297473
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "exit_velocity*nozzle_diameter*sqrt(density)",
+            "log(fuel_flow + 1.0) * exit_velocity",
+            "sq(nozzle_diameter) * (exit_velocity / 3.14159)"
+          ],
+          "ratio": 0.8047544768137943
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/979135818",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/1478498792",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(reactor_temp - 273.15)",
+            "log(abs(stirrer - 500))",
+            "pressure * sin(reactor_temp / 100)"
+          ],
+          "ratio": 0.5643054451909074
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(reactor_temp - 273.15)",
+            "abs(stirrer - 500)",
+            "log(pressure + 1) * catalyst_load"
+          ],
+          "ratio": 0.5738009505616852
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/982048603",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(storage_temp - 298.15)",
+            "sq(charge_state - 0.5)",
+            "(storage_temp - 298.15) * (charge_state - 0.5)"
+          ],
+          "ratio": 0.23419304309730024
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "storage_temp - 298.15",
+            "charge_state * (1 - charge_state)",
+            "abs(storage_temp - 298.15) * charge_state"
+          ],
+          "ratio": 0.3941677144399453
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/1276914132",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * stress / 100",
+            "abs(sin(0.01745 * stress))",
+            "log(1 + hours / 1000)"
+          ],
+          "ratio": 0.10519483980717115
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "stress*sqrt(hours)",
+            "abs(stress - 1000)",
+            "log(1 + hours/100)"
+          ],
+          "ratio": 0.10543412036418746
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/2037727767",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1514192032",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "log(1 + intensity)",
+            "abs(sensor_id - 100)"
+          ],
+          "ratio": 0.00011574007626281974
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "sqrt(room_temp + 100)",
+            "abs(sensor_id - 5)"
+          ],
+          "ratio": 0.00011574053778152172
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/1720044206",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/544958562",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-0.693 * elapsed_days / 10)",
+            "abs(initial_activity - 1000) * sqrt(elapsed_days + 1)",
+            "initial_activity * (1 - (elapsed_days / (elapsed_days + 100)))"
+          ],
+          "ratio": 0.2336267655398324
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-0.693 * elapsed_days / 100)",
+            "abs(initial_activity - 1000) * sqrt(elapsed_days + 1)",
+            "sin(3.14159 * elapsed_days / 365) * initial_activity"
+          ],
+          "ratio": 0.5404527242069943
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/2127593905",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "log(1 + body_mass/10)",
+            "sin(2*3.14159*hours_after/24)"
+          ],
+          "ratio": 0.4715457135383458
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sq(hours_after)/body_mass",
+            "log(1 + dose/body_mass)"
+          ],
+          "ratio": 0.6298704157064465
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/478893357",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(pipe_length * pipe_age)",
+            "flow_rate / (pipe_diameter * pipe_diameter)",
+            "(pipe_length * flow_rate) / (pipe_diameter * pipe_diameter)"
+          ],
+          "ratio": 0.11936358852245127
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/1115686735",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*width*depth*sq(span))",
+            "sqrt((load*span)/(modulus*width*sq(depth)))",
+            "abs((load*span*span)/(modulus*width*depth*depth))"
+          ],
+          "ratio": 0.14827016294191925
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*width*depth*sq(span))",
+            "sqrt((load*span)/(modulus*width*sq(depth)))",
+            "abs((load*sq(span))/(modulus*width*depth))"
+          ],
+          "ratio": 0.438161010104911
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1347009554",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * emissivity * area * 5.67e-8",
+            "abs(plate_temp - ambient_temp) * sqrt(humidity + 1)",
+            "sq(plate_temp) / (paint_code + 100)"
+          ],
+          "ratio": 0.2311418679858166
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * emissivity * area * 5.67e-8",
+            "abs(plate_temp - ambient_temp) * sqrt(humidity + 1)",
+            "sq(plate_temp) * (emissivity / (1 + (paint_code / 1000)))"
+          ],
+          "ratio": 0.40424821270672995
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/351239669",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter * density",
+            "log(fuel_flow + 1) * (exit_velocity / 343.0)",
+            "abs(exit_velocity - 500.0) * (nozzle_diameter / 0.5)"
+          ],
+          "ratio": 0.6374990169307858
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter * density",
+            "fuel_flow * log(exit_velocity + 1)",
+            "abs(exit_velocity - 343) * sqrt(density)"
+          ],
+          "ratio": 0.6411926900050342
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/22172594",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(blade_diameter) * rpm_hundreds * air_density",
+            "(blade_diameter + 2.5) * log(rpm_hundreds + 1.0)",
+            "abs(duct_label - motor_age) * sin(3.14159 * rpm_hundreds / 100.0)"
+          ],
+          "ratio": 0.20813207462349434
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "blade_diameter * rpm_hundreds * sqrt(air_density)",
+            "abs(duct_label - 50) / (motor_age + 1)",
+            "sq(rpm_hundreds) * (blade_diameter / 2) * 3.14159"
+          ],
+          "ratio": 0.3244872546263873
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/1075564506",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "pressure * sqrt(catalyst_load)",
+            "log(reactor_temp) + sin(reactor_temp / 100)",
+            "abs(reactor_temp - 300) * pressure / catalyst_load"
+          ],
+          "ratio": 0.3541138647253003
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "pressure/(reactor_temp - 273.15)",
+            "sqrt(catalyst_load * pressure)",
+            "log(reactor_temp) + sin(reactor_temp / 1000)"
+          ],
+          "ratio": 0.5724668311102853
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/1572870278",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(storage_temp - 298.15)",
+            "sq(charge_state - 0.5)",
+            "(storage_temp - 298.15) * (charge_state - 0.5)"
+          ],
+          "ratio": 0.46826492573974143
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/1842976690",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * log(stress + 1)",
+            "abs(rig - 1) * sin(0.0174533 * hours)",
+            "sq(stress) / (hours + 100)"
+          ],
+          "ratio": 0.5508291979241999
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * log(stress + 1)",
+            "abs(rig - 10) * sin(0.1 * hours)",
+            "sq(stress) / (hours + 100)"
+          ],
+          "ratio": 0.5508292219362714
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/1936541163",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "temper_hours * (temper_temp - 293.15)",
+            "sqrt(part_mass) * log(temper_temp)",
+            "abs(temper_hours - (temper_temp / 3.14159))"
+          ],
+          "ratio": 0.4162252817583119
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1392069166",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "sqrt(abs(room_temp - 25))",
+            "intensity*exp(-distance/10)"
+          ],
+          "ratio": 0.000488518816154792
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(intensity/(distance*distance))",
+            "abs(sin(3.14159*(distance/10)))",
+            "log(1 + intensity/100)"
+          ],
+          "ratio": 0.003069957055329499
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/90430396",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation",
+            "sqrt(charge_a * charge_b)/separation",
+            "abs(charge_a + charge_b)/sq(separation)"
+          ],
+          "ratio": 0.08207431105229936
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/1559212028",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days / 10)",
+            "abs(sin(2 * 3.14159 * elapsed_days / 30))",
+            "sqrt(initial_activity) / (1 + elapsed_days / 50)"
+          ],
+          "ratio": 0.44426874204305056
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days / 10)",
+            "abs(sin(2 * 3.14159 * elapsed_days / 30))",
+            "sq(initial_activity) / (1 + elapsed_days)"
+          ],
+          "ratio": 0.5976363241366903
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/841959700",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/27615394",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(pipe_length * pipe_age)",
+            "flow_rate / (pipe_diameter * pipe_diameter)",
+            "(pipe_length * flow_rate) / (pipe_diameter * sqrt(pipe_age))"
+          ],
+          "ratio": 0.4254415612726701
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/552075331",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*depth*sq(width))",
+            "span/(sqrt(modulus)*depth)",
+            "log(1 + (load*span)/(modulus*sq(depth)*width))"
+          ],
+          "ratio": 0.17010171194188758
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*depth*sq(width))",
+            "span/(sqrt(modulus)*depth)",
+            "load*span/(modulus*width*sq(depth))"
+          ],
+          "ratio": 0.17014783752157434
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1530537226",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(plate_temp - ambient_temp)",
+            "sqrt(area)",
+            "sq(plate_temp) / (ambient_temp + 273.15)"
+          ],
+          "ratio": 0.8047489079205098
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/649903345",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "density*exit_velocity*nozzle_diameter*sqrt(fuel_flow)",
+            "sq(exit_velocity) * log(1 + nozzle_diameter * density)",
+            "abs(exit_velocity - (3.14159 * nozzle_diameter * fuel_flow))"
+          ],
+          "ratio": 0.6078007653821937
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "density*exit_velocity*nozzle_diameter*sqrt(fuel_flow)",
+            "sq(exit_velocity) * log(1 + nozzle_diameter / density)",
+            "abs(fuel_flow - 50) * (density + exit_velocity) / (nozzle_diameter + 0.1)"
+          ],
+          "ratio": 0.7192425375672733
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1701391787",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(rpm_hundreds) * blade_diameter * air_density",
+            "abs(duct_label - 50) / (motor_age + 1)",
+            "log(air_density + 0.1) * sin(3.14159 * rpm_hundreds / 100)"
+          ],
+          "ratio": 0.34316288590416083
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(rpm_hundreds) * blade_diameter / 100",
+            "log(air_density + 1) * sin(3.14159 * duct_label / 100)",
+            "abs(motor_age - 5) * sqrt(air_density)"
+          ],
+          "ratio": 0.36342386933176674
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/890623268",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(reactor_temp - 273.15)",
+            "abs(stirrer - 2.5) * log(pressure + 1)",
+            "sq(catalyst_load / 100) * sin(reactor_temp / 100)"
+          ],
+          "ratio": 0.5686160170758314
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(reactor_temp - 273.15)",
+            "abs(stirrer - 2.5)",
+            "log(pressure + 1.0)"
+          ],
+          "ratio": 0.6899482429188076
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/905599208",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_state - 0.5)",
+            "(storage_temp - 298.15) * charge_state",
+            "sq((storage_temp - 298.15) / 100)"
+          ],
+          "ratio": 0.14063777721099185
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_state - 0.5)",
+            "(storage_temp - 298.15) * (charge_state - 0.5)",
+            "sqrt(abs(cell_lot - 1000))"
+          ],
+          "ratio": 0.7186392476236519
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/767139692",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * log(stress + 1)",
+            "abs(sin(0.01745 * stress)) * hours",
+            "sq(log(hours + 1)) / (stress + 1)"
+          ],
+          "ratio": 0.01749008180223036
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * log(stress + 1)",
+            "abs(sin(0.0174533 * stress)) * hours",
+            "sq(log(hours + 1)) / (stress + 1)"
+          ],
+          "ratio": 0.01749008180223036
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/1608647209",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(temper_temp - 1000)",
+            "abs(part_mass - 5)",
+            "log(temper_hours + 1)"
+          ],
+          "ratio": 0.4837897091203436
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1428292716",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "distance*sqrt(intensity)",
+            "abs(room_temp - 25.0)",
+            "(intensity / (distance*distance)) * 0.5"
+          ],
+          "ratio": 5.690511411395278e-05
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "distance * intensity / (sensor_id + 1)",
+            "sqrt(abs(room_temp - 25)) * log(distance + 1)",
+            "sin(3.14159 * (sensor_id / 10)) + (intensity / (distance * distance))"
+          ],
+          "ratio": 5.8741466887084406e-05
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/2119906818",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/1521658959",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * log(2) / 14.26)",
+            "abs(detector - 3.14159)",
+            "sq(elapsed_days) / (initial_activity + 1000)"
+          ],
+          "ratio": 0.21901298846575107
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * log(2)/150)",
+            "abs(detector - 2) * initial_activity / 100",
+            "sq(elapsed_days) * log(initial_activity + 1)"
+          ],
+          "ratio": 0.4760981524465187
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/1085026162",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/1261202189",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/686487127",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*depth*sq(span))",
+            "sqrt((load*span)/(modulus*sq(depth)*width))",
+            "log(1 + (load*span)/(modulus*depth*width))"
+          ],
+          "ratio": 0.5728222979616335
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*depth*sq(span))",
+            "sqrt((load*span)/(modulus*width*depth))",
+            "abs((load*span*span)/(modulus*depth*sq(width)))"
+          ],
+          "ratio": 0.6780669661620627
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/613182215",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(plate_temp - ambient_temp) * area * emissivity * 5.67e-8",
+            "sqrt(humidity + 100) * (plate_temp - ambient_temp) / 1000",
+            "sq(plate_temp - ambient_temp) * emissivity * (1 + humidity / 100)"
+          ],
+          "ratio": 0.35635038611921727
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "area*(plate_temp - ambient_temp)",
+            "sqrt((plate_temp + ambient_temp)/2)",
+            "emissivity*(1 - humidity/100)"
+          ],
+          "ratio": 0.4722230011566813
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/1805422409",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter / density",
+            "log(fuel_flow + 1) * (nozzle_diameter / 2.0)",
+            "abs(exit_velocity - 343.0) * (density / 1.225)"
+          ],
+          "ratio": 0.7292568903683253
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(fuel_flow * exit_velocity * nozzle_diameter)",
+            "log(density * (exit_velocity / nozzle_diameter))",
+            "sq((exit_velocity * nozzle_diameter) / (fuel_flow + 100))"
+          ],
+          "ratio": 0.7567596228498736
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/974160035",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(rpm_hundreds) * blade_diameter * air_density",
+            "log(1 + motor_age) * sqrt(rpm_hundreds)",
+            "abs(rpm_hundreds - 50) * air_density / blade_diameter"
+          ],
+          "ratio": 0.3528012017649585
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(rpm_hundreds) * blade_diameter / (air_density + 1.225)",
+            "log(abs(rpm_hundreds - 2.5)) * sqrt(air_density)",
+            "exp((blade_diameter - 0.5) / (motor_age + 1)) * 3.14159"
+          ],
+          "ratio": 0.3652732880371909
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/803206763",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "pressure * sin(reactor_temp / 100)",
+            "sqrt(catalyst_load + 10) * log(pressure + 1)",
+            "abs(reactor_temp - 300) / (pressure + 1)"
+          ],
+          "ratio": 0.5385017359508343
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "pressure * sin(reactor_temp / 100)",
+            "sqrt(catalyst_load + 10) * log(reactor_temp - 200)",
+            "abs(reactor_temp - 300) / (pressure + 1)"
+          ],
+          "ratio": 0.5599550663833323
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/1959008273",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(storage_temp - 298.15)",
+            "sq(charge_state - 0.5)",
+            "(storage_temp - 298.15) * (charge_state - 0.5)"
+          ],
+          "ratio": 0.32722681082462246
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "storage_temp - 298.15",
+            "charge_state * (1 - charge_state)",
+            "abs(storage_temp - 298.15) * charge_state"
+          ],
+          "ratio": 0.49533311630236676
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/1074036871",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(stress - 50)",
+            "hours / (1 + exp(-stress))",
+            "sqrt((stress + 10) * (hours / 100))"
+          ],
+          "ratio": 0.482883684579995
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(stress - 100)",
+            "hours * log(1 + stress)",
+            "sqrt((stress / 10) + (hours / 100))"
+          ],
+          "ratio": 0.4880221556283475
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/1338189906",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1958374414",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(intensity/(distance*distance))",
+            "log(1 + intensity/(distance*distance))",
+            "sin(3.14159 * (room_temp / 100))"
+          ],
+          "ratio": 0.0047696696672483415
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "distance*sqrt(intensity)",
+            "abs(room_temp - 25.0)",
+            "sq(1.0/(distance + 0.1))"
+          ],
+          "ratio": 0.1733727399591803
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/3811352",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/212940154",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days / 100)",
+            "abs(sin(0.1 * lab_temp))",
+            "sqrt((initial_activity + 500) / 2)"
+          ],
+          "ratio": 0.39758648786965944
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days / 100)",
+            "abs(sin(0.1 * lab_temp))",
+            "sqrt((initial_activity / 1000) + 1)"
+          ],
+          "ratio": 0.39758648786965944
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/498548563",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(body_mass)*hours_after",
+            "log(1 + dose/(body_mass * (hours_after + 1)))"
+          ],
+          "ratio": 0.19077811765694858
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(body_mass)*sin(0.1*hours_after)",
+            "log(1 + dose/(body_mass * (hours_after + 1)))"
+          ],
+          "ratio": 0.252329570121731
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/1119677807",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/475350242",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*depth*sq(width))",
+            "span/(sqrt(modulus)*depth)",
+            "log(1 + (load*span)/(modulus*sq(depth)))"
+          ],
+          "ratio": 0.3476227553276227
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*depth*sq(width))",
+            "span/(sqrt(modulus)*depth)",
+            "log(1 + (load*span)/(modulus*width*depth))"
+          ],
+          "ratio": 0.3551606161013529
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/427760819",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * emissivity * area * 5.67e-8",
+            "sqrt(plate_temp) - sqrt(ambient_temp)",
+            "abs(plate_temp - ambient_temp) * log(1 + humidity)"
+          ],
+          "ratio": 0.24181076963060508
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * emissivity * area * 5.67e-8",
+            "sqrt(plate_temp) - sqrt(ambient_temp)",
+            "abs(plate_temp - ambient_temp) * (1 + 0.01 * humidity)"
+          ],
+          "ratio": 0.242733047092584
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/1461822494",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "exit_velocity*nozzle_diameter*sqrt(density)",
+            "sq(exit_velocity) + log(nozzle_diameter) - exp(density/1000)",
+            "abs(exit_velocity - 500) * sin(3.14159 * nozzle_diameter)"
+          ],
+          "ratio": 0.6945438480251982
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "exit_velocity*nozzle_diameter*sqrt(density)",
+            "sq(exit_velocity) + log(nozzle_diameter) - 2.5",
+            "abs(exit_velocity - 343.0) * density / (nozzle_diameter + 0.1)"
+          ],
+          "ratio": 0.6962000536175528
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/38501899",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(blade_diameter) * rpm_hundreds * air_density",
+            "abs(duct_label - 50) * log(rpm_hundreds + 1)",
+            "sin(3.14159 * rpm_hundreds / 100) * sqrt(blade_diameter)"
+          ],
+          "ratio": 0.2582823863382639
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(blade_diameter) * rpm_hundreds * air_density",
+            "(blade_diameter * rpm_hundreds) / (duct_label + 1)",
+            "sqrt(air_density) * sin(3.14159 * rpm_hundreds / 100)"
+          ],
+          "ratio": 0.27811323413754807
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/1608011367",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(reactor_temp - 273.15)",
+            "log(pressure + 1)",
+            "catalyst_load / (reactor_temp - 300)"
+          ],
+          "ratio": 0.6385856130430496
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(reactor_temp - 273.15)",
+            "log(pressure + 1.0)",
+            "catalyst_load * sin(reactor_temp / 100.0)"
+          ],
+          "ratio": 0.6733738374395977
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/176963308",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_state - 0.5)",
+            "storage_temp - 298.15",
+            "sqrt((charge_state * 100) + (storage_temp - 298.15))"
+          ],
+          "ratio": 0.6536275909404035
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_state - 0.5)",
+            "storage_temp - 298.15",
+            "sqrt(charge_state) * (storage_temp - 298.15)"
+          ],
+          "ratio": 0.6710894995667175
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/786442227",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * log(stress + 1)",
+            "abs(sin(0.0174533 * hours)) * stress",
+            "sq(log(hours + 1)) / (rig + 1)"
+          ],
+          "ratio": 0.19461547126137776
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * log(stress + 1)",
+            "abs(sin(0.01745 * hours)) * stress",
+            "sq((stress / 100) - 0.5) * hours"
+          ],
+          "ratio": 0.3477426699371268
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/268454582",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "temper_hours * (temper_temp - 293.15)",
+            "abs(temper_temp - 300) / (part_mass + 1)",
+            "sqrt(temper_hours) * log(temper_temp)"
+          ],
+          "ratio": 0.8012143801367205
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "temper_hours * temper_temp / 1000",
+            "abs(temper_temp - 800)",
+            "sqrt(part_mass) * sin(temper_hours * 0.01745)"
+          ],
+          "ratio": 0.8239378291076908
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1787196273",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "sqrt(intensity)/distance",
+            "intensity/(distance*sqrt(distance))"
+          ],
+          "ratio": 0.0003004690994423836
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/1892978673",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation/sq(1000)",
+            "abs(charge_a + charge_b)/separation/sq(1000)",
+            "abs(charge_a * charge_b)/sq(separation)/sq(1000)"
+          ],
+          "ratio": 0.00014920040275813237
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation/sq(1000)",
+            "charge_a*charge_b/(separation*separation*sq(10000))",
+            "abs(charge_a + charge_b)/separation/sq(1000)"
+          ],
+          "ratio": 0.00014920145715197725
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/645645260",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/1451690301",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(body_mass)*log(1 + hours_after)",
+            "abs(patient_age - 40)/body_mass"
+          ],
+          "ratio": 0.4600411349115549
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(body_mass)*log(1 + hours_after)",
+            "abs(patient_age - 40)/sqrt(dose)"
+          ],
+          "ratio": 0.4600411349115549
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/1313657311",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(pipe_length) / (pipe_diameter * pipe_age)",
+            "(flow_rate / pipe_diameter) * log(1 + pipe_age)",
+            "sqrt(pipe_length) / (pipe_age + 10)"
+          ],
+          "ratio": 0.7760654008296014
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/944329377",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1112962902",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * emissivity * area",
+            "sq(plate_temp) - sq(ambient_temp)",
+            "abs(plate_temp - ambient_temp) * sqrt(area)"
+          ],
+          "ratio": 0.16912961768234427
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "plate_temp - ambient_temp",
+            "sq(plate_temp) - sq(ambient_temp)",
+            "abs(plate_temp - ambient_temp) * emissivity * area"
+          ],
+          "ratio": 0.17128514357816255
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/7199298",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "exit_velocity*nozzle_diameter*sqrt(density)",
+            "fuel_flow/(exit_velocity + 1000)",
+            "sq(log(exit_velocity + 1)) + sin(2*3.14159*nozzle_diameter)"
+          ],
+          "ratio": 0.6791361830098496
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "exit_velocity*nozzle_diameter*sqrt(density)",
+            "fuel_flow/(exit_velocity + 1)",
+            "abs(log(nozzle_diameter * exit_velocity))"
+          ],
+          "ratio": 0.7738062948446044
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/343429731",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(rpm_hundreds) * blade_diameter / 100",
+            "log(air_density + 1) * sin(3.14159 * motor_age / 10)",
+            "abs(duct_label - 50) * sqrt(rpm_hundreds)"
+          ],
+          "ratio": 0.2509386486985158
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(rpm_hundreds) * blade_diameter / 100",
+            "air_density * (blade_diameter + 0.5) * sin(3.14159 * rpm_hundreds / 100)",
+            "abs(motor_age - 5) * log(duct_label + 1)"
+          ],
+          "ratio": 0.3124880863440585
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/1213396359",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load * pressure)",
+            "log(reactor_temp) + sin(reactor_temp / 100)",
+            "abs(catalyst_load - pressure) / (reactor_temp / 100)"
+          ],
+          "ratio": 0.434157638486966
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load * pressure / (reactor_temp - 273.15))",
+            "log(reactor_temp) * (pressure / (catalyst_load + 100))",
+            "sin(reactor_temp / 100) + (pressure * catalyst_load) / 1000"
+          ],
+          "ratio": 0.43808032534515745
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/178032528",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(storage_temp - 298.15)",
+            "sq(charge_state - 0.5)",
+            "(storage_temp - 298.15) * (charge_state - 0.5)"
+          ],
+          "ratio": 0.1461270190303721
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(storage_temp - 298.15)",
+            "charge_state * (1 - charge_state)",
+            "sqrt(abs(storage_temp - 298.15) + 1)"
+          ],
+          "ratio": 0.5761780939584283
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/1181607919",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * stress / 100",
+            "log(hours + 1) * sq(stress)",
+            "abs(sin(2 * 3.14159 * hours / 1000)) * stress"
+          ],
+          "ratio": 0.004690018081855551
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * stress / 100",
+            "log(hours + 1) * sq(stress)",
+            "abs(sin(2 * 3.14159 * stress / 100)) * hours"
+          ],
+          "ratio": 0.012801121493299584
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/826237951",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(part_mass + temper_hours * 100)",
+            "log(temper_temp - 273.15) / (temper_hours + 1)",
+            "abs(furnace - 2) * sq(temper_hours)"
+          ],
+          "ratio": 0.18866869973161668
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(temper_hours * temper_temp)",
+            "abs(temper_temp - 800)",
+            "part_mass / (temper_hours + 1)"
+          ],
+          "ratio": 0.38226069428879883
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/2107041138",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "log(1 + intensity/100)",
+            "abs(sin(3.14159 * room_temp/100))"
+          ],
+          "ratio": 8.846114259888862e-05
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "sqrt(abs(room_temp - 25))",
+            "sin(3.14159 * (sensor_id / 100))"
+          ],
+          "ratio": 8.846114259888862e-05
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/943575436",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/376801510",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * 0.001)",
+            "abs(sin(2 * 3.14159 * elapsed_days / 30))",
+            "sqrt(initial_activity) / (1 + elapsed_days)"
+          ],
+          "ratio": 0.1756092966708574
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/1433906234",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(body_mass)*sin(3.14159*hours_after/24)",
+            "log(1 + dose/(body_mass * (hours_after + 1)))"
+          ],
+          "ratio": 0.6847526825397747
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(body_mass + hours_after)",
+            "log(dose + 1) / (body_mass / 2)"
+          ],
+          "ratio": 0.7521205356211075
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/2081768694",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/880247727",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1694244322",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/941104685",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "nozzle_diameter*exit_velocity/1000",
+            "sqrt(fuel_flow*density)",
+            "log(abs(exit_velocity - 343))"
+          ],
+          "ratio": 0.5907379102552686
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "nozzle_diameter*exit_velocity/2",
+            "sqrt(fuel_flow*density)",
+            "log(abs(exit_velocity - 343))"
+          ],
+          "ratio": 0.5907379102552697
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1156068221",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(blade_diameter) * rpm_hundreds * air_density",
+            "(blade_diameter + 2.0) * log(rpm_hundreds + 1.0)",
+            "abs(motor_age - 5.0) * sin(3.14159 * (duct_label / 10.0))"
+          ],
+          "ratio": 0.2862631255438934
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(blade_diameter) * rpm_hundreds * air_density",
+            "(blade_diameter + 2.0) * log(rpm_hundreds + 1.0)",
+            "abs(motor_age - 5.0) * sin(3.14159 * duct_label / 10.0)"
+          ],
+          "ratio": 0.28626312554389355
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/501316853",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load * pressure)",
+            "log(stirrer + 100)",
+            "sin(reactor_temp / 100)"
+          ],
+          "ratio": 0.449205810287535
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load * stirrer)",
+            "log(pressure + reactor_temp / 100)",
+            "abs(sin(reactor_temp / 100) * pressure)"
+          ],
+          "ratio": 0.7328825692885163
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/2078482925",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(storage_temp - 298.15)",
+            "sq(charge_state - 0.5)",
+            "(storage_temp - 298.15) * (charge_state - 0.5)"
+          ],
+          "ratio": 0.22819748787420024
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(storage_temp - 298.15)",
+            "sq(charge_state - 0.5)",
+            "exp(-0.01 * storage_temp)"
+          ],
+          "ratio": 0.43854891314450023
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/199265319",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "stress * log(hours + 1)",
+            "abs(rig - 2.5) * sqrt(stress)",
+            "sin(0.0174533 * hours) / (stress + 1)"
+          ],
+          "ratio": 0.014230893391361254
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "stress*log(hours + 1)",
+            "abs(rig - 2.5)*stress",
+            "sqrt((hours / 100) + sq(stress))"
+          ],
+          "ratio": 0.014343153916643488
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/105760128",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/733960786",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "sqrt(intensity+100)",
+            "abs(sin(3.14159*room_temp/100))"
+          ],
+          "ratio": 5.8849341822821745e-06
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "sqrt(abs(room_temp - 25))",
+            "intensity*exp(-distance/10)"
+          ],
+          "ratio": 5.8849341822821745e-06
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/587780664",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation",
+            "sqrt(charge_a*charge_b)/separation",
+            "humidity/(100 + separation*1000)"
+          ],
+          "ratio": 0.023463557839169178
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation",
+            "sqrt(charge_a*charge_b)/separation",
+            "humidity/(separation*sq(3.14159))"
+          ],
+          "ratio": 0.0234649265456074
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/613885649",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * log(2) / 14.26)",
+            "abs(detector - 3) * (lab_temp - 22)",
+            "sq((lab_temp - 22) / 5)"
+          ],
+          "ratio": 0.11403572236775775
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * 0.001)",
+            "abs(detector - 2) * (lab_temp - 20)",
+            "sq(log(initial_activity + 1)) / (elapsed_days + 1)"
+          ],
+          "ratio": 0.619762373029966
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/1988626328",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(body_mass + patient_age)",
+            "log(1 + dose/(body_mass * hours_after))"
+          ],
+          "ratio": 0.4713056909315882
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/1377821056",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/1387331312",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*sq(depth/100))",
+            "span/(depth/100)",
+            "sqrt(load*span/(modulus*sq(depth/100)))"
+          ],
+          "ratio": 0.29964617826958345
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*sqrt(depth*width))",
+            "span/(depth*sqrt(1+load/(modulus*depth*width)))",
+            "log(1+span/(depth*sqrt(load/(modulus*width))))"
+          ],
+          "ratio": 0.4253054539456552
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1799026623",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * emissivity * area * 5.67e-8",
+            "abs(plate_temp - ambient_temp) * sqrt(humidity + 1)",
+            "sq(plate_temp) * (1 / (1 + exp(plate_temp - 1000)))"
+          ],
+          "ratio": 0.19671344899737445
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(plate_temp - ambient_temp) * area * emissivity",
+            "sqrt((plate_temp + ambient_temp) / 2) * humidity / 100",
+            "sq(plate_temp - ambient_temp) * (emissivity + 0.1)"
+          ],
+          "ratio": 0.32218812138719033
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/596061049",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter * fuel_flow / 100",
+            "log(density) + sin(3.14159 * microphone / 10)",
+            "abs(exit_velocity - 500) * sqrt(nozzle_diameter)"
+          ],
+          "ratio": 0.8113998011199747
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter * fuel_flow / 100",
+            "log(density + 1) * (exit_velocity / (nozzle_diameter * 3.14159))",
+            "abs(exit_velocity - (nozzle_diameter * 1000)) / (density * fuel_flow)"
+          ],
+          "ratio": 0.8180615895322008
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1295510193",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(rpm_hundreds * 100) * blade_diameter * sqrt(air_density)",
+            "log(1 + (blade_diameter * rpm_hundreds))",
+            "abs(duct_label - (motor_age * 3.14159))"
+          ],
+          "ratio": 0.28021203789511445
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(rpm_hundreds) * blade_diameter / 100",
+            "log(air_density + 1) * (duct_label / 10)",
+            "abs(3.14159 * rpm_hundreds - motor_age)"
+          ],
+          "ratio": 0.38161409616451464
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/2010433891",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load) * (reactor_temp - 300)",
+            "abs(stirrer - 500) / (reactor_temp / 100)",
+            "log(reactor_temp) * sq(catalyst_load / 10)"
+          ],
+          "ratio": 0.5676122959630105
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load) * (reactor_temp - 300)",
+            "abs(stirrer - 500) / (reactor_temp / 100)",
+            "log(reactor_temp) * sq(catalyst_load)"
+          ],
+          "ratio": 0.5676122959630114
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/2109830859",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(storage_temp - 298.15)",
+            "charge_state * (1 - charge_state)",
+            "sq((shelf + 1) / 2)"
+          ],
+          "ratio": 0.4867136075222836
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(storage_temp - 298.15)",
+            "charge_state * (1 - charge_state)",
+            "(shelf + 1) * sin(2 * 3.14159 * storage_temp / 1000)"
+          ],
+          "ratio": 0.48820938170956774
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/1379105769",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * stress / 100",
+            "log(hours + 1) * sq(stress)",
+            "abs(sin(2 * 3.14159 * stress / 100)) * hours"
+          ],
+          "ratio": 0.10379415732243515
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * log(stress + 1)",
+            "abs(rig - 1) * stress / 100",
+            "sin(0.0174533 * hours) * sq(stress)"
+          ],
+          "ratio": 0.6592136359713742
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/704196874",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "temper_hours * temper_temp / 1000",
+            "abs(temper_temp - 800)",
+            "sqrt(part_mass) * sin(temper_hours * 0.01745)"
+          ],
+          "ratio": 0.8224344909652358
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1392073490",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "distance*sqrt(intensity)",
+            "sqrt(distance*intensity)",
+            "log(1+intensity/distance)"
+          ],
+          "ratio": 0.20081841204719034
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "distance*sqrt(intensity)",
+            "sqrt(distance*intensity)",
+            "log(1 + intensity/distance)"
+          ],
+          "ratio": 0.20081841204719034
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/1907569957",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation/sq(1000)",
+            "charge_a*charge_b/(separation*separation*sq(10000))",
+            "abs(charge_a + charge_b)/separation/sq(1000)"
+          ],
+          "ratio": 9.29615089341928e-05
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation/sq(1000)",
+            "sqrt(charge_a*charge_b)/separation",
+            "abs(charge_a + charge_b)/separation/sq(1000)"
+          ],
+          "ratio": 0.07842320010836186
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/832495950",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * 0.001)",
+            "abs(sin(2 * 3.14159 * elapsed_days / 30))",
+            "detector * (initial_activity / (1 + elapsed_days * 0.1))"
+          ],
+          "ratio": 0.2747064092880121
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * 0.001)",
+            "abs(sin(2 * 3.14159 * detector / 10))",
+            "sqrt(elapsed_days + 1)"
+          ],
+          "ratio": 0.5148770639688863
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/2134045249",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/12307116",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/1674418191",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*sq(depth*width))",
+            "span/(sqrt(modulus)*depth)",
+            "load*span/(modulus*sq(depth))"
+          ],
+          "ratio": 0.21727578430741368
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*sq(depth))",
+            "span/(sqrt(modulus)*depth)",
+            "load*width/(modulus*sq(depth))"
+          ],
+          "ratio": 0.5555200160162168
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/23263867",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * area * emissivity * 5.67e-8",
+            "abs(plate_temp - ambient_temp) * sqrt(area) * emissivity",
+            "exp((plate_temp - ambient_temp) / 100) * area * (emissivity + 0.1)"
+          ],
+          "ratio": 0.1987235887846078
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * emissivity * area * 5.67e-8",
+            "abs(plate_temp - ambient_temp) * sqrt(area)",
+            "log(plate_temp + 273.15) - log(ambient_temp + 273.15)"
+          ],
+          "ratio": 0.2554630528733276
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/1220200050",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "exit_velocity*nozzle_diameter*sqrt(density)",
+            "sq(exit_velocity) + log(nozzle_diameter) - 2.0",
+            "abs(exit_velocity - 3.0) * density / (nozzle_diameter + 0.1)"
+          ],
+          "ratio": 0.6099475090721969
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "exit_velocity*nozzle_diameter*sqrt(density)",
+            "sq(exit_velocity) + log(nozzle_diameter) - 10",
+            "abs(exit_velocity - 500) * density / (nozzle_diameter + 0.1)"
+          ],
+          "ratio": 0.6144281147220833
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1768345584",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/205734008",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load) * (reactor_temp - 300)",
+            "(stirrer + 50) / (log(reactor_temp) + 1)",
+            "abs(sin(reactor_temp / 100)) * catalyst_load"
+          ],
+          "ratio": 0.41250157131413384
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load) * (reactor_temp - 300)",
+            "abs(stirrer - 250) / (reactor_temp / 100)",
+            "log(reactor_temp) * sin(stirrer / 100)"
+          ],
+          "ratio": 0.4300173543203721
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/90357818",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_state - 0.5)",
+            "storage_temp - 298.15",
+            "sqrt((charge_state * 100) + (storage_temp - 298.15))"
+          ],
+          "ratio": 0.6604676235189189
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_state - 0.5)",
+            "storage_temp - 298.15",
+            "sqrt(charge_state) * (storage_temp - 298.15)"
+          ],
+          "ratio": 0.7967325696612649
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/1973255456",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "stress * log(hours + 1)",
+            "abs(rig - 1) * sqrt(stress)",
+            "sin(0.0174533 * hours) / (stress + 1)"
+          ],
+          "ratio": 0.021969969829118544
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * stress / 100",
+            "log(hours + 1) * sq(stress)",
+            "abs(sin(2 * 3.14159 * hours / 1000)) * stress"
+          ],
+          "ratio": 0.04570717666667898
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/2086005323",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "temper_hours * (temper_temp - 300)",
+            "abs(temper_temp - 293)",
+            "sqrt(temper_hours) * log(temper_temp)"
+          ],
+          "ratio": 0.22128734927888838
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "temper_hours * (temper_temp - 300)",
+            "abs(temper_temp - 293)",
+            "temper_hours / (temper_temp - 293)"
+          ],
+          "ratio": 0.4047296216593264
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/425467509",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "sqrt(intensity)/distance",
+            "intensity/(distance*sqrt(distance))"
+          ],
+          "ratio": 0.00010475610569361677
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/498658061",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation",
+            "sqrt(charge_a*charge_b)/separation",
+            "log(1 + humidity) * (charge_a + charge_b)/separation"
+          ],
+          "ratio": 0.042609002368939206
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation",
+            "sqrt(charge_a * charge_b)/separation",
+            "log(1 + humidity) * (charge_a + charge_b)/separation"
+          ],
+          "ratio": 0.042609002368939206
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/1653223733",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * 0.001)",
+            "abs(sin(0.1 * lab_temp))",
+            "sqrt(elapsed_days + 1)"
+          ],
+          "ratio": 0.19316617046341733
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * (0.001 + 0.0001 * lab_temp))",
+            "abs(lab_temp - 20) * sqrt(elapsed_days)",
+            "sq(elapsed_days) / (1 + exp(0.1 * (lab_temp - 25)))"
+          ],
+          "ratio": 0.5194263667523414
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/647069590",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt((body_mass + 10)/hours_after)",
+            "log(1 + dose/(body_mass * 0.5))"
+          ],
+          "ratio": 0.5988692314070695
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/478021565",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/163910985",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*sq(depth*width))",
+            "span/(depth*sqrt(modulus))",
+            "load*span/(modulus*sq(depth*width))"
+          ],
+          "ratio": 0.4259019798623546
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt((load*span*span*span)/(3*modulus*depth*width))",
+            "(load*span*span*span)/(3*modulus*depth*width*sqrt(depth*width))",
+            "log(1 + (load*span)/(modulus*depth*width))"
+          ],
+          "ratio": 0.44020288224780696
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1570371824",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * area * emissivity",
+            "sqrt((plate_temp + ambient_temp) / 2)",
+            "abs(plate_temp - ambient_temp) * log(1 + humidity / 100)"
+          ],
+          "ratio": 0.17651643687712626
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * area * emissivity",
+            "abs(plate_temp - ambient_temp) * sqrt(area)",
+            "log(plate_temp + 273.15) - log(ambient_temp + 273.15)"
+          ],
+          "ratio": 0.1774761516773923
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/1618070586",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "exit_velocity*nozzle_diameter*sqrt(density)",
+            "sq(exit_velocity)*nozzle_diameter*log(density + 1)",
+            "abs(exit_velocity - 343.0)*sqrt(nozzle_diameter)"
+          ],
+          "ratio": 0.49042858048610793
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(density)*exit_velocity",
+            "nozzle_diameter*sq(exit_velocity)",
+            "log(density + 1.0)"
+          ],
+          "ratio": 0.6783664245182927
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/46752781",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(rpm_hundreds)*blade_diameter*air_density",
+            "abs(motor_age - 5.0)*log(rpm_hundreds + 1.0)",
+            "sqrt(air_density * (blade_diameter / 2.0) * 3.14159)"
+          ],
+          "ratio": 0.22036004462213912
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(rpm_hundreds) * blade_diameter * air_density",
+            "abs(motor_age - 5.0) * log(rpm_hundreds + 1.0)",
+            "sqrt(air_density) * sin(3.14159 * rpm_hundreds / 10.0)"
+          ],
+          "ratio": 0.26860674439262733
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/1519534299",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load) * sin(reactor_temp / 100)",
+            "abs(stirrer - 500) / (reactor_temp - 300)",
+            "log(catalyst_load + 1) * (reactor_temp - 298) / 10"
+          ],
+          "ratio": 0.5101917034030852
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load) * sin(reactor_temp / 100)",
+            "abs(stirrer - 50) / (reactor_temp - 300)",
+            "log(catalyst_load + 1) * (reactor_temp - 298) / 10"
+          ],
+          "ratio": 0.5102401214320744
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/621511018",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_state - 0.5)",
+            "storage_temp - 298.15",
+            "sq((shelf + 1) * (storage_temp - 298.15))"
+          ],
+          "ratio": 0.3795138781865398
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_state - 0.5)",
+            "(storage_temp - 298.15) * (shelf + 1)",
+            "sq(charge_state) * (storage_temp - 273.15)"
+          ],
+          "ratio": 0.8388515794436022
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/1084656151",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/1554577327",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(part_mass + temper_hours * 100)",
+            "log(temper_temp / 1000 + 1)",
+            "abs(sin(temper_hours * 3.14159 / 24))"
+          ],
+          "ratio": 0.459749282170181
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/249026584",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "distance*sqrt(intensity)",
+            "abs(room_temp - 25.0)",
+            "sq(1.0/(distance + 0.1))"
+          ],
+          "ratio": 0.005860550876513379
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "distance*sqrt(intensity)",
+            "abs(room_temp - 25.0)",
+            "log(1.0 + intensity / (distance * distance))"
+          ],
+          "ratio": 0.2753567108929018
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/845750974",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation",
+            "charge_a*charge_b/(separation*separation)",
+            "sqrt(charge_a*charge_b) + (humidity/100)*3.14159"
+          ],
+          "ratio": 2.2604961026704426e-05
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation",
+            "sqrt(charge_a*charge_b)/separation",
+            "abs(charge_a + charge_b)/separation"
+          ],
+          "ratio": 0.07208098927158091
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/1028685840",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days / 1000)",
+            "abs(detector - 2) * log(1 + lab_temp)",
+            "sqrt((lab_temp + 273.15) / 100) * sin(2 * 3.14159 * elapsed_days / 365)"
+          ],
+          "ratio": 0.4986941468743339
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/1513554199",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/1820403498",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/866184520",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1568191393",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * emissivity * area",
+            "sqrt(humidity) * (plate_temp / 1000)",
+            "abs(sin(plate_temp * 0.001) - cos(ambient_temp * 0.001))"
+          ],
+          "ratio": 0.20568285125455688
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * emissivity * area",
+            "abs(plate_temp - ambient_temp) * sqrt(humidity)",
+            "sq(plate_temp) / (1 + exp(plate_temp - 1000))"
+          ],
+          "ratio": 0.21405750904823995
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/409411147",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter * density",
+            "log(fuel_flow + 1) * (exit_velocity / (nozzle_diameter * 3.14159))",
+            "abs(exit_velocity - (fuel_flow * 100)) / (density * nozzle_diameter)"
+          ],
+          "ratio": 0.6405630688338558
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter * density",
+            "log(fuel_flow + 1) * (exit_velocity / (nozzle_diameter * 3.14159))",
+            "abs(exit_velocity - (fuel_flow * 100 / (nozzle_diameter * 3.14159)))"
+          ],
+          "ratio": 0.6612148854344678
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/2076963704",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(blade_diameter) * rpm_hundreds * air_density",
+            "sqrt(rpm_hundreds) * blade_diameter * log(air_density + 1)",
+            "abs(air_density - 1.225) * sq(rpm_hundreds) * blade_diameter"
+          ],
+          "ratio": 0.15049495373009597
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(blade_diameter)*rpm_hundreds*air_density",
+            "abs(sin(rpm_hundreds*3.14159/50))",
+            "sqrt(blade_diameter*air_density)"
+          ],
+          "ratio": 0.17771449583508753
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/1256904594",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(reactor_temp - 273.15)",
+            "log(pressure + 1)",
+            "abs(stirrer - 100) / (catalyst_load + 1)"
+          ],
+          "ratio": 0.7598432049688657
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(reactor_temp - 273.15)",
+            "log(pressure + 1)",
+            "abs(stirrer - 500) / (catalyst_load + 1)"
+          ],
+          "ratio": 0.7598713400529067
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/26189978",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(storage_temp - 298.15)",
+            "sq(charge_state - 0.5)",
+            "(storage_temp - 298.15) * (charge_state - 0.5)"
+          ],
+          "ratio": 0.27819495602409877
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(storage_temp - 298.15)",
+            "sq(charge_state - 0.5)",
+            "exp(-0.01 * storage_temp)"
+          ],
+          "ratio": 0.5855427159726185
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/414213292",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * log(stress + 1)",
+            "abs(rig - 5) * sin(2 * 3.14159 * hours / 1000)",
+            "stress / (1 + exp(-0.01 * hours))"
+          ],
+          "ratio": 0.007189000035929549
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * log(stress + 1)",
+            "abs(rig - 1) * sq(stress)",
+            "hours / (exp(stress / 10) + 1)"
+          ],
+          "ratio": 0.08566287418201184
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/496056071",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "temper_temp / (part_mass + 100)",
+            "sqrt(temper_hours * (temper_temp - 293))",
+            "abs(sin(temper_temp / 1000))"
+          ],
+          "ratio": 0.24717683492101672
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(temper_temp - 273.15)",
+            "log(part_mass + 100)",
+            "(temper_hours * (temper_temp - 298)) / 1000"
+          ],
+          "ratio": 0.38321637480714704
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1265273646",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "distance*sqrt(intensity)",
+            "abs(room_temp - 25.0)",
+            "log(1.0 + intensity / (distance * distance))"
+          ],
+          "ratio": 0.30716215174515354
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/1461931047",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation",
+            "sqrt(charge_a*charge_b)/separation",
+            "humidity/100 * (charge_a + charge_b)"
+          ],
+          "ratio": 0.6470165393332336
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation/sq(1000)",
+            "sqrt(charge_a*charge_b)/separation",
+            "humidity/100*abs(charge_a - charge_b)/separation"
+          ],
+          "ratio": 0.6470165393332336
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/1862543225",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * 0.001)",
+            "abs(sin(2 * 3.14159 * elapsed_days / 365))",
+            "lab_temp / (1 + exp(-lab_temp / 10))"
+          ],
+          "ratio": 0.08225206836682072
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * 0.001)",
+            "abs(sin(2 * 3.14159 * elapsed_days / 30))",
+            "lab_temp / (1 + sqrt(elapsed_days + 1))"
+          ],
+          "ratio": 0.08813603660822011
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/75594746",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(body_mass + patient_age)",
+            "log(hours_after + 1) * sin(0.1 * patient_age)"
+          ],
+          "ratio": 0.10327385440294055
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(body_mass)*log(1 + hours_after)",
+            "exp(-0.05*patient_age) * sin(2*3.14159*hours_after)"
+          ],
+          "ratio": 0.38854563344448545
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/1133943567",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(pipe_length * pipe_age)",
+            "flow_rate / (pipe_diameter * pipe_diameter)",
+            "(pipe_length * flow_rate) / (pipe_diameter * pipe_diameter)"
+          ],
+          "ratio": 0.2440114577767358
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(pipe_length * pipe_age)",
+            "flow_rate / (pipe_diameter * pipe_diameter)",
+            "(pipe_length * flow_rate) / (pipe_diameter * sqrt(pipe_age))"
+          ],
+          "ratio": 0.2969748143900912
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/212704209",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*sqrt(width*depth))",
+            "span/(depth*width)",
+            "sqrt((load*span*span*span)/(modulus*width*depth*depth))"
+          ],
+          "ratio": 0.2652784622614676
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "load/(modulus*depth*sq(width))",
+            "span/(sqrt(modulus)*depth)",
+            "load*span/(modulus*sq(depth)*width)"
+          ],
+          "ratio": 0.28584267060925134
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/258201880",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(plate_temp - ambient_temp)",
+            "sqrt(area)",
+            "sq(plate_temp) / (ambient_temp + 273.15)"
+          ],
+          "ratio": 0.8810018773098247
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/2069217009",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter * density",
+            "log(fuel_flow + 1) * (nozzle_diameter / 2.0)",
+            "abs(exit_velocity - 343.0) * (density / 1.225)"
+          ],
+          "ratio": 0.7172655435118718
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(exit_velocity) * nozzle_diameter * density",
+            "log(fuel_flow + 1) * (nozzle_diameter / 2.0)",
+            "abs(exit_velocity - 343.0) * sqrt(density)"
+          ],
+          "ratio": 0.7190855412262022
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1367482365",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(rpm_hundreds) * blade_diameter * air_density",
+            "(rpm_hundreds * 3.14159) / blade_diameter",
+            "sqrt(abs(rpm_hundreds - 100)) * log(air_density + 1)"
+          ],
+          "ratio": 0.2864604080537098
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(rpm_hundreds) * blade_diameter * air_density",
+            "(rpm_hundreds + 1.5) * (blade_diameter / 2.0) * sqrt(air_density)",
+            "abs(rpm_hundreds - 2.0) * log(blade_diameter + 1.0) * exp(air_density / 100.0)"
+          ],
+          "ratio": 0.29786515944801156
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/1445463931",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load) * sin(reactor_temp / 100)",
+            "abs(stirrer - 500) / (reactor_temp - 300)",
+            "log(catalyst_load + 1) * (reactor_temp - 298) / 10"
+          ],
+          "ratio": 0.3174297544409149
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load) * sin(reactor_temp / 100)",
+            "abs(stirrer - 50) / (reactor_temp - 300)",
+            "log(catalyst_load + 1) * (reactor_temp - 298) / 10"
+          ],
+          "ratio": 0.3177350420181827
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/1138863360",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_state - 0.5)",
+            "storage_temp - 298.15",
+            "sq((shelf + 1) * (storage_temp - 298.15))"
+          ],
+          "ratio": 0.41583606094804537
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/774599901",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * stress",
+            "abs(log(1 + stress))",
+            "hours / (1 + exp(-stress))"
+          ],
+          "ratio": 0.08284460983873172
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(hours) * stress",
+            "abs(sin(3.14159 * stress / 100))",
+            "log(1 + hours / 1000)"
+          ],
+          "ratio": 0.08284460983873172
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/238331645",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/1488806763",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "sqrt(abs(room_temp - 25))",
+            "sin(3.14159 * (sensor_id / 1000))"
+          ],
+          "ratio": 0.00034907418315939417
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "intensity/(distance*distance)",
+            "abs(sensor_id - 100)",
+            "log(room_temp + 273.15)"
+          ],
+          "ratio": 0.00034920443229556283
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/1987902652",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/810285685",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days / 10)",
+            "abs(sin(0.1 * lab_temp))",
+            "sqrt(initial_activity) / (detector + 1)"
+          ],
+          "ratio": 0.8726581662152374
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days / 10)",
+            "abs(detector - 2) * log(initial_activity + 1)",
+            "sq((lab_temp - 25) / 5)"
+          ],
+          "ratio": 0.8726581662152374
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/884186454",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(dose + body_mass) / (hours_after + 1)",
+            "log(body_mass + 1) * (dose / (hours_after + 2))"
+          ],
+          "ratio": 0.29747674626497933
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(dose + body_mass) * sin(hours_after * 0.1)",
+            "log(1 + dose / (body_mass * 10))"
+          ],
+          "ratio": 0.7784753031406942
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/697687116",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(pipe_length * pipe_age)",
+            "flow_rate / (pipe_diameter * pipe_diameter)",
+            "(pipe_length * flow_rate) / (pipe_diameter * pipe_diameter)"
+          ],
+          "ratio": 0.26900728684362885
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "(pipe_length / pipe_diameter) * (flow_rate / 1000)",
+            "sqrt(pipe_age + 1) * log(pipe_length + 1)",
+            "abs(sin(3.14159 * flow_rate / pipe_length))"
+          ],
+          "ratio": 0.4734239180644447
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/613809990",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "span*load/(modulus*depth*sq(width))",
+            "sqrt((span*load)/(modulus*depth*width))",
+            "abs((span*load)/(modulus*sq(depth)*width))"
+          ],
+          "ratio": 0.3021629047953419
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "span*load/(modulus*depth*sq(width))",
+            "sqrt((span*load)/(modulus*depth*width))",
+            "abs((span*load)/(modulus*depth*width))"
+          ],
+          "ratio": 0.5140592856540598
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/1724879974",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "(plate_temp - ambient_temp) * emissivity * area * 5.67e-8",
+            "sqrt(plate_temp) - sqrt(ambient_temp)",
+            "abs(plate_temp - ambient_temp) * log(1 + emissivity)"
+          ],
+          "ratio": 0.1502702918898554
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(plate_temp - ambient_temp)",
+            "sqrt(area * emissivity)",
+            "log(plate_temp / ambient_temp)"
+          ],
+          "ratio": 0.6865868354854884
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Jet exhaust noise/909311230",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "exit_velocity*nozzle_diameter*sqrt(density)",
+            "sq(exit_velocity) + log(nozzle_diameter) - 2.0",
+            "abs(exit_velocity - 3.0) * density / (nozzle_diameter + 0.1)"
+          ],
+          "ratio": 0.5811673757373464
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "exit_velocity*nozzle_diameter*sqrt(density)",
+            "sq(exit_velocity) + (nozzle_diameter / density)",
+            "log(exit_velocity + 1) * (nozzle_diameter * density)"
+          ],
+          "ratio": 0.581326843658865
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "power/Centrifugal fan shaft power/1984643386",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(blade_diameter)*rpm_hundreds*air_density",
+            "(rpm_hundreds + 100)/duct_label",
+            "sqrt(air_density)*sin(3.14159*rpm_hundreds/100)"
+          ],
+          "ratio": 0.26184960188283135
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(blade_diameter)*rpm_hundreds*air_density",
+            "(rpm_hundreds + 10) * log(duct_label + 1)",
+            "abs(sin(3.14159 * rpm_hundreds / 100)) * blade_diameter"
+          ],
+          "ratio": 0.2744372331601855
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Catalytic reaction rate/682022586",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load) * sin(reactor_temp / 100)",
+            "abs(stirrer - (reactor_temp / 2))",
+            "log(catalyst_load + 1) * (reactor_temp - 300)"
+          ],
+          "ratio": 0.34755833136647096
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sqrt(catalyst_load) * sin(reactor_temp / 100)",
+            "abs(stirrer - (reactor_temp / 5))",
+            "log(catalyst_load + 1) * (reactor_temp - 300)"
+          ],
+          "ratio": 0.3475583342100835
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "arrhenius/Battery calendar aging/207824549",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(storage_temp - 298.15)",
+            "charge_state * (1 - charge_state)",
+            "shelf * (storage_temp / 300.0)"
+          ],
+          "ratio": 0.44097894885044797
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(storage_temp - 298.15)",
+            "sq(charge_state - 0.5)",
+            "(shelf + 1) * (storage_temp / 1000)"
+          ],
+          "ratio": 0.440985996755291
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Polymer creep strain/302737900",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "stress * log(hours + 1)",
+            "sqrt(abs(stress - 10))",
+            "sin(0.0174533 * hours)"
+          ],
+          "ratio": 0.02315957699897625
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "stress * log(hours + 1)",
+            "abs(color - 128) * sqrt(stress)",
+            "sin(0.0174533 * hours) / (stress + 1)"
+          ],
+          "ratio": 0.02392948086554625
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "logtime/Tempered steel hardness/828057654",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "temper_hours / (temper_temp - 293.15)",
+            "sqrt(part_mass) * sin(temper_temp / 1000)",
+            "abs(temper_temp - 773.15) / (temper_hours + 1)"
+          ],
+          "ratio": 0.47311808739603217
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "temper_hours / (temper_temp - 293.15)",
+            "sqrt(part_mass) * log(temper_temp - 293.15)",
+            "abs(temper_temp - 293.15) / (temper_hours + 1)"
+          ],
+          "ratio": 0.7608236854588516
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Lamp illuminance/139212492",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "distance*sqrt(intensity)",
+            "sqrt(distance*intensity)",
+            "log(1+intensity/distance)"
+          ],
+          "ratio": 0.08947402744093366
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "distance*sqrt(intensity)",
+            "sqrt(distance*intensity)",
+            "log(1 + intensity/distance)"
+          ],
+          "ratio": 0.08947402744093366
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "inverse_square/Force between charged spheres/1468318263",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(charge_a - charge_b)/separation",
+            "sqrt(charge_a*charge_b)/separation",
+            "humidity/(100 + separation*1000)"
+          ],
+          "ratio": 0.5572216271824145
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Radioactive source activity/994768128",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "initial_activity * exp(-elapsed_days * 0.001)",
+            "abs(detector - 2) * initial_activity / (lab_temp + 273.15)",
+            "sqrt((initial_activity / 1000) + 1) * sin(2 * 3.14159 * elapsed_days / 365)"
+          ],
+          "ratio": 0.10361570477623847
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "decay/Drug plasma concentration/896084993",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(body_mass)*log(1 + hours_after)",
+            "abs(sin(3.14159 * patient_age / 100)) * dose"
+          ],
+          "ratio": 0.2761347496722178
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "dose/(body_mass*hours_after)",
+            "sqrt(body_mass + patient_age) * log(dose + 1)",
+            "abs(sin(3.14159 * hours_after / 24)) * clinic"
+          ],
+          "ratio": 0.33962002887489406
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Pipe pressure drop/386904968",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "pipe_length*flow_rate/(pipe_diameter*pipe_diameter)",
+            "sqrt(pipe_length*flow_rate)",
+            "abs(sin(3.14159*flow_rate/pipe_diameter))"
+          ],
+          "ratio": 0.3472840566387434
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "sq(pipe_length) * flow_rate / pipe_diameter",
+            "(flow_rate / pipe_diameter) * log(pipe_length + 100)",
+            "abs(pipe_length - 1000) * sin(3.14159 * flow_rate / 1000)"
+          ],
+          "ratio": 0.5617388866714167
+        }
+      ],
+      "candidates": 10
+    },
+    {
+      "id": "product/Cantilever beam deflection/98941337",
+      "kept": [],
+      "candidates": 10
+    },
+    {
+      "id": "power/Radiant heat from a hot plate/740156785",
+      "kept": [
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(plate_temp - ambient_temp)",
+            "sqrt(area)",
+            "sq(plate_temp) / (ambient_temp + 273.15)"
+          ],
+          "ratio": 0.7648899668890558
+        },
+        {
+          "source": "qwen",
+          "formulas": [
+            "abs(plate_temp - ambient_temp)",
+            "sqrt(area)",
+            "sq(plate_temp) / (ambient_temp + 100)"
+          ],
+          "ratio": 0.7658693935850153
+        }
+      ],
+      "candidates": 10
+    }
+  ]
+}

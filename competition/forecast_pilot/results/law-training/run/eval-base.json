@@ -1,0 +1,2574 @@
+{
+ "model": "Qwen/Qwen3-4B-Instruct-2507",
+ "sampling": {
+  "temperature": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_new_tokens": 192
+ },
+ "seed": 7,
+ "seconds": 136.66998600959778,
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "rows": [
+  {
+   "id": "saturation/Enzyme reaction velocity/252512146",
+   "sample": 0,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/252512146",
+   "sample": 1,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1) - log(enzyme_mg + 1)\",\n  \"sqrt(substrate * enzyme_mg) + abs(substrate - enzyme_mg)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/252512146",
+   "sample": 2,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate) / 10\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/252512146",
+   "sample": 3,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/252512146",
+   "sample": 4,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1) - log(enzyme_mg + 1)\",\n  \"sqrt(substrate * enzyme_mg) + abs(substrate - enzyme_mg)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/252512146",
+   "sample": 5,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1) - log(enzyme_mg + 1)\",\n  \"sqrt(substrate * enzyme_mg) + 100\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/252512146",
+   "sample": 6,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/252512146",
+   "sample": 7,
+   "completion": "[\n  \"substrate/enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/655704254",
+   "sample": 0,
+   "completion": "[\n  \"log(light + 1) + sqrt(chamber_temp + 273.15)\",\n  \"abs(light - 500) / (leaf_area + 1)\",\n  \"(chamber_temp - 20) * log(leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/655704254",
+   "sample": 1,
+   "completion": "[\n  \"log(light + 1) + sqrt(chamber_temp + 273.15)\",\n  \"abs(light - 500) / (leaf_area + 1)\",\n  \"(light * chamber_temp) / (leaf_area + 100)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/655704254",
+   "sample": 2,
+   "completion": "[\n  \"log(light + 1) + sqrt(chamber_temp + 273.15)\",\n  \"abs(light - 500) / (leaf_area + 1)\",\n  \"(chamber_temp - 20) * sin(0.01 * light)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/655704254",
+   "sample": 3,
+   "completion": "[\n  \"log(light + 1) + sqrt(chamber_temp + 273.15)\",\n  \"abs(light - 500) / (leaf_area + 1)\",\n  \"(light * chamber_temp) / (leaf_area + 100)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/655704254",
+   "sample": 4,
+   "completion": "[\n  \"log(light + 1) + sqrt(chamber_temp + 273.15)\",\n  \"abs(light - 500) / (leaf_area + 1)\",\n  \"exp(-0.001 * (chamber_temp - 25) * (chamber_temp - 25)) * light\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/655704254",
+   "sample": 5,
+   "completion": "[\n  \"log(light + 1) + sqrt(chamber_temp + 273.15)\",\n  \"abs(light - 500) / (leaf_area + 1)\",\n  \"(chamber_temp + 273.15) * log(leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/655704254",
+   "sample": 6,
+   "completion": "[\n  \"log(light + 1) + sqrt(chamber_temp + 273.15)\",\n  \"abs(light - 500) / (leaf_area + 1)\",\n  \"exp(-0.01 * (chamber_temp - 25) * (chamber_temp - 25)) * light\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/655704254",
+   "sample": 7,
+   "completion": "[\n  \"log(light + 100) + sqrt(chamber_temp + 20)\",\n  \"abs(light - chamber_temp) / (leaf_area + 1)\",\n  \"exp(-0.01 * (chamber_temp - 25)) * light\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/2066155900",
+   "sample": 0,
+   "completion": "[\n  \"occupancy*floor_area\",\n  \"abs(outdoor_temp - 25)\",\n  \"log(occupancy + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/2066155900",
+   "sample": 1,
+   "completion": "[\n  \"occupancy*floor_area\",\n  \"abs(outdoor_temp - 25)\",\n  \"log(occupancy + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/2066155900",
+   "sample": 2,
+   "completion": "[\n  \"occupancy*floor_area\",\n  \"abs(outdoor_temp - 25)\",\n  \"log(occupancy + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/2066155900",
+   "sample": 3,
+   "completion": "[\n  \"occupancy*floor_area\",\n  \"abs(outdoor_temp - 25) * log(occupancy + 1)\",\n  \"floor_area * (weekday - 1) * (outdoor_temp - 20) / 100\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/2066155900",
+   "sample": 4,
+   "completion": "[\n  \"occupancy*floor_area\",\n  \"abs(outdoor_temp - 25) * log(occupancy + 1)\",\n  \"floor_area * (weekday - 1) * (outdoor_temp > 25 ? 1 : 0)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/2066155900",
+   "sample": 5,
+   "completion": "[\n  \"occupancy*floor_area\",\n  \"abs(outdoor_temp - 25) * log(occupancy + 1)\",\n  \"floor_area * (weekday > 5 ? 1 : 0) * (outdoor_temp > 30 ? 1 : 0)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/2066155900",
+   "sample": 6,
+   "completion": "[\n  \"occupancy * outdoor_temp\",\n  \"floor_area * (1 - occupancy/100)\",\n  \"abs(log(occupancy + 1)) + sqrt(floor_area)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/2066155900",
+   "sample": 7,
+   "completion": "[\n  \"occupancy*floor_area\",\n  \"abs(outdoor_temp - 25)\",\n  \"log(occupancy + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/596829831",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(gauge * water_level - crest_level)\",\n  \"log(abs(water_temp - 20) + 1)\",\n  \"(water_level - crest_level) / (crest_width + 0.1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/596829831",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(gauge * water_level - crest_level)\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"sqrt(water_temp + 273.15) * (crest_width / 10)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/596829831",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(gauge*water_level - crest_level)\",\n  \"log(water_temp + 273.15) * sqrt(crest_width)\",\n  \"abs(gauge - 1000) / (water_level - crest_level + 0.01)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/596829831",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(gauge*water_level - crest_level)\",\n  \"log(water_temp + 273.15) * (crest_width / 10)\",\n  \"abs(water_level - crest_level) * (gauge + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/596829831",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(gauge*water_level - crest_level)\",\n  \"log(water_temp + 273.15) * sqrt(crest_width)\",\n  \"abs(water_level - crest_level) / (gauge + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/596829831",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(gauge*water_level - crest_level)\",\n  \"log(abs(water_temp - 15) + 1)\",\n  \"(water_level - crest_level) / (crest_width + 0.1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/596829831",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(gauge * water_level - crest_level)\",\n  \"log(water_temp + 273.15) * (crest_width / 10)\",\n  \"abs(water_level - crest_level) * sqrt(gauge)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/596829831",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(gauge*water_level - crest_level)\",\n  \"log(water_temp + 273.15) * sqrt(crest_width)\",\n  \"abs(water_level - crest_level) / (gauge + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/2002049134",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(water_head*orifice_area)\",\n  \"log(orifice_area + 100)\",\n  \"abs(valve_age - 5) * water_head\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/2002049134",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(water_head*orifice_area)\",\n  \"log(orifice_area + 100)\",\n  \"abs(valve_age - 5) * sqrt(water_head)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/2002049134",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(water_head*orifice_area)\",\n  \"log(orifice_area + 100)\",\n  \"abs(valve_age - 5) * sqrt(water_head)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/2002049134",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(water_head*orifice_area)\",\n  \"log(orifice_area + 100)\",\n  \"abs(valve_age - 5) * sqrt(water_head)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/2002049134",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(water_head*orifice_area)\",\n  \"log(orifice_area + 100)\",\n  \"abs(valve_age - 5) * sqrt(water_head)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/2002049134",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(water_head*orifice_area)\",\n  \"log(orifice_area + 100)\",\n  \"abs(valve_age - 5) * sqrt(water_head)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/2002049134",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(water_head)*orifice_area\",\n  \"log(orifice_area + 100) + water_head / 10\",\n  \"abs(valve_age - 5) * sqrt(orifice_area)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/2002049134",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(water_head*orifice_area)\",\n  \"log(orifice_area + 100)\",\n  \"abs(valve_age - 5) * water_head\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1840813993",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"abs(swing_angle - 0.1) * rod_length\",\n  \"log(1 + bob_mass / 10)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1840813993",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"abs(swing_angle - 0.1) * rod_length\",\n  \"log(rod_length + 1) + sin(swing_angle)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1840813993",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"abs(swing_angle - 0.1) / (1 + exp(-sq(swing_angle)))\",\n  \"log(rod_length + 1) + sin(swing_angle)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1840813993",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"sin(swing_angle) * bob_mass\",\n  \"rod_length / (1 + abs(swing_angle))\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1840813993",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"abs(swing_angle - 0.1) * rod_length\",\n  \"log(rod_length + 1) + sin(swing_angle)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1840813993",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"abs(swing_angle - 0.1) / (rod_length + 0.1)\",\n  \"log(rod_length + 1) + sin(swing_angle)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1840813993",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"abs(swing_angle - 0.1) * rod_length\",\n  \"log(rod_length + 1) + sin(swing_angle)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1840813993",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"abs(swing_angle - 0.1) / (rod_length + 0.01)\",\n  \"log(rod_length + 1) + sin(swing_angle)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/2018976861",
+   "sample": 0,
+   "completion": "[\n  \"substrate/enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/2018976861",
+   "sample": 1,
+   "completion": "[\n  \"substrate/enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/2018976861",
+   "sample": 2,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1) + abs(enzyme_mg - 10)\",\n  \"sqrt(enzyme_mg * substrate) / (buffer_lot + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/2018976861",
+   "sample": 3,
+   "completion": "[\n  \"substrate/enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/2018976861",
+   "sample": 4,
+   "completion": "[\n  \"substrate/enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/2018976861",
+   "sample": 5,
+   "completion": "[\n  \"substrate/enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/2018976861",
+   "sample": 6,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1) + sqrt(enzyme_mg)\",\n  \"abs(buffer_lot - 1000) / (substrate + 0.1)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/2018976861",
+   "sample": 7,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1) + sqrt(enzyme_mg)\",\n  \"abs(buffer_lot - 1000) / (substrate + 0.1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1878613647",
+   "sample": 0,
+   "completion": "[\n  \"log(light + 1) + sqrt(chamber_temp - 10)\",\n  \"abs(light - 500) / (leaf_area + 1)\",\n  \"exp(-0.01 * leaf_area) * sin(0.01 * light)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1878613647",
+   "sample": 1,
+   "completion": "[\n  \"log(light + 100) + sqrt(chamber_temp - 10)\",\n  \"abs(light - chamber_temp) / (leaf_area + 1)\",\n  \"exp(-0.01 * leaf_area) * log(light + 500)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1878613647",
+   "sample": 2,
+   "completion": "[\n  \"log(light + 100) + sqrt(chamber_temp - 10)\",\n  \"abs(light - chamber_temp) / (leaf_area + 1)\",\n  \"exp(-0.01 * leaf_area) * log(light)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1878613647",
+   "sample": 3,
+   "completion": "[\n  \"light * leaf_area / (chamber_temp + 273.15)\",\n  \"sqrt(light * leaf_area) - log(chamber_temp + 273.15)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1878613647",
+   "sample": 4,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(leaf_area + 100) + sin(chamber_temp * 0.0174533)\",\n  \"sqrt(light) / (chamber_temp + 273.15)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1878613647",
+   "sample": 5,
+   "completion": "[\n  \"light * leaf_area / (chamber_temp + 273.15)\",\n  \"sqrt(light) + log(leaf_area + 1)\",\n  \"abs(sin(chamber_temp * 0.01745)) * light\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1878613647",
+   "sample": 6,
+   "completion": "[\n  \"log(light + 100) + sqrt(chamber_temp - 10)\",\n  \"abs(light - chamber_temp) / (leaf_area + 1)\",\n  \"exp(-0.01 * leaf_area) * log(light + 500)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1878613647",
+   "sample": 7,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(leaf_area + 100)\",\n  \"sqrt(light - chamber_temp + 500)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/594234078",
+   "sample": 0,
+   "completion": "[\n  \"occupancy * (outdoor_temp - 20) / 10\",\n  \"floor_area * (1 - exp(-0.001 * occupancy))\",\n  \"abs(weekday - 4) * (outdoor_temp - 18) / 10\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/594234078",
+   "sample": 1,
+   "completion": "[\n  \"occupancy * (outdoor_temp - 20) / 10\",\n  \"floor_area * (outdoor_temp < 25 ? 0.05 : 0.01)\",\n  \"abs(log(occupancy + 1)) + sqrt(floor_area / 100)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/594234078",
+   "sample": 2,
+   "completion": "[\n  \"occupancy * (outdoor_temp - 20) / 10\",\n  \"floor_area * (1 - exp(-0.001 * occupancy))\",\n  \"abs(sin(weekday * 3.14159 / 7) * outdoor_temp)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/594234078",
+   "sample": 3,
+   "completion": "[\n  \"occupancy * (outdoor_temp - 20) / 10\",\n  \"floor_area * (1 - exp(-0.001 * occupancy))\",\n  \"abs(sin(weekday * 3.14159 / 7) * outdoor_temp)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/594234078",
+   "sample": 4,
+   "completion": "[\n  \"occupancy * (outdoor_temp - 20) / 10\",\n  \"floor_area * (1 - exp(-0.001 * occupancy))\",\n  \"abs(sin(weekday * 3.14159 / 7) * outdoor_temp)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/594234078",
+   "sample": 5,
+   "completion": "[\n  \"occupancy * (outdoor_temp - 20) / 10\",\n  \"floor_area * (outdoor_temp < 25 ? 1 : 0)\",\n  \"abs(log(occupancy + 1)) + sqrt(floor_area * 0.01)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/594234078",
+   "sample": 6,
+   "completion": "[\n  \"occupancy * (outdoor_temp - 20) / 10\",\n  \"floor_area * (1 - exp(-0.001 * occupancy))\",\n  \"abs(sin(weekday * 3.14159 / 7) * (outdoor_temp - 25))\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/594234078",
+   "sample": 7,
+   "completion": "[\n  \"occupancy * (outdoor_temp - 20) / 10\",\n  \"floor_area * (outdoor_temp < 25 ? 0.05 : 0.01)\",\n  \"abs(log(occupancy + 1)) + sqrt(floor_area * 0.01)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/114113691",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(water_level - crest_level)\",\n  \"abs(water_level - crest_level) * crest_width\",\n  \"log(water_level - crest_level + 1e-6)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/114113691",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(water_level - crest_level)\",\n  \"abs(water_level - crest_level) * crest_width\",\n  \"log(water_level - crest_level + 1e-6)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/114113691",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(water_level - crest_level)\",\n  \"abs(water_level - crest_level) * crest_width\",\n  \"log(water_level - crest_level + 1e-6)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/114113691",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(water_level - crest_level)\",\n  \"abs(water_level - crest_level) * crest_width\",\n  \"log(water_level - crest_level + 1e-6)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/114113691",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(water_level - crest_level)\",\n  \"abs(water_level - crest_level) * crest_width\",\n  \"log(water_level - crest_level + 1e-6)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/114113691",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(water_level - crest_level)\",\n  \"abs(water_level - crest_level) / crest_width\",\n  \"log(water_level - crest_level + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/114113691",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(water_level - crest_level)\",\n  \"abs(water_level - crest_level) * crest_width\",\n  \"log(water_level - crest_level + 1e-6)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/114113691",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(water_level - crest_level)\",\n  \"abs(water_level - crest_level) / crest_width\",\n  \"log(water_level - crest_level + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/199193752",
+   "sample": 0,
+   "completion": "[\n  \"water_head*sqrt(water_head)\",\n  \"orifice_area/sqrt(valve_age+1)\",\n  \"log(water_head+1)+sqrt(orifice_area/100)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/199193752",
+   "sample": 1,
+   "completion": "[\n  \"water_head*orifice_area\",\n  \"sqrt(water_head)/valve_age\",\n  \"log(abs(water_head) + 1) + sq(orifice_area)/1000\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/199193752",
+   "sample": 2,
+   "completion": "[\n  \"water_head*sqrt(orifice_area)\",\n  \"valve_age/sqrt(water_head + 1)\",\n  \"log(orifice_area + 100) + sqrt(water_head)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/199193752",
+   "sample": 3,
+   "completion": "[\n  \"water_head*sqrt(orifice_area)\",\n  \"valve_age/sqrt(water_head + 1)\",\n  \"log(orifice_area + 100) + water_head/10\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/199193752",
+   "sample": 4,
+   "completion": "[\n  \"water_head*sqrt(orifice_area)\",\n  \"valve_age/sqrt(water_head + 1)\",\n  \"log(abs(water_head) + 1) + sqrt(orifice_area)/10\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/199193752",
+   "sample": 5,
+   "completion": "[\n  \"water_head*orifice_area\",\n  \"sqrt(water_head)/valve_age\",\n  \"log(abs(water_head) + 1) * orifice_area\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/199193752",
+   "sample": 6,
+   "completion": "[\n  \"water_head*orifice_area\",\n  \"log(water_head + 1) + sqrt(orifice_area)\",\n  \"abs(valve_age - 5) * (water_head / 10)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/199193752",
+   "sample": 7,
+   "completion": "[\n  \"water_head*orifice_area\",\n  \"sqrt(water_head)/valve_age\",\n  \"log(abs(water_head) + 1) + sq(orifice_area)/1000\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1087218066",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)/swing_angle\",\n  \"rod_length * bob_mass / (1 + exp(-0.1 * bench))\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1087218066",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)/swing_angle\",\n  \"rod_length/bob_mass\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1087218066",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)/swing_angle\",\n  \"rod_length * bob_mass / (1 + exp(-0.1 * bench))\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1087218066",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)/swing_angle\",\n  \"rod_length*bench\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1087218066",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)/swing_angle\",\n  \"rod_length*bench\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1087218066",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"rod_length / (1 + abs(bob_mass - 1.0))\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1087218066",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"rod_length / (1 + exp(-0.1 * bob_mass))\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1087218066",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)/swing_angle\",\n  \"rod_length * bob_mass / (1 + exp(-0.1 * bench))\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/570903583",
+   "sample": 0,
+   "completion": "[\n  \"substrate / (enzyme_mg + 0.1)\",\n  \"log(substrate + 1) + sqrt(enzyme_mg)\",\n  \"abs(substrate - 10) * (enzyme_mg / 100)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/570903583",
+   "sample": 1,
+   "completion": "[\n  \"substrate/(enzyme_mg + 1)\",\n  \"log(substrate + 1) + sqrt(enzyme_mg)\",\n  \"abs(substrate - 10) * (plate + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/570903583",
+   "sample": 2,
+   "completion": "[\n  \"substrate * enzyme_mg\",\n  \"abs(log(substrate + 1) - log(enzyme_mg + 1))\",\n  \"sqrt(enzyme_mg * substrate) + 100\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/570903583",
+   "sample": 3,
+   "completion": "[\n  \"substrate / (enzyme_mg + 1)\",\n  \"sqrt(substrate * enzyme_mg)\",\n  \"log(substrate + 100) - log(enzyme_mg + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/570903583",
+   "sample": 4,
+   "completion": "[\n  \"substrate / (enzyme_mg + 1)\",\n  \"sqrt(substrate * enzyme_mg)\",\n  \"log(substrate + 10) - log(enzyme_mg + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/570903583",
+   "sample": 5,
+   "completion": "[\n  \"substrate / (enzyme_mg + 1)\",\n  \"log(substrate + 1) * (enzyme_mg + 0.1)\",\n  \"sqrt(enzyme_mg * substrate) + 1\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/570903583",
+   "sample": 6,
+   "completion": "[\n  \"substrate / (enzyme_mg + 1)\",\n  \"sqrt(substrate * enzyme_mg)\",\n  \"log(substrate + 100) - log(enzyme_mg + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/570903583",
+   "sample": 7,
+   "completion": "[\n  \"substrate / (enzyme_mg + 1)\",\n  \"log(substrate + 1) * (enzyme_mg + 0.1)\",\n  \"sqrt(enzyme_mg * substrate) / (plate + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/265592637",
+   "sample": 0,
+   "completion": "[\n  \"log(light + 1)\",\n  \"sqrt(leaf_area) * log(light + 1)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/265592637",
+   "sample": 1,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(light + 100)\",\n  \"sqrt(leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/265592637",
+   "sample": 2,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(light + 100)\",\n  \"sqrt(leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/265592637",
+   "sample": 3,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(light + 100)\",\n  \"sqrt(leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/265592637",
+   "sample": 4,
+   "completion": "[\n  \"log(light + 1)\",\n  \"sqrt(leaf_area * light)\",\n  \"abs(leaf_area - 100) * (light / 1000)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/265592637",
+   "sample": 5,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(light + 1000)\",\n  \"sqrt(leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/265592637",
+   "sample": 6,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(light + 100)\",\n  \"sqrt(leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/265592637",
+   "sample": 7,
+   "completion": "[\n  \"log(light + 1)\",\n  \"sqrt(leaf_area) * log(light + 1)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/2008762712",
+   "sample": 0,
+   "completion": "[\n  \"floor_area * (100 - outdoor_temp) / 10\",\n  \"abs(weekday - 5) * floor_area * 0.01\",\n  \"log(floor_area + 1) + sin(outdoor_temp * 0.01) * 5\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/2008762712",
+   "sample": 1,
+   "completion": "[\n  \"outdoor_temp - weekday * 0.5\",\n  \"abs(outdoor_temp - 25) * floor_area * 0.001\",\n  \"log(1 + floor_area) + sqrt(weekday) * sin(outdoor_temp * 0.01)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/2008762712",
+   "sample": 2,
+   "completion": "[\n  \"outdoor_temp - weekday * 0.5\",\n  \"abs(outdoor_temp - 20) * floor_area * 0.01\",\n  \"log(floor_area + 100) + sqrt(weekday + 1) * 0.1\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/2008762712",
+   "sample": 3,
+   "completion": "[\n  \"outdoor_temp - 20\",\n  \"floor_area * (weekday - 1) / 10\",\n  \"abs(outdoor_temp - 25) * log(1 + floor_area / 100)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/2008762712",
+   "sample": 4,
+   "completion": "[\n  \"floor_area * (100 - outdoor_temp) / 10\",\n  \"abs(weekday - 4) * floor_area * 0.01\",\n  \"log(floor_area + 1) + sin(outdoor_temp * 0.01)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/2008762712",
+   "sample": 5,
+   "completion": "[\n  \"floor_area * (100 - outdoor_temp) / 10\",\n  \"abs(weekday - 5) * floor_area * 0.1\",\n  \"log(floor_area + 1) + sin(outdoor_temp * 0.01) * 5\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/2008762712",
+   "sample": 6,
+   "completion": "[\n  \"outdoor_temp - 20\",\n  \"floor_area * (weekday - 1) / 10\",\n  \"abs(outdoor_temp - 25) * log(1 + floor_area / 100)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/2008762712",
+   "sample": 7,
+   "completion": "[\n  \"floor_area * (100 - outdoor_temp) / 10\",\n  \"abs(weekday - 5) * floor_area * 0.1\",\n  \"log(floor_area + 1) + sin(outdoor_temp * 0.01) * 10\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/201223289",
+   "sample": 0,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"(gauge + 100) * (water_temp + 5) / (crest_width + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/201223289",
+   "sample": 1,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"(gauge + 100) * (water_temp + 5) / (crest_width + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/201223289",
+   "sample": 2,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"(gauge + 100) * (water_temp + 5) / (crest_width + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/201223289",
+   "sample": 3,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"(gauge + 100) * (water_temp + 5) / (crest_width + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/201223289",
+   "sample": 4,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"(gauge + 100) * (water_temp + 5) / (crest_width + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/201223289",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(crest_width * (water_level - crest_level))\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"(gauge + 100) * (water_temp + 5) / (crest_width + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/201223289",
+   "sample": 6,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"(gauge + 100) * (water_temp + 5) / (crest_width + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/201223289",
+   "sample": 7,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"(gauge + 100) * (water_temp + 5) / (crest_width + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/896478861",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(water_head*orifice_area)\",\n  \"log(1 + water_head) * orifice_area\",\n  \"abs(water_head - 100) / (1 + orifice_area)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/896478861",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(water_head * orifice_area * 9.81)\",\n  \"log(abs(water_head) + 1) + sqrt(orifice_area / 100)\",\n  \"abs(water_head - 0.1) * orifice_area / 1000\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/896478861",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(water_head*orifice_area*9.81)\",\n  \"log(abs(orifice_area) + 1)\",\n  \"sqrt(water_head) * sqrt(orifice_area)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/896478861",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(water_head*orifice_area*9.81)\",\n  \"log(abs(orifice_area) + 100)\",\n  \"sqrt(water_head) * sqrt(orifice_area)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/896478861",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(water_head * orifice_area * 9.81)\",\n  \"log(abs(water_head) + 1) * orifice_area\",\n  \"sqrt(orifice_area) / (sqrt(water_head) + 0.1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/896478861",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(water_head * orifice_area * 9.81)\",\n  \"log(abs(water_head) + 1) + sqrt(orifice_area / 100)\",\n  \"sqrt(water_head) * (orifice_area / 10000)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/896478861",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(water_head * orifice_area * 9.81)\",\n  \"log(abs(water_head) + 1) + sqrt(orifice_area / 100)\",\n  \"abs(water_head - 1.0) * orifice_area / 1000\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/896478861",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(water_head * orifice_area * 9.81)\",\n  \"log(abs(orifice_area) + 100)\",\n  \"sqrt(water_head) / (orifice_area / 100)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1926357873",
+   "sample": 0,
+   "completion": "[\n  \"rod_length*sqrt(rod_length/(9.81))\",\n  \"sin(swing_angle)/swing_angle\",\n  \"abs(bob_mass - 1.0)*log(rod_length + 1.0)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1926357873",
+   "sample": 1,
+   "completion": "[\n  \"rod_length*sqrt(rod_length/(9.81))\",\n  \"sin(swing_angle)/swing_angle\",\n  \"abs(bob_mass - 1.0)*log(rod_length + 1.0)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1926357873",
+   "sample": 2,
+   "completion": "[\n  \"rod_length*sqrt(rod_length/(9.81))\",\n  \"sin(swing_angle)/swing_angle\",\n  \"abs(bob_mass - bench)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1926357873",
+   "sample": 3,
+   "completion": "[\n  \"rod_length*sqrt(rod_length/(9.81))\",\n  \"sin(swing_angle)/swing_angle\",\n  \"abs(bob_mass - 1.0)*bench\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1926357873",
+   "sample": 4,
+   "completion": "[\n  \"rod_length*sqrt(rod_length/(9.81))\",\n  \"sin(swing_angle)/swing_angle\",\n  \"abs(bob_mass - bench)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1926357873",
+   "sample": 5,
+   "completion": "[\n  \"rod_length*sqrt(rod_length/(9.81))\",\n  \"sin(swing_angle)/swing_angle\",\n  \"abs(bob_mass - bench)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1926357873",
+   "sample": 6,
+   "completion": "[\n  \"rod_length*sqrt(rod_length/9.81)\",\n  \"sin(swing_angle)/swing_angle\",\n  \"abs(bob_mass - 0.5)*log(rod_length + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1926357873",
+   "sample": 7,
+   "completion": "[\n  \"rod_length*sqrt(rod_length/(9.81))\",\n  \"sin(swing_angle)/swing_angle\",\n  \"abs(bob_mass - bench)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/343658135",
+   "sample": 0,
+   "completion": "[\n  \"substrate*enzyme_mg\",\n  \"log(substrate + 1) + abs(enzyme_mg - 5)\",\n  \"sqrt(enzyme_mg * substrate) / (substrate + 0.1)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/343658135",
+   "sample": 1,
+   "completion": "[\n  \"substrate * enzyme_mg\",\n  \"abs(log(substrate + 1)) + abs(log(enzyme_mg + 1))\",\n  \"sqrt(substrate * enzyme_mg) + 100\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/343658135",
+   "sample": 2,
+   "completion": "[\n  \"substrate*enzyme_mg\",\n  \"abs(substrate - 10)\",\n  \"log(substrate + 1) * enzyme_mg\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/343658135",
+   "sample": 3,
+   "completion": "[\n  \"substrate*enzyme_mg\",\n  \"log(substrate + 1) + abs(enzyme_mg - 5)\",\n  \"sqrt(enzyme_mg * substrate) / (substrate + 0.1)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/343658135",
+   "sample": 4,
+   "completion": "[\n  \"substrate * enzyme_mg\",\n  \"abs(substrate - 10)\",\n  \"log(enzyme_mg + 1) + sqrt(substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/343658135",
+   "sample": 5,
+   "completion": "[\n  \"substrate*enzyme_mg\",\n  \"abs(substrate - 100) + enzyme_mg\",\n  \"log(substrate + 1) + sqrt(enzyme_mg)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/343658135",
+   "sample": 6,
+   "completion": "[\n  \"substrate*enzyme_mg\",\n  \"abs(substrate - 10)\",\n  \"log(substrate + 1) + sqrt(enzyme_mg)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/343658135",
+   "sample": 7,
+   "completion": "[\n  \"substrate * enzyme_mg\",\n  \"abs(substrate - 10)\",\n  \"log(enzyme_mg + 1) + sqrt(substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1986183684",
+   "sample": 0,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) * (plant == 1 ? 1 : 0)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1986183684",
+   "sample": 1,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) * (plant > 0 ? 1 : 0)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1986183684",
+   "sample": 2,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) * (plant > 0 ? 1 : 0)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1986183684",
+   "sample": 3,
+   "completion": "[\n  \"log(light + 1)\",\n  \"sqrt(leaf_area) * light / 1000\",\n  \"abs(light - 5000) / (plant + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1986183684",
+   "sample": 4,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) / (plant + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1986183684",
+   "sample": 5,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) / (plant + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1986183684",
+   "sample": 6,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) / (plant + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1986183684",
+   "sample": 7,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) / (plant + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1369838849",
+   "sample": 0,
+   "completion": "[\n  \"log(occupancy + 1) + sqrt(floor_area)\",\n  \"abs(outdoor_temp - 25) * occupancy / 100\",\n  \"exp(-0.01 * (outdoor_temp - 20) * floor_area) * sq(occupancy)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1369838849",
+   "sample": 1,
+   "completion": "[\n  \"log(occupancy + 1) * floor_area / (outdoor_temp + 20)\",\n  \"sqrt(occupancy * floor_area) - abs(outdoor_temp - 25)\",\n  \"exp(-0.01 * (outdoor_temp - 25) * occupancy) * floor_area\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1369838849",
+   "sample": 2,
+   "completion": "[\n  \"log(occupancy + 1) * floor_area / (outdoor_temp + 20)\",\n  \"sqrt(occupancy * floor_area) - abs(outdoor_temp - 25)\",\n  \"exp(-0.01 * (outdoor_temp - 25) * occupancy) * floor_area\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1369838849",
+   "sample": 3,
+   "completion": "[\n  \"occupancy*floor_area\",\n  \"log(occupancy + 1) + sqrt(floor_area)\",\n  \"abs(outdoor_temp - 25) * occupancy / 100\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1369838849",
+   "sample": 4,
+   "completion": "[\n  \"occupancy * floor_area / (outdoor_temp + 20)\",\n  \"log(occupancy + 1) + sqrt(floor_area)\",\n  \"abs(occupancy - 50) * (100 - outdoor_temp) / 10\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1369838849",
+   "sample": 5,
+   "completion": "[\n  \"log(occupancy + 1) * floor_area / (outdoor_temp + 20)\",\n  \"sqrt(occupancy * floor_area) - abs(outdoor_temp - 25)\",\n  \"exp(-0.01 * (outdoor_temp - 25) * occupancy) * floor_area\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1369838849",
+   "sample": 6,
+   "completion": "[\n  \"log(occupancy + 1) + sqrt(floor_area) * (10 - outdoor_temp / 10)\",\n  \"abs(occupancy - 50) * sin(outdoor_temp * 0.1)\",\n  \"floor_area * occupancy / (outdoor_temp + 20)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1369838849",
+   "sample": 7,
+   "completion": "[\n  \"occupancy * floor_area / (outdoor_temp + 20)\",\n  \"log(occupancy + 1) + sqrt(floor_area)\",\n  \"abs(occupancy - 50) * exp(-0.01 * (outdoor_temp - 25))\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/32264944",
+   "sample": 0,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / (crest_width + 1)\",\n  \"log(water_level - crest_level + 1e-6) * sqrt(crest_width)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/32264944",
+   "sample": 1,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / (crest_width + 1.0)\",\n  \"log(water_level - crest_level + 1.0) * sqrt(crest_width)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/32264944",
+   "sample": 2,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / (crest_width + 1.0)\",\n  \"log(water_level - crest_level + 1.0) * crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/32264944",
+   "sample": 3,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"(water_level - crest_level) / (crest_width + 1e-6)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/32264944",
+   "sample": 4,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / (crest_width + 1)\",\n  \"log(water_level - crest_level + 1e-6) * sqrt(crest_width)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/32264944",
+   "sample": 5,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / (crest_width + 1.0)\",\n  \"log(water_level - crest_level + 1e-6) * crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/32264944",
+   "sample": 6,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / (crest_width + 1.0)\",\n  \"log(water_level - crest_level + 1e-6) * crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/32264944",
+   "sample": 7,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / (crest_width + 1.0)\",\n  \"log(water_level - crest_level + 1e-6) * crest_width\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1451636033",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 100)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1451636033",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1451636033",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1451636033",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 100)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1451636033",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 100)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1451636033",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1451636033",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1451636033",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1383937165",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"sin(swing_angle) * rod_length\",\n  \"abs(swing_angle) / rod_length\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1383937165",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"sin(swing_angle) * rod_length\",\n  \"abs(swing_angle - 0.5) / rod_length\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1383937165",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"sin(swing_angle) * rod_length\",\n  \"abs(swing_angle) / rod_length\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1383937165",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"sin(swing_angle) * rod_length\",\n  \"abs(swing_angle - 0.5) * rod_length\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1383937165",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"sin(swing_angle) * rod_length\",\n  \"abs(swing_angle) / rod_length\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1383937165",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"sin(swing_angle) * rod_length\",\n  \"abs(swing_angle - 0.1) / (rod_length + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1383937165",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"sin(swing_angle) * rod_length\",\n  \"abs(swing_angle) / rod_length\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1383937165",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"sin(swing_angle) * rod_length\",\n  \"abs(swing_angle - 0.5) * rod_length\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/376912783",
+   "sample": 0,
+   "completion": "[\n  \"enzyme_mg * substrate / 1000\",\n  \"abs(log(substrate + 1)) + sqrt(enzyme_mg)\",\n  \"exp(-0.001 * enzyme_mg) * (substrate + 10)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/376912783",
+   "sample": 1,
+   "completion": "[\n  \"enzyme_mg * substrate / 1000\",\n  \"abs(log(substrate + 1)) + sqrt(enzyme_mg)\",\n  \"exp(-0.001 * enzyme_mg) * (substrate + 10)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/376912783",
+   "sample": 2,
+   "completion": "[\n  \"enzyme_mg * substrate / 1000\",\n  \"abs(log(substrate + 1)) + sqrt(enzyme_mg)\",\n  \"exp(-0.001 * enzyme_mg) * (substrate + 10)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/376912783",
+   "sample": 3,
+   "completion": "[\n  \"enzyme_mg * substrate / 1000\",\n  \"abs(log(substrate + 1)) + sqrt(enzyme_mg)\",\n  \"exp(-0.001 * enzyme_mg) * (substrate + 10)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/376912783",
+   "sample": 4,
+   "completion": "[\n  \"enzyme_mg * substrate / 1000\",\n  \"abs(log(substrate + 1)) + sqrt(enzyme_mg)\",\n  \"exp(-0.001 * enzyme_mg) * (substrate + 10)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/376912783",
+   "sample": 5,
+   "completion": "[\n  \"enzyme_mg * substrate / 1000\",\n  \"abs(log(substrate + 1)) + sqrt(enzyme_mg)\",\n  \"abs(enzyme_mg - substrate / 10) * (substrate > 5 ? 1 : 0)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/376912783",
+   "sample": 6,
+   "completion": "[\n  \"enzyme_mg * substrate / 1000\",\n  \"abs(log(substrate + 1)) + sqrt(enzyme_mg)\",\n  \"exp(-0.001 * enzyme_mg) * (substrate + 10)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/376912783",
+   "sample": 7,
+   "completion": "[\n  \"enzyme_mg * substrate / 1000\",\n  \"abs(log(substrate + 1)) + sqrt(enzyme_mg)\",\n  \"abs(enzyme_mg - buffer_lot / 1000) * sqrt(substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/742354956",
+   "sample": 0,
+   "completion": "[\n  \"light*leaf_area\",\n  \"sqrt(light + leaf_area)\",\n  \"log(leaf_area + 1000)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/742354956",
+   "sample": 1,
+   "completion": "[\n  \"light/sqrt(leaf_area)\",\n  \"log(light + 100) - log(leaf_area + 1)\",\n  \"sqrt(leaf_area * light / 1000)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/742354956",
+   "sample": 2,
+   "completion": "[\n  \"log(light + 1)\",\n  \"sqrt(leaf_area) * log(light + 1)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/742354956",
+   "sample": 3,
+   "completion": "[\n  \"light/sqrt(leaf_area)\",\n  \"log(light + 100) - log(leaf_area + 10)\",\n  \"abs(light - 5000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/742354956",
+   "sample": 4,
+   "completion": "[\n  \"light/leaf_area\",\n  \"sqrt(light * leaf_area)\",\n  \"log(leaf_area + 100) + sin(light / 1000)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/742354956",
+   "sample": 5,
+   "completion": "[\n  \"log(light + 1)\",\n  \"sqrt(leaf_area) * log(light + 1)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/742354956",
+   "sample": 6,
+   "completion": "[\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) / (leaf_area + 1)\",\n  \"exp(-0.001 * leaf_area) * light\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/742354956",
+   "sample": 7,
+   "completion": "[\n  \"log(light + 1)\",\n  \"sqrt(leaf_area) * log(light + 1)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1391052247",
+   "sample": 0,
+   "completion": "[\n  \"log(occupancy + 1) + sqrt(floor_area)\",\n  \"abs(outdoor_temp - 25) * occupancy / 100\",\n  \"floor_area * (1 - exp(-0.01 * occupancy))\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1391052247",
+   "sample": 1,
+   "completion": "[\n  \"occupancy * floor_area / (outdoor_temp + 20)\",\n  \"log(occupancy + 1) + sqrt(floor_area)\",\n  \"abs(occupancy - 50) * exp(-0.01 * (outdoor_temp - 25))\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1391052247",
+   "sample": 2,
+   "completion": "[\n  \"occupancy * floor_area / (outdoor_temp + 20)\",\n  \"log(occupancy + 1) + sqrt(floor_area)\",\n  \"abs(occupancy - 50) * (100 - outdoor_temp) / 10\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1391052247",
+   "sample": 3,
+   "completion": "[\n  \"occupancy*floor_area\",\n  \"log(occupancy + 1) + sqrt(outdoor_temp - 15)\",\n  \"abs(occupancy - 50) * (floor_area / 100)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1391052247",
+   "sample": 4,
+   "completion": "[\n  \"occupancy*floor_area\",\n  \"abs(outdoor_temp - 25)\",\n  \"log(occupancy + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1391052247",
+   "sample": 5,
+   "completion": "[\n  \"log(occupancy + 1) + sqrt(floor_area) * (100 - outdoor_temp) / 100\",\n  \"abs(occupancy - 50) * floor_area / 1000\",\n  \"exp(-0.01 * (outdoor_temp - 25)) * occupancy * floor_area / 10000\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1391052247",
+   "sample": 6,
+   "completion": "[\n  \"occupancy*floor_area\",\n  \"log(occupancy + 1) + sqrt(outdoor_temp - 15)\",\n  \"abs(occupancy - 50) * (floor_area / 100)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1391052247",
+   "sample": 7,
+   "completion": "[\n  \"log(occupancy + 1) + sqrt(floor_area) * (100 - outdoor_temp) / 100\",\n  \"abs(occupancy - 50) * floor_area / 1000\",\n  \"exp(-0.01 * outdoor_temp) * occupancy * floor_area / 10000\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/2013176269",
+   "sample": 0,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / crest_width\",\n  \"log(water_level - crest_level + 1e-6) * crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/2013176269",
+   "sample": 1,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / crest_width\",\n  \"log(water_level - crest_level + 1e-6) * crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/2013176269",
+   "sample": 2,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / crest_width\",\n  \"log(water_level - crest_level + 1e-6) * crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/2013176269",
+   "sample": 3,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / crest_width\",\n  \"log(water_level - crest_level + 1e-6)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/2013176269",
+   "sample": 4,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / crest_width\",\n  \"log(water_level - crest_level + 1e-6) * crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/2013176269",
+   "sample": 5,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"(water_level - crest_level) / (crest_width + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/2013176269",
+   "sample": 6,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / crest_width\",\n  \"log(water_level - crest_level + 1e-6)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/2013176269",
+   "sample": 7,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / crest_width\",\n  \"log(water_level - crest_level + 1e-6) * crest_width\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/705558140",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/705558140",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/705558140",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/705558140",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/705558140",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/705558140",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/705558140",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/705558140",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/887159773",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/887159773",
+   "sample": 1,
+   "completion": "[\"sqrt(rod_length)\", \"sin(swing_angle)\", \"rod_length * sin(swing_angle)\"]"
+  },
+  {
+   "id": "root/Pendulum period/887159773",
+   "sample": 2,
+   "completion": "[\"sqrt(rod_length)\", \"sin(swing_angle)\", \"rod_length * sin(swing_angle)\"]"
+  },
+  {
+   "id": "root/Pendulum period/887159773",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/887159773",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/887159773",
+   "sample": 5,
+   "completion": "[\"sqrt(rod_length)\", \"sin(swing_angle)\", \"log(rod_length + 1)\"]"
+  },
+  {
+   "id": "root/Pendulum period/887159773",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1.0)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/887159773",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/2045131765",
+   "sample": 0,
+   "completion": "[\n  \"substrate*enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/2045131765",
+   "sample": 1,
+   "completion": "[\n  \"substrate*enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/2045131765",
+   "sample": 2,
+   "completion": "[\n  \"substrate*enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/2045131765",
+   "sample": 3,
+   "completion": "[\n  \"substrate*enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/2045131765",
+   "sample": 4,
+   "completion": "[\n  \"substrate*enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(abs(substrate - enzyme_mg))\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/2045131765",
+   "sample": 5,
+   "completion": "[\n  \"substrate*enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(abs(substrate - enzyme_mg))\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/2045131765",
+   "sample": 6,
+   "completion": "[\n  \"substrate*enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(abs(substrate - enzyme_mg))\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/2045131765",
+   "sample": 7,
+   "completion": "[\n  \"substrate/enzyme_mg\",\n  \"sqrt(substrate * enzyme_mg)\",\n  \"log(substrate + 1) + abs(enzyme_mg - 10)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1738269719",
+   "sample": 0,
+   "completion": "[\n  \"light/sqrt(leaf_area)\",\n  \"log(light + 100) - log(leaf_area + 1)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1738269719",
+   "sample": 1,
+   "completion": "[\n  \"light/sqrt(leaf_area)\",\n  \"log(light + 100) - log(leaf_area + 1)\",\n  \"sqrt(leaf_area * light / 1000)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1738269719",
+   "sample": 2,
+   "completion": "[\n  \"light*leaf_area\",\n  \"sqrt(light + 100)\",\n  \"log(leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1738269719",
+   "sample": 3,
+   "completion": "[\n  \"light/sqrt(leaf_area)\",\n  \"log(light + 100) - log(leaf_area + 1)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1738269719",
+   "sample": 4,
+   "completion": "[\n  \"light/sqrt(leaf_area)\",\n  \"log(light + 100) - log(leaf_area + 10)\",\n  \"abs(light - 5000)/leaf_area\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1738269719",
+   "sample": 5,
+   "completion": "[\n  \"light*leaf_area\",\n  \"sqrt(light + leaf_area)\",\n  \"log(leaf_area + 1000)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1738269719",
+   "sample": 6,
+   "completion": "[\n  \"light*leaf_area\",\n  \"sqrt(light + leaf_area)\",\n  \"log(leaf_area + 1000)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1738269719",
+   "sample": 7,
+   "completion": "[\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) / (leaf_area + 1)\",\n  \"exp(-0.001 * leaf_area) * light\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1054666374",
+   "sample": 0,
+   "completion": "[\n  \"floor_area * (10 - outdoor_temp / 10)\",\n  \"abs(outdoor_temp - 25) * log(floor_area + 1)\",\n  \"sqrt(floor_area) * sin(outdoor_temp * 3.14159 / 180)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1054666374",
+   "sample": 1,
+   "completion": "[\n  \"floor_area * (100 - outdoor_temp) / 10\",\n  \"abs(outdoor_temp - 25) * floor_area * 0.01\",\n  \"log(floor_area + 1) + sqrt(abs(outdoor_temp - 20))\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1054666374",
+   "sample": 2,
+   "completion": "[\n  \"floor_area * (10 - outdoor_temp / 10)\",\n  \"abs(outdoor_temp - 22) * log(floor_area + 1)\",\n  \"sqrt(floor_area * sq(outdoor_temp - 20))\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1054666374",
+   "sample": 3,
+   "completion": "[\n  \"floor_area * (10 - abs(outdoor_temp - 25) / 10)\",\n  \"log(floor_area + 100) + sin(outdoor_temp * 0.01)\",\n  \"sqrt(floor_area) * (100 - outdoor_temp) / 10\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1054666374",
+   "sample": 4,
+   "completion": "[\n  \"floor_area * (10 - abs(outdoor_temp - 25))\",\n  \"log(floor_area + 100) + sin(outdoor_temp * 0.01)\",\n  \"sqrt(floor_area) * exp(-outdoor_temp / 100)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1054666374",
+   "sample": 5,
+   "completion": "[\n  \"floor_area * (10 - abs(outdoor_temp - 25)) / 10\",\n  \"log(floor_area + 100) + sin(outdoor_temp * 0.1)\",\n  \"sqrt(floor_area * (outdoor_temp - 15)) * (outdoor_temp < 25 ? 1 : 0)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1054666374",
+   "sample": 6,
+   "completion": "[\n  \"floor_area * (10 - abs(outdoor_temp - 25) / 10)\",\n  \"log(floor_area + 100) + sin(outdoor_temp * 0.1)\",\n  \"sqrt(floor_area) * exp(-outdoor_temp / 100)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1054666374",
+   "sample": 7,
+   "completion": "[\n  \"floor_area * (10 - outdoor_temp / 10)\",\n  \"abs(outdoor_temp - 25) * log(floor_area + 1)\",\n  \"sqrt(floor_area * sq(outdoor_temp - 20))\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1582431290",
+   "sample": 0,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"(water_temp + 4.5) * 0.01 * (water_level - crest_level)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1582431290",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(water_level - crest_level)\",\n  \"log(water_level - crest_level + 1)\",\n  \"abs(water_level - crest_level) * (water_temp + 273.15) / 100\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1582431290",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(water_level - crest_level)\",\n  \"abs(water_level - crest_level) * crest_width\",\n  \"log(water_level - crest_level + 1e-6)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1582431290",
+   "sample": 3,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"(water_temp + 4.5) * 0.01 * (water_level - crest_level)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1582431290",
+   "sample": 4,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"(water_temp + 40) / (gauge + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1582431290",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(water_level - crest_level)\",\n  \"log(water_level - crest_level + 1)\",\n  \"abs(water_level - crest_level) * (water_temp + 10)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1582431290",
+   "sample": 6,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"(water_temp + 4.5) * 0.01 * (water_level - crest_level)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1582431290",
+   "sample": 7,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"(water_temp + 4.5) * 0.01 * (water_level - crest_level)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/2104451857",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 100)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/2104451857",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(water_head)*orifice_area\",\n  \"log(orifice_area + 100) + sin(water_head * 3.14159 / 10)\",\n  \"abs(valve_age - 5) * sqrt(orifice_area / 100)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/2104451857",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(water_head)*orifice_area\",\n  \"log(orifice_area + 100) + sqrt(valve_age)\",\n  \"abs(water_head - 1.0)*orifice_area / (valve_age + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/2104451857",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(water_head)*orifice_area\",\n  \"log(orifice_area + 100) + sqrt(valve_age)\",\n  \"abs(water_head - 1.0) * orifice_area / (valve_age + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/2104451857",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(water_head)*orifice_area\",\n  \"log(abs(valve_age + 1)) * sqrt(orifice_area)\",\n  \"sqrt(water_head + 0.01) * orifice_area / (valve_age + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/2104451857",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(water_head)*orifice_area\",\n  \"log(orifice_area + 100) + sin(water_head * 3.14159 / 10)\",\n  \"abs(valve_age - 5) * sqrt(orifice_area / 100)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/2104451857",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(water_head)*orifice_area\",\n  \"log(abs(valve_age + 1)) * sqrt(orifice_area)\",\n  \"sqrt(water_head + 0.01) * (orifice_area / (valve_age + 1))\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/2104451857",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(water_head)*orifice_area\",\n  \"log(abs(valve_age) + 1) * orifice_area\",\n  \"sqrt(water_head + 0.01) * sq(orifice_area) / (valve_age + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1262244349",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)/swing_angle\",\n  \"log(rod_length + 1000)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1262244349",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)/swing_angle\",\n  \"log(rod_length + 1000)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1262244349",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)/swing_angle\",\n  \"log(rod_length + 1) + abs(bob_mass - 1.0)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1262244349",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)/swing_angle\",\n  \"rod_length*bob_mass/(1+exp(-0.1*rod_length))\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1262244349",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1.0)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1262244349",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1.0)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1262244349",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)/swing_angle\",\n  \"log(rod_length + 1) + abs(bob_mass - 1.0)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1262244349",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)/swing_angle\",\n  \"rod_length * bob_mass / (1 + exp(-0.1 * rod_length))\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/1028581019",
+   "sample": 0,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/1028581019",
+   "sample": 1,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1) - log(enzyme_mg + 1)\",\n  \"sqrt(substrate * enzyme_mg) + 100\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/1028581019",
+   "sample": 2,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1) - log(enzyme_mg + 1)\",\n  \"sqrt(substrate * enzyme_mg) + 100\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/1028581019",
+   "sample": 3,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1) - log(enzyme_mg + 1)\",\n  \"sqrt(substrate * enzyme_mg) + 100\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/1028581019",
+   "sample": 4,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1) + sqrt(enzyme_mg)\",\n  \"abs(substrate - 100) * (enzyme_mg / 10)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/1028581019",
+   "sample": 5,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1) + sqrt(enzyme_mg)\",\n  \"abs(substrate - 1000) / (enzyme_mg + 0.1)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/1028581019",
+   "sample": 6,
+   "completion": "[\n  \"substrate/enzyme_mg\",\n  \"sqrt(substrate * enzyme_mg)\",\n  \"log(substrate + 1) + abs(enzyme_mg - 10)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/1028581019",
+   "sample": 7,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1031016790",
+   "sample": 0,
+   "completion": "[\n  \"log(light + 1)\",\n  \"sqrt(leaf_area) * log(light + 1)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1031016790",
+   "sample": 1,
+   "completion": "[\n  \"log(light + 1)\",\n  \"sqrt(leaf_area) * log(light + 1)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1031016790",
+   "sample": 2,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1031016790",
+   "sample": 3,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1031016790",
+   "sample": 4,
+   "completion": "[\n  \"log(light + 1)\",\n  \"sqrt(leaf_area) * log(light + 1)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1031016790",
+   "sample": 5,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1031016790",
+   "sample": 6,
+   "completion": "[\n  \"log(light + 1)\",\n  \"sqrt(leaf_area * light)\",\n  \"abs(leaf_area - plant * 10)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1031016790",
+   "sample": 7,
+   "completion": "[\n  \"log(light + 1)\",\n  \"sqrt(leaf_area) * log(light + 1)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/186661476",
+   "sample": 0,
+   "completion": "[\n  \"floor_area * (1 - occupancy/100) * (100 - outdoor_temp)/10\",\n  \"log(floor_area + 100) + sqrt(occupancy) * sin(outdoor_temp * 0.01)\",\n  \"abs(outdoor_temp - 25) * exp(-0.01 * floor_area) + occupancy * 0.1\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/186661476",
+   "sample": 1,
+   "completion": "[\n  \"floor_area * (1 - occupancy/100) * (100 - outdoor_temp)/10\",\n  \"abs(log(occupancy + 1)) + sqrt(floor_area) * sin(outdoor_temp * 0.01)\",\n  \"exp(-outdoor_temp / 100) * floor_area * (occupancy / 100) * 0.5\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/186661476",
+   "sample": 2,
+   "completion": "[\n  \"floor_area * (1 - occupancy/100) * (100 - outdoor_temp)/10\",\n  \"log(1 + floor_area) + sqrt(occupancy) * sin(outdoor_temp * 0.01)\",\n  \"abs(floor_area - occupancy * 10) * exp(-outdoor_temp / 100)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/186661476",
+   "sample": 3,
+   "completion": "[\n  \"floor_area * occupancy / (outdoor_temp + 10)\",\n  \"sqrt(floor_area) * log(occupancy + 1)\",\n  \"abs(outdoor_temp - 25) * sqrt(occupancy)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/186661476",
+   "sample": 4,
+   "completion": "[\n  \"floor_area * occupancy / (outdoor_temp + 10)\",\n  \"sqrt(floor_area) * log(occupancy + 1)\",\n  \"abs(outdoor_temp - 25) * sqrt(occupancy / 100)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/186661476",
+   "sample": 5,
+   "completion": "[\n  \"floor_area * (1 - occupancy/100) * (100 - outdoor_temp)/10\",\n  \"log(1 + floor_area) + sqrt(occupancy) * sin(outdoor_temp * 0.01)\",\n  \"abs(outdoor_temp - 25) * exp(-0.01 * floor_area) + sq(occupancy) / 1000\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/186661476",
+   "sample": 6,
+   "completion": "[\n  \"floor_area * occupancy / (outdoor_temp + 10)\",\n  \"log(floor_area + 1) + sqrt(occupancy) * sin(outdoor_temp * 0.01)\",\n  \"abs(occupancy - 50) * exp(-0.001 * floor_area)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/186661476",
+   "sample": 7,
+   "completion": "[\n  \"floor_area * (1 - occupancy/100) * (100 - outdoor_temp)/10\",\n  \"log(1 + floor_area) + sqrt(occupancy) * sin(outdoor_temp * 0.01)\",\n  \"abs(outdoor_temp - 25) * exp(-0.01 * floor_area) + occupancy * 0.1\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1570137536",
+   "sample": 0,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width * 2 * g * 0.611)\",\n  \"abs(water_level - crest_level) / (gauge + 1)\",\n  \"log(water_level - crest_level + 0.01) * crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1570137536",
+   "sample": 1,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width * 2 * 9.81)\",\n  \"abs(gauge - 10) * (water_level - crest_level)\",\n  \"log(water_level - crest_level + 1e-6) * crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1570137536",
+   "sample": 2,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width * 2 * g * 0.6)\",\n  \"abs(water_level - crest_level) / (gauge + 1)\",\n  \"log(water_level - crest_level + 0.01) * crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1570137536",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(gauge * water_level - crest_level)\",\n  \"abs(water_level - crest_level) / (crest_width + 0.1)\",\n  \"log(water_level - crest_level + 1e-6) * gauge\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1570137536",
+   "sample": 4,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width * 2 * 9.81)\",\n  \"abs(gauge - 100) * log(water_level - crest_level + 0.01)\",\n  \"(water_level - crest_level) / (crest_width + 0.1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1570137536",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(gauge * (water_level - crest_level))\",\n  \"abs(water_level - crest_level) * sq(gauge)\",\n  \"log(water_level - crest_level + 1e-6) + sqrt(crest_width)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1570137536",
+   "sample": 6,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width * 2 * 9.81)\",\n  \"log(abs(water_level - crest_level) + 1) + sq(gauge)\",\n  \"abs(water_level - crest_level) / (crest_width + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1570137536",
+   "sample": 7,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width * 2 * g / 9.81)\",\n  \"abs(water_level - crest_level) + (gauge * 0.1)\",\n  \"log(water_level - crest_level + 0.01) * crest_width\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/463512289",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(water_head * orifice_area * 9.81)\",\n  \"log(abs(orifice_area) + 100) - valve_age / 10\",\n  \"sqrt(water_head) * orifice_area / (valve_age + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/463512289",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(water_head*orifice_area*9.81)\",\n  \"log(abs(orifice_area) + 100)\",\n  \"valve_age / (1 + exp(-0.1*valve_age))\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/463512289",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(water_head * orifice_area * 9.81)\",\n  \"log(orifice_area + 100)\",\n  \"abs(valve_age - 5) * sqrt(water_head)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/463512289",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(water_head * orifice_area * 9.81)\",\n  \"log(orifice_area + 100) - log(valve_age + 1)\",\n  \"abs(water_head - 1.0) * sqrt(orifice_area)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/463512289",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(water_head*orifice_area*9.81)\",\n  \"log(orifice_area + 100)\",\n  \"abs(valve_age - 5) * sqrt(water_head)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/463512289",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(water_head * orifice_area * 9.81)\",\n  \"log(orifice_area + 100) - log(valve_age + 1)\",\n  \"abs(water_head - 1.0) * orifice_area / (valve_age + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/463512289",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(water_head*orifice_area*9.81)\",\n  \"log(abs(orifice_area) + 100)\",\n  \"valve_age / (1 + exp(-0.1*valve_age))\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/463512289",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(water_head*orifice_area*9.81)\",\n  \"log(orifice_area + 100)\",\n  \"abs(valve_age - 5) * sqrt(water_head)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/500365251",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/500365251",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/500365251",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/500365251",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/500365251",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/500365251",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/500365251",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/500365251",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/639175253",
+   "sample": 0,
+   "completion": "[\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\",\n  \"abs(log(substrate) - log(enzyme_mg))\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/639175253",
+   "sample": 1,
+   "completion": "[\n  \"log(substrate + 1)\",\n  \"sqrt(abs(enzyme_mg - 10))\",\n  \"enzyme_mg / (substrate + 0.1)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/639175253",
+   "sample": 2,
+   "completion": "[\n  \"log(substrate + 1)\",\n  \"sqrt(abs(substrate - enzyme_mg))\",\n  \"enzyme_mg / (substrate + 10)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/639175253",
+   "sample": 3,
+   "completion": "[\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\",\n  \"abs(log(substrate) - log(enzyme_mg))\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/639175253",
+   "sample": 4,
+   "completion": "[\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\",\n  \"abs(log(substrate) - log(enzyme_mg))\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/639175253",
+   "sample": 5,
+   "completion": "[\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\",\n  \"abs(log(substrate) - log(enzyme_mg))\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/639175253",
+   "sample": 6,
+   "completion": "[\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\",\n  \"abs(log(substrate) - log(enzyme_mg))\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/639175253",
+   "sample": 7,
+   "completion": "[\n  \"log(substrate + 1)\",\n  \"sqrt(abs(substrate - enzyme_mg))\",\n  \"enzyme_mg / (substrate + 100)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/915835826",
+   "sample": 0,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(leaf_area + 100)\",\n  \"abs(chamber_temp - 25)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/915835826",
+   "sample": 1,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(leaf_area + 100)\",\n  \"abs(chamber_temp - 25)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/915835826",
+   "sample": 2,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(leaf_area + 100)\",\n  \"abs(chamber_temp - 25)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/915835826",
+   "sample": 3,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(chamber_temp + 273.15)\",\n  \"abs(light - 1000)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/915835826",
+   "sample": 4,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(chamber_temp + 273.15)\",\n  \"abs(light - 1000)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/915835826",
+   "sample": 5,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(chamber_temp + 273.15)\",\n  \"abs(light - 500) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/915835826",
+   "sample": 6,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(chamber_temp + 273.15)\",\n  \"abs(light - 1000)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/915835826",
+   "sample": 7,
+   "completion": "[\n  \"light*leaf_area\",\n  \"log(chamber_temp + 273.15)\",\n  \"abs(light - 1000)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1511756038",
+   "sample": 0,
+   "completion": "[\n  \"occupancy * outdoor_temp / floor_area\",\n  \"abs(occupancy - 50) * log(1 + outdoor_temp)\",\n  \"sqrt(occupancy * floor_area) + sq(outdoor_temp - 20)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1511756038",
+   "sample": 1,
+   "completion": "[\n  \"occupancy*floor_area\",\n  \"outdoor_temp*abs(weekday-5)\",\n  \"log(occupancy+1)+sqrt(floor_area)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1511756038",
+   "sample": 2,
+   "completion": "[\n  \"occupancy * outdoor_temp / 100\",\n  \"sqrt(floor_area * occupancy)\",\n  \"log(occupancy + 1) + sin(outdoor_temp * 0.01)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1511756038",
+   "sample": 3,
+   "completion": "[\n  \"occupancy * outdoor_temp / 100\",\n  \"sqrt(floor_area * occupancy)\",\n  \"log(occupancy + 1) + sin(outdoor_temp * 0.01)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1511756038",
+   "sample": 4,
+   "completion": "[\n  \"occupancy * outdoor_temp / floor_area\",\n  \"abs(occupancy - 50) * log(1 + outdoor_temp)\",\n  \"sqrt(occupancy * floor_area) + sin(weekday * 0.1)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1511756038",
+   "sample": 5,
+   "completion": "[\n  \"occupancy * outdoor_temp / floor_area\",\n  \"abs(occupancy - 50) * log(1 + outdoor_temp)\",\n  \"sqrt(occupancy * floor_area) + sq(outdoor_temp - 20)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1511756038",
+   "sample": 6,
+   "completion": "[\n  \"abs(occupancy - 50) * (outdoor_temp - 20) / floor_area\",\n  \"log(occupancy + 1) + sq(outdoor_temp - 25) / 100\",\n  \"sqrt(occupancy * floor_area) * (1 - exp(-0.01 * outdoor_temp))\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1511756038",
+   "sample": 7,
+   "completion": "[\n  \"occupancy * outdoor_temp / 100\",\n  \"sqrt(floor_area * occupancy)\",\n  \"log(occupancy + 1) + sin(outdoor_temp * 0.01)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/117260499",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(water_level - crest_level) * crest_width\",\n  \"log(water_level) - log(crest_level)\",\n  \"abs(water_temp - 15) / (water_level - crest_level + 0.01)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/117260499",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(water_level - crest_level)\",\n  \"log(water_level) - log(crest_level)\",\n  \"abs(water_temp - 20) * (water_level - crest_level) / crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/117260499",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(water_level - crest_level) * crest_width\",\n  \"log(water_level) - log(crest_level)\",\n  \"abs(water_temp - 15) / (water_level - crest_level + 0.01)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/117260499",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(water_level - crest_level)\",\n  \"log(water_level) - log(crest_level)\",\n  \"abs(water_temp - 20) / (crest_width + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/117260499",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(water_level - crest_level)\",\n  \"log(water_level + 10)\",\n  \"abs(crest_width - water_level)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/117260499",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(water_level - crest_level)\",\n  \"log(water_level) - log(crest_level)\",\n  \"abs(water_temp - 20) / (crest_width + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/117260499",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(water_level - crest_level) * crest_width\",\n  \"log(water_level) - log(crest_level)\",\n  \"abs(water_temp - 20) / (water_level - crest_level + 0.01)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/117260499",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(water_level - crest_level)\",\n  \"log(water_level) - log(crest_level)\",\n  \"abs(water_temp - 20) / (crest_width + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1784191084",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"log(orifice_area + 1)\",\n  \"valve_age / (tank + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1784191084",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"log(orifice_area + 1)\",\n  \"valve_age / (tank + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1784191084",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"log(orifice_area + 1)\",\n  \"valve_age / (tank + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1784191084",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"log(orifice_area + 1)\",\n  \"valve_age / (tank + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1784191084",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"log(orifice_area + 1)\",\n  \"valve_age / (tank + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1784191084",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area * sqrt(water_head)\",\n  \"log(orifice_area + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1784191084",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"log(orifice_area + 1)\",\n  \"valve_age / (tank + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1784191084",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"log(orifice_area + 1)\",\n  \"valve_age / (tank + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/315573359",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"abs(swing_angle - 0.5) * bench\",\n  \"log(bob_mass + 1.0)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/315573359",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"abs(sin(swing_angle)) * bob_mass\",\n  \"log(rod_length + bench + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/315573359",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"abs(sin(swing_angle)) * bob_mass\",\n  \"log(rod_length + 1) + sin(bench)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/315573359",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"abs(sin(swing_angle)) * bob_mass\",\n  \"log(rod_length + 1) + sin(swing_angle)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/315573359",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"abs(swing_angle - 0.5) * bench\",\n  \"log(bob_mass + 1) + sqrt(rod_length)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/315573359",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"abs(sin(swing_angle)) * bob_mass\",\n  \"log(rod_length + 1) + sin(bench)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/315573359",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"abs(sin(swing_angle)) * bob_mass\",\n  \"log(rod_length + 1) + bench\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/315573359",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(rod_length * 9.81)\",\n  \"abs(sin(swing_angle)) * bob_mass\",\n  \"log(rod_length + bench + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/1636220093",
+   "sample": 0,
+   "completion": "[\n  \"substrate*enzyme_mg\",\n  \"abs(log(substrate + 1)) + abs(log(enzyme_mg + 1))\",\n  \"sqrt(enzyme_mg * substrate) + 100\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/1636220093",
+   "sample": 1,
+   "completion": "[\n  \"substrate*enzyme_mg\",\n  \"abs(substrate - 10)\",\n  \"log(substrate + 1) * enzyme_mg\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/1636220093",
+   "sample": 2,
+   "completion": "[\n  \"substrate*enzyme_mg\",\n  \"log(substrate + 1) + abs(enzyme_mg - 5)\",\n  \"sqrt(enzyme_mg * substrate) / (substrate + 0.1)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/1636220093",
+   "sample": 3,
+   "completion": "[\n  \"substrate * enzyme_mg\",\n  \"abs(substrate - 10)\",\n  \"log(enzyme_mg + 1) + sqrt(substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/1636220093",
+   "sample": 4,
+   "completion": "[\n  \"substrate*enzyme_mg\",\n  \"abs(substrate - 10)\",\n  \"log(enzyme_mg + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/1636220093",
+   "sample": 5,
+   "completion": "[\n  \"substrate * enzyme_mg\",\n  \"abs(substrate - 10)\",\n  \"log(enzyme_mg + 1) + sqrt(substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/1636220093",
+   "sample": 6,
+   "completion": "[\n  \"substrate * enzyme_mg\",\n  \"abs(substrate - 10) + enzyme_mg\",\n  \"log(substrate + 1) + sqrt(enzyme_mg)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/1636220093",
+   "sample": 7,
+   "completion": "[\n  \"substrate * enzyme_mg\",\n  \"abs(log(substrate + 1)) + sqrt(enzyme_mg)\",\n  \"abs(enzyme_mg - substrate) * 0.5\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1191683511",
+   "sample": 0,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1191683511",
+   "sample": 1,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) * (plant / 100)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1191683511",
+   "sample": 2,
+   "completion": "[\n  \"log(light + 100)\",\n  \"sqrt(leaf_area) * light / 1000\",\n  \"abs(light - leaf_area * 10)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1191683511",
+   "sample": 3,
+   "completion": "[\n  \"log(light + 100)\",\n  \"sqrt(leaf_area) * light / 1000\",\n  \"abs(light - leaf_area * 10)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1191683511",
+   "sample": 4,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) * (plant / 100)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1191683511",
+   "sample": 5,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1191683511",
+   "sample": 6,
+   "completion": "[\n  \"log(light + 100)\",\n  \"sqrt(leaf_area) * light / 1000\",\n  \"abs(light - leaf_area * 10)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/1191683511",
+   "sample": 7,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) / (leaf_area + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1950682204",
+   "sample": 0,
+   "completion": "[\n  \"outdoor_temp * floor_area\",\n  \"abs(outdoor_temp - 20) * floor_area / 100\",\n  \"log(floor_area + 1) + sqrt(abs(outdoor_temp - 25))\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1950682204",
+   "sample": 1,
+   "completion": "[\n  \"outdoor_temp * floor_area\",\n  \"abs(outdoor_temp - 20) * floor_area / 100\",\n  \"log(floor_area + 1) + sqrt(abs(outdoor_temp - 25))\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1950682204",
+   "sample": 2,
+   "completion": "[\n  \"outdoor_temp * floor_area\",\n  \"abs(outdoor_temp - 20) * log(floor_area + 1)\",\n  \"sqrt(floor_area) + sin(outdoor_temp * 0.1)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1950682204",
+   "sample": 3,
+   "completion": "[\n  \"outdoor_temp * floor_area\",\n  \"abs(outdoor_temp - 20) * floor_area / 100\",\n  \"log(floor_area + 1) + sqrt(abs(outdoor_temp - 25))\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1950682204",
+   "sample": 4,
+   "completion": "[\n  \"outdoor_temp * floor_area\",\n  \"abs(outdoor_temp - 20) * floor_area / 100\",\n  \"log(floor_area + 1) + sqrt(abs(outdoor_temp - 25))\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1950682204",
+   "sample": 5,
+   "completion": "[\n  \"outdoor_temp * floor_area\",\n  \"abs(outdoor_temp - 20) * floor_area / 100\",\n  \"log(floor_area + 1) + sin(outdoor_temp * 0.1)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1950682204",
+   "sample": 6,
+   "completion": "[\n  \"outdoor_temp * floor_area\",\n  \"abs(outdoor_temp - 25) * floor_area / 100\",\n  \"log(floor_area + 1) + sqrt(abs(outdoor_temp - 20))\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1950682204",
+   "sample": 7,
+   "completion": "[\n  \"outdoor_temp * floor_area\",\n  \"abs(outdoor_temp - 25) * floor_area / 100\",\n  \"log(floor_area + 1) + sqrt(abs(outdoor_temp - 20))\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1769162243",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(crest_width * (water_level - crest_level))\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"sqrt(water_temp + 273.15) * (crest_width / (water_level - crest_level + 0.01))\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1769162243",
+   "sample": 1,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"(water_temp + 15) / (crest_width + 0.1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1769162243",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(crest_width * (water_level - crest_level))\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"sqrt(water_temp + 273.15) * (crest_width / (water_level - crest_level + 0.01))\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1769162243",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(crest_width * (water_level - crest_level))\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"sqrt(water_temp + 10) * (water_level - crest_level) / (crest_width + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1769162243",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(crest_width * (water_level - crest_level))\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"sqrt(water_temp + 273.15) * (crest_width / (water_level - crest_level + 0.01))\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1769162243",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(crest_width * (water_level - crest_level))\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"sqrt(water_temp + 273.15) * (crest_width / 10)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1769162243",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(crest_width * (water_level - crest_level))\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"sqrt(water_temp + 10) * (water_level - crest_level) / (crest_width + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1769162243",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(crest_width * (water_level - crest_level))\",\n  \"log(abs(water_level - crest_level) + 1)\",\n  \"exp(-0.1 * (water_temp - 15)) * sqrt(crest_width)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/522835006",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(water_head * orifice_area * 9.81)\",\n  \"log(orifice_area + 100)\",\n  \"abs(valve_age - 5) * sqrt(water_head)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/522835006",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(water_head * orifice_area * 9.81)\",\n  \"log(orifice_area + 100)\",\n  \"abs(valve_age - 5) * water_head\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/522835006",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(water_head * orifice_area * 9.81)\",\n  \"log(orifice_area + 100) - log(valve_age + 1)\",\n  \"sqrt(water_head) * (orifice_area / 1000)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/522835006",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(water_head * orifice_area * 9.81)\",\n  \"log(orifice_area + 100) - log(valve_age + 1)\",\n  \"sqrt(water_head) * (orifice_area / 100)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/522835006",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(water_head * orifice_area * 9.81)\",\n  \"log(orifice_area + 100)\",\n  \"abs(valve_age - 5) * water_head\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/522835006",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(water_head * orifice_area * 9.81)\",\n  \"log(orifice_area + 100)\",\n  \"abs(valve_age - 5) * water_head\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/522835006",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(water_head * orifice_area * 9.81)\",\n  \"log(orifice_area + 100) - log(valve_age + 1)\",\n  \"abs(water_head - 1.0) * orifice_area / (valve_age + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/522835006",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(water_head * orifice_area * 9.81)\",\n  \"log(orifice_area + 100) - log(valve_age + 1)\",\n  \"abs(water_head - 1.0) * orifice_area / (valve_age + 5)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1249807576",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"rod_length / (1 + abs(swing_angle))\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1249807576",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"rod_length / (1 + abs(swing_angle))\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1249807576",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)/swing_angle\",\n  \"rod_length*bench\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1249807576",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1.0)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1249807576",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"rod_length / (1 + abs(swing_angle))\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1249807576",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)/swing_angle\",\n  \"rod_length*bench\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1249807576",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)/swing_angle\",\n  \"rod_length*bench\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1249807576",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"rod_length / (1 + abs(swing_angle))\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/624412230",
+   "sample": 0,
+   "completion": "[\n  \"substrate/enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/624412230",
+   "sample": 1,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1) - log(enzyme_mg + 1)\",\n  \"sqrt(substrate * enzyme_mg) + 100\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/624412230",
+   "sample": 2,
+   "completion": "[\n  \"substrate/enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/624412230",
+   "sample": 3,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1) - log(enzyme_mg + 1)\",\n  \"sqrt(substrate * enzyme_mg) + 100\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/624412230",
+   "sample": 4,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1) + sqrt(enzyme_mg)\",\n  \"abs(substrate - 100) * (enzyme_mg / 10)\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/624412230",
+   "sample": 5,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1)\",\n  \"sqrt(enzyme_mg * substrate) / 100\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/624412230",
+   "sample": 6,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1) + sqrt(enzyme_mg)\",\n  \"abs(substrate - 1000) * (1 + exp(-0.001 * enzyme_mg))\"\n]"
+  },
+  {
+   "id": "saturation/Enzyme reaction velocity/624412230",
+   "sample": 7,
+   "completion": "[\n  \"substrate / enzyme_mg\",\n  \"log(substrate + 1) + sqrt(enzyme_mg)\",\n  \"abs(substrate - 1000) * (1 + exp(-0.001 * enzyme_mg))\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/768869513",
+   "sample": 0,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) / (plant + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/768869513",
+   "sample": 1,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) / (plant + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/768869513",
+   "sample": 2,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) * (leaf_area / 100)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/768869513",
+   "sample": 3,
+   "completion": "[\n  \"log(light + 1)\",\n  \"sqrt(leaf_area) * light / 1000\",\n  \"abs(light - 500) / (plant + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/768869513",
+   "sample": 4,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) / (plant + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/768869513",
+   "sample": 5,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) * (plant == 1 ? 1 : 0)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/768869513",
+   "sample": 6,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) / (plant + 1)\"\n]"
+  },
+  {
+   "id": "saturation/Leaf photosynthesis/768869513",
+   "sample": 7,
+   "completion": "[\n  \"light / leaf_area\",\n  \"log(light + 1) + sqrt(leaf_area)\",\n  \"abs(light - 1000) / (plant + 1)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1802626270",
+   "sample": 0,
+   "completion": "[\n  \"floor_area * (10 - abs(outdoor_temp - 25)) / 10\",\n  \"log(floor_area + 1) + sin(outdoor_temp * 0.1)\",\n  \"sqrt(1000 * floor_area) - exp(-outdoor_temp / 10)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1802626270",
+   "sample": 1,
+   "completion": "[\n  \"floor_area * (10 - abs(outdoor_temp - 25) / 10)\",\n  \"log(floor_area + 1) + sin(outdoor_temp * 0.01)\",\n  \"sqrt(floor_area) * (outdoor_temp - 20) / 10\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1802626270",
+   "sample": 2,
+   "completion": "[\n  \"floor_area * (10 - abs(outdoor_temp - 25))\",\n  \"log(floor_area + 1) + sqrt(1000 - sq(outdoor_temp - 20))\",\n  \"abs(outdoor_temp - 22) * (floor_area / 100)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1802626270",
+   "sample": 3,
+   "completion": "[\n  \"floor_area * (100 - outdoor_temp) / 10\",\n  \"abs(outdoor_temp - 20) * log(1 + floor_area / 100)\",\n  \"sqrt(floor_area) * sin(outdoor_temp * 0.01 * 3.14159)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1802626270",
+   "sample": 4,
+   "completion": "[\n  \"floor_area * (10 - outdoor_temp / 10)\",\n  \"abs(outdoor_temp - 22) * log(floor_area + 1)\",\n  \"sqrt(floor_area * sq(outdoor_temp - 25))\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1802626270",
+   "sample": 5,
+   "completion": "[\n  \"floor_area * (10 - abs(outdoor_temp - 25)) / 10\",\n  \"log(floor_area + 100) + sin(outdoor_temp * 0.1)\",\n  \"sqrt(floor_area) * exp(-outdoor_temp / 100)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1802626270",
+   "sample": 6,
+   "completion": "[\n  \"floor_area * (10 - abs(outdoor_temp - 25))\",\n  \"log(floor_area + 100) + sin(outdoor_temp * 0.1)\",\n  \"sqrt(floor_area * (outdoor_temp - 15)) * (outdoor_temp < 25 ? 1 : 0)\"\n]"
+  },
+  {
+   "id": "hinge/Office cooling energy/1802626270",
+   "sample": 7,
+   "completion": "[\n  \"floor_area * (10 - abs(outdoor_temp - 25)) / 10\",\n  \"log(floor_area + 100) + sin(outdoor_temp * 0.1)\",\n  \"sqrt(floor_area) * exp(-outdoor_temp / 100)\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1952980542",
+   "sample": 0,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / (crest_width + 1.0)\",\n  \"log(water_level - crest_level + 1.0) * crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1952980542",
+   "sample": 1,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / (crest_width + 1.0)\",\n  \"log(water_level - crest_level + 0.001) * crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1952980542",
+   "sample": 2,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / (crest_width + 1.0)\",\n  \"log(water_level - crest_level + 1.0) * crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1952980542",
+   "sample": 3,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / (crest_width + 1.0)\",\n  \"log(water_level - crest_level + 0.001) * crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1952980542",
+   "sample": 4,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / (crest_width + 1)\",\n  \"log(water_level - crest_level + 1) * crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1952980542",
+   "sample": 5,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / (crest_width + 1)\",\n  \"log(water_level - crest_level + 1) * crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1952980542",
+   "sample": 6,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / (crest_width + 1.0)\",\n  \"log(water_level - crest_level + 0.001) * crest_width\"\n]"
+  },
+  {
+   "id": "hinge/Weir overflow discharge/1952980542",
+   "sample": 7,
+   "completion": "[\n  \"sqrt((water_level - crest_level) * crest_width)\",\n  \"abs(water_level - crest_level) / (crest_width + 1.0)\",\n  \"log(water_level - crest_level + 0.001) * crest_width\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1855608278",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area/sqrt(water_head)\",\n  \"log(abs(valve_age) + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1855608278",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area/sqrt(water_head)\",\n  \"log(abs(orifice_area) + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1855608278",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(water_head)*orifice_area\",\n  \"log(water_head + 1) * sqrt(orifice_area)\",\n  \"abs(valve_age - 5) / (water_head + 0.01)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1855608278",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area / 100\",\n  \"log(water_head + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1855608278",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area/sqrt(water_head)\",\n  \"log(orifice_area + 100)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1855608278",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area / 100\",\n  \"log(water_head + 1)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1855608278",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area/sqrt(water_head)\",\n  \"log(1 + valve_age)\"\n]"
+  },
+  {
+   "id": "root/Tank orifice outflow/1855608278",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(water_head)\",\n  \"orifice_area/sqrt(water_head)\",\n  \"log(orifice_area + 100)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1730399718",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1.0)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1730399718",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1.0)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1730399718",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1730399718",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1.0)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1730399718",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1.0)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1730399718",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1730399718",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1)\"\n]"
+  },
+  {
+   "id": "root/Pendulum period/1730399718",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(rod_length)\",\n  \"sin(swing_angle)\",\n  \"log(rod_length + 1.0)\"\n]"
+  },
+  {
+   "id": "real/yacht",
+   "sample": 0,
+   "completion": "[\n  \"sqrt(prism * (1 - buoy))\",\n  \"log(1 + slender * beam_draft)\",\n  \"abs(froude - sqrt(prism)) * (length_beam + 100)\"\n]"
+  },
+  {
+   "id": "real/yacht",
+   "sample": 1,
+   "completion": "[\n  \"sqrt(prism * (1 - buoy))\",\n  \"log(1 + slender * beam_draft)\",\n  \"abs(froude - 0.5) * (prism + 0.1 * length_beam)\"\n]"
+  },
+  {
+   "id": "real/yacht",
+   "sample": 2,
+   "completion": "[\n  \"sqrt(prism * (1 - buoy))\",\n  \"log(1 + slender * beam_draft)\",\n  \"abs(froude - 0.5) * (prism + 0.1) / (length_beam + 1)\"\n]"
+  },
+  {
+   "id": "real/yacht",
+   "sample": 3,
+   "completion": "[\n  \"sqrt(prism*slender + 0.01)\",\n  \"log(abs(prism - 0.5) + 0.001) + sin(froude * 0.1)\",\n  \"prism + (beam_draft / (length_beam + 100))\"\n]"
+  },
+  {
+   "id": "real/yacht",
+   "sample": 4,
+   "completion": "[\n  \"sqrt(prism * (1 - buoy))\",\n  \"log(1 + slender * beam_draft)\",\n  \"abs(froude - 0.5) * (prism + 0.1 * length_beam)\"\n]"
+  },
+  {
+   "id": "real/yacht",
+   "sample": 5,
+   "completion": "[\n  \"sqrt(prism*slender + 0.01)\",\n  \"log(abs(prism - 0.4) + 0.001) + sqrt(froude)\",\n  \"prism + (beam_draft / (length_beam + 100))\"\n]"
+  },
+  {
+   "id": "real/yacht",
+   "sample": 6,
+   "completion": "[\n  \"sqrt(prism * (1 - buoy))\",\n  \"log(1 + slender * beam_draft)\",\n  \"abs(froude - 0.5) * (prism + 0.1)\"\n]"
+  },
+  {
+   "id": "real/yacht",
+   "sample": 7,
+   "completion": "[\n  \"sqrt(prism*slender + 0.1)\",\n  \"log(abs(prism - 0.5) + 0.01) + sqrt(froude)\",\n  \"prism + (beam_draft / (length_beam + 100))\"\n]"
+  },
+  {
+   "id": "real/concrete",
+   "sample": 0,
+   "completion": "[\n  \"log(water + 100) - log(fine + 100)\",\n  \"sqrt(cement * slag / (coarse + 1000))\",\n  \"(age + 1) * (plastic / (water + 10))\"\n]"
+  },
+  {
+   "id": "real/concrete",
+   "sample": 1,
+   "completion": "[\n  \"log(water/(cement + slag + ash))\",\n  \"sqrt((fine + coarse) / (water + plastic))\",\n  \"abs(age - 28) * (slag + ash) / (cement + plastic)\"\n]"
+  },
+  {
+   "id": "real/concrete",
+   "sample": 2,
+   "completion": "[\n  \"log(water + 100)\",\n  \"sqrt(cement + slag + ash) - sqrt(fine + coarse)\",\n  \"age * (plastic / (water + 100))\"\n]"
+  },
+  {
+   "id": "real/concrete",
+   "sample": 3,
+   "completion": "[\n  \"log(cement + slag + ash + water + coarse + fine)\",\n  \"sqrt(age * (cement - water) / (coarse + fine))\",\n  \"abs(plastic - (water / (cement + slag + ash)))\"\n]"
+  },
+  {
+   "id": "real/concrete",
+   "sample": 4,
+   "completion": "[\n  \"log(cement + 1000)\",\n  \"sqrt(water / (slag + ash + 1))\",\n  \"abs(age - 28) * (plastic / (coarse + fine + 1))\"\n]"
+  },
+  {
+   "id": "real/concrete",
+   "sample": 5,
+   "completion": "[\n  \"log(cement + 1000)\",\n  \"sqrt(age * (fine + coarse) / 1000)\",\n  \"(slag + ash) / (water + 100)\"\n]"
+  },
+  {
+   "id": "real/concrete",
+   "sample": 6,
+   "completion": "[\n  \"log(cement + 100)\",\n  \"sqrt(age * (slag + ash))\",\n  \"abs(water - (cement + fine + coarse)) / 10\"\n]"
+  },
+  {
+   "id": "real/concrete",
+   "sample": 7,
+   "completion": "[\n  \"log(water + 100) - log(fine + 100)\",\n  \"sqrt(cement + slag) / (age + 1)\",\n  \"(plastic + ash) / (coarse + fine + 1)\"\n]"
+  },
+  {
+   "id": "real/airfoil",
+   "sample": 0,
+   "completion": "[\n  \"log(speed + 100) + sin(angle * 3.14159 / 180)\",\n  \"sqrt(chord * thickness) + abs(angle - 90)\",\n  \"speed / (frequency + 1) * (1 + cos(angle * 3.14159 / 180))\"\n]"
+  },
+  {
+   "id": "real/airfoil",
+   "sample": 1,
+   "completion": "[\n  \"log(speed) + sin(angle * 0.0174533) * thickness\",\n  \"sqrt(chord * speed) - abs(angle - 90) * 0.01\",\n  \"exp(-0.001 * frequency) * (speed / chord)\"\n]"
+  },
+  {
+   "id": "real/airfoil",
+   "sample": 2,
+   "completion": "[\n  \"log(speed) + sin(angle * 0.0174533) * thickness\",\n  \"sqrt(chord * speed) - abs(angle) * 0.001\",\n  \"exp(-0.001 * (frequency - 1000)) * (speed / chord)\"\n]"
+  },
+  {
+   "id": "real/airfoil",
+   "sample": 3,
+   "completion": "[\n  \"log(frequency + 1) + sin(angle * 3.14159 / 180)\",\n  \"sqrt(chord * speed) / (thickness + 0.001)\",\n  \"abs(angle - 90) * log(speed + 1)\"\n]"
+  },
+  {
+   "id": "real/airfoil",
+   "sample": 4,
+   "completion": "[\n  \"log(speed) + sin(angle * 0.0174533) * thickness\",\n  \"sqrt(chord * speed) / (1 + abs(angle) * 0.001)\",\n  \"exp(-0.001 * frequency) * (speed / chord)\"\n]"
+  },
+  {
+   "id": "real/airfoil",
+   "sample": 5,
+   "completion": "[\n  \"log(frequency + 1) + sin(angle * 3.14159 / 180)\",\n  \"speed / chord + abs(thickness - 0.001)\",\n  \"sqrt(speed * speed + frequency * frequency) * (angle / 100)\"\n]"
+  },
+  {
+   "id": "real/airfoil",
+   "sample": 6,
+   "completion": "[\n  \"log(frequency + 1)\",\n  \"sqrt(chord * speed) * cos(angle * 3.14159 / 180)\",\n  \"abs(thickness - speed / 1000)\"\n]"
+  },
+  {
+   "id": "real/airfoil",
+   "sample": 7,
+   "completion": "[\n  \"log(frequency + 1)\",\n  \"sqrt(chord * speed) / (angle + 1)\",\n  \"abs(sin(3.14159 * frequency / 100)) * thickness\"\n]"
+  },
+  {
+   "id": "real/building",
+   "sample": 0,
+   "completion": "[\n  \"log(glass + 0.001) * (surface - wall - roof) / (height + 1)\",\n  \"sqrt(abs(orient3 - orient4) + orient5) * (wall + roof) / (surface + 100)\",\n  \"abs(dist1 - dist2) * (height * glass) / (surface + 1000)\"\n]"
+  },
+  {
+   "id": "real/building",
+   "sample": 1,
+   "completion": "[\n  \"log(glass + 0.001) + sqrt(wall + roof)\",\n  \"abs(orient3 - orient4) * (surface / (height + 1))\",\n  \"sqrt(dist1 * dist2 + dist3 * dist4) + (compact * 100)\"\n]"
+  },
+  {
+   "id": "real/building",
+   "sample": 2,
+   "completion": "[\n  \"log(glass + 0.001) + sqrt(wall + roof)\",\n  \"abs(orient3 - orient4) * (surface / (height + 1))\",\n  \"exp(-0.01 * (dist1 + dist2 + dist3 + dist4 + dist5)) * (compact + glass)\"\n]"
+  },
+  {
+   "id": "real/building",
+   "sample": 3,
+   "completion": "[\n  \"log(glass + 0.001) + sqrt(wall + roof)\",\n  \"abs(orient3 - orient4) * (height - 10) / (surface + 1)\",\n  \"sqrt(dist1 * dist2 + dist3 * dist4) + log(1 + glass)\"\n]"
+  },
+  {
+   "id": "real/building",
+   "sample": 4,
+   "completion": "[\n  \"log(glass + 0.001) + sqrt(wall + roof) * orient3\",\n  \"abs(dist1 - dist2) * (height - 10) / (surface + 1)\",\n  \"exp(-compact) * (surface + wall + roof) * (orient5 + dist3)\"\n]"
+  },
+  {
+   "id": "real/building",
+   "sample": 5,
+   "completion": "[\n  \"log(glass + 0.001) * (surface - wall - roof)\",\n  \"sqrt(abs(orient3 - orient4) + 1) * (height + wall)\",\n  \"abs(dist1 - dist5) * (compact + 0.1) * (glass * 100)\"\n]"
+  },
+  {
+   "id": "real/building",
+   "sample": 6,
+   "completion": "[\n  \"log(glass + 0.001) * (surface - wall - roof) / (height + 1)\",\n  \"abs(wall - roof) * (orient3 + orient4 + orient5) / (dist1 + dist2 + dist3 + 1)\",\n  \"sqrt(compact * sq(surface)) + (dist4 * dist5) * (height - 10)\"\n]"
+  },
+  {
+   "id": "real/building",
+   "sample": 7,
+   "completion": "[\n  \"log(glass + 0.001) * (surface - wall - roof)\",\n  \"abs(orient3 - orient4) * (height + wall) / (surface + 1)\",\n  \"sqrt(dist1 * dist2 + dist3 * dist4) * (compact + 0.1)\"\n]"
+  }
+ ]
+}

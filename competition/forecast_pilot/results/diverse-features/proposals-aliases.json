@@ -1,0 +1,116 @@
+{
+  "bike": {
+    "codex": [
+      [
+        "workday * pos(1 - abs(hour - 8) / 3)",
+        "workday * pos(1 - abs(hour - 17) / 3)",
+        "(1 - workday) * pos(1 - abs(hour - 14) / 5)"
+      ],
+      [
+        "workday * (pos(1 - abs(hour - 8) / 2.5) - 0.6 * pos(1 - abs(hour - 13) / 4))",
+        "(lag168 - lag169) * (lag1 - lag169) / (lag1 + lag169 + 40)",
+        "(lag24 - lag25) * (lag1 - lag25) / (lag1 + lag25 + 40)"
+      ]
+    ],
+    "qwen": [
+      [
+        "abs(lag1 - lag2) * (temp1 - hum1) / (1 + abs(lag24 - lag25))",
+        "log(1 + lag168) * sin(temp1) + cos(hum1) * sqrt(abs(lag2 - lag1))",
+        "(workday * trend + lag169) / (1 + exp(-0.5 * (temp1 - 20)))"
+      ],
+      [
+        "abs(lag1 - lag2)",
+        "log(lag168 + 1) - log(lag169 + 1)",
+        "sin(temp1 * 0.01) + cos(hum1 * 0.01) * exp(lag2 - lag24)"
+      ]
+    ],
+    "qwen_demo": [
+      [
+        "lag1 + lag2 - lag24",
+        "temp1 * (1 + sin(hum1 * 0.1))",
+        "abs(lag168 - lag169) / (1 + exp(-0.01 * (temp1 - 20)))"
+      ],
+      [
+        "lag1 + lag2 - lag24",
+        "temp1 * (1 + sin(hum1 * 0.1))",
+        "abs(lag168 - lag169) + sqrt(lag2 * 0.01)"
+      ]
+    ]
+  },
+  "concrete": {
+    "codex": [
+      [
+        "(cement / water) * age / (age + 5)",
+        "(slag / water) * age / (age + 18)",
+        "(ash / water) * age / (age + 35)"
+      ],
+      [
+        "exp(-2.5 * water / (cement + 0.65 * slag + 0.35 * ash)) * log(1 + age)",
+        "((slag + ash) / water) * log(1 + age / 14)",
+        "(sqrt(age) / (sqrt(age) + 3)) * sq((cement + 0.7 * slag + 0.4 * ash) / water)"
+      ]
+    ],
+    "qwen": [
+      [
+        "sqrt(cement + slag) * log(1 + (water / (cement + slag)))",
+        "abs(sin(age * 0.01)) * (cement - ash) / (1 + exp(-0.001 * (plastic + coarse + fine)))",
+        "sqrt(cement * (1 + (coarse / fine))) * exp(-0.001 * age) + log(1 + (plastic / (cement + slag)))"
+      ],
+      [
+        "sqrt(cement + slag) * log(abs(1 + (age / 1000)))",
+        "exp(-(age / 1000)) * (cement - ash) + sqrt(fine * coarse) * sin(age / 100)",
+        "abs(cement - (slag + ash)) / (1 + exp(-0.001 * (plastic + age)))"
+      ]
+    ],
+    "qwen_demo": [
+      [
+        "sqrt(cement + slag) * (1 + (ash / (water + plastic))) * (1 + (coarse / (fine + coarse))) * (1 + (age / 100))",
+        "log(1 + cement) + sqrt(abs(ash - water)) + (plastic / (coarse + fine)) * age * 0.1",
+        "exp(-0.001 * (age * age)) * (cement + slag + ash) / (water + plastic + 100)"
+      ],
+      [
+        "sqrt(cement + slag + ash) * (water / (plastic + 1)) * (1 + 0.01 * age)",
+        "log(cement + fine + coarse) + sqrt(abs(ash - water)) * (1 + exp(-0.001 * age))",
+        "(cement - 1000) / (1 + exp(-0.01 * (age - 28))) * (1 + sin(age * 0.01)) * sqrt(plastic)"
+      ]
+    ]
+  },
+  "airfoil": {
+    "codex": [
+      [
+        "log(thickness) + 5 * log(speed)",
+        "log(frequency * thickness / speed)",
+        "sq(log(frequency * thickness / (0.15 * speed)))"
+      ],
+      [
+        "log(thickness) + 5 * log(speed)",
+        "pos(log(frequency * thickness / (0.12 * speed)))",
+        "log(frequency / 1000) * log(1 + angle)"
+      ]
+    ],
+    "qwen": [
+      [
+        "sqrt(abs(sin(frequency * 0.01) * angle + log(1 + speed / 100))) * sqrt(chord * (1 - exp(-0.001 * thickness)))",
+        "abs(cos(frequency / 1000) + sin(angle * 0.1)) * (speed / 100 + 1) * sqrt(chord * (1 + 0.01 * thickness))",
+        "(log(1 + speed) + sin(angle * 0.01)) * (chord / 10 + sqrt(abs(thickness))) / (1 + exp(-0.01 * frequency))"
+      ],
+      [
+        "log(1 + frequency / 1000) * sin(angle * 3.141592653589793 / 180) * sqrt(chord) / (speed + 1)",
+        "abs(sin(frequency * 3.141592653589793 / 5000)) * exp(-0.001 * angle) * sqrt(thickness) * (1 + cos(angle * 3.141592653589793 / 180))",
+        "sqrt(frequency * chord) * (1 - exp(-0.0001 * speed)) * sin(angle * 3.141592653589793 / 180) / (1 + abs(cos(angle * 3.141592653589793 / 180)))"
+      ]
+    ],
+    "qwen_demo": [
+      [
+        "sqrt(frequency) * cos(angle * 3.141592653589793 / 180) * log(chord + speed)",
+        "abs(sin(frequency / 1000)) * sqrt(chord) * (speed / (angle + 1))",
+        "exp(-0.01 * angle) * log(frequency + 1000) * sqrt(thickness)"
+      ],
+      [
+        "sqrt(frequency) * cos(angle * 3.141592653589793 / 180) * log(chord + speed)",
+        "abs(sin(angle * 3.141592653589793 / 180)) * sqrt(frequency / 1000) + exp(-0.1 * speed)",
+        "log(frequency + 1000) * sqrt(chord) / (1 + abs(sin(angle * 3.141592653589793 / 180)))"
+      ]
+    ]
+  }
+}

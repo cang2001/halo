@@ -1,0 +1,253 @@
+{
+  "experiment": "law_knowledge_probe_v1",
+  "checkpoint": {
+    "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "quantized_repo": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "quantized_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "filename": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "bytes": 2497280736,
+    "sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+    "quantization": "Q4_K_M"
+  },
+  "runtime": {
+    "tag": "b13056",
+    "revision": "d7e1e799b8d5c0c510b6656e079df62fe4f889ac",
+    "macos_arm64_archive_sha256": "e85d607fc55a8bc051df0238c930c7432756f93bf31623ad06a346dea1fc86b1",
+    "macos_arm64_server_sha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6"
+  },
+  "sampling": {
+    "n_predict": 512,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "samplers": [
+      "top_k",
+      "top_p",
+      "temperature"
+    ],
+    "ignore_eos": false,
+    "cache_prompt": false,
+    "return_tokens": true
+  },
+  "tasks": [
+    {
+      "id": "yacht/law/17",
+      "kind": "yacht",
+      "arm": "law",
+      "format": "text",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert engineer. Answer accurately and concisely."
+        },
+        {
+          "role": "user",
+          "content": "How does the residuary resistance per unit weight of displacement of a sailing yacht hull change as its Froude number increases from 0.125 to 0.45? Describe the shape of the curve."
+        }
+      ],
+      "messages_sha256": "5166d8b0861b07e47c55ca7a61622935d40cb4edacbed7415a6c64851844b926"
+    },
+    {
+      "id": "yacht/expression/17",
+      "kind": "yacht",
+      "arm": "expression",
+      "format": "text",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert engineer. Answer accurately and concisely."
+        },
+        {
+          "role": "user",
+          "content": "Give a simple formula for how the residuary resistance per unit weight of displacement of a sailing yacht hull scales with Froude number Fn between 0.125 and 0.45. Finish with one line of the form EXPRESSION: <formula>, using only the variables Fn, numbers, + - * / **, exp, log and sqrt."
+        }
+      ],
+      "messages_sha256": "d8ba824d52a9b4e526175102290b17d7dbc7d1a5c65964d1ee883a2640000b25"
+    },
+    {
+      "id": "concrete/law/17",
+      "kind": "concrete",
+      "arm": "law",
+      "format": "text",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert engineer. Answer accurately and concisely."
+        },
+        {
+          "role": "user",
+          "content": "How does the compressive strength of concrete depend on its water-to-cement ratio and on its age since casting? Name any classical law that applies."
+        }
+      ],
+      "messages_sha256": "86725d22848cfe8c3a650011d856de25c972aa362bccd6cc05de83b869aa279f"
+    },
+    {
+      "id": "concrete/expression/17",
+      "kind": "concrete",
+      "arm": "expression",
+      "format": "text",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert engineer. Answer accurately and concisely."
+        },
+        {
+          "role": "user",
+          "content": "Give a simple formula for concrete compressive strength in terms of the water-to-cement ratio w and the age t in days. Finish with one line of the form EXPRESSION: <formula>, using only the variables w, t, numbers, + - * / **, exp, log and sqrt."
+        }
+      ],
+      "messages_sha256": "4392302a04df3a40f289578cd421bf50b3dfc7590d4f81ac9cec6dc1a4e93eb4"
+    },
+    {
+      "id": "building/law/17",
+      "kind": "building",
+      "arm": "law",
+      "format": "text",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert engineer. Answer accurately and concisely."
+        },
+        {
+          "role": "user",
+          "content": "What determines the heating load of a building through its envelope? Explain how window area, the ratio of envelope surface area to volume, and the thermal transmittance of walls, roof and windows affect it."
+        }
+      ],
+      "messages_sha256": "fe074e45d3dd03fc6dfd391e742f86f570d3a504419dad5775ea70adcf8f9ed8"
+    },
+    {
+      "id": "building/expression/17",
+      "kind": "building",
+      "arm": "expression",
+      "format": "text",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert engineer. Answer accurately and concisely."
+        },
+        {
+          "role": "user",
+          "content": "Give a formula for steady-state heat loss through a building envelope in terms of the wall, roof and window areas A_wall, A_roof, A_glass, their thermal transmittances U_wall, U_roof, U_glass, and the indoor-outdoor temperature difference dT. Finish with one line of the form EXPRESSION: <formula>, using only the variables A_wall, A_roof, A_glass, U_wall, U_roof, U_glass, dT, numbers, + - * / **, exp, log and sqrt."
+        }
+      ],
+      "messages_sha256": "d2d44675e832e855bef3351a2640b64336ceaeffb064676ed6c8012f7bb891a2"
+    },
+    {
+      "id": "yacht/law/83",
+      "kind": "yacht",
+      "arm": "law",
+      "format": "text",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert engineer. Answer accurately and concisely."
+        },
+        {
+          "role": "user",
+          "content": "How does the residuary resistance per unit weight of displacement of a sailing yacht hull change as its Froude number increases from 0.125 to 0.45? Describe the shape of the curve."
+        }
+      ],
+      "messages_sha256": "5166d8b0861b07e47c55ca7a61622935d40cb4edacbed7415a6c64851844b926"
+    },
+    {
+      "id": "yacht/expression/83",
+      "kind": "yacht",
+      "arm": "expression",
+      "format": "text",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert engineer. Answer accurately and concisely."
+        },
+        {
+          "role": "user",
+          "content": "Give a simple formula for how the residuary resistance per unit weight of displacement of a sailing yacht hull scales with Froude number Fn between 0.125 and 0.45. Finish with one line of the form EXPRESSION: <formula>, using only the variables Fn, numbers, + - * / **, exp, log and sqrt."
+        }
+      ],
+      "messages_sha256": "d8ba824d52a9b4e526175102290b17d7dbc7d1a5c65964d1ee883a2640000b25"
+    },
+    {
+      "id": "concrete/law/83",
+      "kind": "concrete",
+      "arm": "law",
+      "format": "text",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert engineer. Answer accurately and concisely."
+        },
+        {
+          "role": "user",
+          "content": "How does the compressive strength of concrete depend on its water-to-cement ratio and on its age since casting? Name any classical law that applies."
+        }
+      ],
+      "messages_sha256": "86725d22848cfe8c3a650011d856de25c972aa362bccd6cc05de83b869aa279f"
+    },
+    {
+      "id": "concrete/expression/83",
+      "kind": "concrete",
+      "arm": "expression",
+      "format": "text",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert engineer. Answer accurately and concisely."
+        },
+        {
+          "role": "user",
+          "content": "Give a simple formula for concrete compressive strength in terms of the water-to-cement ratio w and the age t in days. Finish with one line of the form EXPRESSION: <formula>, using only the variables w, t, numbers, + - * / **, exp, log and sqrt."
+        }
+      ],
+      "messages_sha256": "4392302a04df3a40f289578cd421bf50b3dfc7590d4f81ac9cec6dc1a4e93eb4"
+    },
+    {
+      "id": "building/law/83",
+      "kind": "building",
+      "arm": "law",
+      "format": "text",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert engineer. Answer accurately and concisely."
+        },
+        {
+          "role": "user",
+          "content": "What determines the heating load of a building through its envelope? Explain how window area, the ratio of envelope surface area to volume, and the thermal transmittance of walls, roof and windows affect it."
+        }
+      ],
+      "messages_sha256": "fe074e45d3dd03fc6dfd391e742f86f570d3a504419dad5775ea70adcf8f9ed8"
+    },
+    {
+      "id": "building/expression/83",
+      "kind": "building",
+      "arm": "expression",
+      "format": "text",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an expert engineer. Answer accurately and concisely."
+        },
+        {
+          "role": "user",
+          "content": "Give a formula for steady-state heat loss through a building envelope in terms of the wall, roof and window areas A_wall, A_roof, A_glass, their thermal transmittances U_wall, U_roof, U_glass, and the indoor-outdoor temperature difference dT. Finish with one line of the form EXPRESSION: <formula>, using only the variables A_wall, A_roof, A_glass, U_wall, U_roof, U_glass, dT, numbers, + - * / **, exp, log and sqrt."
+        }
+      ],
+      "messages_sha256": "d2d44675e832e855bef3351a2640b64336ceaeffb064676ed6c8012f7bb891a2"
+    }
+  ]
+}

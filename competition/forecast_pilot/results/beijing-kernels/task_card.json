@@ -1,0 +1,41 @@
+{
+  "forecast": "At a Beijing station, forecast tomorrow's largest within-day six-hour mean PM2.5 in micrograms/m³. The last observation is today's 23:00. A separate Lasso is fitted at each station.",
+  "input_names": [
+    "pm",
+    "peak",
+    "pm10",
+    "no2",
+    "temp",
+    "dew",
+    "wind",
+    "rain",
+    "pres",
+    "last"
+  ],
+  "inputs": "Each input at the forecast origin describes the just-completed day: pm=mean PM2.5, peak=highest six-hour mean PM2.5, last=23:00 PM2.5, pm10 and no2=daily mean concentrations; temp=temperature, dew=dew point, wind=wind speed, rain=precipitation total, pres=pressure. No target-day observations.",
+  "baseline": "Baseline Lasso has all ten inputs at 1, 2, 3 and 7 days before the forecast day, plus weekly and annual sine and cosine. New features must complement this design. The same three programs apply at all stations.",
+  "residuals": "Fitted through February 2014; independent March 2014–February 2015 errors. Positive residual means underprediction. High prior PM and low prior wind are relative to station training quartiles.",
+  "diagnostics": {
+    "Aotizhongxin": {
+      "days": 305,
+      "rmse": 52.79,
+      "mean_actual_minus_predicted": 3.08,
+      "mean_residual_after_high_pm": 14.76,
+      "mean_residual_after_low_wind": 9.49
+    },
+    "Changping": {
+      "days": 317,
+      "rmse": 53.13,
+      "mean_actual_minus_predicted": -1.86,
+      "mean_residual_after_high_pm": 4.02,
+      "mean_residual_after_low_wind": -6.29
+    },
+    "Dingling": {
+      "days": 316,
+      "rmse": 52.74,
+      "mean_actual_minus_predicted": -0.52,
+      "mean_residual_after_high_pm": 5.31,
+      "mean_residual_after_low_wind": -15.17
+    }
+  }
+}

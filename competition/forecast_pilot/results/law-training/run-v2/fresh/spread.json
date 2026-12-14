@@ -1,0 +1,26 @@
+{
+  "base": {
+    "groups": 300,
+    "median_spread": 0.24577603641406537,
+    "median_sd": 0.099533281626762,
+    "tied_share": 0.16,
+    "mean_reward": 0.7118567506739042,
+    "distinct_replies": 3.8266666666666667
+  },
+  "tuned": {
+    "groups": 300,
+    "median_spread": 1.7763568394002505e-15,
+    "median_sd": 8.881784197001252e-16,
+    "tied_share": 0.5566666666666666,
+    "mean_reward": 3.0060129829458315,
+    "distinct_replies": 2.87
+  },
+  "tuned-s1": {
+    "groups": 300,
+    "median_spread": 4.440892098500624e-16,
+    "median_sd": 1.5193897350859125e-16,
+    "tied_share": 0.58,
+    "mean_reward": 3.054495926754839,
+    "distinct_replies": 2.71
+  }
+}

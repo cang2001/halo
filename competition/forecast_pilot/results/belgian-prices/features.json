@@ -1,0 +1,60 @@
+{
+  "author": "Codex",
+  "grammar": "competition.forecast_pilot.diagnostic_grammar.parse_expression",
+  "sets": {
+    "price_spikes": {
+      "question": "Does the effect of yesterday's Belgian price depend on how unusual it was in its own daily profile?",
+      "inputs": {"r": "be_previous"},
+      "formulas": {
+        "distance_from_recent_price": ["abs", ["sub", "r", ["mean", "r", 22]]],
+        "recent_price_dispersion": ["std", "r", 22],
+        "bounded_price_to_dispersion": ["div", "r", ["add", ["abs", "r"], ["std", "r", 22]]]
+      }
+    },
+    "french_balance": {
+      "question": "Does the marginal price response change with the size and sign of the French forecast load-generation gap?",
+      "inputs": {"r": "fr_load", "market": "fr_generation"},
+      "formulas": {
+        "absolute_balance": ["abs", ["sub", "r", "market"]],
+        "load_to_generation": ["div", "r", "market"],
+        "signed_squared_balance": ["mul", ["sub", "r", "market"], ["abs", ["sub", "r", "market"]]]
+      }
+    },
+    "german_renewables": {
+      "question": "Does the effect of German wind and solar change with output level and the neighboring French supply balance?",
+      "inputs": {"r": "fr_load", "market": "fr_generation", "ext": "de_renewables"},
+      "formulas": {
+        "squared_renewables": ["mul", "ext", "ext"],
+        "renewables_by_french_balance": ["mul", "ext", ["sub", "r", "market"]],
+        "renewables_relative_to_french_scale": ["div", "ext", ["add", "r", "market"]]
+      }
+    },
+    "net_ramps": {
+      "question": "Does the shape of the issued hourly forecasts identify ramping pressure beyond their individual levels?",
+      "inputs": {"r": "fr_load", "market": "fr_generation", "ext": "de_renewables"},
+      "formulas": {
+        "balance_dispersion": ["std", ["sub", "r", "market"], 5],
+        "concurrent_two_hour_ramps": ["mul", ["sub", "r", ["lag", "r", 2]], ["sub", "ext", ["lag", "ext", 2]]],
+        "relative_load_renewables_pressure": ["zscore", ["sub", "r", "ext"], 10]
+      }
+    },
+    "price_coupling": {
+      "question": "Does a recent gap between Belgian and French clearing prices persist under a different renewable supply profile?",
+      "inputs": {"r": "be_previous", "market": "fr_previous", "ext": "de_renewables"},
+      "formulas": {
+        "absolute_previous_spread": ["abs", ["sub", "r", "market"]],
+        "recent_average_spread": ["mean", ["sub", "r", "market"], 22],
+        "spread_by_renewables_surprise": ["mul", ["sub", "r", "market"], ["zscore", "ext", 22]]
+      }
+    }
+  },
+  "classical": {
+    "question": "Use every pairwise product of the three operator forecasts as an equal-size generic comparator.",
+    "inputs": {"r": "fr_load", "market": "fr_generation", "ext": "de_renewables"},
+    "formulas": {
+      "load_generation": ["mul", "r", "market"],
+      "load_renewables": ["mul", "r", "ext"],
+      "generation_renewables": ["mul", "market", "ext"]
+    }
+  }
+}

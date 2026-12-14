@@ -1,0 +1,88 @@
+{
+  "experiment": "domain_feature_edits_v1",
+  "requests_sha256": "7703f6d4b450474a0f7dc9193fb2effd10210f7edf568223dda08992ccc0928f",
+  "trace_sha256": "6b9e924df3e2e5a593324d65758d61fddca6af793978f5c8b07e4401cb82889a",
+  "bank_sha256": "706364c86ea98ea1c63da3dcc8afddd3cd8d03a1e19071a9941dca56694cf231",
+  "outer_status": {
+    "bike/add/17": {
+      "array_valid": true,
+      "action_count": 3,
+      "error": null
+    },
+    "bike/edit/17": {
+      "array_valid": true,
+      "action_count": 4,
+      "error": null
+    },
+    "concrete/edit/17": {
+      "array_valid": true,
+      "action_count": 3,
+      "error": null
+    },
+    "concrete/add/17": {
+      "array_valid": true,
+      "action_count": 3,
+      "error": null
+    },
+    "airfoil/add/17": {
+      "array_valid": true,
+      "action_count": 3,
+      "error": null
+    },
+    "airfoil/edit/17": {
+      "array_valid": true,
+      "action_count": 3,
+      "error": null
+    },
+    "seoul/edit/17": {
+      "array_valid": true,
+      "action_count": 8,
+      "error": null
+    },
+    "seoul/add/17": {
+      "array_valid": true,
+      "action_count": 3,
+      "error": null
+    },
+    "bike/edit/83": {
+      "array_valid": true,
+      "action_count": 4,
+      "error": null
+    },
+    "bike/add/83": {
+      "array_valid": true,
+      "action_count": 3,
+      "error": null
+    },
+    "concrete/add/83": {
+      "array_valid": true,
+      "action_count": 3,
+      "error": null
+    },
+    "concrete/edit/83": {
+      "array_valid": true,
+      "action_count": 3,
+      "error": null
+    },
+    "airfoil/edit/83": {
+      "array_valid": true,
+      "action_count": 3,
+      "error": null
+    },
+    "airfoil/add/83": {
+      "array_valid": true,
+      "action_count": 3,
+      "error": null
+    },
+    "seoul/add/83": {
+      "array_valid": true,
+      "action_count": 3,
+      "error": null
+    },
+    "seoul/edit/83": {
+      "array_valid": true,
+      "action_count": 3,
+      "error": null
+    }
+  }
+}

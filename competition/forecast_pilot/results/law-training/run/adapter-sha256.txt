@@ -1,0 +1,2 @@
+2d40e070043a81e56e23b48e8fc1d2d384f2a8b3f08e46bd83984721231131ec  adapter-0.tar.gz
+5df412e3138fadb48f66c74baadf048cca7a8157dbe5fca382d7505f55a3e143  adapter-no-power-0.tar.gz

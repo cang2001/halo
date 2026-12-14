@@ -1,0 +1,35 @@
+{
+  "as_of_utc": "2026-12-06T23:40:08.678683+00:00",
+  "currency": "USD",
+  "budget": "2.00",
+  "source": "Modal hourly workspace billing report for the pilot apps",
+  "reported_total": "0.19303758",
+  "pilot_apps_stopped": 5,
+  "by_app": {
+    "halo-forecast-pilot": {
+      "CPU": "0.10765786",
+      "Memory": "0.02817435",
+      "Network Egress": "0.00311519"
+    },
+    "halo-forecast-pilot-conventions": {
+      "CPU": "0.01896829",
+      "Memory": "0.01026614",
+      "Network Egress": "0.00000607"
+    },
+    "halo-forecast-pilot-cpu-check": {
+      "CPU": "0.01418006",
+      "Memory": "0.00883328",
+      "Network Egress": "0.00000345"
+    },
+    "halo-forecast-pilot-replay": {
+      "CPU": "0.00126317",
+      "Memory": "0.00056972"
+    }
+  },
+  "gpu_request": {
+    "requested": "H100",
+    "completed_calls": 0,
+    "allocated_containers": 0,
+    "status": "declined before allocation because this workspace has no payment method on file"
+  }
+}

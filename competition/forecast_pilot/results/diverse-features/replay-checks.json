@@ -1,0 +1,291 @@
+{
+  "protocol_commit": "b6541f7ac4d65a52558c9559bca5efe50eb04633",
+  "pretest_commit": "8991e7d890fbd64b40eade41a8fe45411dd014e2",
+  "host": {
+    "python": "3.11.13",
+    "architecture": "arm64",
+    "platform": "Darwin",
+    "versions": {
+      "numpy": "2.3.3",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.16.3",
+      "threadpoolctl": "3.6.0"
+    }
+  },
+  "host_validation": {
+    "start": "2026-12-08T00:14:28.034124+00:00",
+    "end": "2026-12-08T00:14:36.805445+00:00",
+    "elapsed_seconds": 8.771,
+    "exit_code": 0
+  },
+  "host_clean_test": {
+    "started": "2026-12-08T00:16:50.291648+00:00",
+    "finished": "2026-12-08T00:17:02.604147+00:00",
+    "elapsed_seconds": 12.312,
+    "exit_code": 0
+  },
+  "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "image_digest": "sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "replay": "Clean pretest tree, independent validation, refit and score from the original frozen selection. Local Linux/amd64 CPU, no network.",
+  "image_replay": {
+    "python": "3.12.3",
+    "platform": "x86_64",
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.0",
+      "pytest": "9.0.3",
+      "ruff": "0.9.10"
+    },
+    "commands": {
+      "validate": {
+        "command": [
+          "/usr/bin/python",
+          "-m",
+          "competition.forecast_pilot.domain_evaluation",
+          "validate",
+          "--cache",
+          "/data",
+          "--proposals",
+          "competition/forecast_pilot/results/diverse-features/proposals.json",
+          "--output",
+          "/out/valid"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 21.78,
+        "last_line": ""
+      },
+      "test": {
+        "command": [
+          "/usr/bin/python",
+          "-m",
+          "competition.forecast_pilot.domain_evaluation",
+          "test",
+          "--cache",
+          "/data",
+          "--selection",
+          "competition/forecast_pilot/results/diverse-features/selection.json",
+          "--output",
+          "/out/test"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 13.36,
+        "last_line": ""
+      },
+      "alias_test": {
+        "command": [
+          "/usr/bin/python",
+          "-m",
+          "competition.forecast_pilot.domain_evaluation",
+          "test",
+          "--cache",
+          "/data",
+          "--selection",
+          "competition/forecast_pilot/results/diverse-features/selection-aliases.json",
+          "--output",
+          "/out/test-aliases"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 14.96,
+        "last_line": ""
+      }
+    }
+  },
+  "image_tests": {
+    "python": "3.12.3",
+    "platform": "x86_64",
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.0",
+      "pytest": "9.0.3",
+      "ruff": "0.9.10"
+    },
+    "commands": {
+      "lint": {
+        "command": [
+          "ruff",
+          "check",
+          "--no-cache",
+          "."
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 29.57,
+        "last_line": "All checks passed!"
+      },
+      "format": {
+        "command": [
+          "ruff",
+          "format",
+          "--check",
+          "--no-cache",
+          "competition/forecast_pilot/domain_data.py",
+          "competition/forecast_pilot/domain_evaluation.py",
+          "competition/forecast_pilot/domain_formulas.py",
+          "competition/forecast_pilot/domain_generation.py",
+          "competition/forecast_pilot/test_domain_data.py",
+          "competition/forecast_pilot/test_domain_evaluation.py",
+          "competition/forecast_pilot/test_domain_formulas.py",
+          "competition/forecast_pilot/test_domain_generation.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 1.15,
+        "last_line": "8 files already formatted"
+      },
+      "forecast_tests": {
+        "command": [
+          "/usr/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short",
+          "-p",
+          "no:cacheprovider",
+          "competition/forecast_pilot"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 321.52,
+        "last_line": "222 passed, 209 subtests passed in 310.98s (0:05:10)"
+      }
+    }
+  },
+  "tasks": {
+    "bike": {
+      "same_pretest_digest": true,
+      "validation_choices_differ": [],
+      "max_absolute_prediction_difference": {
+        "raw": 4.5645265345228836e-11,
+        "selection": 1.241176050825743e-10,
+        "full": 7.950120561872609e-10,
+        "codex": 4.013145371573046e-11,
+        "qwen": 4.473577064345591e-11,
+        "qwen_demo": 4.0756731323199347e-11,
+        "full_plus_codex": 9.361116326545016e-10,
+        "full_plus_qwen": 8.41168912302237e-10,
+        "full_plus_qwen_demo": 7.082405772962375e-10,
+        "hist_gradient_boosting": 48.89282112845143
+      },
+      "mse_difference_image_minus_host": {
+        "raw": -3.0468072509393096e-11,
+        "selection": -3.2741809263825417e-11,
+        "full": -1.002263161353767e-09,
+        "codex": -2.2737367544323206e-11,
+        "qwen": -3.9108272176235914e-11,
+        "qwen_demo": -4.001776687800884e-11,
+        "full_plus_codex": -4.3382897274568677e-10,
+        "full_plus_qwen": -3.10592440655455e-10,
+        "full_plus_qwen_demo": -5.720721674151719e-10,
+        "hist_gradient_boosting": 1.3166766037165871
+      },
+      "material_decisions_equal": true
+    },
+    "concrete": {
+      "same_pretest_digest": true,
+      "validation_choices_differ": [],
+      "max_absolute_prediction_difference": {
+        "raw": 1.3500311979441904e-13,
+        "selection": 2.1316282072803006e-13,
+        "full": 7.494804776797537e-11,
+        "codex": 1.0302869668521453e-13,
+        "qwen": 2.2026824808563106e-13,
+        "qwen_demo": 2.5579538487363607e-13,
+        "full_plus_codex": 9.237055564881302e-13,
+        "full_plus_qwen": 8.323297606693814e-11,
+        "full_plus_qwen_demo": 3.559819106158102e-11,
+        "hist_gradient_boosting": 1.3879663840516194
+      },
+      "mse_difference_image_minus_host": {
+        "raw": 1.8474111129762605e-13,
+        "selection": 2.1316282072803006e-13,
+        "full": 2.1721291432186263e-11,
+        "codex": 3.552713678800501e-14,
+        "qwen": 1.5631940186722204e-13,
+        "qwen_demo": 1.2789769243681803e-13,
+        "full_plus_codex": -2.5579538487363607e-13,
+        "full_plus_qwen": 3.1739944006403675e-11,
+        "full_plus_qwen_demo": 1.9468870959826745e-12,
+        "hist_gradient_boosting": 0.8019309010921631
+      },
+      "material_decisions_equal": true
+    },
+    "airfoil": {
+      "same_pretest_digest": true,
+      "validation_choices_differ": [],
+      "max_absolute_prediction_difference": {
+        "raw": 2.842170943040401e-14,
+        "selection": 2.842170943040401e-14,
+        "full": 4.121147867408581e-13,
+        "codex": 2.842170943040401e-14,
+        "qwen": 2.842170943040401e-14,
+        "qwen_demo": 2.842170943040401e-14,
+        "full_plus_codex": 4.988010005035903e-12,
+        "full_plus_qwen": 4.121147867408581e-13,
+        "full_plus_qwen_demo": 4.121147867408581e-13,
+        "hist_gradient_boosting": 0.0
+      },
+      "mse_difference_image_minus_host": {
+        "raw": 2.842170943040401e-14,
+        "selection": 1.4210854715202004e-14,
+        "full": 1.2256862191861728e-13,
+        "codex": 7.105427357601002e-15,
+        "qwen": 2.842170943040401e-14,
+        "qwen_demo": 2.842170943040401e-14,
+        "full_plus_codex": 8.348877145181177e-13,
+        "full_plus_qwen": 1.2256862191861728e-13,
+        "full_plus_qwen_demo": 1.2256862191861728e-13,
+        "hist_gradient_boosting": 0.0
+      },
+      "material_decisions_equal": true
+    }
+  },
+  "airfoil_name_translation": {
+    "mse_difference_image_minus_host": {
+      "raw": 2.842170943040401e-14,
+      "selection": 1.4210854715202004e-14,
+      "full": 1.2256862191861728e-13,
+      "codex": 7.105427357601002e-15,
+      "qwen": 1.7763568394002505e-14,
+      "qwen_demo": 3.552713678800501e-15,
+      "full_plus_codex": 8.348877145181177e-13,
+      "full_plus_qwen": -7.432277016050648e-12,
+      "full_plus_qwen_demo": -2.8418334352409147e-10,
+      "hist_gradient_boosting": 0.0
+    },
+    "frozen_source_file_sha256": "ac5d77d97f15c10149a3d50cafffc144421f4a31570599d1f91bccab3b113f00"
+  },
+  "max_abs_lasso_mse_difference": 1.002263161353767e-09,
+  "framework_conventions": {
+    "command": [
+      "/usr/bin/python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--tb=short",
+      "-m",
+      "cpu",
+      "--junitxml=/qa/conventions.xml",
+      "-n",
+      "2",
+      "--dist=loadfile",
+      "tests/cpu/conventions"
+    ],
+    "exit_code": 1,
+    "summary": "1 failed, 762 passed, 4 skipped, 59 warnings, 4083 subtests passed in 1374.66s (0:22:54)",
+    "log_sha256": "82bacf846590f29b0762c32b86f3e5b4e35559910036a4c4eb35c9110a481ba1",
+    "failed_or_errored_ids": [
+      "tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing[gpt_oss]"
+    ],
+    "source_commit_start": "0d53141adf09ab1ff295b4c49a234d9dc81272db",
+    "source_commit_end": "8991e7d890fbd64b40eade41a8fe45411dd014e2",
+    "elapsed_seconds": 1376.605,
+    "also_reproduced_on_clean_base": [
+      "tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing[gpt_oss]"
+    ],
+    "base_reproduction_path": "competition/forecast_pilot/results/belgian-prices/replay-checks.json"
+  }
+}

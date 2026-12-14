@@ -1,0 +1,12 @@
+{
+  "model": {
+    "label": "gemmae4b",
+    "hub_id": "google/gemma-4-E4B-it",
+    "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c"
+  },
+  "evaluation": "previously inspected German 2017 development folds",
+  "arms": {
+    "fixed": null,
+    "revised": null
+  }
+}

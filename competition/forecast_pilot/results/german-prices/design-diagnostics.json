@@ -1,0 +1,191 @@
+{
+  "outages": {
+    "calibration_dates": [
+      "2016-01-04",
+      "2016-10-02"
+    ],
+    "validation_dates": [
+      "2016-10-03",
+      "2016-12-31"
+    ],
+    "fit_hours": 6552,
+    "validation_hours": 2160,
+    "target": "Published day-ahead price minus the fixed LEAR Ensemble forecast, EUR/MWh",
+    "time_unit": "One benchmark delivery-hour slot; 24 issued load/wind+PV forecasts available together",
+    "starting_features": [
+      "r",
+      "market",
+      "r_lag_1",
+      "r_lag_24",
+      "r_lag_168",
+      "r_ramp_1",
+      "market_lag_1",
+      "market_lag_24",
+      "market_lag_168",
+      "market_ramp_1",
+      "product",
+      "squared_difference",
+      "ratio",
+      "ext",
+      "asinh_ext"
+    ],
+    "slope_cap": 2,
+    "alpha": 1.0,
+    "calibration_nonzero": [],
+    "validation_mse": 52.9301,
+    "validation_mae": 4.4386,
+    "mean_validation_error_by_hour_band": {
+      "00-05": 0.1824,
+      "06-11": 0.7975,
+      "12-17": 1.6962,
+      "18-23": 0.3476
+    },
+    "inputs_in_validation": {
+      "r": {
+        "median": 21124.5,
+        "p10": 16624.425,
+        "p90": 25934.925,
+        "coverage": 1.0,
+        "correlation_with_validation_error": 0.1592
+      },
+      "market": {
+        "median": 9511.1178,
+        "p10": 3282.2036,
+        "p90": 23052.627,
+        "coverage": 1.0,
+        "correlation_with_validation_error": -0.4347
+      },
+      "ext": {
+        "median": 82.0,
+        "p10": 72.0,
+        "p90": 99.1,
+        "coverage": 1.0,
+        "correlation_with_validation_error": 0.0829
+      }
+    }
+  },
+  "nord_pool": {
+    "calibration_dates": [
+      "2016-01-04",
+      "2016-10-02"
+    ],
+    "validation_dates": [
+      "2016-10-03",
+      "2016-12-31"
+    ],
+    "fit_hours": 6552,
+    "validation_hours": 2160,
+    "target": "Published day-ahead price minus the fixed LEAR Ensemble forecast, EUR/MWh",
+    "time_unit": "One benchmark delivery-hour slot; 24 issued load/wind+PV forecasts available together",
+    "starting_features": [
+      "r",
+      "market",
+      "r_lag_1",
+      "r_lag_24",
+      "r_lag_168",
+      "r_ramp_1",
+      "market_lag_1",
+      "market_lag_24",
+      "market_lag_168",
+      "market_ramp_1",
+      "product",
+      "squared_difference",
+      "ratio",
+      "ext",
+      "asinh_ext"
+    ],
+    "slope_cap": 2,
+    "alpha": 0.12589254117942,
+    "calibration_nonzero": [
+      "squared_difference",
+      "asinh_ext"
+    ],
+    "validation_mse": 52.8391,
+    "validation_mae": 4.4091,
+    "mean_validation_error_by_hour_band": {
+      "00-05": 0.0824,
+      "06-11": 0.6961,
+      "12-17": 1.5956,
+      "18-23": 0.2786
+    },
+    "inputs_in_validation": {
+      "r": {
+        "median": 21124.5,
+        "p10": 16624.425,
+        "p90": 25934.925,
+        "coverage": 1.0,
+        "correlation_with_validation_error": 0.1598
+      },
+      "market": {
+        "median": 9511.1178,
+        "p10": 3282.2036,
+        "p90": 23052.627,
+        "coverage": 1.0,
+        "correlation_with_validation_error": -0.4431
+      },
+      "ext": {
+        "median": 33.95,
+        "p10": 28.008,
+        "p90": 41.91,
+        "coverage": 1.0,
+        "correlation_with_validation_error": 0.1289
+      }
+    }
+  },
+  "none": {
+    "calibration_dates": [
+      "2016-01-04",
+      "2016-10-02"
+    ],
+    "validation_dates": [
+      "2016-10-03",
+      "2016-12-31"
+    ],
+    "fit_hours": 6552,
+    "validation_hours": 2160,
+    "target": "Published day-ahead price minus the fixed LEAR Ensemble forecast, EUR/MWh",
+    "time_unit": "One benchmark delivery-hour slot; 24 issued load/wind+PV forecasts available together",
+    "starting_features": [
+      "r",
+      "market",
+      "r_lag_1",
+      "r_lag_24",
+      "r_lag_168",
+      "r_ramp_1",
+      "market_lag_1",
+      "market_lag_24",
+      "market_lag_168",
+      "market_ramp_1",
+      "product",
+      "squared_difference",
+      "ratio"
+    ],
+    "slope_cap": 2,
+    "alpha": 1.0,
+    "calibration_nonzero": [],
+    "validation_mse": 52.9301,
+    "validation_mae": 4.4386,
+    "mean_validation_error_by_hour_band": {
+      "00-05": 0.1824,
+      "06-11": 0.7975,
+      "12-17": 1.6962,
+      "18-23": 0.3476
+    },
+    "inputs_in_validation": {
+      "r": {
+        "median": 21124.5,
+        "p10": 16624.425,
+        "p90": 25934.925,
+        "coverage": 1.0,
+        "correlation_with_validation_error": 0.1592
+      },
+      "market": {
+        "median": 9511.1178,
+        "p10": 3282.2036,
+        "p90": 23052.627,
+        "coverage": 1.0,
+        "correlation_with_validation_error": -0.4347
+      }
+    }
+  }
+}

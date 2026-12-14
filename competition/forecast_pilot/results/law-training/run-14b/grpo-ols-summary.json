@@ -1,0 +1,11 @@
+{
+  "reward": "gain",
+  "regressor": "ols",
+  "groups": {
+    "train": 270,
+    "test": 30
+  },
+  "completions": 2400,
+  "mean_reward": 0.8052310087993988,
+  "tied_groups": 16
+}

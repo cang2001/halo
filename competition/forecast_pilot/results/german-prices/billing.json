@@ -1,0 +1,65 @@
+{
+  "as_of_utc": "2026-12-07T19:14:25.157315+00:00",
+  "source": "Hourly personal Modal Functions billing report, filtered to the unique pilot app names",
+  "profile": "cang2001",
+  "currency": "USD",
+  "pilot_cap": "2.00",
+  "generation_subcap": "0.20",
+  "previous_pilot_posted": "0.93979410",
+  "this_stage_posted": "0.09248744",
+  "cumulative_posted": "1.03228154",
+  "cap_minus_reported_usage": "0.96771846",
+  "this_stage_by_app": {
+    "halo-forecast-pilot-german": {
+      "Network Egress": "0.00224489",
+      "CPU": "0.04662316",
+      "Memory": "0.01507900"
+    },
+    "halo-forecast-pilot-german-checks": {
+      "Network Egress": "0.00000099",
+      "CPU": "0.01893287",
+      "Memory": "0.00960653"
+    }
+  },
+  "this_stage_by_app_id": {
+    "ap-F1TEzsX4mIbuQpo31VzAZw": {
+      "description": "halo-forecast-pilot-german",
+      "state": "stopped",
+      "created_at": "2026-12-07 10:53:48-08:00",
+      "stopped_at": "2026-12-07 10:58:43-08:00",
+      "posted_usd_by_resource": {
+        "Network Egress": "0.00224489",
+        "CPU": "0.04662316",
+        "Memory": "0.01507900"
+      },
+      "metered_usd": "0.06394705"
+    },
+    "ap-zLskhROpP3nfUhsuQjW6BO": {
+      "description": "halo-forecast-pilot-german-checks",
+      "state": "stopped",
+      "created_at": "2026-12-07 10:53:16-08:00",
+      "stopped_at": "2026-12-07 11:04:40-08:00",
+      "posted_usd_by_resource": {
+        "Network Egress": "0.00000099",
+        "CPU": "0.01893287",
+        "Memory": "0.00960653"
+      },
+      "metered_usd": "0.02854039"
+    }
+  },
+  "verification_subcap": "0.10",
+  "included_apps_pending_metering_or_stop": [],
+  "stage_authorized_upper_bound_usd": "0.30",
+  "cumulative_authorized_upper_bound_usd": "1.23979410",
+  "generation_posted_usd": "0.06394705",
+  "verification_posted_usd": "0.02854039",
+  "meter_status": "CPU and memory have posted for all listed stopped applications as of the recorded time.",
+  "verification_recovery": {
+    "attempt": "Official-image broad conventions recovery",
+    "status": "rejected_before_allocation",
+    "reason": "The Modal CLI reported the personal workspace spend limit before creating an application.",
+    "app_id": null,
+    "billing_rows": 0,
+    "evidence": "Verification launcher's CLI observation and the project-filtered Modal billing ledger."
+  }
+}

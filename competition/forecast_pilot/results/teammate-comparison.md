@@ -1,0 +1,28 @@
+# The two Dartmouth pilots
+
+The `mnasser-pilot` branch tests whether a proposer can select useful combinations from 28 predefined additions. Our pilot asks Qwen to write a new expression from observed series. Both score the resulting features by refitting Lasso on historical data. [Teammate's proposal validator](https://github.com/cang2001/halo-private/blob/81c2eddded3110efb6df7d16e9bed44af793c800/experiments/dartmouth/llm_lasso/comparison.py#L23-L56) · [Our enforced grammar](../diagnostic_grammar.py) · [Our saved Qwen proposals](designed-features/generations.json)
+
+| Design choice | Teammate's implementation | Our implementation |
+| --- | --- | --- |
+| Feature proposals | Each of 49 industry prompts asks for eight sets of five names. Every name must appear in the dictionary. The code accepts a completed proposal manifest. The 392 sets in the saved empirical run came from seeded random search. | Qwen generates formulas. The first external-data arm chooses a series from Cboe's catalog. In the later grammar experiment, each proposal can compose one expression from the industry return, market return and, when supplied, prior VIX. |
+| Starting model | One set of coefficients and one intercept across all 49 industries. Six raw industry and market variance features over 5, 22 and 66 sessions. | One Lasso per industry. Three log industry variance features over 1, 5 and 22 sessions. Earlier prompts included historical forecast errors. The later one-month experiment gave both designers the same static task description. |
+| Forecast and timing | Forecast every fifth trading session. The target is log of the next five sessions' sum of squared returns plus a floor. Fit in 2000–08, tune in 2009–13 and refit through 2013. Development covers 2014–21. | Forecast daily. The target uses mean squared returns over the next five sessions, or 22 in the later experiment. Forward validation through 2020 sets the penalty. Development covers 2021–23. |
+| Sparsity and selection | The main comparison protocol gives each search arm 392 proposals and fixes the final Lasso at three active slopes across all offered columns. The reconstruction also reports validation-tuned sparsity. | The main quality measure is validation or development error reduction on matched forecast dates. The earlier reward experiment also drops each new column and refits to measure its contribution. The latest study compares one offered feature per model. |
+
+The saved runs used the same French industry archive and an equal-weight industry market. The teammate's separate 2025 protocol calls for the official French market return, `Mkt-RF + RF`. Its prompt generator, model-freezing command and evaluator are implemented. The branch contains no completed 2025 LLM comparison. Our experiments archive actual untuned Qwen calls made with Halo's verified loader. Measuring a post-training gain still requires a trained checkpoint. [Teammate's data receipt](https://github.com/cang2001/halo-private/blob/81c2eddded3110efb6df7d16e9bed44af793c800/experiments/dartmouth/results/returns.sources.json) · [2025 comparison protocol](https://github.com/cang2001/halo-private/blob/81c2eddded3110efb6df7d16e9bed44af793c800/experiments/dartmouth/COMPARISON.md)
+
+## Development replay
+
+We ran the teammate's code from commit `81c2eddd` using its checked-in input through December 2021 and `--stage dev --count 8 --budget 5 --active 3`. All seven development rows matched the archive within 5e-12, including their intervals and active counts. All 392 random candidate definitions and settings matched. The seven unit tests passed. There were 402 forecast dates and 19,698 industry forecasts. [Archived metrics](https://github.com/cang2001/halo-private/blob/81c2eddded3110efb6df7d16e9bed44af793c800/experiments/dartmouth/results/metrics.csv) · [Lasso path and random search](https://github.com/cang2001/halo-private/blob/81c2eddded3110efb6df7d16e9bed44af793c800/experiments/dartmouth/llm_lasso/sparsity_pilot.py#L59-L111)
+
+| Features offered | MSE reduction with tuned sparsity | MSE reduction with exactly three active slopes |
+| --- | ---: | ---: |
+| Six baseline plus five hand-designed | +7.31% | −0.96% |
+| Full 34-feature dictionary | +15.17% | −9.29% |
+| Baseline plus five chosen by random search on validation | Outside this comparison | −3.43% |
+
+Each gain uses the baseline fitted under the same penalty rule. With tuned sparsity the baseline kept four slopes and the full dictionary kept 27. The earlier 0.9225, 0.9035 and 0.8451 MSEs are historical references in the teammate's writeup. The reconstruction reports 1.17692, 1.09085 and 0.99833 for its three tuned models. Our forecast periods, baselines and feature budgets also differ, so the percentages from the two branches do not rank the feature generators. [Teammate's reconstruction notes](https://github.com/cang2001/halo-private/blob/81c2eddded3110efb6df7d16e9bed44af793c800/experiments/dartmouth/PILOT_METHODS.md) · [Our one-month experiment](designed-features/README.md)
+
+For a direct comparison, give dictionary selection and formula generation the same input series, dates, proposal count, columns per proposal and Lasso sparsity rule. Keep the random-selection arm. The teammate's existing reconstruction reports 2022–24, so 2024 has already contributed to a team evaluation.
+
+The teammate's commit has the private repo's `main` tip `14a6ce31` as its parent. To adopt it for competition work, cherry-pick the experiment commit onto a branch descended from the recorded competition base. [Commit and parent](https://github.com/cang2001/halo-private/commit/81c2eddded3110efb6df7d16e9bed44af793c800)

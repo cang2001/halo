@@ -1,45 +1,41 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: `ft-hf`
+- Model: `Qwen/Qwen3-14B`
+- Hardware: `H200`
+- Team lead: @cang2001
+- Collaborators: Sungyoon Kim (GitHub: Breathingman), Marc Nasser and Professor Mert Pilanci
+- Public final branch: `submission` in `cang2001/halo`
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Qwen3-14B is post-trained to read a table of raw numbers and write a formula that predicts its target column. A model of this size misreads raw numbers, so it is first fine-tuned on arithmetic from the Number Cookbook benchmark to read its data more reliably. It is then trained with GRPO to propose formulas whose constants are fitted by least squares on synthetic numerical tables. Both stages use a rank-128 LoRA adapter, run in Halo's images and load the model through Halo's loading code; the trainers are TRL's `SFTTrainer` and `GRPOTrainer`. The code is in [symbolic_regression/](symbolic_regression/), and the full study, curves and per-dataset outcomes are in [STUDY_14B.md](symbolic_regression/STUDY_14B.md).
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+On ten public regression datasets that no training stage used, mean test NMSE over three seeds falls from 0.366 for the base model to 0.324 for the retrained SFT + GRPO adapter. It is lower at two of the three seeds. The gain comes from Building, a dataset of 12 simulated building shapes whose test set holds 3 unseen shapes, where SFT + GRPO is better at every seed. On the other nine datasets it is worse more often than better. Each stage was trained once. A retraining from the committed code regenerated both training sets byte for byte and selected the same SFT epoch with the same validation loss.
 
 ## How to reproduce
 
+Score the base model or the trained adapter on one H200 in Halo's `vllm-0.32.0` image:
+
 ```bash
-# the one command from run.command in submission.yaml
+pip install -q pandas scipy && python -m competition.symbolic_regression.eval_real_data --adapter none --seed 20261214
+pip install -q pandas scipy && python -m competition.symbolic_regression.eval_real_data --adapter angc2/qwen3-14b-numeracy-symreg-grpo --seed 20261214
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+The training commands are in `finetune.command` of the manifest and in the writeup.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Number Cookbook by Yang et al. (ICLR 2025), whose task generators make the SFT data; GRPO by Shao et al., through TRL; and Qwen3-14B. The evaluation data comes from the UCI repository and statsmodels.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+One training run per stage and one sampling seed for the reported numbers. Against SFT alone, GRPO improves four datasets and worsens four. SFT validation loss rose after epoch 4 and GRPO validation reward stayed flat, so convergence is not claimed.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @cang2001, 2026-12-06

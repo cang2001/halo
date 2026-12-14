@@ -1,0 +1,1243 @@
+{
+  "sha256": "7cda3b3b23026f587ecf38c2204bba8a90c7897188920344523c20f83f8f650f",
+  "payload": {
+    "pretest_sha256": "2e93d7d9e8c44fca61c7b45d04e0cdf64811c1b49fcddb280b7a463ba573cd8a",
+    "n_train": 314,
+    "n_valid": 100,
+    "n_train_groups": 29,
+    "n_valid_groups": 22,
+    "training_columns": {
+      "raw": [
+        "raw/x",
+        "raw/y",
+        "raw/month_sin",
+        "raw/month_cos",
+        "raw/weekend",
+        "raw/ffmc",
+        "raw/dmc",
+        "raw/dc",
+        "raw/isi",
+        "raw/temp",
+        "raw/rh",
+        "raw/wind",
+        "raw/rain"
+      ],
+      "full": [
+        "raw/x",
+        "raw/y",
+        "raw/month_sin",
+        "raw/month_cos",
+        "raw/weekend",
+        "raw/ffmc",
+        "raw/dmc",
+        "raw/dc",
+        "raw/isi",
+        "raw/temp",
+        "raw/rh",
+        "raw/wind",
+        "raw/rain",
+        "square/x",
+        "signed_log1p/x",
+        "signed_sqrt/x",
+        "hinge25/x",
+        "hinge50/x",
+        "hinge75/x",
+        "square/y",
+        "signed_log1p/y",
+        "signed_sqrt/y",
+        "hinge25/y",
+        "hinge75/y",
+        "square/month_sin",
+        "signed_log1p/month_sin",
+        "signed_sqrt/month_sin",
+        "hinge25/month_sin",
+        "hinge50/month_sin",
+        "hinge75/month_sin",
+        "signed_log1p/month_cos",
+        "signed_sqrt/month_cos",
+        "hinge25/month_cos",
+        "hinge50/month_cos",
+        "hinge75/month_cos",
+        "square/ffmc",
+        "signed_log1p/ffmc",
+        "signed_sqrt/ffmc",
+        "hinge25/ffmc",
+        "hinge50/ffmc",
+        "hinge75/ffmc",
+        "square/dmc",
+        "signed_log1p/dmc",
+        "signed_sqrt/dmc",
+        "hinge25/dmc",
+        "hinge50/dmc",
+        "hinge75/dmc",
+        "square/dc",
+        "signed_log1p/dc",
+        "signed_sqrt/dc",
+        "hinge25/dc",
+        "hinge50/dc",
+        "hinge75/dc",
+        "square/isi",
+        "signed_log1p/isi",
+        "signed_sqrt/isi",
+        "hinge25/isi",
+        "hinge50/isi",
+        "hinge75/isi",
+        "square/temp",
+        "signed_log1p/temp",
+        "signed_sqrt/temp",
+        "hinge25/temp",
+        "hinge50/temp",
+        "hinge75/temp",
+        "square/rh",
+        "signed_log1p/rh",
+        "signed_sqrt/rh",
+        "hinge25/rh",
+        "hinge50/rh",
+        "hinge75/rh",
+        "square/wind",
+        "signed_log1p/wind",
+        "signed_sqrt/wind",
+        "hinge25/wind",
+        "hinge50/wind",
+        "hinge75/wind",
+        "product/x/y",
+        "ratio/x/y",
+        "ratio/y/x",
+        "product/x/month_sin",
+        "ratio/x/month_sin",
+        "ratio/month_sin/x",
+        "product/x/month_cos",
+        "ratio/x/month_cos",
+        "ratio/month_cos/x",
+        "product/x/weekend",
+        "ratio/x/weekend",
+        "ratio/weekend/x",
+        "product/x/ffmc",
+        "ratio/x/ffmc",
+        "ratio/ffmc/x",
+        "product/x/dmc",
+        "ratio/x/dmc",
+        "ratio/dmc/x",
+        "product/x/dc",
+        "ratio/x/dc",
+        "ratio/dc/x",
+        "product/x/isi",
+        "ratio/x/isi",
+        "ratio/isi/x",
+        "product/x/temp",
+        "ratio/x/temp",
+        "ratio/temp/x",
+        "product/x/rh",
+        "ratio/x/rh",
+        "ratio/rh/x",
+        "product/x/wind",
+        "ratio/x/wind",
+        "ratio/wind/x",
+        "product/x/rain",
+        "ratio/x/rain",
+        "ratio/rain/x",
+        "product/y/month_sin",
+        "ratio/y/month_sin",
+        "ratio/month_sin/y",
+        "product/y/month_cos",
+        "ratio/y/month_cos",
+        "ratio/month_cos/y",
+        "product/y/weekend",
+        "ratio/y/weekend",
+        "ratio/weekend/y",
+        "product/y/ffmc",
+        "ratio/y/ffmc",
+        "ratio/ffmc/y",
+        "product/y/dmc",
+        "ratio/y/dmc",
+        "ratio/dmc/y",
+        "product/y/dc",
+        "ratio/y/dc",
+        "ratio/dc/y",
+        "product/y/isi",
+        "ratio/y/isi",
+        "ratio/isi/y",
+        "product/y/temp",
+        "ratio/y/temp",
+        "ratio/temp/y",
+        "product/y/rh",
+        "ratio/y/rh",
+        "ratio/rh/y",
+        "product/y/wind",
+        "ratio/y/wind",
+        "ratio/wind/y",
+        "ratio/y/rain",
+        "product/month_sin/month_cos",
+        "ratio/month_sin/month_cos",
+        "ratio/month_cos/month_sin",
+        "product/month_sin/weekend",
+        "ratio/month_sin/weekend",
+        "ratio/weekend/month_sin",
+        "product/month_sin/ffmc",
+        "ratio/month_sin/ffmc",
+        "ratio/ffmc/month_sin",
+        "product/month_sin/dmc",
+        "ratio/month_sin/dmc",
+        "ratio/dmc/month_sin",
+        "product/month_sin/dc",
+        "ratio/month_sin/dc",
+        "ratio/dc/month_sin",
+        "product/month_sin/isi",
+        "ratio/month_sin/isi",
+        "ratio/isi/month_sin",
+        "product/month_sin/temp",
+        "ratio/month_sin/temp",
+        "ratio/temp/month_sin",
+        "product/month_sin/rh",
+        "ratio/month_sin/rh",
+        "ratio/rh/month_sin",
+        "product/month_sin/wind",
+        "ratio/month_sin/wind",
+        "ratio/wind/month_sin",
+        "product/month_sin/rain",
+        "ratio/month_sin/rain",
+        "ratio/rain/month_sin",
+        "product/month_cos/weekend",
+        "ratio/month_cos/weekend",
+        "ratio/weekend/month_cos",
+        "product/month_cos/ffmc",
+        "ratio/month_cos/ffmc",
+        "ratio/ffmc/month_cos",
+        "product/month_cos/dmc",
+        "ratio/month_cos/dmc",
+        "ratio/dmc/month_cos",
+        "product/month_cos/dc",
+        "ratio/month_cos/dc",
+        "ratio/dc/month_cos",
+        "product/month_cos/isi",
+        "ratio/month_cos/isi",
+        "ratio/isi/month_cos",
+        "product/month_cos/temp",
+        "ratio/month_cos/temp",
+        "ratio/temp/month_cos",
+        "product/month_cos/rh",
+        "ratio/month_cos/rh",
+        "ratio/rh/month_cos",
+        "product/month_cos/wind",
+        "ratio/month_cos/wind",
+        "ratio/wind/month_cos",
+        "product/month_cos/rain",
+        "ratio/month_cos/rain",
+        "ratio/rain/month_cos",
+        "product/weekend/ffmc",
+        "ratio/weekend/ffmc",
+        "ratio/ffmc/weekend",
+        "product/weekend/dmc",
+        "ratio/weekend/dmc",
+        "ratio/dmc/weekend",
+        "product/weekend/dc",
+        "ratio/weekend/dc",
+        "ratio/dc/weekend",
+        "product/weekend/isi",
+        "ratio/weekend/isi",
+        "ratio/isi/weekend",
+        "product/weekend/temp",
+        "ratio/weekend/temp",
+        "ratio/temp/weekend",
+        "product/weekend/rh",
+        "ratio/weekend/rh",
+        "ratio/rh/weekend",
+        "product/weekend/wind",
+        "ratio/weekend/wind",
+        "ratio/wind/weekend",
+        "product/ffmc/dmc",
+        "ratio/ffmc/dmc",
+        "ratio/dmc/ffmc",
+        "product/ffmc/dc",
+        "ratio/ffmc/dc",
+        "ratio/dc/ffmc",
+        "product/ffmc/isi",
+        "ratio/ffmc/isi",
+        "ratio/isi/ffmc",
+        "product/ffmc/temp",
+        "ratio/ffmc/temp",
+        "ratio/temp/ffmc",
+        "product/ffmc/rh",
+        "ratio/ffmc/rh",
+        "ratio/rh/ffmc",
+        "product/ffmc/wind",
+        "ratio/ffmc/wind",
+        "ratio/wind/ffmc",
+        "product/ffmc/rain",
+        "ratio/ffmc/rain",
+        "ratio/rain/ffmc",
+        "product/dmc/dc",
+        "ratio/dmc/dc",
+        "ratio/dc/dmc",
+        "product/dmc/isi",
+        "ratio/dmc/isi",
+        "ratio/isi/dmc",
+        "product/dmc/temp",
+        "ratio/dmc/temp",
+        "ratio/temp/dmc",
+        "product/dmc/rh",
+        "ratio/dmc/rh",
+        "ratio/rh/dmc",
+        "product/dmc/wind",
+        "ratio/dmc/wind",
+        "ratio/wind/dmc",
+        "product/dmc/rain",
+        "ratio/dmc/rain",
+        "ratio/rain/dmc",
+        "product/dc/isi",
+        "ratio/dc/isi",
+        "ratio/isi/dc",
+        "product/dc/temp",
+        "ratio/dc/temp",
+        "ratio/temp/dc",
+        "product/dc/rh",
+        "ratio/dc/rh",
+        "ratio/rh/dc",
+        "product/dc/wind",
+        "ratio/dc/wind",
+        "ratio/wind/dc",
+        "product/dc/rain",
+        "ratio/dc/rain",
+        "ratio/rain/dc",
+        "product/isi/temp",
+        "ratio/isi/temp",
+        "ratio/temp/isi",
+        "product/isi/rh",
+        "ratio/isi/rh",
+        "ratio/rh/isi",
+        "product/isi/wind",
+        "ratio/isi/wind",
+        "ratio/wind/isi",
+        "product/isi/rain",
+        "ratio/isi/rain",
+        "ratio/rain/isi",
+        "product/temp/rh",
+        "ratio/temp/rh",
+        "ratio/rh/temp",
+        "product/temp/wind",
+        "ratio/temp/wind",
+        "ratio/wind/temp",
+        "product/temp/rain",
+        "ratio/temp/rain",
+        "ratio/rain/temp",
+        "product/rh/wind",
+        "ratio/rh/wind",
+        "ratio/wind/rh",
+        "product/rh/rain",
+        "ratio/rh/rain",
+        "ratio/rain/rh",
+        "product/wind/rain",
+        "ratio/wind/rain",
+        "ratio/rain/wind"
+      ]
+    },
+    "search_sets": [
+      [
+        "(log(x))*(sq(dc))",
+        "(1/x)*(sq(y)*sq(sq(y)))",
+        "(sq(temp)*sq(sq(temp)))*(y*sq(y))"
+      ],
+      [
+        "(log(dmc))*(dc*sq(dc))",
+        "(sqrt(isi))*(dc*sq(dc))",
+        "(1/x)*(1/temp)"
+      ]
+    ],
+    "skipped_candidates": [
+      {
+        "candidate": "poly_3",
+        "columns": 12377
+      }
+    ],
+    "candidates": {
+      "raw": {
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 13,
+        "columns_sha256": "0cf908ca657527dd9440a7869c12982229c635b7f65dee697e4cb12340b90ec4",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "full": {
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 306,
+        "columns_sha256": "08dd7d0b8458abca0abf71eef76f3fcb637aa42c14e2f00e59c56fb1d654a513",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "greedy": {
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 13,
+        "columns_sha256": "0cf908ca657527dd9440a7869c12982229c635b7f65dee697e4cb12340b90ec4",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "hgb": {
+        "kind": "hgb",
+        "max_leaf_nodes": 15,
+        "validation_mse": 2.42109243870819
+      },
+      "forest_0": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "validation_mse": 2.393040999372591,
+        "converged": true
+      },
+      "forest_1": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 1,
+          "max_features": 0.5
+        },
+        "validation_mse": 2.336114873512175,
+        "converged": true
+      },
+      "forest_2": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        "validation_mse": 2.0379892105391266,
+        "converged": true
+      },
+      "forest_3": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "validation_mse": 2.035738506383595,
+        "converged": true
+      },
+      "boost_0": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 7,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 2.44512500987979,
+        "converged": true
+      },
+      "boost_1": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 7,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 2.8648734830868414,
+        "converged": true
+      },
+      "boost_2": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 2.5475153216446755,
+        "converged": true
+      },
+      "boost_3": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 2.75577964293783,
+        "converged": true
+      },
+      "boost_4": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 2.386608540844881,
+        "converged": true
+      },
+      "boost_5": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 2.660614479476518,
+        "converged": true
+      },
+      "boost_6": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 63,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 2.386608540844881,
+        "converged": true
+      },
+      "boost_7": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 63,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 2.660614479476518,
+        "converged": true
+      },
+      "mlp_0": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 0.0001
+        },
+        "validation_mse": 2.3606160436182266,
+        "converged": true
+      },
+      "mlp_1": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 0.01
+        },
+        "validation_mse": 2.3602339283222884,
+        "converged": true
+      },
+      "mlp_2": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 1.0
+        },
+        "validation_mse": 2.340783554901741,
+        "converged": true
+      },
+      "kernel_0": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.03,
+          "alpha": 0.001
+        },
+        "validation_mse": 7.090056066365589,
+        "converged": true
+      },
+      "kernel_1": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.03,
+          "alpha": 0.1
+        },
+        "validation_mse": 2.0353983577427526,
+        "converged": true
+      },
+      "kernel_2": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.1,
+          "alpha": 0.001
+        },
+        "validation_mse": 6.974123307746388,
+        "converged": true
+      },
+      "kernel_3": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.1,
+          "alpha": 0.1
+        },
+        "validation_mse": 2.067711101478327,
+        "converged": true
+      },
+      "kernel_4": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.3,
+          "alpha": 0.001
+        },
+        "validation_mse": 6.4574566310672825,
+        "converged": true
+      },
+      "kernel_5": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.3,
+          "alpha": 0.1
+        },
+        "validation_mse": 2.336822724287181,
+        "converged": true
+      },
+      "spline_0": {
+        "kind": "spline",
+        "params": {
+          "knots": 4
+        },
+        "alpha_ratio": 1.0,
+        "columns": 135,
+        "validation_mse": 1.907799578097288,
+        "converged": false
+      },
+      "spline_1": {
+        "kind": "spline",
+        "params": {
+          "knots": 8
+        },
+        "alpha_ratio": 1.0,
+        "columns": 179,
+        "validation_mse": 1.907799578097288,
+        "converged": false
+      },
+      "poly_0": {
+        "kind": "poly",
+        "params": {
+          "degree": 2
+        },
+        "alpha_ratio": 0.3,
+        "columns": 79,
+        "validation_mse": 1.8951680697699314,
+        "converged": true
+      },
+      "poly_1": {
+        "kind": "poly",
+        "params": {
+          "degree": 3
+        },
+        "alpha_ratio": 1.0,
+        "columns": 365,
+        "validation_mse": 1.907799578097288,
+        "converged": false
+      },
+      "poly_2": {
+        "kind": "poly",
+        "params": {
+          "degree": 4
+        },
+        "alpha_ratio": 1.0,
+        "columns": 1366,
+        "validation_mse": 1.907799578097288,
+        "converged": false
+      },
+      "codex_1_raw": {
+        "arm": "codex",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(1+isi)*log(1+dmc)",
+          "wind*(1-rh/100)*pos(temp)",
+          "log(1+dc)/(1+rain)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(1+isi)*log(1+dmc)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "wind*(1-rh/100)*pos(temp)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(1+dc)/(1+rain)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 16,
+        "columns_sha256": "4f12a0fba1c4f471954927cd552b909e6aef905ec49a3e1a93f388124e0e5e21",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "codex_1_full": {
+        "arm": "codex",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(1+isi)*log(1+dmc)",
+          "wind*(1-rh/100)*pos(temp)",
+          "log(1+dc)/(1+rain)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(1+isi)*log(1+dmc)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "wind*(1-rh/100)*pos(temp)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(1+dc)/(1+rain)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 309,
+        "columns_sha256": "b01054238fe22913f4d23cb06a6e72ef582deb605536eb729e45cc2684574ed9",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "codex_2_raw": {
+        "arm": "codex",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "pos(temp-20)*pos(50-rh)",
+          "sqrt(isi)*log(1+dc)",
+          "ffmc/(1+rain)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "pos(temp-20)*pos(50-rh)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(isi)*log(1+dc)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "ffmc/(1+rain)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 16,
+        "columns_sha256": "c6a7ac0fa220fc9e1a8d42dc1f3b1ef13a08061f861555154508261264bd3bc8",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "codex_2_full": {
+        "arm": "codex",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "pos(temp-20)*pos(50-rh)",
+          "sqrt(isi)*log(1+dc)",
+          "ffmc/(1+rain)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "pos(temp-20)*pos(50-rh)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(isi)*log(1+dc)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "ffmc/(1+rain)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 309,
+        "columns_sha256": "03a3339f95c0180ad1770d188517a854de10c706931ec634f0224622fa5d98d7",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "qwen_1_raw": {
+        "arm": "qwen",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(1 + ffmc) + sin(month_sin) * cos(month_cos)",
+          "sqrt(wind * temp) - abs(rh - 50) * 0.1",
+          "exp(-0.01 * (ffmc + dmc)) * (1 + sin(month_sin)) * (1 + weekend)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(1 + ffmc) + sin(month_sin) * cos(month_cos)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(wind * temp) - abs(rh - 50) * 0.1",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "exp(-0.01 * (ffmc + dmc)) * (1 + sin(month_sin)) * (1 + weekend)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 16,
+        "columns_sha256": "5d6f94719b7caec1d7bb371ca0d85e32d50ebba13b9bee5916f61d26f3956b4f",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "qwen_1_full": {
+        "arm": "qwen",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(1 + ffmc) + sin(month_sin) * cos(month_cos)",
+          "sqrt(wind * temp) - abs(rh - 50) * 0.1",
+          "exp(-0.01 * (ffmc + dmc)) * (1 + sin(month_sin)) * (1 + weekend)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(1 + ffmc) + sin(month_sin) * cos(month_cos)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(wind * temp) - abs(rh - 50) * 0.1",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "exp(-0.01 * (ffmc + dmc)) * (1 + sin(month_sin)) * (1 + weekend)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 309,
+        "columns_sha256": "45746f8acd163245141737b150784e413b0c21f23f44096209b7a69e7529550a",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "qwen_2_raw": {
+        "arm": "qwen",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(1 + ffmc) + sin(month_sin) * cos(month_cos)",
+          "sqrt(abs(wind - temp) * (ffmc + dmc)) / (1 + exp(-0.01 * (temp - 20)))",
+          "log(1 + (ffmc * dmc) / (isi + 1)) * (weekend ? 1.2 : 1.0)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(1 + ffmc) + sin(month_sin) * cos(month_cos)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(abs(wind - temp) * (ffmc + dmc)) / (1 + exp(-0.01 * (temp - 20)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(1 + (ffmc * dmc) / (isi + 1)) * (weekend ? 1.2 : 1.0)",
+            "compiled": false,
+            "reason": "Invalid scalar expression."
+          }
+        ],
+        "n_compiled": 2,
+        "n_retained": 2,
+        "n_columns": 15,
+        "columns_sha256": "d0a70ba21f02e0ef9b3ba0dd38af5f84489941916ddae00c46fad696143f071c",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "qwen_2_full": {
+        "arm": "qwen",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(1 + ffmc) + sin(month_sin) * cos(month_cos)",
+          "sqrt(abs(wind - temp) * (ffmc + dmc)) / (1 + exp(-0.01 * (temp - 20)))",
+          "log(1 + (ffmc * dmc) / (isi + 1)) * (weekend ? 1.2 : 1.0)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(1 + ffmc) + sin(month_sin) * cos(month_cos)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(abs(wind - temp) * (ffmc + dmc)) / (1 + exp(-0.01 * (temp - 20)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(1 + (ffmc * dmc) / (isi + 1)) * (weekend ? 1.2 : 1.0)",
+            "compiled": false,
+            "reason": "Invalid scalar expression."
+          }
+        ],
+        "n_compiled": 2,
+        "n_retained": 2,
+        "n_columns": 308,
+        "columns_sha256": "564480c398e2cf5771ee804361aa7172b8462a52a7420d9a087cd1c269260065",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "conditioned_1_raw": {
+        "arm": "conditioned",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(1 + ffmc) * sin(month_sin)",
+          "sqrt(abs(dmc - temp)) + exp(-0.01 * wind)",
+          "abs(rh - 50) * (ffmc * weekend)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(1 + ffmc) * sin(month_sin)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(abs(dmc - temp)) + exp(-0.01 * wind)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(rh - 50) * (ffmc * weekend)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 16,
+        "columns_sha256": "377031c1f3b65fe2f156de52b82a1486f06b5529117fb31a4bb39afad0a2653b",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "conditioned_1_full": {
+        "arm": "conditioned",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(1 + ffmc) * sin(month_sin)",
+          "sqrt(abs(dmc - temp)) + exp(-0.01 * wind)",
+          "abs(rh - 50) * (ffmc * weekend)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(1 + ffmc) * sin(month_sin)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(abs(dmc - temp)) + exp(-0.01 * wind)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(rh - 50) * (ffmc * weekend)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 309,
+        "columns_sha256": "a674df9546bef1882431599c878e357b01e362b91ec8d56459bcdd757192837b",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "conditioned_2_raw": {
+        "arm": "conditioned",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(1 + ffmc) * sin(month_sin)",
+          "sqrt(dmc + 100) / (1 + exp(-0.1 * (temp - 20)))",
+          "abs(wind - 10) * (month_cos + 0.1) * (1 + log(rain + 1))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(1 + ffmc) * sin(month_sin)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(dmc + 100) / (1 + exp(-0.1 * (temp - 20)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(wind - 10) * (month_cos + 0.1) * (1 + log(rain + 1))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 16,
+        "columns_sha256": "087af29659072cfd51be62e2f938cb74d9b471f628b83dca765ff21532f1920e",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "conditioned_2_full": {
+        "arm": "conditioned",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(1 + ffmc) * sin(month_sin)",
+          "sqrt(dmc + 100) / (1 + exp(-0.1 * (temp - 20)))",
+          "abs(wind - 10) * (month_cos + 0.1) * (1 + log(rain + 1))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(1 + ffmc) * sin(month_sin)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(dmc + 100) / (1 + exp(-0.1 * (temp - 20)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(wind - 10) * (month_cos + 0.1) * (1 + log(rain + 1))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 309,
+        "columns_sha256": "43fe5cce9f41a937551288635267d73256a2230faf9b646e0664e3a38a2ef2ad",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "search_1_raw": {
+        "arm": "search",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "(log(x))*(sq(dc))",
+          "(1/x)*(sq(y)*sq(sq(y)))",
+          "(sq(temp)*sq(sq(temp)))*(y*sq(y))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(log(x))*(sq(dc))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(1/x)*(sq(y)*sq(sq(y)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sq(temp)*sq(sq(temp)))*(y*sq(y))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 16,
+        "columns_sha256": "07d6e1285c0ef5654445c1ca60817de517308c7882a8e8593ca6a9bdbdf3127d",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "search_1_full": {
+        "arm": "search",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "(log(x))*(sq(dc))",
+          "(1/x)*(sq(y)*sq(sq(y)))",
+          "(sq(temp)*sq(sq(temp)))*(y*sq(y))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(log(x))*(sq(dc))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(1/x)*(sq(y)*sq(sq(y)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sq(temp)*sq(sq(temp)))*(y*sq(y))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 309,
+        "columns_sha256": "f748268d338f47e01ffcb28cdcfa84c58fe0f0be8b20bf689667d8e96ca14541",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "search_2_raw": {
+        "arm": "search",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "(log(dmc))*(dc*sq(dc))",
+          "(sqrt(isi))*(dc*sq(dc))",
+          "(1/x)*(1/temp)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(log(dmc))*(dc*sq(dc))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sqrt(isi))*(dc*sq(dc))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(1/x)*(1/temp)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 16,
+        "columns_sha256": "3d9969cd6270c951b2d7e67c8461f10d4f5d318b6fc6549bb57b1861ccbe6cab",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      },
+      "search_2_full": {
+        "arm": "search",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "(log(dmc))*(dc*sq(dc))",
+          "(sqrt(isi))*(dc*sq(dc))",
+          "(1/x)*(1/temp)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(log(dmc))*(dc*sq(dc))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sqrt(isi))*(dc*sq(dc))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(1/x)*(1/temp)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 309,
+        "columns_sha256": "d757c1d89e785d328e0237945245bdb1d5beab3b86f39a568579de7924d6ba2b",
+        "alpha_ratio": 1.0,
+        "validation_mse": 1.907799578097288,
+        "validation_n_active": 0,
+        "validation_active_formulas": []
+      }
+    },
+    "methods": {
+      "classical_champion": "raw",
+      "strong_champion": "poly_0",
+      "search_plan": "search_1_raw",
+      "codex_plan": "codex_1_raw",
+      "qwen_plan": "qwen_1_raw",
+      "search_policy": "raw",
+      "codex_policy": "poly_0",
+      "qwen_policy": "poly_0"
+    }
+  }
+}

@@ -1,0 +1,5461 @@
+{
+  "sha256": "7591039919f664dbd1b1ac885a28081e1912dbe6ea290a9712d5a2dae313d71c",
+  "payload": {
+    "schema": "finance_regimes_v1",
+    "frontier_sha256": "c4f6eddcbf544cf5fdce526ba6ff0d9aeca3f759834870e013672dd78500d282",
+    "banks": {
+      "Aero": {
+        "codex": [
+          [
+            "logabs(ext)-logabs(ext)*market",
+            "ext*(std(r,22)/std(market,22))",
+            "logabs(std(r-market,22))"
+          ]
+        ],
+        "qwen": [
+          [
+            "logabs((r-market)*lag(r,22))"
+          ]
+        ],
+        "frontier": [
+          [
+            "logabs(mean(ext,5))"
+          ],
+          []
+        ]
+      },
+      "Chems": {
+        "codex": [
+          [
+            "logabs(ext)-logabs(ext)*market",
+            "ext*(std(r,22)/std(market,22))",
+            "logabs(std(r-market,22))"
+          ]
+        ],
+        "qwen": [
+          [
+            "logabs((r-market)*lag(r,22))"
+          ]
+        ],
+        "frontier": [
+          [
+            "logabs(ext)"
+          ],
+          [
+            "logabs(mean(ext,5))"
+          ]
+        ]
+      },
+      "Insur": {
+        "codex": [
+          [
+            "logabs(ext)-logabs(ext)*market",
+            "ext*(std(r,22)/std(market,22))",
+            "logabs(std(r-market,22))"
+          ]
+        ],
+        "qwen": [
+          [
+            "logabs((r-market)*lag(r,22))"
+          ]
+        ],
+        "frontier": [
+          [
+            "logabs(mean(ext,5))"
+          ],
+          [
+            "logabs(mean(ext,5))"
+          ]
+        ]
+      },
+      "Mach": {
+        "codex": [
+          [
+            "logabs(ext)-logabs(ext)*market",
+            "ext*(std(r,22)/std(market,22))",
+            "logabs(std(r-market,22))"
+          ]
+        ],
+        "qwen": [
+          [
+            "logabs((r-market)*lag(r,22))"
+          ]
+        ],
+        "frontier": [
+          [
+            "logabs(mean(ext,5))"
+          ],
+          [
+            "logabs(mean(ext,5))"
+          ]
+        ]
+      },
+      "Steel": {
+        "codex": [
+          [
+            "logabs(ext)-logabs(ext)*market",
+            "ext*(std(r,22)/std(market,22))",
+            "logabs(std(r-market,22))"
+          ]
+        ],
+        "qwen": [
+          [
+            "logabs(mean(r-market,22))"
+          ]
+        ],
+        "frontier": [
+          [
+            "logabs(mean(ext,5))"
+          ],
+          [
+            "logabs(mean(ext,5))"
+          ]
+        ]
+      },
+      "Util": {
+        "codex": [
+          [
+            "logabs(ext)-logabs(ext)*market",
+            "ext*(std(r,22)/std(market,22))",
+            "logabs(std(r-market,22))"
+          ]
+        ],
+        "qwen": [
+          [
+            "logabs(mean(r-market,22))"
+          ]
+        ],
+        "frontier": [
+          [
+            "logabs(mean(ext,5))"
+          ],
+          [
+            "logabs(mean(ext,5))"
+          ]
+        ]
+      }
+    },
+    "splits": {
+      "regime": {
+        "Aero": {
+          "n_train": 4329,
+          "n_valid": 669,
+          "train_dates": [
+            "1991-04-03",
+            "2023-11-28"
+          ],
+          "pretest_sha256": "4cc831658b8e7c16c4218e2515af5a8993bdd0c392b97ba356ca6dc7d72a703b",
+          "search_sets": [
+            [
+              "sq(log_rv_22)",
+              "(sq(log_rv_22)*sq(sq(log_rv_22)))*(log_rv_5)",
+              "(sq(log_rv_22)*sq(sq(log_rv_22)))*(sq(sq(log_rv_5)))"
+            ],
+            [
+              "(sq(log_rv_22)*sq(sq(log_rv_22)))*(1/vix)",
+              "(log_rv_22*sq(sq(log_rv_22)))*(sq(vix))",
+              "(sq(vix)*sq(sq(vix)))*(sq(log_rv_1)*sq(sq(log_rv_1)))"
+            ]
+          ],
+          "candidates": {
+            "har": {
+              "kind": "lasso",
+              "columns": "har",
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.5436693156821971,
+              "validation_active_formulas": []
+            },
+            "har_vix": {
+              "kind": "lasso",
+              "columns": "har_vix",
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.3563985445518222,
+              "validation_active_formulas": []
+            },
+            "har_vix_market": {
+              "kind": "lasso",
+              "columns": "har_vix_market",
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.3494242392410502,
+              "validation_active_formulas": []
+            },
+            "dictionary": {
+              "kind": "lasso",
+              "columns": "dictionary",
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.3110289519894313,
+              "validation_active_formulas": []
+            },
+            "forest_0": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.48053121820384975,
+              "converged": true
+            },
+            "forest_1": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.47976143105707114,
+              "converged": true
+            },
+            "forest_2": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.45722859391418563,
+              "converged": true
+            },
+            "forest_3": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.45542280760558496,
+              "converged": true
+            },
+            "boost_0": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.4243980760348826,
+              "converged": true
+            },
+            "boost_1": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.46012515082019667,
+              "converged": true
+            },
+            "boost_2": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.4424050659366914,
+              "converged": true
+            },
+            "boost_3": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.44825915764435115,
+              "converged": true
+            },
+            "boost_4": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.454782772145055,
+              "converged": true
+            },
+            "boost_5": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.4520319427461753,
+              "converged": true
+            },
+            "boost_6": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.45882554036149364,
+              "converged": true
+            },
+            "boost_7": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.46158165217863395,
+              "converged": true
+            },
+            "mlp_0": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.0001
+              },
+              "validation_mse": 0.6807981847639951,
+              "converged": true
+            },
+            "mlp_1": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.01
+              },
+              "validation_mse": 0.6531319302295783,
+              "converged": true
+            },
+            "mlp_2": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 1.0
+              },
+              "validation_mse": 0.5670344362256491,
+              "converged": true
+            },
+            "kernel_0": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.8318791053857598,
+              "converged": true
+            },
+            "kernel_1": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.3746646328488619,
+              "converged": true
+            },
+            "kernel_2": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.94508750655144,
+              "converged": true
+            },
+            "kernel_3": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.45196093926818415,
+              "converged": true
+            },
+            "kernel_4": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.7580213716422304,
+              "converged": true
+            },
+            "kernel_5": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.5193222331467207,
+              "converged": true
+            },
+            "codex_1_raw": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.2878559585239612,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "codex_1_full": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.28743417438198327,
+              "validation_active_formulas": [
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "qwen_1_raw": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs((r-market)*lag(r,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.5387485213577633,
+              "validation_active_formulas": [
+                "qwen/logabs((r-market)*lag(r,22))"
+              ]
+            },
+            "qwen_1_full": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs((r-market)*lag(r,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.34697358472897205,
+              "validation_active_formulas": [
+                "qwen/logabs((r-market)*lag(r,22))"
+              ]
+            },
+            "frontier_1_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.3703084294774664,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_1_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.3539491819536658,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_2_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.5436693156821971,
+              "validation_active_formulas": []
+            },
+            "frontier_2_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "full",
+              "formulas": [],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.3494242392410502,
+              "validation_active_formulas": []
+            },
+            "search_1_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "sq(log_rv_22)",
+                "(sq(log_rv_22)*sq(sq(log_rv_22)))*(log_rv_5)",
+                "(sq(log_rv_22)*sq(sq(log_rv_22)))*(sq(sq(log_rv_5)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.001,
+              "validation_mse": 0.5338500592089329,
+              "validation_active_formulas": [
+                "search/sq(log_rv_22)",
+                "search/(sq(log_rv_22)*sq(sq(log_rv_22)))*(sq(sq(log_rv_5)))"
+              ]
+            },
+            "search_1_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "sq(log_rv_22)",
+                "(sq(log_rv_22)*sq(sq(log_rv_22)))*(log_rv_5)",
+                "(sq(log_rv_22)*sq(sq(log_rv_22)))*(sq(sq(log_rv_5)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.003,
+              "validation_mse": 0.3583877460855216,
+              "validation_active_formulas": [
+                "search/sq(log_rv_22)",
+                "search/(sq(log_rv_22)*sq(sq(log_rv_22)))*(log_rv_5)",
+                "search/(sq(log_rv_22)*sq(sq(log_rv_22)))*(sq(sq(log_rv_5)))"
+              ]
+            },
+            "search_2_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "(sq(log_rv_22)*sq(sq(log_rv_22)))*(1/vix)",
+                "(log_rv_22*sq(sq(log_rv_22)))*(sq(vix))",
+                "(sq(vix)*sq(sq(vix)))*(sq(log_rv_1)*sq(sq(log_rv_1)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.4029674170100508,
+              "validation_active_formulas": [
+                "search/(sq(log_rv_22)*sq(sq(log_rv_22)))*(1/vix)",
+                "search/(log_rv_22*sq(sq(log_rv_22)))*(sq(vix))",
+                "search/(sq(vix)*sq(sq(vix)))*(sq(log_rv_1)*sq(sq(log_rv_1)))"
+              ]
+            },
+            "search_2_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "(sq(log_rv_22)*sq(sq(log_rv_22)))*(1/vix)",
+                "(log_rv_22*sq(sq(log_rv_22)))*(sq(vix))",
+                "(sq(vix)*sq(sq(vix)))*(sq(log_rv_1)*sq(sq(log_rv_1)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.35933887170522316,
+              "validation_active_formulas": [
+                "search/(sq(log_rv_22)*sq(sq(log_rv_22)))*(1/vix)",
+                "search/(log_rv_22*sq(sq(log_rv_22)))*(sq(vix))",
+                "search/(sq(vix)*sq(sq(vix)))*(sq(log_rv_1)*sq(sq(log_rv_1)))"
+              ]
+            }
+          },
+          "methods": {
+            "classical_champion": "dictionary",
+            "har_vix": "har_vix",
+            "strong_champion": "dictionary",
+            "search_plan": "search_1_full",
+            "codex_plan": "codex_1_full",
+            "codex_policy": "codex_1_full",
+            "qwen_plan": "qwen_1_full",
+            "qwen_policy": "dictionary",
+            "frontier_plan": "frontier_2_full",
+            "frontier_policy": "dictionary"
+          }
+        },
+        "Chems": {
+          "n_train": 4329,
+          "n_valid": 669,
+          "train_dates": [
+            "1991-04-03",
+            "2023-11-28"
+          ],
+          "pretest_sha256": "72483034b61d3057c7499dd7093574981418c5abdb81bb0a520f7e207e5b7929",
+          "search_sets": [
+            [
+              "(sq(vix))*(sq(log_rv_5))",
+              "(pos(r))*(sq(sq(log_rv_5)))",
+              "(market*sq(market))*(sq(sq(log_rv_5)))"
+            ],
+            [
+              "(sqrt(vix))*(log_rv_22*sq(log_rv_22))",
+              "(vix*sq(vix))*(sq(sq(r)))",
+              "(pos(r))*(sq(log_rv_5))"
+            ]
+          ],
+          "candidates": {
+            "har": {
+              "kind": "lasso",
+              "columns": "har",
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.44865527020922735,
+              "validation_active_formulas": []
+            },
+            "har_vix": {
+              "kind": "lasso",
+              "columns": "har_vix",
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.33422253745147057,
+              "validation_active_formulas": []
+            },
+            "har_vix_market": {
+              "kind": "lasso",
+              "columns": "har_vix_market",
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.32633629757981747,
+              "validation_active_formulas": []
+            },
+            "dictionary": {
+              "kind": "lasso",
+              "columns": "dictionary",
+              "alpha_ratio": 0.003,
+              "validation_mse": 0.22463143301854904,
+              "validation_active_formulas": []
+            },
+            "forest_0": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.46626963554847867,
+              "converged": true
+            },
+            "forest_1": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.44688905266970563,
+              "converged": true
+            },
+            "forest_2": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.45130642865969955,
+              "converged": true
+            },
+            "forest_3": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.41985967179581557,
+              "converged": true
+            },
+            "boost_0": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.39031348257806786,
+              "converged": true
+            },
+            "boost_1": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.42023231898603985,
+              "converged": true
+            },
+            "boost_2": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.4338861985053365,
+              "converged": true
+            },
+            "boost_3": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.41540287454082725,
+              "converged": true
+            },
+            "boost_4": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.4351527726685062,
+              "converged": true
+            },
+            "boost_5": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.480223400101842,
+              "converged": true
+            },
+            "boost_6": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.4264527220522379,
+              "converged": true
+            },
+            "boost_7": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.4292215187741013,
+              "converged": true
+            },
+            "mlp_0": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.0001
+              },
+              "validation_mse": 0.8151931878827872,
+              "converged": true
+            },
+            "mlp_1": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.01
+              },
+              "validation_mse": 0.6748243704764733,
+              "converged": true
+            },
+            "mlp_2": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 1.0
+              },
+              "validation_mse": 0.38771831115336586,
+              "converged": true
+            },
+            "kernel_0": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.8779030782458315,
+              "converged": true
+            },
+            "kernel_1": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.21247778081776464,
+              "converged": true
+            },
+            "kernel_2": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.001
+              },
+              "validation_mse": 1.7466397833272738,
+              "converged": true
+            },
+            "kernel_3": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.34031547380930444,
+              "converged": true
+            },
+            "kernel_4": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.001
+              },
+              "validation_mse": 1.312562564660791,
+              "converged": true
+            },
+            "kernel_5": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.5592448442196701,
+              "converged": true
+            },
+            "codex_1_raw": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.3151374444166249,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "codex_1_full": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.31163399521889157,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "qwen_1_raw": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs((r-market)*lag(r,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.4430893762721646,
+              "validation_active_formulas": [
+                "qwen/logabs((r-market)*lag(r,22))"
+              ]
+            },
+            "qwen_1_full": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs((r-market)*lag(r,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.32201780825547444,
+              "validation_active_formulas": [
+                "qwen/logabs((r-market)*lag(r,22))"
+              ]
+            },
+            "frontier_1_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(ext)"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.3342225374514686,
+              "validation_active_formulas": [
+                "frontier/logabs(ext)"
+              ]
+            },
+            "frontier_1_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(ext)"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.3263362976228746,
+              "validation_active_formulas": [
+                "frontier/logabs(ext)"
+              ]
+            },
+            "frontier_2_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.3500531731586926,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_2_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.33337709069024657,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "search_1_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "(sq(vix))*(sq(log_rv_5))",
+                "(pos(r))*(sq(sq(log_rv_5)))",
+                "(market*sq(market))*(sq(sq(log_rv_5)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.3142010427454192,
+              "validation_active_formulas": [
+                "search/(sq(vix))*(sq(log_rv_5))",
+                "search/(pos(r))*(sq(sq(log_rv_5)))",
+                "search/(market*sq(market))*(sq(sq(log_rv_5)))"
+              ]
+            },
+            "search_1_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "(sq(vix))*(sq(log_rv_5))",
+                "(pos(r))*(sq(sq(log_rv_5)))",
+                "(market*sq(market))*(sq(sq(log_rv_5)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.33447567359265734,
+              "validation_active_formulas": [
+                "search/(sq(vix))*(sq(log_rv_5))",
+                "search/(pos(r))*(sq(sq(log_rv_5)))",
+                "search/(market*sq(market))*(sq(sq(log_rv_5)))"
+              ]
+            },
+            "search_2_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "(sqrt(vix))*(log_rv_22*sq(log_rv_22))",
+                "(vix*sq(vix))*(sq(sq(r)))",
+                "(pos(r))*(sq(log_rv_5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.33568870957941493,
+              "validation_active_formulas": [
+                "search/(sqrt(vix))*(log_rv_22*sq(log_rv_22))",
+                "search/(vix*sq(vix))*(sq(sq(r)))",
+                "search/(pos(r))*(sq(log_rv_5))"
+              ]
+            },
+            "search_2_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "(sqrt(vix))*(log_rv_22*sq(log_rv_22))",
+                "(vix*sq(vix))*(sq(sq(r)))",
+                "(pos(r))*(sq(log_rv_5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.32654784524385305,
+              "validation_active_formulas": [
+                "search/(sqrt(vix))*(log_rv_22*sq(log_rv_22))",
+                "search/(vix*sq(vix))*(sq(sq(r)))",
+                "search/(pos(r))*(sq(log_rv_5))"
+              ]
+            }
+          },
+          "methods": {
+            "classical_champion": "dictionary",
+            "har_vix": "har_vix",
+            "strong_champion": "kernel_1",
+            "search_plan": "search_1_raw",
+            "codex_plan": "codex_1_full",
+            "codex_policy": "kernel_1",
+            "qwen_plan": "qwen_1_full",
+            "qwen_policy": "kernel_1",
+            "frontier_plan": "frontier_1_full",
+            "frontier_policy": "kernel_1"
+          }
+        },
+        "Insur": {
+          "n_train": 4329,
+          "n_valid": 669,
+          "train_dates": [
+            "1991-04-03",
+            "2023-11-28"
+          ],
+          "pretest_sha256": "cbfacc15243c9f329be700fbaf559fd8a7cd64883565662a1157d0d71624890f",
+          "search_sets": [
+            [
+              "1/vix",
+              "sq(sq(vix))",
+              "(log(vix))*(log_rv_22*sq(log_rv_22))"
+            ],
+            [
+              "(sqrt(vix))*(log_rv_1*sq(sq(log_rv_1)))",
+              "log_rv_5*sq(log_rv_5)",
+              "(sq(log_rv_5)*sq(sq(log_rv_5)))*(abs(r))"
+            ]
+          ],
+          "candidates": {
+            "har": {
+              "kind": "lasso",
+              "columns": "har",
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.7378600052921341,
+              "validation_active_formulas": []
+            },
+            "har_vix": {
+              "kind": "lasso",
+              "columns": "har_vix",
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.5121156031977462,
+              "validation_active_formulas": []
+            },
+            "har_vix_market": {
+              "kind": "lasso",
+              "columns": "har_vix_market",
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.5024152301196698,
+              "validation_active_formulas": []
+            },
+            "dictionary": {
+              "kind": "lasso",
+              "columns": "dictionary",
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.4667736165873588,
+              "validation_active_formulas": []
+            },
+            "forest_0": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.8072350554808982,
+              "converged": true
+            },
+            "forest_1": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.739572051142571,
+              "converged": true
+            },
+            "forest_2": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.7974551088300593,
+              "converged": true
+            },
+            "forest_3": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.7083942630791253,
+              "converged": true
+            },
+            "boost_0": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.48133720812502295,
+              "converged": true
+            },
+            "boost_1": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.49025079900171853,
+              "converged": true
+            },
+            "boost_2": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.535061983063336,
+              "converged": true
+            },
+            "boost_3": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.5653916612736322,
+              "converged": true
+            },
+            "boost_4": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.6183541608070197,
+              "converged": true
+            },
+            "boost_5": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.6734557716995042,
+              "converged": true
+            },
+            "boost_6": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.6736175156542951,
+              "converged": true
+            },
+            "boost_7": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.6917180989164577,
+              "converged": true
+            },
+            "mlp_0": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.0001
+              },
+              "validation_mse": 1.3296758272293225,
+              "converged": true
+            },
+            "mlp_1": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.01
+              },
+              "validation_mse": 1.1398613791624128,
+              "converged": true
+            },
+            "mlp_2": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 1.0
+              },
+              "validation_mse": 1.1702998324689922,
+              "converged": true
+            },
+            "kernel_0": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.001
+              },
+              "validation_mse": 1.6053296914316901,
+              "converged": true
+            },
+            "kernel_1": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.6081852372793058,
+              "converged": true
+            },
+            "kernel_2": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.001
+              },
+              "validation_mse": 2.091483919349031,
+              "converged": true
+            },
+            "kernel_3": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.7842952062961485,
+              "converged": true
+            },
+            "kernel_4": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.001
+              },
+              "validation_mse": 1.1806758683802636,
+              "converged": true
+            },
+            "kernel_5": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.8133790682139885,
+              "converged": true
+            },
+            "codex_1_raw": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.4333872733200385,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "codex_1_full": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.4298118521912915,
+              "validation_active_formulas": [
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "qwen_1_raw": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs((r-market)*lag(r,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.730722401431615,
+              "validation_active_formulas": [
+                "qwen/logabs((r-market)*lag(r,22))"
+              ]
+            },
+            "qwen_1_full": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs((r-market)*lag(r,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.49684203859222864,
+              "validation_active_formulas": [
+                "qwen/logabs((r-market)*lag(r,22))"
+              ]
+            },
+            "frontier_1_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.5340568699531331,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_1_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.5122063501109105,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_2_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.5340568699531331,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_2_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.5122063501109105,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "search_1_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "1/vix",
+                "sq(sq(vix))",
+                "(log(vix))*(log_rv_22*sq(log_rv_22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.5721331911369716,
+              "validation_active_formulas": [
+                "search/1/vix",
+                "search/(log(vix))*(log_rv_22*sq(log_rv_22))"
+              ]
+            },
+            "search_1_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "1/vix",
+                "sq(sq(vix))",
+                "(log(vix))*(log_rv_22*sq(log_rv_22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.001,
+              "validation_mse": 0.5305101856620338,
+              "validation_active_formulas": [
+                "search/1/vix",
+                "search/sq(sq(vix))",
+                "search/(log(vix))*(log_rv_22*sq(log_rv_22))"
+              ]
+            },
+            "search_2_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "(sqrt(vix))*(log_rv_1*sq(sq(log_rv_1)))",
+                "log_rv_5*sq(log_rv_5)",
+                "(sq(log_rv_5)*sq(sq(log_rv_5)))*(abs(r))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.7164643192477348,
+              "validation_active_formulas": [
+                "search/(sqrt(vix))*(log_rv_1*sq(sq(log_rv_1)))",
+                "search/log_rv_5*sq(log_rv_5)",
+                "search/(sq(log_rv_5)*sq(sq(log_rv_5)))*(abs(r))"
+              ]
+            },
+            "search_2_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "(sqrt(vix))*(log_rv_1*sq(sq(log_rv_1)))",
+                "log_rv_5*sq(log_rv_5)",
+                "(sq(log_rv_5)*sq(sq(log_rv_5)))*(abs(r))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.49554334590273386,
+              "validation_active_formulas": [
+                "search/(sqrt(vix))*(log_rv_1*sq(sq(log_rv_1)))",
+                "search/log_rv_5*sq(log_rv_5)",
+                "search/(sq(log_rv_5)*sq(sq(log_rv_5)))*(abs(r))"
+              ]
+            }
+          },
+          "methods": {
+            "classical_champion": "dictionary",
+            "har_vix": "har_vix",
+            "strong_champion": "dictionary",
+            "search_plan": "search_2_full",
+            "codex_plan": "codex_1_full",
+            "codex_policy": "codex_1_full",
+            "qwen_plan": "qwen_1_full",
+            "qwen_policy": "dictionary",
+            "frontier_plan": "frontier_1_full",
+            "frontier_policy": "dictionary"
+          }
+        },
+        "Mach": {
+          "n_train": 4329,
+          "n_valid": 669,
+          "train_dates": [
+            "1991-04-03",
+            "2023-11-28"
+          ],
+          "pretest_sha256": "d2b12b15849c6d33315a932dbd63353742fc86f24297aa00e0a0589a823155f1",
+          "search_sets": [
+            [
+              "(log(vix))*(sq(log_rv_5))",
+              "(sq(log_rv_1)*sq(sq(log_rv_1)))*(sq(sq(market)))",
+              "(sq(log_rv_1))*(sq(log_rv_5))"
+            ],
+            [
+              "log_rv_22*sq(log_rv_22)",
+              "sq(sq(log_rv_22))",
+              "log_rv_22*sq(sq(log_rv_22))"
+            ]
+          ],
+          "candidates": {
+            "har": {
+              "kind": "lasso",
+              "columns": "har",
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.3987999384154098,
+              "validation_active_formulas": []
+            },
+            "har_vix": {
+              "kind": "lasso",
+              "columns": "har_vix",
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.298459202018003,
+              "validation_active_formulas": []
+            },
+            "har_vix_market": {
+              "kind": "lasso",
+              "columns": "har_vix_market",
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.2925259747266505,
+              "validation_active_formulas": []
+            },
+            "dictionary": {
+              "kind": "lasso",
+              "columns": "dictionary",
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.28310369204335906,
+              "validation_active_formulas": []
+            },
+            "forest_0": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.4478873356172261,
+              "converged": true
+            },
+            "forest_1": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.4585466230402163,
+              "converged": true
+            },
+            "forest_2": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.43479138174788573,
+              "converged": true
+            },
+            "forest_3": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.43442053367160993,
+              "converged": true
+            },
+            "boost_0": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.5305296869162964,
+              "converged": true
+            },
+            "boost_1": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.6196931540381021,
+              "converged": true
+            },
+            "boost_2": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.5323462308586175,
+              "converged": true
+            },
+            "boost_3": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.5605848192055772,
+              "converged": true
+            },
+            "boost_4": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.6682365484092743,
+              "converged": true
+            },
+            "boost_5": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.5117976303283741,
+              "converged": true
+            },
+            "boost_6": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.6892497267185198,
+              "converged": true
+            },
+            "boost_7": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.7069876969935847,
+              "converged": true
+            },
+            "mlp_0": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.0001
+              },
+              "validation_mse": 0.7152478581164639,
+              "converged": true
+            },
+            "mlp_1": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.01
+              },
+              "validation_mse": 0.7657623747712516,
+              "converged": true
+            },
+            "mlp_2": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 1.0
+              },
+              "validation_mse": 0.686826105265691,
+              "converged": true
+            },
+            "kernel_0": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.8266947102773109,
+              "converged": true
+            },
+            "kernel_1": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.3474551843401643,
+              "converged": true
+            },
+            "kernel_2": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.9756890644209207,
+              "converged": true
+            },
+            "kernel_3": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.5306833490483547,
+              "converged": true
+            },
+            "kernel_4": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.7339991289767972,
+              "converged": true
+            },
+            "kernel_5": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.5836807369561818,
+              "converged": true
+            },
+            "codex_1_raw": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.25556466691869156,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "codex_1_full": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.2545285411738418,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "qwen_1_raw": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs((r-market)*lag(r,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.3935016414540016,
+              "validation_active_formulas": [
+                "qwen/logabs((r-market)*lag(r,22))"
+              ]
+            },
+            "qwen_1_full": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs((r-market)*lag(r,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.2885323315505422,
+              "validation_active_formulas": [
+                "qwen/logabs((r-market)*lag(r,22))"
+              ]
+            },
+            "frontier_1_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.315638745341535,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_1_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.3013841289966366,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_2_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.315638745341535,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_2_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.3013841289966366,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "search_1_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "(log(vix))*(sq(log_rv_5))",
+                "(sq(log_rv_1)*sq(sq(log_rv_1)))*(sq(sq(market)))",
+                "(sq(log_rv_1))*(sq(log_rv_5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.3186858122064138,
+              "validation_active_formulas": [
+                "search/(log(vix))*(sq(log_rv_5))",
+                "search/(sq(log_rv_1)*sq(sq(log_rv_1)))*(sq(sq(market)))",
+                "search/(sq(log_rv_1))*(sq(log_rv_5))"
+              ]
+            },
+            "search_1_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "(log(vix))*(sq(log_rv_5))",
+                "(sq(log_rv_1)*sq(sq(log_rv_1)))*(sq(sq(market)))",
+                "(sq(log_rv_1))*(sq(log_rv_5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.2797696335495503,
+              "validation_active_formulas": [
+                "search/(log(vix))*(sq(log_rv_5))",
+                "search/(sq(log_rv_1)*sq(sq(log_rv_1)))*(sq(sq(market)))",
+                "search/(sq(log_rv_1))*(sq(log_rv_5))"
+              ]
+            },
+            "search_2_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "log_rv_22*sq(log_rv_22)",
+                "sq(sq(log_rv_22))",
+                "log_rv_22*sq(sq(log_rv_22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.39801027751288137,
+              "validation_active_formulas": [
+                "search/log_rv_22*sq(log_rv_22)",
+                "search/log_rv_22*sq(sq(log_rv_22))"
+              ]
+            },
+            "search_2_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "log_rv_22*sq(log_rv_22)",
+                "sq(sq(log_rv_22))",
+                "log_rv_22*sq(sq(log_rv_22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.2922170252954823,
+              "validation_active_formulas": [
+                "search/log_rv_22*sq(log_rv_22)",
+                "search/log_rv_22*sq(sq(log_rv_22))"
+              ]
+            }
+          },
+          "methods": {
+            "classical_champion": "dictionary",
+            "har_vix": "har_vix",
+            "strong_champion": "search_1_full",
+            "search_plan": "search_1_full",
+            "codex_plan": "codex_1_full",
+            "codex_policy": "codex_1_full",
+            "qwen_plan": "qwen_1_full",
+            "qwen_policy": "search_1_full",
+            "frontier_plan": "frontier_1_full",
+            "frontier_policy": "search_1_full"
+          }
+        },
+        "Steel": {
+          "n_train": 4329,
+          "n_valid": 669,
+          "train_dates": [
+            "1991-04-03",
+            "2023-11-28"
+          ],
+          "pretest_sha256": "c25a0468c81f21e74dc7336b2ff9453ee64093efaff30366de867e6456976873",
+          "search_sets": [
+            [
+              "(sqrt(vix))*(sq(log_rv_22))",
+              "(log_rv_5*sq(log_rv_5))*(sq(log_rv_22)*sq(sq(log_rv_22)))",
+              "(sq(log_rv_5))*(log_rv_22*sq(log_rv_22))"
+            ],
+            [
+              "(1/vix)*(sq(log_rv_22))",
+              "(sqrt(vix))*(sq(sq(log_rv_22)))",
+              "(log(vix))*(sq(log_rv_22)*sq(sq(log_rv_22)))"
+            ]
+          ],
+          "candidates": {
+            "har": {
+              "kind": "lasso",
+              "columns": "har",
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.37629616581924785,
+              "validation_active_formulas": []
+            },
+            "har_vix": {
+              "kind": "lasso",
+              "columns": "har_vix",
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.38152872427371104,
+              "validation_active_formulas": []
+            },
+            "har_vix_market": {
+              "kind": "lasso",
+              "columns": "har_vix_market",
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.3786118440412705,
+              "validation_active_formulas": []
+            },
+            "dictionary": {
+              "kind": "lasso",
+              "columns": "dictionary",
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.31486590651217433,
+              "validation_active_formulas": []
+            },
+            "forest_0": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.374921434236719,
+              "converged": true
+            },
+            "forest_1": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.35404999641544005,
+              "converged": true
+            },
+            "forest_2": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.3763700578924897,
+              "converged": true
+            },
+            "forest_3": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.35177495447987966,
+              "converged": true
+            },
+            "boost_0": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.3138312881578748,
+              "converged": true
+            },
+            "boost_1": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.3525493088160285,
+              "converged": true
+            },
+            "boost_2": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.3248548220505871,
+              "converged": true
+            },
+            "boost_3": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.35054541925346033,
+              "converged": true
+            },
+            "boost_4": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.35914445412699625,
+              "converged": true
+            },
+            "boost_5": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.36911975300070343,
+              "converged": true
+            },
+            "boost_6": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.39260356301946303,
+              "converged": true
+            },
+            "boost_7": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.40015145930533835,
+              "converged": true
+            },
+            "mlp_0": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.0001
+              },
+              "validation_mse": 0.7993277413263229,
+              "converged": true
+            },
+            "mlp_1": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.01
+              },
+              "validation_mse": 0.7225240980129689,
+              "converged": true
+            },
+            "mlp_2": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 1.0
+              },
+              "validation_mse": 0.45076694982959503,
+              "converged": true
+            },
+            "kernel_0": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.45395150607916046,
+              "converged": true
+            },
+            "kernel_1": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.3029446554689377,
+              "converged": true
+            },
+            "kernel_2": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.6020742359048269,
+              "converged": true
+            },
+            "kernel_3": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.3259453695508469,
+              "converged": true
+            },
+            "kernel_4": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.6640205933567913,
+              "converged": true
+            },
+            "kernel_5": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.3893188971172864,
+              "converged": true
+            },
+            "codex_1_raw": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.3474853633382843,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "codex_1_full": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.34665491312974617,
+              "validation_active_formulas": [
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "qwen_1_raw": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.36690898659699495,
+              "validation_active_formulas": [
+                "qwen/logabs(mean(r-market,22))"
+              ]
+            },
+            "qwen_1_full": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.36921782554530175,
+              "validation_active_formulas": [
+                "qwen/logabs(mean(r-market,22))"
+              ]
+            },
+            "frontier_1_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.39189972116043714,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_1_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.003,
+              "validation_mse": 0.38856848157206797,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_2_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.39189972116043714,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_2_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.003,
+              "validation_mse": 0.38856848157206797,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "search_1_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "(sqrt(vix))*(sq(log_rv_22))",
+                "(log_rv_5*sq(log_rv_5))*(sq(log_rv_22)*sq(sq(log_rv_22)))",
+                "(sq(log_rv_5))*(log_rv_22*sq(log_rv_22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.38269714017777756,
+              "validation_active_formulas": [
+                "search/(sqrt(vix))*(sq(log_rv_22))",
+                "search/(log_rv_5*sq(log_rv_5))*(sq(log_rv_22)*sq(sq(log_rv_22)))",
+                "search/(sq(log_rv_5))*(log_rv_22*sq(log_rv_22))"
+              ]
+            },
+            "search_1_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "(sqrt(vix))*(sq(log_rv_22))",
+                "(log_rv_5*sq(log_rv_5))*(sq(log_rv_22)*sq(sq(log_rv_22)))",
+                "(sq(log_rv_5))*(log_rv_22*sq(log_rv_22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.001,
+              "validation_mse": 0.3746047999043859,
+              "validation_active_formulas": [
+                "search/(sqrt(vix))*(sq(log_rv_22))",
+                "search/(log_rv_5*sq(log_rv_5))*(sq(log_rv_22)*sq(sq(log_rv_22)))",
+                "search/(sq(log_rv_5))*(log_rv_22*sq(log_rv_22))"
+              ]
+            },
+            "search_2_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "(1/vix)*(sq(log_rv_22))",
+                "(sqrt(vix))*(sq(sq(log_rv_22)))",
+                "(log(vix))*(sq(log_rv_22)*sq(sq(log_rv_22)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.38936548616936334,
+              "validation_active_formulas": [
+                "search/(1/vix)*(sq(log_rv_22))",
+                "search/(log(vix))*(sq(log_rv_22)*sq(sq(log_rv_22)))"
+              ]
+            },
+            "search_2_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "(1/vix)*(sq(log_rv_22))",
+                "(sqrt(vix))*(sq(sq(log_rv_22)))",
+                "(log(vix))*(sq(log_rv_22)*sq(sq(log_rv_22)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.3412375403053216,
+              "validation_active_formulas": [
+                "search/(1/vix)*(sq(log_rv_22))",
+                "search/(sqrt(vix))*(sq(sq(log_rv_22)))",
+                "search/(log(vix))*(sq(log_rv_22)*sq(sq(log_rv_22)))"
+              ]
+            }
+          },
+          "methods": {
+            "classical_champion": "dictionary",
+            "har_vix": "har_vix",
+            "strong_champion": "kernel_1",
+            "search_plan": "search_2_full",
+            "codex_plan": "codex_1_full",
+            "codex_policy": "kernel_1",
+            "qwen_plan": "qwen_1_raw",
+            "qwen_policy": "kernel_1",
+            "frontier_plan": "frontier_1_full",
+            "frontier_policy": "kernel_1"
+          }
+        },
+        "Util": {
+          "n_train": 4329,
+          "n_valid": 669,
+          "train_dates": [
+            "1991-04-03",
+            "2023-11-28"
+          ],
+          "pretest_sha256": "d25291824d65a8113d8346a3b4dd583162ef9fcd6f4d0ada4a8bd857c93d6d04",
+          "search_sets": [
+            [
+              "(sq(sq(log_rv_22)))*(sqrt(vix))",
+              "(sq(log_rv_22))*(sq(vix))",
+              "(log_rv_22*sq(sq(log_rv_22)))*(vix*sq(vix))"
+            ],
+            [
+              "(1/vix)*(log_rv_5)",
+              "(sq(vix)*sq(sq(vix)))*(log_rv_5)",
+              "(log_rv_22*sq(log_rv_22))*(market*sq(market))"
+            ]
+          ],
+          "candidates": {
+            "har": {
+              "kind": "lasso",
+              "columns": "har",
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.33942778236974375,
+              "validation_active_formulas": []
+            },
+            "har_vix": {
+              "kind": "lasso",
+              "columns": "har_vix",
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.3580727359876837,
+              "validation_active_formulas": []
+            },
+            "har_vix_market": {
+              "kind": "lasso",
+              "columns": "har_vix_market",
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.3580727359876837,
+              "validation_active_formulas": []
+            },
+            "dictionary": {
+              "kind": "lasso",
+              "columns": "dictionary",
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.28699468538343437,
+              "validation_active_formulas": []
+            },
+            "forest_0": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.39003277341011755,
+              "converged": true
+            },
+            "forest_1": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.34498400603797663,
+              "converged": true
+            },
+            "forest_2": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.3972029669734552,
+              "converged": true
+            },
+            "forest_3": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.3453605101538032,
+              "converged": true
+            },
+            "boost_0": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.3384328828055122,
+              "converged": true
+            },
+            "boost_1": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.35766373828976133,
+              "converged": true
+            },
+            "boost_2": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.3588501783969608,
+              "converged": true
+            },
+            "boost_3": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.3533635034462044,
+              "converged": true
+            },
+            "boost_4": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.38615512194442925,
+              "converged": true
+            },
+            "boost_5": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.36349705347546823,
+              "converged": true
+            },
+            "boost_6": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.3731589847541552,
+              "converged": true
+            },
+            "boost_7": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.38843428070081804,
+              "converged": true
+            },
+            "mlp_0": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.0001
+              },
+              "validation_mse": 0.5611577287404406,
+              "converged": true
+            },
+            "mlp_1": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.01
+              },
+              "validation_mse": 0.5102496782949325,
+              "converged": true
+            },
+            "mlp_2": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 1.0
+              },
+              "validation_mse": 0.4163044293486412,
+              "converged": true
+            },
+            "kernel_0": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.3447328240988999,
+              "converged": true
+            },
+            "kernel_1": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.2948602872206935,
+              "converged": true
+            },
+            "kernel_2": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.5032350526993564,
+              "converged": true
+            },
+            "kernel_3": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.28544506390393487,
+              "converged": true
+            },
+            "kernel_4": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.5129610597634329,
+              "converged": true
+            },
+            "kernel_5": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.3448703661683844,
+              "converged": true
+            },
+            "codex_1_raw": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.3491745554586645,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "codex_1_full": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.35126515944346826,
+              "validation_active_formulas": [
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "qwen_1_raw": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.341324440746134,
+              "validation_active_formulas": [
+                "qwen/logabs(mean(r-market,22))"
+              ]
+            },
+            "qwen_1_full": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.3580727359876837,
+              "validation_active_formulas": []
+            },
+            "frontier_1_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.3580727359876837,
+              "validation_active_formulas": []
+            },
+            "frontier_1_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.3580727359876837,
+              "validation_active_formulas": []
+            },
+            "frontier_2_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.3580727359876837,
+              "validation_active_formulas": []
+            },
+            "frontier_2_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.3580727359876837,
+              "validation_active_formulas": []
+            },
+            "search_1_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "(sq(sq(log_rv_22)))*(sqrt(vix))",
+                "(sq(log_rv_22))*(sq(vix))",
+                "(log_rv_22*sq(sq(log_rv_22)))*(vix*sq(vix))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.003,
+              "validation_mse": 0.3740436684340937,
+              "validation_active_formulas": [
+                "search/(sq(sq(log_rv_22)))*(sqrt(vix))",
+                "search/(sq(log_rv_22))*(sq(vix))",
+                "search/(log_rv_22*sq(sq(log_rv_22)))*(vix*sq(vix))"
+              ]
+            },
+            "search_1_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "(sq(sq(log_rv_22)))*(sqrt(vix))",
+                "(sq(log_rv_22))*(sq(vix))",
+                "(log_rv_22*sq(sq(log_rv_22)))*(vix*sq(vix))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.003,
+              "validation_mse": 0.3854265641163193,
+              "validation_active_formulas": [
+                "search/(sq(sq(log_rv_22)))*(sqrt(vix))"
+              ]
+            },
+            "search_2_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "(1/vix)*(log_rv_5)",
+                "(sq(vix)*sq(sq(vix)))*(log_rv_5)",
+                "(log_rv_22*sq(log_rv_22))*(market*sq(market))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.348141784015861,
+              "validation_active_formulas": [
+                "search/(1/vix)*(log_rv_5)",
+                "search/(sq(vix)*sq(sq(vix)))*(log_rv_5)",
+                "search/(log_rv_22*sq(log_rv_22))*(market*sq(market))"
+              ]
+            },
+            "search_2_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "(1/vix)*(log_rv_5)",
+                "(sq(vix)*sq(sq(vix)))*(log_rv_5)",
+                "(log_rv_22*sq(log_rv_22))*(market*sq(market))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.001,
+              "validation_mse": 0.3444533525363377,
+              "validation_active_formulas": [
+                "search/(sq(vix)*sq(sq(vix)))*(log_rv_5)",
+                "search/(log_rv_22*sq(log_rv_22))*(market*sq(market))"
+              ]
+            }
+          },
+          "methods": {
+            "classical_champion": "dictionary",
+            "har_vix": "har_vix",
+            "strong_champion": "kernel_3",
+            "search_plan": "search_2_full",
+            "codex_plan": "codex_1_raw",
+            "codex_policy": "kernel_3",
+            "qwen_plan": "qwen_1_raw",
+            "qwen_policy": "kernel_3",
+            "frontier_plan": "frontier_1_raw",
+            "frontier_policy": "kernel_3"
+          }
+        }
+      },
+      "forward": {
+        "Aero": {
+          "n_train": 7664,
+          "n_valid": 731,
+          "train_dates": [
+            "1990-07-02",
+            "2020-11-30"
+          ],
+          "pretest_sha256": "c5f7fe72c2f38ccb6235b1d7a3768aec3f67106ee027b59996a18d1b0eceb026",
+          "search_sets": [
+            [
+              "(vix*sq(vix))*(sq(log_rv_5))",
+              "(sq(vix))*(log_rv_22*sq(log_rv_22))",
+              "(log_rv_22*sq(log_rv_22))*(log_rv_5*sq(log_rv_5))"
+            ],
+            [
+              "log(vix)",
+              "(sq(market)*sq(sq(market)))*(log_rv_1*sq(sq(log_rv_1)))",
+              "(1/vix)*(sq(log_rv_5)*sq(sq(log_rv_5)))"
+            ]
+          ],
+          "candidates": {
+            "har": {
+              "kind": "lasso",
+              "columns": "har",
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.30194773401990077,
+              "validation_active_formulas": []
+            },
+            "har_vix": {
+              "kind": "lasso",
+              "columns": "har_vix",
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.24639453122197147,
+              "validation_active_formulas": []
+            },
+            "har_vix_market": {
+              "kind": "lasso",
+              "columns": "har_vix_market",
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.24639453122197147,
+              "validation_active_formulas": []
+            },
+            "dictionary": {
+              "kind": "lasso",
+              "columns": "dictionary",
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.22928983786660226,
+              "validation_active_formulas": []
+            },
+            "forest_0": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.31865313487992686,
+              "converged": true
+            },
+            "forest_1": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.2792690139388303,
+              "converged": true
+            },
+            "forest_2": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.33407205319394273,
+              "converged": true
+            },
+            "forest_3": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.2777732465294997,
+              "converged": true
+            },
+            "boost_0": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.29944676993776936,
+              "converged": true
+            },
+            "boost_1": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.3653970324039418,
+              "converged": true
+            },
+            "boost_2": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.3177954939439023,
+              "converged": true
+            },
+            "boost_3": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.33973843422347516,
+              "converged": true
+            },
+            "boost_4": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.33939286826886816,
+              "converged": true
+            },
+            "boost_5": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.35795343024999854,
+              "converged": true
+            },
+            "boost_6": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.3356436784427207,
+              "converged": true
+            },
+            "boost_7": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.38665192290711564,
+              "converged": true
+            },
+            "mlp_0": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.0001
+              },
+              "validation_mse": 0.4598789616205443,
+              "converged": true
+            },
+            "mlp_1": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.01
+              },
+              "validation_mse": 0.41843398897631945,
+              "converged": true
+            },
+            "mlp_2": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 1.0
+              },
+              "validation_mse": 0.2910724354224376,
+              "converged": true
+            },
+            "kernel_0": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.2691539164635621,
+              "converged": true
+            },
+            "kernel_1": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.23479772331431537,
+              "converged": true
+            },
+            "kernel_2": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.3055872676878197,
+              "converged": true
+            },
+            "kernel_3": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.2381534481469612,
+              "converged": true
+            },
+            "kernel_4": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.3121165317806588,
+              "converged": true
+            },
+            "kernel_5": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.253493681414324,
+              "converged": true
+            },
+            "codex_1_raw": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.24225464157191035,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))"
+              ]
+            },
+            "codex_1_full": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.2422546392249266,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))"
+              ]
+            },
+            "qwen_1_raw": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs((r-market)*lag(r,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.30194773401990077,
+              "validation_active_formulas": []
+            },
+            "qwen_1_full": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs((r-market)*lag(r,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.24639453122197147,
+              "validation_active_formulas": []
+            },
+            "frontier_1_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.2548527592583405,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_1_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.24639453122197147,
+              "validation_active_formulas": []
+            },
+            "frontier_2_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.30194773401990077,
+              "validation_active_formulas": []
+            },
+            "frontier_2_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "full",
+              "formulas": [],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.24639453122197147,
+              "validation_active_formulas": []
+            },
+            "search_1_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "(vix*sq(vix))*(sq(log_rv_5))",
+                "(sq(vix))*(log_rv_22*sq(log_rv_22))",
+                "(log_rv_22*sq(log_rv_22))*(log_rv_5*sq(log_rv_5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.2618648584961097,
+              "validation_active_formulas": [
+                "search/(sq(vix))*(log_rv_22*sq(log_rv_22))"
+              ]
+            },
+            "search_1_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "(vix*sq(vix))*(sq(log_rv_5))",
+                "(sq(vix))*(log_rv_22*sq(log_rv_22))",
+                "(log_rv_22*sq(log_rv_22))*(log_rv_5*sq(log_rv_5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.24639453122821717,
+              "validation_active_formulas": []
+            },
+            "search_2_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "log(vix)",
+                "(sq(market)*sq(sq(market)))*(log_rv_1*sq(sq(log_rv_1)))",
+                "(1/vix)*(sq(log_rv_5)*sq(sq(log_rv_5)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.24639453122197147,
+              "validation_active_formulas": [
+                "search/log(vix)"
+              ]
+            },
+            "search_2_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "log(vix)",
+                "(sq(market)*sq(sq(market)))*(log_rv_1*sq(sq(log_rv_1)))",
+                "(1/vix)*(sq(log_rv_5)*sq(sq(log_rv_5)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.24639453122197155,
+              "validation_active_formulas": [
+                "search/log(vix)"
+              ]
+            }
+          },
+          "methods": {
+            "classical_champion": "dictionary",
+            "har_vix": "har_vix",
+            "strong_champion": "dictionary",
+            "search_plan": "search_2_raw",
+            "codex_plan": "codex_1_full",
+            "codex_policy": "dictionary",
+            "qwen_plan": "qwen_1_full",
+            "qwen_policy": "dictionary",
+            "frontier_plan": "frontier_1_full",
+            "frontier_policy": "dictionary"
+          }
+        },
+        "Chems": {
+          "n_train": 7664,
+          "n_valid": 731,
+          "train_dates": [
+            "1990-07-02",
+            "2020-11-30"
+          ],
+          "pretest_sha256": "ba8a409f1d1b83b807f6d4ff0a128decf48f7ecd85bdfb1d111cfdfd2eb4e847",
+          "search_sets": [
+            [
+              "(vix*sq(vix))*(log_rv_5)",
+              "(sq(vix))*(pos(r))",
+              "(vix*sq(vix))*(sq(log_rv_22)*sq(sq(log_rv_22)))"
+            ],
+            [
+              "(sqrt(vix))*(log_rv_5*sq(log_rv_5))",
+              "(sq(log_rv_5))*(abs(r))",
+              "vix*sq(vix)"
+            ]
+          ],
+          "candidates": {
+            "har": {
+              "kind": "lasso",
+              "columns": "har",
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.23916018719984478,
+              "validation_active_formulas": []
+            },
+            "har_vix": {
+              "kind": "lasso",
+              "columns": "har_vix",
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.1875534270723234,
+              "validation_active_formulas": []
+            },
+            "har_vix_market": {
+              "kind": "lasso",
+              "columns": "har_vix_market",
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.18512197396176397,
+              "validation_active_formulas": []
+            },
+            "dictionary": {
+              "kind": "lasso",
+              "columns": "dictionary",
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.1646942272648334,
+              "validation_active_formulas": []
+            },
+            "forest_0": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.1924874565894718,
+              "converged": true
+            },
+            "forest_1": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.17537085036778052,
+              "converged": true
+            },
+            "forest_2": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.19590533209957203,
+              "converged": true
+            },
+            "forest_3": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.17751139925520645,
+              "converged": true
+            },
+            "boost_0": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.17395958766405317,
+              "converged": true
+            },
+            "boost_1": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.1911838241357754,
+              "converged": true
+            },
+            "boost_2": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.18485046815809392,
+              "converged": true
+            },
+            "boost_3": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.20043750391713494,
+              "converged": true
+            },
+            "boost_4": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.1802019154233657,
+              "converged": true
+            },
+            "boost_5": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.177631125869084,
+              "converged": true
+            },
+            "boost_6": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.17904195535519568,
+              "converged": true
+            },
+            "boost_7": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.20095834563239573,
+              "converged": true
+            },
+            "mlp_0": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.0001
+              },
+              "validation_mse": 0.43536863625670635,
+              "converged": true
+            },
+            "mlp_1": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.01
+              },
+              "validation_mse": 0.3644997697322726,
+              "converged": true
+            },
+            "mlp_2": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 1.0
+              },
+              "validation_mse": 0.25483877722298715,
+              "converged": true
+            },
+            "kernel_0": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.2065649814673148,
+              "converged": true
+            },
+            "kernel_1": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.18647685952163523,
+              "converged": true
+            },
+            "kernel_2": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.23796493497667542,
+              "converged": true
+            },
+            "kernel_3": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.194255633055179,
+              "converged": true
+            },
+            "kernel_4": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.26823061636245404,
+              "converged": true
+            },
+            "kernel_5": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.2002143108884358,
+              "converged": true
+            },
+            "codex_1_raw": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.19546668654425656,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))"
+              ]
+            },
+            "codex_1_full": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.19546668631094313,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))"
+              ]
+            },
+            "qwen_1_raw": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs((r-market)*lag(r,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.23916018719984478,
+              "validation_active_formulas": []
+            },
+            "qwen_1_full": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs((r-market)*lag(r,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.1851343102194662,
+              "validation_active_formulas": [
+                "qwen/logabs((r-market)*lag(r,22))"
+              ]
+            },
+            "frontier_1_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(ext)"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.18755342707232406,
+              "validation_active_formulas": [
+                "frontier/logabs(ext)"
+              ]
+            },
+            "frontier_1_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(ext)"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.18512197383968898,
+              "validation_active_formulas": [
+                "frontier/logabs(ext)"
+              ]
+            },
+            "frontier_2_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.19445001550950192,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_2_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.18512197396176383,
+              "validation_active_formulas": []
+            },
+            "search_1_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "(vix*sq(vix))*(log_rv_5)",
+                "(sq(vix))*(pos(r))",
+                "(vix*sq(vix))*(sq(log_rv_22)*sq(sq(log_rv_22)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.20071723230488556,
+              "validation_active_formulas": [
+                "search/(vix*sq(vix))*(log_rv_5)",
+                "search/(vix*sq(vix))*(sq(log_rv_22)*sq(sq(log_rv_22)))"
+              ]
+            },
+            "search_1_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "(vix*sq(vix))*(log_rv_5)",
+                "(sq(vix))*(pos(r))",
+                "(vix*sq(vix))*(sq(log_rv_22)*sq(sq(log_rv_22)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.1856736757051037,
+              "validation_active_formulas": [
+                "search/(vix*sq(vix))*(log_rv_5)"
+              ]
+            },
+            "search_2_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "(sqrt(vix))*(log_rv_5*sq(log_rv_5))",
+                "(sq(log_rv_5))*(abs(r))",
+                "vix*sq(vix)"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.19802212608453287,
+              "validation_active_formulas": [
+                "search/(sqrt(vix))*(log_rv_5*sq(log_rv_5))",
+                "search/(sq(log_rv_5))*(abs(r))",
+                "search/vix*sq(vix)"
+              ]
+            },
+            "search_2_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "(sqrt(vix))*(log_rv_5*sq(log_rv_5))",
+                "(sq(log_rv_5))*(abs(r))",
+                "vix*sq(vix)"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.185454016479253,
+              "validation_active_formulas": [
+                "search/vix*sq(vix)"
+              ]
+            }
+          },
+          "methods": {
+            "classical_champion": "dictionary",
+            "har_vix": "har_vix",
+            "strong_champion": "dictionary",
+            "search_plan": "search_2_full",
+            "codex_plan": "codex_1_full",
+            "codex_policy": "dictionary",
+            "qwen_plan": "qwen_1_full",
+            "qwen_policy": "dictionary",
+            "frontier_plan": "frontier_1_full",
+            "frontier_policy": "dictionary"
+          }
+        },
+        "Insur": {
+          "n_train": 7664,
+          "n_valid": 731,
+          "train_dates": [
+            "1990-07-02",
+            "2020-11-30"
+          ],
+          "pretest_sha256": "6e4ef71f3c41444b8e7da61d04e8aab785076e9a2b57134ac982133e26b56ff4",
+          "search_sets": [
+            [
+              "(log_rv_5*sq(log_rv_5))*(log(vix))",
+              "(sq(log_rv_5))*(sq(log_rv_22)*sq(sq(log_rv_22)))",
+              "(sq(vix))*(sq(sq(log_rv_22)))"
+            ],
+            [
+              "(sqrt(vix))*(sq(log_rv_22)*sq(sq(log_rv_22)))",
+              "sq(log_rv_5)*sq(sq(log_rv_5))",
+              "(sq(log_rv_22))*(log_rv_5)"
+            ]
+          ],
+          "candidates": {
+            "har": {
+              "kind": "lasso",
+              "columns": "har",
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.2281099319849289,
+              "validation_active_formulas": []
+            },
+            "har_vix": {
+              "kind": "lasso",
+              "columns": "har_vix",
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.18195360406274308,
+              "validation_active_formulas": []
+            },
+            "har_vix_market": {
+              "kind": "lasso",
+              "columns": "har_vix_market",
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.18195360406274308,
+              "validation_active_formulas": []
+            },
+            "dictionary": {
+              "kind": "lasso",
+              "columns": "dictionary",
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.17712562683645336,
+              "validation_active_formulas": []
+            },
+            "forest_0": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.4403493622714342,
+              "converged": true
+            },
+            "forest_1": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.2890098746601551,
+              "converged": true
+            },
+            "forest_2": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.44149808840785904,
+              "converged": true
+            },
+            "forest_3": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.2959816215099152,
+              "converged": true
+            },
+            "boost_0": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.34021910590125837,
+              "converged": true
+            },
+            "boost_1": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.39584957038817814,
+              "converged": true
+            },
+            "boost_2": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.37876966233727316,
+              "converged": true
+            },
+            "boost_3": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.41317754625132763,
+              "converged": true
+            },
+            "boost_4": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.4573318372685834,
+              "converged": true
+            },
+            "boost_5": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.4886764695079266,
+              "converged": true
+            },
+            "boost_6": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.46986209876773,
+              "converged": true
+            },
+            "boost_7": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.46702910196192865,
+              "converged": true
+            },
+            "mlp_0": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.0001
+              },
+              "validation_mse": 0.7057507604000836,
+              "converged": true
+            },
+            "mlp_1": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.01
+              },
+              "validation_mse": 0.8462204535848136,
+              "converged": true
+            },
+            "mlp_2": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 1.0
+              },
+              "validation_mse": 0.49353394419809654,
+              "converged": true
+            },
+            "kernel_0": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.34785508381523333,
+              "converged": true
+            },
+            "kernel_1": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.2281358979409355,
+              "converged": true
+            },
+            "kernel_2": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.49945637616413807,
+              "converged": true
+            },
+            "kernel_3": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.27015092742592733,
+              "converged": true
+            },
+            "kernel_4": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.5867885948038202,
+              "converged": true
+            },
+            "kernel_5": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.3725149080495789,
+              "converged": true
+            },
+            "codex_1_raw": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.18658224392578635,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "codex_1_full": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.1865822386368484,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "qwen_1_raw": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs((r-market)*lag(r,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.22810993198492896,
+              "validation_active_formulas": []
+            },
+            "qwen_1_full": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs((r-market)*lag(r,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.18195360406274308,
+              "validation_active_formulas": []
+            },
+            "frontier_1_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.18855819064493376,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_1_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.18195360406274308,
+              "validation_active_formulas": []
+            },
+            "frontier_2_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.18855819064493376,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_2_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.18195360406274308,
+              "validation_active_formulas": []
+            },
+            "search_1_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "(log_rv_5*sq(log_rv_5))*(log(vix))",
+                "(sq(log_rv_5))*(sq(log_rv_22)*sq(sq(log_rv_22)))",
+                "(sq(vix))*(sq(sq(log_rv_22)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.20952886769853898,
+              "validation_active_formulas": [
+                "search/(sq(vix))*(sq(sq(log_rv_22)))"
+              ]
+            },
+            "search_1_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "(log_rv_5*sq(log_rv_5))*(log(vix))",
+                "(sq(log_rv_5))*(sq(log_rv_22)*sq(sq(log_rv_22)))",
+                "(sq(vix))*(sq(sq(log_rv_22)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.18195360406274325,
+              "validation_active_formulas": []
+            },
+            "search_2_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "(sqrt(vix))*(sq(log_rv_22)*sq(sq(log_rv_22)))",
+                "sq(log_rv_5)*sq(sq(log_rv_5))",
+                "(sq(log_rv_22))*(log_rv_5)"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.22389488593189066,
+              "validation_active_formulas": [
+                "search/(sqrt(vix))*(sq(log_rv_22)*sq(sq(log_rv_22)))",
+                "search/sq(log_rv_5)*sq(sq(log_rv_5))",
+                "search/(sq(log_rv_22))*(log_rv_5)"
+              ]
+            },
+            "search_2_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "(sqrt(vix))*(sq(log_rv_22)*sq(sq(log_rv_22)))",
+                "sq(log_rv_5)*sq(sq(log_rv_5))",
+                "(sq(log_rv_22))*(log_rv_5)"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.3,
+              "validation_mse": 0.18195360406274325,
+              "validation_active_formulas": []
+            }
+          },
+          "methods": {
+            "classical_champion": "dictionary",
+            "har_vix": "har_vix",
+            "strong_champion": "dictionary",
+            "search_plan": "search_1_full",
+            "codex_plan": "codex_1_full",
+            "codex_policy": "dictionary",
+            "qwen_plan": "qwen_1_full",
+            "qwen_policy": "dictionary",
+            "frontier_plan": "frontier_1_full",
+            "frontier_policy": "dictionary"
+          }
+        },
+        "Mach": {
+          "n_train": 7664,
+          "n_valid": 731,
+          "train_dates": [
+            "1990-07-02",
+            "2020-11-30"
+          ],
+          "pretest_sha256": "68dc32e2033e788c8bb298ec40cf90016616b53f7de043096372ee0016af0cd6",
+          "search_sets": [
+            [
+              "(vix*sq(vix))*(log_rv_5)",
+              "(sq(vix))*(pos(r))",
+              "(sq(sq(log_rv_5)))*(sq(log_rv_22)*sq(sq(log_rv_22)))"
+            ],
+            [
+              "(log(vix))*(sq(log_rv_22)*sq(sq(log_rv_22)))",
+              "(log_rv_1*sq(log_rv_1))*(sq(sq(market)))",
+              "sq(log_rv_22)*sq(sq(log_rv_22))"
+            ]
+          ],
+          "candidates": {
+            "har": {
+              "kind": "lasso",
+              "columns": "har",
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.20183969458458914,
+              "validation_active_formulas": []
+            },
+            "har_vix": {
+              "kind": "lasso",
+              "columns": "har_vix",
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.1582048434113988,
+              "validation_active_formulas": []
+            },
+            "har_vix_market": {
+              "kind": "lasso",
+              "columns": "har_vix_market",
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.15501767134682226,
+              "validation_active_formulas": []
+            },
+            "dictionary": {
+              "kind": "lasso",
+              "columns": "dictionary",
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.15013016361257484,
+              "validation_active_formulas": []
+            },
+            "forest_0": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.19616656104597102,
+              "converged": true
+            },
+            "forest_1": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.18226465671231265,
+              "converged": true
+            },
+            "forest_2": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.1931738287610948,
+              "converged": true
+            },
+            "forest_3": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.17915685873807116,
+              "converged": true
+            },
+            "boost_0": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.18156112131596117,
+              "converged": true
+            },
+            "boost_1": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.20634949981318276,
+              "converged": true
+            },
+            "boost_2": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.20274454447271775,
+              "converged": true
+            },
+            "boost_3": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.2358651735881473,
+              "converged": true
+            },
+            "boost_4": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.2115923834206692,
+              "converged": true
+            },
+            "boost_5": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.2306662636972179,
+              "converged": true
+            },
+            "boost_6": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.1974223487573981,
+              "converged": true
+            },
+            "boost_7": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.20987345931227208,
+              "converged": true
+            },
+            "mlp_0": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.0001
+              },
+              "validation_mse": 0.351125265774026,
+              "converged": true
+            },
+            "mlp_1": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.01
+              },
+              "validation_mse": 0.3493647890228997,
+              "converged": true
+            },
+            "mlp_2": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 1.0
+              },
+              "validation_mse": 0.23870833198252944,
+              "converged": true
+            },
+            "kernel_0": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.21457769627888115,
+              "converged": true
+            },
+            "kernel_1": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.16511015503860427,
+              "converged": true
+            },
+            "kernel_2": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.24621304944321398,
+              "converged": true
+            },
+            "kernel_3": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.18137341258207712,
+              "converged": true
+            },
+            "kernel_4": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.2629265439231206,
+              "converged": true
+            },
+            "kernel_5": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.20594049657362373,
+              "converged": true
+            },
+            "codex_1_raw": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.16597155695996915,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))"
+              ]
+            },
+            "codex_1_full": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.1659470814478844,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "qwen_1_raw": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs((r-market)*lag(r,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.2018396945845892,
+              "validation_active_formulas": []
+            },
+            "qwen_1_full": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs((r-market)*lag(r,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.1550602951156498,
+              "validation_active_formulas": [
+                "qwen/logabs((r-market)*lag(r,22))"
+              ]
+            },
+            "frontier_1_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.16509361157237964,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_1_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.15501767134682226,
+              "validation_active_formulas": []
+            },
+            "frontier_2_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.16509361157237964,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_2_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.15501767134682226,
+              "validation_active_formulas": []
+            },
+            "search_1_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "(vix*sq(vix))*(log_rv_5)",
+                "(sq(vix))*(pos(r))",
+                "(sq(sq(log_rv_5)))*(sq(log_rv_22)*sq(sq(log_rv_22)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.1929901070803344,
+              "validation_active_formulas": [
+                "search/(vix*sq(vix))*(log_rv_5)",
+                "search/(sq(vix))*(pos(r))"
+              ]
+            },
+            "search_1_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "(vix*sq(vix))*(log_rv_5)",
+                "(sq(vix))*(pos(r))",
+                "(sq(sq(log_rv_5)))*(sq(log_rv_22)*sq(sq(log_rv_22)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.15605357072434117,
+              "validation_active_formulas": [
+                "search/(vix*sq(vix))*(log_rv_5)"
+              ]
+            },
+            "search_2_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "(log(vix))*(sq(log_rv_22)*sq(sq(log_rv_22)))",
+                "(log_rv_1*sq(log_rv_1))*(sq(sq(market)))",
+                "sq(log_rv_22)*sq(sq(log_rv_22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.18325420187094552,
+              "validation_active_formulas": [
+                "search/(log(vix))*(sq(log_rv_22)*sq(sq(log_rv_22)))",
+                "search/(log_rv_1*sq(log_rv_1))*(sq(sq(market)))",
+                "search/sq(log_rv_22)*sq(sq(log_rv_22))"
+              ]
+            },
+            "search_2_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "(log(vix))*(sq(log_rv_22)*sq(sq(log_rv_22)))",
+                "(log_rv_1*sq(log_rv_1))*(sq(sq(market)))",
+                "sq(log_rv_22)*sq(sq(log_rv_22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.15506365679918788,
+              "validation_active_formulas": [
+                "search/(log_rv_1*sq(log_rv_1))*(sq(sq(market)))"
+              ]
+            }
+          },
+          "methods": {
+            "classical_champion": "dictionary",
+            "har_vix": "har_vix",
+            "strong_champion": "dictionary",
+            "search_plan": "search_2_full",
+            "codex_plan": "codex_1_full",
+            "codex_policy": "dictionary",
+            "qwen_plan": "qwen_1_full",
+            "qwen_policy": "dictionary",
+            "frontier_plan": "frontier_1_full",
+            "frontier_policy": "dictionary"
+          }
+        },
+        "Steel": {
+          "n_train": 7664,
+          "n_valid": 731,
+          "train_dates": [
+            "1990-07-02",
+            "2020-11-30"
+          ],
+          "pretest_sha256": "5a9085ddb39572bb75fcbc8db6473276ddcb457d60fa1988f22a22f40a766142",
+          "search_sets": [
+            [
+              "(log_rv_5*sq(sq(log_rv_5)))*(1/vix)",
+              "(log_rv_22*sq(sq(log_rv_22)))*(sq(vix))",
+              "(log_rv_5*sq(sq(log_rv_5)))*(sq(vix))"
+            ],
+            [
+              "(1/vix)*(sq(log_rv_22))",
+              "(log_rv_1*sq(log_rv_1))*(sq(sq(market)))",
+              "(sq(vix)*sq(sq(vix)))*(log_rv_5)"
+            ]
+          ],
+          "candidates": {
+            "har": {
+              "kind": "lasso",
+              "columns": "har",
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.21262940372806322,
+              "validation_active_formulas": []
+            },
+            "har_vix": {
+              "kind": "lasso",
+              "columns": "har_vix",
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.20513464396326672,
+              "validation_active_formulas": []
+            },
+            "har_vix_market": {
+              "kind": "lasso",
+              "columns": "har_vix_market",
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.20343116986621393,
+              "validation_active_formulas": []
+            },
+            "dictionary": {
+              "kind": "lasso",
+              "columns": "dictionary",
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.16444247918646518,
+              "validation_active_formulas": []
+            },
+            "forest_0": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.14990897557590946,
+              "converged": true
+            },
+            "forest_1": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.14312982895755613,
+              "converged": true
+            },
+            "forest_2": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.1474419327082003,
+              "converged": true
+            },
+            "forest_3": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.13902239550657883,
+              "converged": true
+            },
+            "boost_0": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.14774053103714135,
+              "converged": true
+            },
+            "boost_1": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.142976308118136,
+              "converged": true
+            },
+            "boost_2": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.1473338486642875,
+              "converged": true
+            },
+            "boost_3": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.162709705403881,
+              "converged": true
+            },
+            "boost_4": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.13950705427825505,
+              "converged": true
+            },
+            "boost_5": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.15254885694035358,
+              "converged": true
+            },
+            "boost_6": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.14005241095457743,
+              "converged": true
+            },
+            "boost_7": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.14396811599621517,
+              "converged": true
+            },
+            "mlp_0": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.0001
+              },
+              "validation_mse": 0.2593746370121454,
+              "converged": true
+            },
+            "mlp_1": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.01
+              },
+              "validation_mse": 0.22000820081252687,
+              "converged": true
+            },
+            "mlp_2": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 1.0
+              },
+              "validation_mse": 0.1726550578765051,
+              "converged": true
+            },
+            "kernel_0": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.17148079732247948,
+              "converged": true
+            },
+            "kernel_1": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.1570148696243432,
+              "converged": true
+            },
+            "kernel_2": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.177173798250803,
+              "converged": true
+            },
+            "kernel_3": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.15772117952762738,
+              "converged": true
+            },
+            "kernel_4": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.18757160580552515,
+              "converged": true
+            },
+            "kernel_5": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.15381569543839868,
+              "converged": true
+            },
+            "codex_1_raw": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.18427391359832018,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "codex_1_full": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.18589429276210592,
+              "validation_active_formulas": [
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "qwen_1_raw": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.21348061661370266,
+              "validation_active_formulas": [
+                "qwen/logabs(mean(r-market,22))"
+              ]
+            },
+            "qwen_1_full": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.2039571901992054,
+              "validation_active_formulas": [
+                "qwen/logabs(mean(r-market,22))"
+              ]
+            },
+            "frontier_1_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.20784016989522994,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_1_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.003,
+              "validation_mse": 0.20214564732848567,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_2_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.20784016989522994,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_2_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.003,
+              "validation_mse": 0.20214564732848567,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "search_1_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "(log_rv_5*sq(sq(log_rv_5)))*(1/vix)",
+                "(log_rv_22*sq(sq(log_rv_22)))*(sq(vix))",
+                "(log_rv_5*sq(sq(log_rv_5)))*(sq(vix))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.2110469100098653,
+              "validation_active_formulas": [
+                "search/(log_rv_22*sq(sq(log_rv_22)))*(sq(vix))"
+              ]
+            },
+            "search_1_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "(log_rv_5*sq(sq(log_rv_5)))*(1/vix)",
+                "(log_rv_22*sq(sq(log_rv_22)))*(sq(vix))",
+                "(log_rv_5*sq(sq(log_rv_5)))*(sq(vix))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.2051572778822258,
+              "validation_active_formulas": []
+            },
+            "search_2_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "(1/vix)*(sq(log_rv_22))",
+                "(log_rv_1*sq(log_rv_1))*(sq(sq(market)))",
+                "(sq(vix)*sq(sq(vix)))*(log_rv_5)"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.0003,
+              "validation_mse": 0.20505481963912456,
+              "validation_active_formulas": [
+                "search/(1/vix)*(sq(log_rv_22))",
+                "search/(log_rv_1*sq(log_rv_1))*(sq(sq(market)))",
+                "search/(sq(vix)*sq(sq(vix)))*(log_rv_5)"
+              ]
+            },
+            "search_2_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "(1/vix)*(sq(log_rv_22))",
+                "(log_rv_1*sq(log_rv_1))*(sq(sq(market)))",
+                "(sq(vix)*sq(sq(vix)))*(log_rv_5)"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.20491925884299117,
+              "validation_active_formulas": [
+                "search/(sq(vix)*sq(sq(vix)))*(log_rv_5)"
+              ]
+            }
+          },
+          "methods": {
+            "classical_champion": "dictionary",
+            "har_vix": "har_vix",
+            "strong_champion": "forest_3",
+            "search_plan": "search_2_full",
+            "codex_plan": "codex_1_raw",
+            "codex_policy": "forest_3",
+            "qwen_plan": "qwen_1_full",
+            "qwen_policy": "forest_3",
+            "frontier_plan": "frontier_1_full",
+            "frontier_policy": "forest_3"
+          }
+        },
+        "Util": {
+          "n_train": 7664,
+          "n_valid": 731,
+          "train_dates": [
+            "1990-07-02",
+            "2020-11-30"
+          ],
+          "pretest_sha256": "4cf4147d31ee986ea133f09e9d5aa83f99570c0c1010a4b1922507a9139a5427",
+          "search_sets": [
+            [
+              "(log_rv_22*sq(sq(log_rv_22)))*(log(vix))",
+              "sq(log_rv_5)",
+              "(sq(sq(log_rv_5)))*(vix*sq(sq(vix)))"
+            ],
+            [
+              "(sq(log_rv_22))*(1/vix)",
+              "(sq(market)*sq(sq(market)))*(log_rv_1*sq(sq(log_rv_1)))",
+              "(abs(market))*(log_rv_1)"
+            ]
+          ],
+          "candidates": {
+            "har": {
+              "kind": "lasso",
+              "columns": "har",
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.33864961427206025,
+              "validation_active_formulas": []
+            },
+            "har_vix": {
+              "kind": "lasso",
+              "columns": "har_vix",
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.3242387518391816,
+              "validation_active_formulas": []
+            },
+            "har_vix_market": {
+              "kind": "lasso",
+              "columns": "har_vix_market",
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.3186019325729847,
+              "validation_active_formulas": []
+            },
+            "dictionary": {
+              "kind": "lasso",
+              "columns": "dictionary",
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.27098986204481734,
+              "validation_active_formulas": []
+            },
+            "forest_0": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.3063603934658859,
+              "converged": true
+            },
+            "forest_1": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 1,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.29656689636496175,
+              "converged": true
+            },
+            "forest_2": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 1.0
+              },
+              "validation_mse": 0.30090850292736016,
+              "converged": true
+            },
+            "forest_3": {
+              "kind": "forest",
+              "params": {
+                "min_samples_leaf": 5,
+                "max_features": 0.5
+              },
+              "validation_mse": 0.2941935852481546,
+              "converged": true
+            },
+            "boost_0": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.3029691965697081,
+              "converged": true
+            },
+            "boost_1": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 7,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.3143284191707887,
+              "converged": true
+            },
+            "boost_2": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.3089195827249101,
+              "converged": true
+            },
+            "boost_3": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 15,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.33685366604146366,
+              "converged": true
+            },
+            "boost_4": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.3034331735786199,
+              "converged": true
+            },
+            "boost_5": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 31,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.3191698171032159,
+              "converged": true
+            },
+            "boost_6": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.03
+              },
+              "validation_mse": 0.310253097283791,
+              "converged": true
+            },
+            "boost_7": {
+              "kind": "boost",
+              "params": {
+                "max_leaf_nodes": 63,
+                "learning_rate": 0.1
+              },
+              "validation_mse": 0.32525646677034326,
+              "converged": true
+            },
+            "mlp_0": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.0001
+              },
+              "validation_mse": 0.5412744199936417,
+              "converged": true
+            },
+            "mlp_1": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 0.01
+              },
+              "validation_mse": 0.5887210167196114,
+              "converged": true
+            },
+            "mlp_2": {
+              "kind": "mlp",
+              "params": {
+                "alpha": 1.0
+              },
+              "validation_mse": 0.38822497782342036,
+              "converged": true
+            },
+            "kernel_0": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.2964682683459664,
+              "converged": true
+            },
+            "kernel_1": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.03,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.26599785945136817,
+              "converged": true
+            },
+            "kernel_2": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.3599520491070303,
+              "converged": true
+            },
+            "kernel_3": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.1,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.27095330233166814,
+              "converged": true
+            },
+            "kernel_4": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.001
+              },
+              "validation_mse": 0.3963433520631181,
+              "converged": true
+            },
+            "kernel_5": {
+              "kind": "kernel",
+              "params": {
+                "gamma": 0.3,
+                "alpha": 0.1
+              },
+              "validation_mse": 0.30537643232771045,
+              "converged": true
+            },
+            "codex_1_raw": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.3224310884884196,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "codex_1_full": {
+              "kind": "lasso",
+              "arm": "codex",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(ext)-logabs(ext)*market",
+                "ext*(std(r,22)/std(market,22))",
+                "logabs(std(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.31963814976179616,
+              "validation_active_formulas": [
+                "codex/logabs(ext)-logabs(ext)*market",
+                "codex/ext*(std(r,22)/std(market,22))",
+                "codex/logabs(std(r-market,22))"
+              ]
+            },
+            "qwen_1_raw": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.3386496142720602,
+              "validation_active_formulas": []
+            },
+            "qwen_1_full": {
+              "kind": "lasso",
+              "arm": "qwen",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(r-market,22))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.3186019325885036,
+              "validation_active_formulas": []
+            },
+            "frontier_1_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.32843763815045346,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_1_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.3186019325729847,
+              "validation_active_formulas": []
+            },
+            "frontier_2_raw": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.32843763815045346,
+              "validation_active_formulas": [
+                "frontier/logabs(mean(ext,5))"
+              ]
+            },
+            "frontier_2_full": {
+              "kind": "lasso",
+              "arm": "frontier",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "logabs(mean(ext,5))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.3186019325729847,
+              "validation_active_formulas": []
+            },
+            "search_1_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "raw",
+              "formulas": [
+                "(log_rv_22*sq(sq(log_rv_22)))*(log(vix))",
+                "sq(log_rv_5)",
+                "(sq(sq(log_rv_5)))*(vix*sq(sq(vix)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.3385277444488675,
+              "validation_active_formulas": [
+                "search/(sq(sq(log_rv_5)))*(vix*sq(sq(vix)))"
+              ]
+            },
+            "search_1_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 1,
+              "basis": "full",
+              "formulas": [
+                "(log_rv_22*sq(sq(log_rv_22)))*(log(vix))",
+                "sq(log_rv_5)",
+                "(sq(sq(log_rv_5)))*(vix*sq(sq(vix)))"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.01,
+              "validation_mse": 0.3101635791010604,
+              "validation_active_formulas": [
+                "search/(log_rv_22*sq(sq(log_rv_22)))*(log(vix))",
+                "search/(sq(sq(log_rv_5)))*(vix*sq(sq(vix)))"
+              ]
+            },
+            "search_2_raw": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "raw",
+              "formulas": [
+                "(sq(log_rv_22))*(1/vix)",
+                "(sq(market)*sq(sq(market)))*(log_rv_1*sq(sq(log_rv_1)))",
+                "(abs(market))*(log_rv_1)"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.1,
+              "validation_mse": 0.3262655816082809,
+              "validation_active_formulas": [
+                "search/(sq(log_rv_22))*(1/vix)",
+                "search/(abs(market))*(log_rv_1)"
+              ]
+            },
+            "search_2_full": {
+              "kind": "lasso",
+              "arm": "search",
+              "set": 2,
+              "basis": "full",
+              "formulas": [
+                "(sq(log_rv_22))*(1/vix)",
+                "(sq(market)*sq(sq(market)))*(log_rv_1*sq(sq(log_rv_1)))",
+                "(abs(market))*(log_rv_1)"
+              ],
+              "rejected": [],
+              "alpha_ratio": 0.03,
+              "validation_mse": 0.3186683281013756,
+              "validation_active_formulas": [
+                "search/(abs(market))*(log_rv_1)"
+              ]
+            }
+          },
+          "methods": {
+            "classical_champion": "dictionary",
+            "har_vix": "har_vix",
+            "strong_champion": "kernel_1",
+            "search_plan": "search_1_full",
+            "codex_plan": "codex_1_full",
+            "codex_policy": "kernel_1",
+            "qwen_plan": "qwen_1_full",
+            "qwen_policy": "kernel_1",
+            "frontier_plan": "frontier_1_full",
+            "frontier_policy": "kernel_1"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "winning_basis": "wide",
+  "winning_bank": "net_ramps",
+  "folds": [
+    {
+      "train_start": "2012-01-23",
+      "train_last": "2012-12-31",
+      "validation_start": "2013-01-01",
+      "validation_last": "2013-03-31",
+      "train_days": 344,
+      "validation_hours": 2160
+    },
+    {
+      "train_start": "2012-01-23",
+      "train_last": "2013-03-31",
+      "validation_start": "2013-04-01",
+      "validation_last": "2013-06-30",
+      "train_days": 434,
+      "validation_hours": 2184
+    },
+    {
+      "train_start": "2012-01-23",
+      "train_last": "2013-06-30",
+      "validation_start": "2013-07-01",
+      "validation_last": "2013-09-30",
+      "train_days": 525,
+      "validation_hours": 2208
+    },
+    {
+      "train_start": "2012-01-23",
+      "train_last": "2013-09-30",
+      "validation_start": "2013-10-01",
+      "validation_last": "2013-12-31",
+      "train_days": 617,
+      "validation_hours": 2208
+    }
+  ],
+  "refit": {
+    "start": "2012-01-23",
+    "last": "2013-12-31",
+    "days": 709
+  },
+  "choices": {
+    "compact_control": {
+      "basis": "compact",
+      "basis_columns": 24,
+      "features": [],
+      "alpha_ratio": 0.0075,
+      "validation_mse": 117.39376511315668,
+      "active_hours_by_feature": {}
+    },
+    "wide_control": {
+      "basis": "wide",
+      "basis_columns": 415,
+      "features": [],
+      "alpha_ratio": 0.03,
+      "validation_mse": 113.22745839440243,
+      "active_hours_by_feature": {}
+    },
+    "control": {
+      "basis": "wide",
+      "basis_columns": 415,
+      "features": [],
+      "alpha_ratio": 0.03,
+      "validation_mse": 113.22745839440243,
+      "active_hours_by_feature": {}
+    },
+    "classical": {
+      "basis": "wide",
+      "basis_columns": 415,
+      "features": [
+        "load_generation",
+        "load_renewables",
+        "generation_renewables"
+      ],
+      "alpha_ratio": 0.03,
+      "validation_mse": 113.21967746456671,
+      "active_hours_by_feature": {
+        "load_generation": 0,
+        "load_renewables": 0,
+        "generation_renewables": 0
+      }
+    },
+    "price_spikes": {
+      "basis": "wide",
+      "basis_columns": 415,
+      "features": [
+        "distance_from_recent_price",
+        "recent_price_dispersion",
+        "bounded_price_to_dispersion"
+      ],
+      "alpha_ratio": 0.03,
+      "validation_mse": 113.59438550627975,
+      "active_hours_by_feature": {
+        "distance_from_recent_price": 10,
+        "recent_price_dispersion": 8,
+        "bounded_price_to_dispersion": 9
+      }
+    },
+    "french_balance": {
+      "basis": "wide",
+      "basis_columns": 415,
+      "features": [
+        "absolute_balance",
+        "load_to_generation",
+        "signed_squared_balance"
+      ],
+      "alpha_ratio": 0.03,
+      "validation_mse": 113.45962881416493,
+      "active_hours_by_feature": {
+        "absolute_balance": 8,
+        "load_to_generation": 9,
+        "signed_squared_balance": 1
+      }
+    },
+    "german_renewables": {
+      "basis": "wide",
+      "basis_columns": 415,
+      "features": [
+        "squared_renewables",
+        "renewables_by_french_balance",
+        "renewables_relative_to_french_scale"
+      ],
+      "alpha_ratio": 0.03,
+      "validation_mse": 112.5578166739109,
+      "active_hours_by_feature": {
+        "squared_renewables": 0,
+        "renewables_by_french_balance": 6,
+        "renewables_relative_to_french_scale": 22
+      }
+    },
+    "net_ramps": {
+      "basis": "wide",
+      "basis_columns": 415,
+      "features": [
+        "balance_dispersion",
+        "concurrent_two_hour_ramps",
+        "relative_load_renewables_pressure"
+      ],
+      "alpha_ratio": 0.03,
+      "validation_mse": 111.97632198593624,
+      "active_hours_by_feature": {
+        "balance_dispersion": 16,
+        "concurrent_two_hour_ramps": 16,
+        "relative_load_renewables_pressure": 22
+      }
+    },
+    "price_coupling": {
+      "basis": "wide",
+      "basis_columns": 415,
+      "features": [
+        "absolute_previous_spread",
+        "recent_average_spread",
+        "spread_by_renewables_surprise"
+      ],
+      "alpha_ratio": 0.03,
+      "validation_mse": 112.68449441440747,
+      "active_hours_by_feature": {
+        "absolute_previous_spread": 9,
+        "recent_average_spread": 6,
+        "spread_by_renewables_surprise": 13
+      }
+    }
+  },
+  "weekly_naive": {
+    "validation_mse": 254.12841223744292
+  },
+  "fit_sha256": "720e9f958abed2e3a9d67d50d68b03320b87cd6c02fb60cdbb2e60075fe4626b"
+}

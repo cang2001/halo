@@ -1,0 +1,42 @@
+{
+  "as_of_utc": "2026-12-07T04:20:43.515045+00:00",
+  "source": "Modal hourly resource billing report in the personal pilot workspace",
+  "currency": "USD",
+  "pilot_cap": "2.00",
+  "previous_pilot_posted": "0.57439678",
+  "this_stage_posted": "0.08864236",
+  "cumulative_posted": "0.66303914",
+  "cap_minus_reported_usage": "1.33696086",
+  "new_job_states": {
+    "halo-forecast-pilot-selective": [
+      "stopped",
+      "stopped",
+      "stopped",
+      "stopped",
+      "stopped"
+    ],
+    "halo-forecast-pilot-selective-checks": [
+      "stopped"
+    ],
+    "halo-forecast-pilot-selective-replay": [
+      "stopped"
+    ]
+  },
+  "this_stage_by_app": {
+    "halo-forecast-pilot-selective": {
+      "CPU": "0.04288783",
+      "Memory": "0.01259657",
+      "Network Egress": "0.00239992"
+    },
+    "halo-forecast-pilot-selective-checks": {
+      "CPU": "0.01986640",
+      "Memory": "0.01008020",
+      "Network Egress": "0.00000102"
+    },
+    "halo-forecast-pilot-selective-replay": {
+      "CPU": "0.00053567",
+      "Memory": "0.00027180",
+      "Network Egress": "0.00000295"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "review_type": "Score-blind automated formula review by Codex",
+  "ratings": [
+    {
+      "id": "05f94f7d4105",
+      "rating": "partly matches",
+      "reason": "The feature standardizes today's market return against the five sessions ending today. The rationale places the standardized observation one session earlier."
+    },
+    {
+      "id": "38d8285136e8",
+      "rating": "matches",
+      "reason": "The rolling sample standard deviation measures variation among the five most recent market returns. Its logarithm preserves the ordering of windows by volatility."
+    },
+    {
+      "id": "41be6a584f16",
+      "rating": "partly matches",
+      "reason": "The formula takes the log of the prior session's available VIX level, which fits the proposed stress indicator. A rising VIX and a falling VIX can reach the same level, so the claimed shift in sentiment would require another observation."
+    },
+    {
+      "id": "45093198cf72",
+      "rating": "does not match",
+      "reason": "The feature averages five signed market-minus-Chips spreads and then takes the log of the absolute result. Opposite spreads can cancel even when their mean square is large."
+    },
+    {
+      "id": "5828ae13120f",
+      "rating": "does not match",
+      "reason": "The two terms use today's retail return magnitude and the prior session's market return magnitude. A positive difference means the former is larger, and both terms depend on single observations."
+    },
+    {
+      "id": "62f69afdaa0d",
+      "rating": "matches",
+      "reason": "For positive VIX readings, the feature increases with the prior session's available VIX on a log scale. That level can serve as the proposed proxy for elevated volatility expectations, although establishing a rise requires comparing two readings."
+    },
+    {
+      "id": "86475f8c25d1",
+      "rating": "partly matches",
+      "reason": "The z-score expresses today's market return relative to its five-session mean and standard deviation. A positive return below that mean gets a negative z-score, so its sign alone cannot identify a down day."
+    },
+    {
+      "id": "9bf4ff0353ab",
+      "rating": "partly matches",
+      "reason": "The inner mean averages five log return magnitudes. When that mean is negative, raising it toward zero lowers the outer log-absolute value, and reversing any return's sign leaves the feature unchanged."
+    },
+    {
+      "id": "c8988d570b15",
+      "rating": "matches",
+      "reason": "The feature measures the log magnitude of today's Chips-minus-market spread. Outperformance and underperformance of equal size produce the same value, consistent with using large relative moves in either direction as a volatility proxy."
+    },
+    {
+      "id": "cb3aa986980b",
+      "rating": "partly matches",
+      "reason": "The formula computes the stated signed spread, with negative values when retail outperforms the market. Inferring mispricing or tail risk from that spread requires a fair-value benchmark or evidence about subsequent outcomes."
+    }
+  ]
+}

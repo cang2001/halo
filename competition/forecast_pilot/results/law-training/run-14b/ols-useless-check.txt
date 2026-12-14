@@ -1,0 +1,3 @@
+ols-s0     mean useless features per reply 1.72; replies with all three useful 5.0%
+ols-s1     mean useless features per reply 1.72; replies with all three useful 5.8%
+ols-s2     mean useless features per reply 1.66; replies with all three useful 6.0%

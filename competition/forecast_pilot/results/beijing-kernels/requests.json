@@ -1,0 +1,1114 @@
+{
+  "experiment": "beijing_kernel_generation_v1",
+  "checkpoint": {
+    "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "quantized_repo": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "quantized_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "filename": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "bytes": 2497280736,
+    "sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+    "quantization": "Q4_K_M"
+  },
+  "runtime": {
+    "tag": "b13056",
+    "revision": "d7e1e799b8d5c0c510b6656e079df62fe4f889ac",
+    "macos_arm64_archive_sha256": "e85d607fc55a8bc051df0238c930c7432756f93bf31623ad06a346dea1fc86b1",
+    "macos_arm64_server_sha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6"
+  },
+  "sampling": {
+    "n_predict": 320,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "samplers": [
+      "top_k",
+      "top_p",
+      "temperature"
+    ],
+    "ignore_eos": false,
+    "cache_prompt": false,
+    "return_tokens": true
+  },
+  "input_names": [
+    "pm",
+    "peak",
+    "pm10",
+    "no2",
+    "temp",
+    "dew",
+    "wind",
+    "rain",
+    "pres",
+    "last"
+  ],
+  "task_card": {
+    "forecast": "At a Beijing station, forecast tomorrow's largest within-day six-hour mean PM2.5 in micrograms/m³. The last observation is today's 23:00. A separate Lasso is fitted at each station.",
+    "input_names": [
+      "pm",
+      "peak",
+      "pm10",
+      "no2",
+      "temp",
+      "dew",
+      "wind",
+      "rain",
+      "pres",
+      "last"
+    ],
+    "inputs": "Each input at the forecast origin describes the just-completed day: pm=mean PM2.5, peak=highest six-hour mean PM2.5, last=23:00 PM2.5, pm10 and no2=daily mean concentrations; temp=temperature, dew=dew point, wind=wind speed, rain=precipitation total, pres=pressure. No target-day observations.",
+    "baseline": "Baseline Lasso has all ten inputs at 1, 2, 3 and 7 days before the forecast day, plus weekly and annual sine and cosine. New features must complement this design. The same three programs apply at all stations.",
+    "residuals": "Fitted through February 2014; independent March 2014–February 2015 errors. Positive residual means underprediction. High prior PM and low prior wind are relative to station training quartiles.",
+    "diagnostics": {
+      "Aotizhongxin": {
+        "days": 305,
+        "rmse": 52.79,
+        "mean_actual_minus_predicted": 3.08,
+        "mean_residual_after_high_pm": 14.76,
+        "mean_residual_after_low_wind": 9.49
+      },
+      "Changping": {
+        "days": 317,
+        "rmse": 53.13,
+        "mean_actual_minus_predicted": -1.86,
+        "mean_residual_after_high_pm": 4.02,
+        "mean_residual_after_low_wind": -6.29
+      },
+      "Dingling": {
+        "days": 316,
+        "rmse": 52.74,
+        "mean_actual_minus_predicted": -0.52,
+        "mean_residual_after_high_pm": 5.31,
+        "mean_residual_after_low_wind": -15.17
+      }
+    }
+  },
+  "catalog": {
+    "pm_memory": [
+      "value",
+      [
+        "fir",
+        "pm",
+        [
+          0.55,
+          0.3,
+          0.15
+        ]
+      ]
+    ],
+    "peak_memory": [
+      "value",
+      [
+        "fir",
+        "peak",
+        [
+          0.4,
+          0.3,
+          0.2,
+          0.1
+        ]
+      ]
+    ],
+    "wind_memory": [
+      "value",
+      [
+        "fir",
+        "wind",
+        [
+          0.5,
+          0.3,
+          0.2
+        ]
+      ]
+    ],
+    "pm_trend": [
+      "value",
+      [
+        "fir",
+        "pm",
+        [
+          1,
+          0,
+          -1
+        ]
+      ]
+    ],
+    "pressure_change": [
+      "value",
+      [
+        "fir",
+        "pres",
+        [
+          1,
+          -1
+        ]
+      ]
+    ],
+    "wind_change": [
+      "value",
+      [
+        "fir",
+        "wind",
+        [
+          1,
+          -1
+        ]
+      ]
+    ],
+    "coarse_pm": [
+      "value",
+      [
+        "sub",
+        "pm10",
+        "pm"
+      ]
+    ],
+    "dew_gap": [
+      "value",
+      [
+        "sub",
+        "temp",
+        "dew"
+      ]
+    ],
+    "peak_end_gap": [
+      "value",
+      [
+        "sub",
+        "peak",
+        "last"
+      ]
+    ],
+    "abs_peak_end_gap": [
+      "value",
+      [
+        "abs",
+        [
+          "sub",
+          "peak",
+          "last"
+        ]
+      ]
+    ],
+    "pm_wind": [
+      "value",
+      [
+        "mul",
+        "pm",
+        "wind"
+      ]
+    ],
+    "pm_dryness": [
+      "value",
+      [
+        "mul",
+        "pm",
+        [
+          "sub",
+          "temp",
+          "dew"
+        ]
+      ]
+    ],
+    "no2_wind": [
+      "value",
+      [
+        "mul",
+        "no2",
+        "wind"
+      ]
+    ],
+    "pm_rain": [
+      "value",
+      [
+        "mul",
+        "pm",
+        "rain"
+      ]
+    ],
+    "pm_square": [
+      "value",
+      [
+        "mul",
+        "pm",
+        "pm"
+      ]
+    ],
+    "pm_low": [
+      "kernel",
+      [
+        "rbf",
+        [
+          "pm",
+          "last"
+        ],
+        1
+      ],
+      25
+    ],
+    "pm_middle": [
+      "kernel",
+      [
+        "rbf",
+        [
+          "pm",
+          "last"
+        ],
+        1
+      ],
+      50
+    ],
+    "pm_high": [
+      "kernel",
+      [
+        "rbf",
+        [
+          "pm",
+          "last"
+        ],
+        1
+      ],
+      75
+    ],
+    "wind_pm_low": [
+      "kernel",
+      [
+        "rbf",
+        [
+          "wind",
+          "pm"
+        ],
+        1.5
+      ],
+      25
+    ],
+    "wind_pm_high": [
+      "kernel",
+      [
+        "rbf",
+        [
+          "wind",
+          "pm"
+        ],
+        1.5
+      ],
+      75
+    ],
+    "weather_middle": [
+      "kernel",
+      [
+        "laplace",
+        [
+          "temp",
+          "dew",
+          "wind"
+        ],
+        2
+      ],
+      50
+    ],
+    "weather_high": [
+      "kernel",
+      [
+        "laplace",
+        [
+          "temp",
+          "dew",
+          "wind"
+        ],
+        2
+      ],
+      75
+    ],
+    "pressure_rain": [
+      "kernel",
+      [
+        "rbf",
+        [
+          "pres",
+          "rain"
+        ],
+        1
+      ],
+      50
+    ],
+    "pollution_weather": [
+      "kernel",
+      [
+        "product",
+        [
+          "rbf",
+          [
+            "pm",
+            "last"
+          ],
+          1.5
+        ],
+        [
+          "laplace",
+          [
+            "wind"
+          ],
+          2
+        ]
+      ],
+      75
+    ]
+  },
+  "tasks": [
+    {
+      "id": "forecast/selection/101/document",
+      "kind": "forecast",
+      "arm": "selection",
+      "format": "document",
+      "seed": 101,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Task card\n{\"baseline\":\"Baseline Lasso has all ten inputs at 1, 2, 3 and 7 days before the forecast day, plus weekly and annual sine and cosine. New features must complement this design. The same three programs apply at all stations.\",\"diagnostics\":{\"Aotizhongxin\":{\"days\":305,\"mean_actual_minus_predicted\":3.08,\"mean_residual_after_high_pm\":14.76,\"mean_residual_after_low_wind\":9.49,\"rmse\":52.79},\"Changping\":{\"days\":317,\"mean_actual_minus_predicted\":-1.86,\"mean_residual_after_high_pm\":4.02,\"mean_residual_after_low_wind\":-6.29,\"rmse\":53.13},\"Dingling\":{\"days\":316,\"mean_actual_minus_predicted\":-0.52,\"mean_residual_after_high_pm\":5.31,\"mean_residual_after_low_wind\":-15.17,\"rmse\":52.74}},\"forecast\":\"At a Beijing station, forecast tomorrow's largest within-day six-hour mean PM2.5 in micrograms/m³. The last observation is today's 23:00. A separate Lasso is fitted at each station.\",\"input_names\":[\"pm\",\"peak\",\"pm10\",\"no2\",\"temp\",\"dew\",\"wind\",\"rain\",\"pres\",\"last\"],\"inputs\":\"Each input at the forecast origin describes the just-completed day: pm=mean PM2.5, peak=highest six-hour mean PM2.5, last=23:00 PM2.5, pm10 and no2=daily mean concentrations; temp=temperature, dew=dew point, wind=wind speed, rain=precipitation total, pres=pressure. No target-day observations.\",\"residuals\":\"Fitted through February 2014; independent March 2014–February 2015 errors. Positive residual means underprediction. High prior PM and low prior wind are relative to station training quartiles.\"}\n\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nPropose exactly three features that jointly help predict the target beyond the supplied baseline on future dates. Select all three features by their catalog IDs. Each entry must be a reference.\nReturn one JSON object with exactly the fields \"version\" (integer 2) and \"features\" (array of the three feature specifications)."
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "forecast/construction/101/document",
+      "kind": "forecast",
+      "arm": "construction",
+      "format": "document",
+      "seed": 101,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Task card\n{\"baseline\":\"Baseline Lasso has all ten inputs at 1, 2, 3 and 7 days before the forecast day, plus weekly and annual sine and cosine. New features must complement this design. The same three programs apply at all stations.\",\"diagnostics\":{\"Aotizhongxin\":{\"days\":305,\"mean_actual_minus_predicted\":3.08,\"mean_residual_after_high_pm\":14.76,\"mean_residual_after_low_wind\":9.49,\"rmse\":52.79},\"Changping\":{\"days\":317,\"mean_actual_minus_predicted\":-1.86,\"mean_residual_after_high_pm\":4.02,\"mean_residual_after_low_wind\":-6.29,\"rmse\":53.13},\"Dingling\":{\"days\":316,\"mean_actual_minus_predicted\":-0.52,\"mean_residual_after_high_pm\":5.31,\"mean_residual_after_low_wind\":-15.17,\"rmse\":52.74}},\"forecast\":\"At a Beijing station, forecast tomorrow's largest within-day six-hour mean PM2.5 in micrograms/m³. The last observation is today's 23:00. A separate Lasso is fitted at each station.\",\"input_names\":[\"pm\",\"peak\",\"pm10\",\"no2\",\"temp\",\"dew\",\"wind\",\"rain\",\"pres\",\"last\"],\"inputs\":\"Each input at the forecast origin describes the just-completed day: pm=mean PM2.5, peak=highest six-hour mean PM2.5, last=23:00 PM2.5, pm10 and no2=daily mean concentrations; temp=temperature, dew=dew point, wind=wind speed, rain=precipitation total, pres=pressure. No target-day observations.\",\"residuals\":\"Fitted through February 2014; independent March 2014–February 2015 errors. Positive residual means underprediction. High prior PM and low prior wind are relative to station training quartiles.\"}\n\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nPropose exactly three features that jointly help predict the target beyond the supplied baseline on future dates. You may use references or construct features. Include at least one genuinely new similarity kernel whose expanded specification is absent from the catalog.\nReturn one JSON object with exactly the fields \"version\" (integer 2) and \"features\" (array of the three feature specifications)."
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "forecast/construction/202/document",
+      "kind": "forecast",
+      "arm": "construction",
+      "format": "document",
+      "seed": 202,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Task card\n{\"baseline\":\"Baseline Lasso has all ten inputs at 1, 2, 3 and 7 days before the forecast day, plus weekly and annual sine and cosine. New features must complement this design. The same three programs apply at all stations.\",\"diagnostics\":{\"Aotizhongxin\":{\"days\":305,\"mean_actual_minus_predicted\":3.08,\"mean_residual_after_high_pm\":14.76,\"mean_residual_after_low_wind\":9.49,\"rmse\":52.79},\"Changping\":{\"days\":317,\"mean_actual_minus_predicted\":-1.86,\"mean_residual_after_high_pm\":4.02,\"mean_residual_after_low_wind\":-6.29,\"rmse\":53.13},\"Dingling\":{\"days\":316,\"mean_actual_minus_predicted\":-0.52,\"mean_residual_after_high_pm\":5.31,\"mean_residual_after_low_wind\":-15.17,\"rmse\":52.74}},\"forecast\":\"At a Beijing station, forecast tomorrow's largest within-day six-hour mean PM2.5 in micrograms/m³. The last observation is today's 23:00. A separate Lasso is fitted at each station.\",\"input_names\":[\"pm\",\"peak\",\"pm10\",\"no2\",\"temp\",\"dew\",\"wind\",\"rain\",\"pres\",\"last\"],\"inputs\":\"Each input at the forecast origin describes the just-completed day: pm=mean PM2.5, peak=highest six-hour mean PM2.5, last=23:00 PM2.5, pm10 and no2=daily mean concentrations; temp=temperature, dew=dew point, wind=wind speed, rain=precipitation total, pres=pressure. No target-day observations.\",\"residuals\":\"Fitted through February 2014; independent March 2014–February 2015 errors. Positive residual means underprediction. High prior PM and low prior wind are relative to station training quartiles.\"}\n\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nPropose exactly three features that jointly help predict the target beyond the supplied baseline on future dates. You may use references or construct features. Include at least one genuinely new similarity kernel whose expanded specification is absent from the catalog.\nReturn one JSON object with exactly the fields \"version\" (integer 2) and \"features\" (array of the three feature specifications)."
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "forecast/selection/202/document",
+      "kind": "forecast",
+      "arm": "selection",
+      "format": "document",
+      "seed": 202,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Task card\n{\"baseline\":\"Baseline Lasso has all ten inputs at 1, 2, 3 and 7 days before the forecast day, plus weekly and annual sine and cosine. New features must complement this design. The same three programs apply at all stations.\",\"diagnostics\":{\"Aotizhongxin\":{\"days\":305,\"mean_actual_minus_predicted\":3.08,\"mean_residual_after_high_pm\":14.76,\"mean_residual_after_low_wind\":9.49,\"rmse\":52.79},\"Changping\":{\"days\":317,\"mean_actual_minus_predicted\":-1.86,\"mean_residual_after_high_pm\":4.02,\"mean_residual_after_low_wind\":-6.29,\"rmse\":53.13},\"Dingling\":{\"days\":316,\"mean_actual_minus_predicted\":-0.52,\"mean_residual_after_high_pm\":5.31,\"mean_residual_after_low_wind\":-15.17,\"rmse\":52.74}},\"forecast\":\"At a Beijing station, forecast tomorrow's largest within-day six-hour mean PM2.5 in micrograms/m³. The last observation is today's 23:00. A separate Lasso is fitted at each station.\",\"input_names\":[\"pm\",\"peak\",\"pm10\",\"no2\",\"temp\",\"dew\",\"wind\",\"rain\",\"pres\",\"last\"],\"inputs\":\"Each input at the forecast origin describes the just-completed day: pm=mean PM2.5, peak=highest six-hour mean PM2.5, last=23:00 PM2.5, pm10 and no2=daily mean concentrations; temp=temperature, dew=dew point, wind=wind speed, rain=precipitation total, pres=pressure. No target-day observations.\",\"residuals\":\"Fitted through February 2014; independent March 2014–February 2015 errors. Positive residual means underprediction. High prior PM and low prior wind are relative to station training quartiles.\"}\n\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nPropose exactly three features that jointly help predict the target beyond the supplied baseline on future dates. Select all three features by their catalog IDs. Each entry must be a reference.\nReturn one JSON object with exactly the fields \"version\" (integer 2) and \"features\" (array of the three feature specifications)."
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "forecast/selection/303/document",
+      "kind": "forecast",
+      "arm": "selection",
+      "format": "document",
+      "seed": 303,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Task card\n{\"baseline\":\"Baseline Lasso has all ten inputs at 1, 2, 3 and 7 days before the forecast day, plus weekly and annual sine and cosine. New features must complement this design. The same three programs apply at all stations.\",\"diagnostics\":{\"Aotizhongxin\":{\"days\":305,\"mean_actual_minus_predicted\":3.08,\"mean_residual_after_high_pm\":14.76,\"mean_residual_after_low_wind\":9.49,\"rmse\":52.79},\"Changping\":{\"days\":317,\"mean_actual_minus_predicted\":-1.86,\"mean_residual_after_high_pm\":4.02,\"mean_residual_after_low_wind\":-6.29,\"rmse\":53.13},\"Dingling\":{\"days\":316,\"mean_actual_minus_predicted\":-0.52,\"mean_residual_after_high_pm\":5.31,\"mean_residual_after_low_wind\":-15.17,\"rmse\":52.74}},\"forecast\":\"At a Beijing station, forecast tomorrow's largest within-day six-hour mean PM2.5 in micrograms/m³. The last observation is today's 23:00. A separate Lasso is fitted at each station.\",\"input_names\":[\"pm\",\"peak\",\"pm10\",\"no2\",\"temp\",\"dew\",\"wind\",\"rain\",\"pres\",\"last\"],\"inputs\":\"Each input at the forecast origin describes the just-completed day: pm=mean PM2.5, peak=highest six-hour mean PM2.5, last=23:00 PM2.5, pm10 and no2=daily mean concentrations; temp=temperature, dew=dew point, wind=wind speed, rain=precipitation total, pres=pressure. No target-day observations.\",\"residuals\":\"Fitted through February 2014; independent March 2014–February 2015 errors. Positive residual means underprediction. High prior PM and low prior wind are relative to station training quartiles.\"}\n\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nPropose exactly three features that jointly help predict the target beyond the supplied baseline on future dates. Select all three features by their catalog IDs. Each entry must be a reference.\nReturn one JSON object with exactly the fields \"version\" (integer 2) and \"features\" (array of the three feature specifications)."
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "forecast/construction/303/document",
+      "kind": "forecast",
+      "arm": "construction",
+      "format": "document",
+      "seed": 303,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Task card\n{\"baseline\":\"Baseline Lasso has all ten inputs at 1, 2, 3 and 7 days before the forecast day, plus weekly and annual sine and cosine. New features must complement this design. The same three programs apply at all stations.\",\"diagnostics\":{\"Aotizhongxin\":{\"days\":305,\"mean_actual_minus_predicted\":3.08,\"mean_residual_after_high_pm\":14.76,\"mean_residual_after_low_wind\":9.49,\"rmse\":52.79},\"Changping\":{\"days\":317,\"mean_actual_minus_predicted\":-1.86,\"mean_residual_after_high_pm\":4.02,\"mean_residual_after_low_wind\":-6.29,\"rmse\":53.13},\"Dingling\":{\"days\":316,\"mean_actual_minus_predicted\":-0.52,\"mean_residual_after_high_pm\":5.31,\"mean_residual_after_low_wind\":-15.17,\"rmse\":52.74}},\"forecast\":\"At a Beijing station, forecast tomorrow's largest within-day six-hour mean PM2.5 in micrograms/m³. The last observation is today's 23:00. A separate Lasso is fitted at each station.\",\"input_names\":[\"pm\",\"peak\",\"pm10\",\"no2\",\"temp\",\"dew\",\"wind\",\"rain\",\"pres\",\"last\"],\"inputs\":\"Each input at the forecast origin describes the just-completed day: pm=mean PM2.5, peak=highest six-hour mean PM2.5, last=23:00 PM2.5, pm10 and no2=daily mean concentrations; temp=temperature, dew=dew point, wind=wind speed, rain=precipitation total, pres=pressure. No target-day observations.\",\"residuals\":\"Fitted through February 2014; independent March 2014–February 2015 errors. Positive residual means underprediction. High prior PM and low prior wind are relative to station training quartiles.\"}\n\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nPropose exactly three features that jointly help predict the target beyond the supplied baseline on future dates. You may use references or construct features. Include at least one genuinely new similarity kernel whose expanded specification is absent from the catalog.\nReturn one JSON object with exactly the fields \"version\" (integer 2) and \"features\" (array of the three feature specifications)."
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "forecast/construction/404/document",
+      "kind": "forecast",
+      "arm": "construction",
+      "format": "document",
+      "seed": 404,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Task card\n{\"baseline\":\"Baseline Lasso has all ten inputs at 1, 2, 3 and 7 days before the forecast day, plus weekly and annual sine and cosine. New features must complement this design. The same three programs apply at all stations.\",\"diagnostics\":{\"Aotizhongxin\":{\"days\":305,\"mean_actual_minus_predicted\":3.08,\"mean_residual_after_high_pm\":14.76,\"mean_residual_after_low_wind\":9.49,\"rmse\":52.79},\"Changping\":{\"days\":317,\"mean_actual_minus_predicted\":-1.86,\"mean_residual_after_high_pm\":4.02,\"mean_residual_after_low_wind\":-6.29,\"rmse\":53.13},\"Dingling\":{\"days\":316,\"mean_actual_minus_predicted\":-0.52,\"mean_residual_after_high_pm\":5.31,\"mean_residual_after_low_wind\":-15.17,\"rmse\":52.74}},\"forecast\":\"At a Beijing station, forecast tomorrow's largest within-day six-hour mean PM2.5 in micrograms/m³. The last observation is today's 23:00. A separate Lasso is fitted at each station.\",\"input_names\":[\"pm\",\"peak\",\"pm10\",\"no2\",\"temp\",\"dew\",\"wind\",\"rain\",\"pres\",\"last\"],\"inputs\":\"Each input at the forecast origin describes the just-completed day: pm=mean PM2.5, peak=highest six-hour mean PM2.5, last=23:00 PM2.5, pm10 and no2=daily mean concentrations; temp=temperature, dew=dew point, wind=wind speed, rain=precipitation total, pres=pressure. No target-day observations.\",\"residuals\":\"Fitted through February 2014; independent March 2014–February 2015 errors. Positive residual means underprediction. High prior PM and low prior wind are relative to station training quartiles.\"}\n\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nPropose exactly three features that jointly help predict the target beyond the supplied baseline on future dates. You may use references or construct features. Include at least one genuinely new similarity kernel whose expanded specification is absent from the catalog.\nReturn one JSON object with exactly the fields \"version\" (integer 2) and \"features\" (array of the three feature specifications)."
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "forecast/selection/404/document",
+      "kind": "forecast",
+      "arm": "selection",
+      "format": "document",
+      "seed": 404,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Task card\n{\"baseline\":\"Baseline Lasso has all ten inputs at 1, 2, 3 and 7 days before the forecast day, plus weekly and annual sine and cosine. New features must complement this design. The same three programs apply at all stations.\",\"diagnostics\":{\"Aotizhongxin\":{\"days\":305,\"mean_actual_minus_predicted\":3.08,\"mean_residual_after_high_pm\":14.76,\"mean_residual_after_low_wind\":9.49,\"rmse\":52.79},\"Changping\":{\"days\":317,\"mean_actual_minus_predicted\":-1.86,\"mean_residual_after_high_pm\":4.02,\"mean_residual_after_low_wind\":-6.29,\"rmse\":53.13},\"Dingling\":{\"days\":316,\"mean_actual_minus_predicted\":-0.52,\"mean_residual_after_high_pm\":5.31,\"mean_residual_after_low_wind\":-15.17,\"rmse\":52.74}},\"forecast\":\"At a Beijing station, forecast tomorrow's largest within-day six-hour mean PM2.5 in micrograms/m³. The last observation is today's 23:00. A separate Lasso is fitted at each station.\",\"input_names\":[\"pm\",\"peak\",\"pm10\",\"no2\",\"temp\",\"dew\",\"wind\",\"rain\",\"pres\",\"last\"],\"inputs\":\"Each input at the forecast origin describes the just-completed day: pm=mean PM2.5, peak=highest six-hour mean PM2.5, last=23:00 PM2.5, pm10 and no2=daily mean concentrations; temp=temperature, dew=dew point, wind=wind speed, rain=precipitation total, pres=pressure. No target-day observations.\",\"residuals\":\"Fitted through February 2014; independent March 2014–February 2015 errors. Positive residual means underprediction. High prior PM and low prior wind are relative to station training quartiles.\"}\n\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nPropose exactly three features that jointly help predict the target beyond the supplied baseline on future dates. Select all three features by their catalog IDs. Each entry must be a reference.\nReturn one JSON object with exactly the fields \"version\" (integer 2) and \"features\" (array of the three feature specifications)."
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "forecast/selection/505/document",
+      "kind": "forecast",
+      "arm": "selection",
+      "format": "document",
+      "seed": 505,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Task card\n{\"baseline\":\"Baseline Lasso has all ten inputs at 1, 2, 3 and 7 days before the forecast day, plus weekly and annual sine and cosine. New features must complement this design. The same three programs apply at all stations.\",\"diagnostics\":{\"Aotizhongxin\":{\"days\":305,\"mean_actual_minus_predicted\":3.08,\"mean_residual_after_high_pm\":14.76,\"mean_residual_after_low_wind\":9.49,\"rmse\":52.79},\"Changping\":{\"days\":317,\"mean_actual_minus_predicted\":-1.86,\"mean_residual_after_high_pm\":4.02,\"mean_residual_after_low_wind\":-6.29,\"rmse\":53.13},\"Dingling\":{\"days\":316,\"mean_actual_minus_predicted\":-0.52,\"mean_residual_after_high_pm\":5.31,\"mean_residual_after_low_wind\":-15.17,\"rmse\":52.74}},\"forecast\":\"At a Beijing station, forecast tomorrow's largest within-day six-hour mean PM2.5 in micrograms/m³. The last observation is today's 23:00. A separate Lasso is fitted at each station.\",\"input_names\":[\"pm\",\"peak\",\"pm10\",\"no2\",\"temp\",\"dew\",\"wind\",\"rain\",\"pres\",\"last\"],\"inputs\":\"Each input at the forecast origin describes the just-completed day: pm=mean PM2.5, peak=highest six-hour mean PM2.5, last=23:00 PM2.5, pm10 and no2=daily mean concentrations; temp=temperature, dew=dew point, wind=wind speed, rain=precipitation total, pres=pressure. No target-day observations.\",\"residuals\":\"Fitted through February 2014; independent March 2014–February 2015 errors. Positive residual means underprediction. High prior PM and low prior wind are relative to station training quartiles.\"}\n\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nPropose exactly three features that jointly help predict the target beyond the supplied baseline on future dates. Select all three features by their catalog IDs. Each entry must be a reference.\nReturn one JSON object with exactly the fields \"version\" (integer 2) and \"features\" (array of the three feature specifications)."
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "forecast/construction/505/document",
+      "kind": "forecast",
+      "arm": "construction",
+      "format": "document",
+      "seed": 505,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Task card\n{\"baseline\":\"Baseline Lasso has all ten inputs at 1, 2, 3 and 7 days before the forecast day, plus weekly and annual sine and cosine. New features must complement this design. The same three programs apply at all stations.\",\"diagnostics\":{\"Aotizhongxin\":{\"days\":305,\"mean_actual_minus_predicted\":3.08,\"mean_residual_after_high_pm\":14.76,\"mean_residual_after_low_wind\":9.49,\"rmse\":52.79},\"Changping\":{\"days\":317,\"mean_actual_minus_predicted\":-1.86,\"mean_residual_after_high_pm\":4.02,\"mean_residual_after_low_wind\":-6.29,\"rmse\":53.13},\"Dingling\":{\"days\":316,\"mean_actual_minus_predicted\":-0.52,\"mean_residual_after_high_pm\":5.31,\"mean_residual_after_low_wind\":-15.17,\"rmse\":52.74}},\"forecast\":\"At a Beijing station, forecast tomorrow's largest within-day six-hour mean PM2.5 in micrograms/m³. The last observation is today's 23:00. A separate Lasso is fitted at each station.\",\"input_names\":[\"pm\",\"peak\",\"pm10\",\"no2\",\"temp\",\"dew\",\"wind\",\"rain\",\"pres\",\"last\"],\"inputs\":\"Each input at the forecast origin describes the just-completed day: pm=mean PM2.5, peak=highest six-hour mean PM2.5, last=23:00 PM2.5, pm10 and no2=daily mean concentrations; temp=temperature, dew=dew point, wind=wind speed, rain=precipitation total, pres=pressure. No target-day observations.\",\"residuals\":\"Fitted through February 2014; independent March 2014–February 2015 errors. Positive residual means underprediction. High prior PM and low prior wind are relative to station training quartiles.\"}\n\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nPropose exactly three features that jointly help predict the target beyond the supplied baseline on future dates. You may use references or construct features. Include at least one genuinely new similarity kernel whose expanded specification is absent from the catalog.\nReturn one JSON object with exactly the fields \"version\" (integer 2) and \"features\" (array of the three feature specifications)."
+        }
+      ],
+      "expected": null
+    },
+    {
+      "id": "format/selection/1101/simple",
+      "kind": "format",
+      "arm": "selection",
+      "format": "simple",
+      "seed": 1101,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Represent the following three supplied features exactly in their stated order.\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nReference the catalog IDs in this order: first pm_memory, second coarse_pm, third pm_high.\nReturn one bare JSON array of the three feature specifications."
+        }
+      ],
+      "expected": [
+        [
+          "ref",
+          "pm_memory"
+        ],
+        [
+          "ref",
+          "coarse_pm"
+        ],
+        [
+          "ref",
+          "pm_high"
+        ]
+      ]
+    },
+    {
+      "id": "format/selection/1101/document",
+      "kind": "format",
+      "arm": "selection",
+      "format": "document",
+      "seed": 1101,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Represent the following three supplied features exactly in their stated order.\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nReference the catalog IDs in this order: first pm_memory, second coarse_pm, third pm_high.\nReturn one JSON object with exactly the fields \"version\" (integer 2) and \"features\" (array of the three feature specifications)."
+        }
+      ],
+      "expected": [
+        [
+          "ref",
+          "pm_memory"
+        ],
+        [
+          "ref",
+          "coarse_pm"
+        ],
+        [
+          "ref",
+          "pm_high"
+        ]
+      ]
+    },
+    {
+      "id": "format/construction/1101/simple",
+      "kind": "format",
+      "arm": "construction",
+      "format": "simple",
+      "seed": 1101,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Represent the following three supplied features exactly in their stated order.\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nFirst give the value of a three-tap FIR on pm with latest-to-oldest weights 2, minus 1, and 0.5. Second give an RBF kernel over wind then dew, bandwidth 0.75, anchored at percentile 25. Third give a product whose left kernel is RBF over pm then wind with bandwidth 1.25 and whose right kernel is Laplace over rain with bandwidth 0.5. Anchor the product at percentile 75.\nReturn one bare JSON array of the three feature specifications."
+        }
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            "fir",
+            "pm",
+            [
+              2,
+              -1,
+              0.5
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "wind",
+              "dew"
+            ],
+            0.75
+          ],
+          25
+        ],
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "rbf",
+              [
+                "pm",
+                "wind"
+              ],
+              1.25
+            ],
+            [
+              "laplace",
+              [
+                "rain"
+              ],
+              0.5
+            ]
+          ],
+          75
+        ]
+      ]
+    },
+    {
+      "id": "format/construction/1101/document",
+      "kind": "format",
+      "arm": "construction",
+      "format": "document",
+      "seed": 1101,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Represent the following three supplied features exactly in their stated order.\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nFirst give the value of a three-tap FIR on pm with latest-to-oldest weights 2, minus 1, and 0.5. Second give an RBF kernel over wind then dew, bandwidth 0.75, anchored at percentile 25. Third give a product whose left kernel is RBF over pm then wind with bandwidth 1.25 and whose right kernel is Laplace over rain with bandwidth 0.5. Anchor the product at percentile 75.\nReturn one JSON object with exactly the fields \"version\" (integer 2) and \"features\" (array of the three feature specifications)."
+        }
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            "fir",
+            "pm",
+            [
+              2,
+              -1,
+              0.5
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "wind",
+              "dew"
+            ],
+            0.75
+          ],
+          25
+        ],
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "rbf",
+              [
+                "pm",
+                "wind"
+              ],
+              1.25
+            ],
+            [
+              "laplace",
+              [
+                "rain"
+              ],
+              0.5
+            ]
+          ],
+          75
+        ]
+      ]
+    },
+    {
+      "id": "format/selection/1202/document",
+      "kind": "format",
+      "arm": "selection",
+      "format": "document",
+      "seed": 1202,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Represent the following three supplied features exactly in their stated order.\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nReference the catalog IDs in this order: first wind_change, second pm_dryness, third weather_middle.\nReturn one JSON object with exactly the fields \"version\" (integer 2) and \"features\" (array of the three feature specifications)."
+        }
+      ],
+      "expected": [
+        [
+          "ref",
+          "wind_change"
+        ],
+        [
+          "ref",
+          "pm_dryness"
+        ],
+        [
+          "ref",
+          "weather_middle"
+        ]
+      ]
+    },
+    {
+      "id": "format/selection/1202/simple",
+      "kind": "format",
+      "arm": "selection",
+      "format": "simple",
+      "seed": 1202,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Represent the following three supplied features exactly in their stated order.\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nReference the catalog IDs in this order: first wind_change, second pm_dryness, third weather_middle.\nReturn one bare JSON array of the three feature specifications."
+        }
+      ],
+      "expected": [
+        [
+          "ref",
+          "wind_change"
+        ],
+        [
+          "ref",
+          "pm_dryness"
+        ],
+        [
+          "ref",
+          "weather_middle"
+        ]
+      ]
+    },
+    {
+      "id": "format/construction/1202/document",
+      "kind": "format",
+      "arm": "construction",
+      "format": "document",
+      "seed": 1202,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Represent the following three supplied features exactly in their stated order.\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nFirst reference the catalog ID dew_gap. Second give the value of a no2 FIR whose weights, starting with the latest available day, are 0.5, 0.25 and minus 0.25. Third give a sum whose left kernel is Laplace over temp then pres with bandwidth 2 and whose right kernel is RBF over last with bandwidth 0.75. Anchor the sum at percentile 50.\nReturn one JSON object with exactly the fields \"version\" (integer 2) and \"features\" (array of the three feature specifications)."
+        }
+      ],
+      "expected": [
+        [
+          "ref",
+          "dew_gap"
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "no2",
+            [
+              0.5,
+              0.25,
+              -0.25
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "sum",
+            [
+              "laplace",
+              [
+                "temp",
+                "pres"
+              ],
+              2
+            ],
+            [
+              "rbf",
+              [
+                "last"
+              ],
+              0.75
+            ]
+          ],
+          50
+        ]
+      ]
+    },
+    {
+      "id": "format/construction/1202/simple",
+      "kind": "format",
+      "arm": "construction",
+      "format": "simple",
+      "seed": 1202,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Represent the following three supplied features exactly in their stated order.\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nFirst reference the catalog ID dew_gap. Second give the value of a no2 FIR whose weights, starting with the latest available day, are 0.5, 0.25 and minus 0.25. Third give a sum whose left kernel is Laplace over temp then pres with bandwidth 2 and whose right kernel is RBF over last with bandwidth 0.75. Anchor the sum at percentile 50.\nReturn one bare JSON array of the three feature specifications."
+        }
+      ],
+      "expected": [
+        [
+          "ref",
+          "dew_gap"
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "no2",
+            [
+              0.5,
+              0.25,
+              -0.25
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "sum",
+            [
+              "laplace",
+              [
+                "temp",
+                "pres"
+              ],
+              2
+            ],
+            [
+              "rbf",
+              [
+                "last"
+              ],
+              0.75
+            ]
+          ],
+          50
+        ]
+      ]
+    },
+    {
+      "id": "format/selection/1303/simple",
+      "kind": "format",
+      "arm": "selection",
+      "format": "simple",
+      "seed": 1303,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Represent the following three supplied features exactly in their stated order.\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nReference the catalog IDs in this order: first pressure_change, second peak_end_gap, third pollution_weather.\nReturn one bare JSON array of the three feature specifications."
+        }
+      ],
+      "expected": [
+        [
+          "ref",
+          "pressure_change"
+        ],
+        [
+          "ref",
+          "peak_end_gap"
+        ],
+        [
+          "ref",
+          "pollution_weather"
+        ]
+      ]
+    },
+    {
+      "id": "format/selection/1303/document",
+      "kind": "format",
+      "arm": "selection",
+      "format": "document",
+      "seed": 1303,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Represent the following three supplied features exactly in their stated order.\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nReference the catalog IDs in this order: first pressure_change, second peak_end_gap, third pollution_weather.\nReturn one JSON object with exactly the fields \"version\" (integer 2) and \"features\" (array of the three feature specifications)."
+        }
+      ],
+      "expected": [
+        [
+          "ref",
+          "pressure_change"
+        ],
+        [
+          "ref",
+          "peak_end_gap"
+        ],
+        [
+          "ref",
+          "pollution_weather"
+        ]
+      ]
+    },
+    {
+      "id": "format/construction/1303/simple",
+      "kind": "format",
+      "arm": "construction",
+      "format": "simple",
+      "seed": 1303,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Represent the following three supplied features exactly in their stated order.\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nFirst give the absolute value of peak minus last. Second give a Laplace kernel with coordinates in this order: a wind FIR weighted 1 today and minus 0.5 the preceding day, and rain. Use bandwidth 1.5 and anchor percentile 50. Third give a product of Laplace over dew with bandwidth 1 on the left and RBF over peak then temp with bandwidth 2 on the right. Use anchor percentile 25.\nReturn one bare JSON array of the three feature specifications."
+        }
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            "abs",
+            [
+              "sub",
+              "peak",
+              "last"
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "laplace",
+            [
+              [
+                "fir",
+                "wind",
+                [
+                  1,
+                  -0.5
+                ]
+              ],
+              "rain"
+            ],
+            1.5
+          ],
+          50
+        ],
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "laplace",
+              [
+                "dew"
+              ],
+              1
+            ],
+            [
+              "rbf",
+              [
+                "peak",
+                "temp"
+              ],
+              2
+            ]
+          ],
+          25
+        ]
+      ]
+    },
+    {
+      "id": "format/construction/1303/document",
+      "kind": "format",
+      "arm": "construction",
+      "format": "document",
+      "seed": 1303,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You design forecasting features. Follow the requested format and return only JSON. Omit Markdown and commentary."
+        },
+        {
+          "role": "user",
+          "content": "Represent the following three supplied features exactly in their stated order.\nA catalog feature has the form [\"ref\",ID]. A constructed feature can also be [\"value\",SIG] or [\"kernel\",K,Q]. A SIG is an input name in quotes, [\"fir\",input,[weights]], [\"abs\",SIG], or [\"add\",SIG,SIG], [\"sub\",SIG,SIG], [\"mul\",SIG,SIG], with at most three nested signal operations. FIR takes one to seven numeric weights of magnitude at most 8, with at least one nonzero weight. The first weight applies to the latest available daily input, then one day earlier, in order. A primitive K is [\"rbf\",coordinates,bandwidth] or [\"laplace\",coordinates,bandwidth]. Coordinates are one to three distinct signals in a JSON array. Bandwidth is a number from 0.25 to 4. One composition is allowed: [\"sum\",primitive,primitive] or [\"product\",primitive,primitive]. Q is 25, 50 or 75. The anchor is a training row chosen by that percentile of the first coordinate. Use three distinct features in order.\nAllowed inputs: pm, peak, pm10, no2, temp, dew, wind, rain, pres, last.\nCatalog of IDs and their expansions\n{\"abs_peak_end_gap\":[\"value\",[\"abs\",[\"sub\",\"peak\",\"last\"]]],\"coarse_pm\":[\"value\",[\"sub\",\"pm10\",\"pm\"]],\"dew_gap\":[\"value\",[\"sub\",\"temp\",\"dew\"]],\"no2_wind\":[\"value\",[\"mul\",\"no2\",\"wind\"]],\"peak_end_gap\":[\"value\",[\"sub\",\"peak\",\"last\"]],\"peak_memory\":[\"value\",[\"fir\",\"peak\",[0.4,0.3,0.2,0.1]]],\"pm_dryness\":[\"value\",[\"mul\",\"pm\",[\"sub\",\"temp\",\"dew\"]]],\"pm_high\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],75],\"pm_low\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],25],\"pm_memory\":[\"value\",[\"fir\",\"pm\",[0.55,0.3,0.15]]],\"pm_middle\":[\"kernel\",[\"rbf\",[\"pm\",\"last\"],1],50],\"pm_rain\":[\"value\",[\"mul\",\"pm\",\"rain\"]],\"pm_square\":[\"value\",[\"mul\",\"pm\",\"pm\"]],\"pm_trend\":[\"value\",[\"fir\",\"pm\",[1,0,-1]]],\"pm_wind\":[\"value\",[\"mul\",\"pm\",\"wind\"]],\"pollution_weather\":[\"kernel\",[\"product\",[\"rbf\",[\"pm\",\"last\"],1.5],[\"laplace\",[\"wind\"],2]],75],\"pressure_change\":[\"value\",[\"fir\",\"pres\",[1,-1]]],\"pressure_rain\":[\"kernel\",[\"rbf\",[\"pres\",\"rain\"],1],50],\"weather_high\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],75],\"weather_middle\":[\"kernel\",[\"laplace\",[\"temp\",\"dew\",\"wind\"],2],50],\"wind_change\":[\"value\",[\"fir\",\"wind\",[1,-1]]],\"wind_memory\":[\"value\",[\"fir\",\"wind\",[0.5,0.3,0.2]]],\"wind_pm_high\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],75],\"wind_pm_low\":[\"kernel\",[\"rbf\",[\"wind\",\"pm\"],1.5],25]}\n\nFirst give the absolute value of peak minus last. Second give a Laplace kernel with coordinates in this order: a wind FIR weighted 1 today and minus 0.5 the preceding day, and rain. Use bandwidth 1.5 and anchor percentile 50. Third give a product of Laplace over dew with bandwidth 1 on the left and RBF over peak then temp with bandwidth 2 on the right. Use anchor percentile 25.\nReturn one JSON object with exactly the fields \"version\" (integer 2) and \"features\" (array of the three feature specifications)."
+        }
+      ],
+      "expected": [
+        [
+          "value",
+          [
+            "abs",
+            [
+              "sub",
+              "peak",
+              "last"
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "laplace",
+            [
+              [
+                "fir",
+                "wind",
+                [
+                  1,
+                  -0.5
+                ]
+              ],
+              "rain"
+            ],
+            1.5
+          ],
+          50
+        ],
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "laplace",
+              [
+                "dew"
+              ],
+              1
+            ],
+            [
+              "rbf",
+              [
+                "peak",
+                "temp"
+              ],
+              2
+            ]
+          ],
+          25
+        ]
+      ]
+    }
+  ]
+}

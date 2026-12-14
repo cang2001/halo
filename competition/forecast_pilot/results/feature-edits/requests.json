@@ -1,0 +1,325 @@
+{
+  "experiment": "domain_feature_edits_v1",
+  "checkpoint": {
+    "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "quantized_repo": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "quantized_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "filename": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "bytes": 2497280736,
+    "sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+    "quantization": "Q4_K_M"
+  },
+  "runtime": {
+    "tag": "b13056",
+    "revision": "d7e1e799b8d5c0c510b6656e079df62fe4f889ac",
+    "macos_arm64_archive_sha256": "e85d607fc55a8bc051df0238c930c7432756f93bf31623ad06a346dea1fc86b1",
+    "macos_arm64_server_sha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6"
+  },
+  "sampling": {
+    "n_predict": 240,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "samplers": [
+      "top_k",
+      "top_p",
+      "temperature"
+    ],
+    "ignore_eos": false,
+    "cache_prompt": false,
+    "return_tokens": true
+  },
+  "tasks": [
+    {
+      "id": "bike/add/17",
+      "kind": "bike",
+      "arm": "add",
+      "format": "actions",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design a small feature plan for Lasso using only the supplied task description. Output one JSON array."
+        },
+        {
+          "role": "user",
+          "content": "Predict the next hour's rented-bike count. hour, dow and month are calendar values. workday is an indicator and trend is a time index. lag1, lag2, lag24, lag25, lag168 and lag169 are past counts exactly that many clock hours before the target. Weather values describe the previous completed hour. temp1, hum1 and wind1 are UCI-normalized temperature, humidity and wind speed.\nExact input identifiers, case sensitive: [\"hour\", \"dow\", \"month\", \"workday\", \"trend\", \"lag1\", \"lag2\", \"lag24\", \"lag25\", \"lag168\", \"lag169\", \"temp1\", \"hum1\", \"wind1\"]\nThe starting Lasso includes all numerical predictors and one-hot hour, dow and month when present. A separate analysis applies the same plan to a richer generic basis.\nReturn at most three action arrays in a single JSON array, with no commentary. An action is [\"add\",\"expr\"], [\"drop\",\"column\"], or [\"replace\",\"column\",\"expr\"]. Keep unspecified columns by default. [] keeps everything. Each formula uses only original input names, finite numeric literals from -10000 to 10000, parentheses, + - * /, and unary sq, pos, abs, log, sqrt, exp, sin, cos. Use protected division, positive-clipped natural log, nonnegative-clipped sqrt and bounded exp. The limit is 63 expression nodes and depth 12. Use a numeric literal such as 3.14159 for pi. Use sq() for squares. The ** operator is invalid. A raw identity or affine copy of one input is invalid. Across a plan, each input can be targeted only once by drop or replace. A replacement must reference its own target. It removes that target's default representations. Explicit formulas may still use a replaced column. No formula may use a dropped column. Actions are validated together.\nSyntax examples for a separate toy input x, each a separate plan: [[\"add\",\"sq(x)\"]], [[\"drop\",\"x\"]], [[\"replace\",\"x\",\"log(x)\"]].\nFor this task you may use only [\"add\",\"expr\"] actions. Choose useful additions to the starting model."
+        }
+      ],
+      "messages_sha256": "16f4a6cbe5121b82598b067f01249fcd93091fb06c9e305a0261746ab45947fa"
+    },
+    {
+      "id": "bike/edit/17",
+      "kind": "bike",
+      "arm": "edit",
+      "format": "actions",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design a small feature plan for Lasso using only the supplied task description. Output one JSON array."
+        },
+        {
+          "role": "user",
+          "content": "Predict the next hour's rented-bike count. hour, dow and month are calendar values. workday is an indicator and trend is a time index. lag1, lag2, lag24, lag25, lag168 and lag169 are past counts exactly that many clock hours before the target. Weather values describe the previous completed hour. temp1, hum1 and wind1 are UCI-normalized temperature, humidity and wind speed.\nExact input identifiers, case sensitive: [\"hour\", \"dow\", \"month\", \"workday\", \"trend\", \"lag1\", \"lag2\", \"lag24\", \"lag25\", \"lag168\", \"lag169\", \"temp1\", \"hum1\", \"wind1\"]\nThe starting Lasso includes all numerical predictors and one-hot hour, dow and month when present. A separate analysis applies the same plan to a richer generic basis.\nReturn at most three action arrays in a single JSON array, with no commentary. An action is [\"add\",\"expr\"], [\"drop\",\"column\"], or [\"replace\",\"column\",\"expr\"]. Keep unspecified columns by default. [] keeps everything. Each formula uses only original input names, finite numeric literals from -10000 to 10000, parentheses, + - * /, and unary sq, pos, abs, log, sqrt, exp, sin, cos. Use protected division, positive-clipped natural log, nonnegative-clipped sqrt and bounded exp. The limit is 63 expression nodes and depth 12. Use a numeric literal such as 3.14159 for pi. Use sq() for squares. The ** operator is invalid. A raw identity or affine copy of one input is invalid. Across a plan, each input can be targeted only once by drop or replace. A replacement must reference its own target. It removes that target's default representations. Explicit formulas may still use a replaced column. No formula may use a dropped column. Actions are validated together.\nSyntax examples for a separate toy input x, each a separate plan: [[\"add\",\"sq(x)\"]], [[\"drop\",\"x\"]], [[\"replace\",\"x\",\"log(x)\"]].\nFor this task you may add, drop or replace. Consider dropping a redundant original input or replacing one with a more suitable transformation when justified. Every action is optional."
+        }
+      ],
+      "messages_sha256": "4a9245c49fa176a8b0155f31f8f27d591387fc5a9e08f9e75a7899c83ed0d29b"
+    },
+    {
+      "id": "concrete/edit/17",
+      "kind": "concrete",
+      "arm": "edit",
+      "format": "actions",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design a small feature plan for Lasso using only the supplied task description. Output one JSON array."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength in MPa. cement, slag, ash, water, plastic (superplasticizer), coarse and fine (aggregates) are amounts in kg/m³. age is curing time in days.\nExact input identifiers, case sensitive: [\"cement\", \"slag\", \"ash\", \"water\", \"plastic\", \"coarse\", \"fine\", \"age\"]\nThe starting Lasso includes all numerical predictors and one-hot hour, dow and month when present. A separate analysis applies the same plan to a richer generic basis.\nReturn at most three action arrays in a single JSON array, with no commentary. An action is [\"add\",\"expr\"], [\"drop\",\"column\"], or [\"replace\",\"column\",\"expr\"]. Keep unspecified columns by default. [] keeps everything. Each formula uses only original input names, finite numeric literals from -10000 to 10000, parentheses, + - * /, and unary sq, pos, abs, log, sqrt, exp, sin, cos. Use protected division, positive-clipped natural log, nonnegative-clipped sqrt and bounded exp. The limit is 63 expression nodes and depth 12. Use a numeric literal such as 3.14159 for pi. Use sq() for squares. The ** operator is invalid. A raw identity or affine copy of one input is invalid. Across a plan, each input can be targeted only once by drop or replace. A replacement must reference its own target. It removes that target's default representations. Explicit formulas may still use a replaced column. No formula may use a dropped column. Actions are validated together.\nSyntax examples for a separate toy input x, each a separate plan: [[\"add\",\"sq(x)\"]], [[\"drop\",\"x\"]], [[\"replace\",\"x\",\"log(x)\"]].\nFor this task you may add, drop or replace. Consider dropping a redundant original input or replacing one with a more suitable transformation when justified. Every action is optional."
+        }
+      ],
+      "messages_sha256": "7e227f5767f00fd2844787ec30f9736024b9cad78915862bba11363354640999"
+    },
+    {
+      "id": "concrete/add/17",
+      "kind": "concrete",
+      "arm": "add",
+      "format": "actions",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design a small feature plan for Lasso using only the supplied task description. Output one JSON array."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength in MPa. cement, slag, ash, water, plastic (superplasticizer), coarse and fine (aggregates) are amounts in kg/m³. age is curing time in days.\nExact input identifiers, case sensitive: [\"cement\", \"slag\", \"ash\", \"water\", \"plastic\", \"coarse\", \"fine\", \"age\"]\nThe starting Lasso includes all numerical predictors and one-hot hour, dow and month when present. A separate analysis applies the same plan to a richer generic basis.\nReturn at most three action arrays in a single JSON array, with no commentary. An action is [\"add\",\"expr\"], [\"drop\",\"column\"], or [\"replace\",\"column\",\"expr\"]. Keep unspecified columns by default. [] keeps everything. Each formula uses only original input names, finite numeric literals from -10000 to 10000, parentheses, + - * /, and unary sq, pos, abs, log, sqrt, exp, sin, cos. Use protected division, positive-clipped natural log, nonnegative-clipped sqrt and bounded exp. The limit is 63 expression nodes and depth 12. Use a numeric literal such as 3.14159 for pi. Use sq() for squares. The ** operator is invalid. A raw identity or affine copy of one input is invalid. Across a plan, each input can be targeted only once by drop or replace. A replacement must reference its own target. It removes that target's default representations. Explicit formulas may still use a replaced column. No formula may use a dropped column. Actions are validated together.\nSyntax examples for a separate toy input x, each a separate plan: [[\"add\",\"sq(x)\"]], [[\"drop\",\"x\"]], [[\"replace\",\"x\",\"log(x)\"]].\nFor this task you may use only [\"add\",\"expr\"] actions. Choose useful additions to the starting model."
+        }
+      ],
+      "messages_sha256": "fca6c5e582910443d48b25bee1fc63b3f20794b7003c41e1504dadd823af563a"
+    },
+    {
+      "id": "airfoil/add/17",
+      "kind": "airfoil",
+      "arm": "add",
+      "format": "actions",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design a small feature plan for Lasso using only the supplied task description. Output one JSON array."
+        },
+        {
+          "role": "user",
+          "content": "Predict airfoil sound pressure level in dB. frequency is Hz. angle is angle of attack in degrees. chord is chord length in m. speed is air speed in m/s. thickness is suction-side boundary-layer displacement thickness in m.\nExact input identifiers, case sensitive: [\"frequency\", \"angle\", \"chord\", \"speed\", \"thickness\"]\nThe starting Lasso includes all numerical predictors and one-hot hour, dow and month when present. A separate analysis applies the same plan to a richer generic basis.\nReturn at most three action arrays in a single JSON array, with no commentary. An action is [\"add\",\"expr\"], [\"drop\",\"column\"], or [\"replace\",\"column\",\"expr\"]. Keep unspecified columns by default. [] keeps everything. Each formula uses only original input names, finite numeric literals from -10000 to 10000, parentheses, + - * /, and unary sq, pos, abs, log, sqrt, exp, sin, cos. Use protected division, positive-clipped natural log, nonnegative-clipped sqrt and bounded exp. The limit is 63 expression nodes and depth 12. Use a numeric literal such as 3.14159 for pi. Use sq() for squares. The ** operator is invalid. A raw identity or affine copy of one input is invalid. Across a plan, each input can be targeted only once by drop or replace. A replacement must reference its own target. It removes that target's default representations. Explicit formulas may still use a replaced column. No formula may use a dropped column. Actions are validated together.\nSyntax examples for a separate toy input x, each a separate plan: [[\"add\",\"sq(x)\"]], [[\"drop\",\"x\"]], [[\"replace\",\"x\",\"log(x)\"]].\nFor this task you may use only [\"add\",\"expr\"] actions. Choose useful additions to the starting model."
+        }
+      ],
+      "messages_sha256": "83432fc4cccba05b5180d695bb021421fbfc90639ffd843ed4423701d80620f2"
+    },
+    {
+      "id": "airfoil/edit/17",
+      "kind": "airfoil",
+      "arm": "edit",
+      "format": "actions",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design a small feature plan for Lasso using only the supplied task description. Output one JSON array."
+        },
+        {
+          "role": "user",
+          "content": "Predict airfoil sound pressure level in dB. frequency is Hz. angle is angle of attack in degrees. chord is chord length in m. speed is air speed in m/s. thickness is suction-side boundary-layer displacement thickness in m.\nExact input identifiers, case sensitive: [\"frequency\", \"angle\", \"chord\", \"speed\", \"thickness\"]\nThe starting Lasso includes all numerical predictors and one-hot hour, dow and month when present. A separate analysis applies the same plan to a richer generic basis.\nReturn at most three action arrays in a single JSON array, with no commentary. An action is [\"add\",\"expr\"], [\"drop\",\"column\"], or [\"replace\",\"column\",\"expr\"]. Keep unspecified columns by default. [] keeps everything. Each formula uses only original input names, finite numeric literals from -10000 to 10000, parentheses, + - * /, and unary sq, pos, abs, log, sqrt, exp, sin, cos. Use protected division, positive-clipped natural log, nonnegative-clipped sqrt and bounded exp. The limit is 63 expression nodes and depth 12. Use a numeric literal such as 3.14159 for pi. Use sq() for squares. The ** operator is invalid. A raw identity or affine copy of one input is invalid. Across a plan, each input can be targeted only once by drop or replace. A replacement must reference its own target. It removes that target's default representations. Explicit formulas may still use a replaced column. No formula may use a dropped column. Actions are validated together.\nSyntax examples for a separate toy input x, each a separate plan: [[\"add\",\"sq(x)\"]], [[\"drop\",\"x\"]], [[\"replace\",\"x\",\"log(x)\"]].\nFor this task you may add, drop or replace. Consider dropping a redundant original input or replacing one with a more suitable transformation when justified. Every action is optional."
+        }
+      ],
+      "messages_sha256": "a8bcf14750698b417e34b406118db014753d82836862cb33f9b8cb0f267bbdc0"
+    },
+    {
+      "id": "seoul/edit/17",
+      "kind": "seoul",
+      "arm": "edit",
+      "format": "actions",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design a small feature plan for Lasso using only the supplied task description. Output one JSON array."
+        },
+        {
+          "role": "user",
+          "content": "Predict the next hour's rented-bike count. hour, dow and month are calendar values. workday is an indicator and trend is a time index. lag1, lag2, lag24, lag25, lag168 and lag169 are past counts exactly that many clock hours before the target. Weather values describe the previous completed hour. temp1 and dew1 are temperature and dew point in °C, hum1 is percent humidity, wind1 is m/s, visibility1 measures visibility in units of 10 m, solar1 is MJ/m², rain1 is mm, and snow1 is cm.\nExact input identifiers, case sensitive: [\"hour\", \"dow\", \"month\", \"workday\", \"trend\", \"lag1\", \"lag2\", \"lag24\", \"lag25\", \"lag168\", \"lag169\", \"temp1\", \"hum1\", \"wind1\", \"visibility1\", \"dew1\", \"solar1\", \"rain1\", \"snow1\"]\nThe starting Lasso includes all numerical predictors and one-hot hour, dow and month when present. A separate analysis applies the same plan to a richer generic basis.\nReturn at most three action arrays in a single JSON array, with no commentary. An action is [\"add\",\"expr\"], [\"drop\",\"column\"], or [\"replace\",\"column\",\"expr\"]. Keep unspecified columns by default. [] keeps everything. Each formula uses only original input names, finite numeric literals from -10000 to 10000, parentheses, + - * /, and unary sq, pos, abs, log, sqrt, exp, sin, cos. Use protected division, positive-clipped natural log, nonnegative-clipped sqrt and bounded exp. The limit is 63 expression nodes and depth 12. Use a numeric literal such as 3.14159 for pi. Use sq() for squares. The ** operator is invalid. A raw identity or affine copy of one input is invalid. Across a plan, each input can be targeted only once by drop or replace. A replacement must reference its own target. It removes that target's default representations. Explicit formulas may still use a replaced column. No formula may use a dropped column. Actions are validated together.\nSyntax examples for a separate toy input x, each a separate plan: [[\"add\",\"sq(x)\"]], [[\"drop\",\"x\"]], [[\"replace\",\"x\",\"log(x)\"]].\nFor this task you may add, drop or replace. Consider dropping a redundant original input or replacing one with a more suitable transformation when justified. Every action is optional."
+        }
+      ],
+      "messages_sha256": "84e18525359c59e4da274b17dc0b6a365d3459c9f492111bee3cb993b3db3f9a"
+    },
+    {
+      "id": "seoul/add/17",
+      "kind": "seoul",
+      "arm": "add",
+      "format": "actions",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design a small feature plan for Lasso using only the supplied task description. Output one JSON array."
+        },
+        {
+          "role": "user",
+          "content": "Predict the next hour's rented-bike count. hour, dow and month are calendar values. workday is an indicator and trend is a time index. lag1, lag2, lag24, lag25, lag168 and lag169 are past counts exactly that many clock hours before the target. Weather values describe the previous completed hour. temp1 and dew1 are temperature and dew point in °C, hum1 is percent humidity, wind1 is m/s, visibility1 measures visibility in units of 10 m, solar1 is MJ/m², rain1 is mm, and snow1 is cm.\nExact input identifiers, case sensitive: [\"hour\", \"dow\", \"month\", \"workday\", \"trend\", \"lag1\", \"lag2\", \"lag24\", \"lag25\", \"lag168\", \"lag169\", \"temp1\", \"hum1\", \"wind1\", \"visibility1\", \"dew1\", \"solar1\", \"rain1\", \"snow1\"]\nThe starting Lasso includes all numerical predictors and one-hot hour, dow and month when present. A separate analysis applies the same plan to a richer generic basis.\nReturn at most three action arrays in a single JSON array, with no commentary. An action is [\"add\",\"expr\"], [\"drop\",\"column\"], or [\"replace\",\"column\",\"expr\"]. Keep unspecified columns by default. [] keeps everything. Each formula uses only original input names, finite numeric literals from -10000 to 10000, parentheses, + - * /, and unary sq, pos, abs, log, sqrt, exp, sin, cos. Use protected division, positive-clipped natural log, nonnegative-clipped sqrt and bounded exp. The limit is 63 expression nodes and depth 12. Use a numeric literal such as 3.14159 for pi. Use sq() for squares. The ** operator is invalid. A raw identity or affine copy of one input is invalid. Across a plan, each input can be targeted only once by drop or replace. A replacement must reference its own target. It removes that target's default representations. Explicit formulas may still use a replaced column. No formula may use a dropped column. Actions are validated together.\nSyntax examples for a separate toy input x, each a separate plan: [[\"add\",\"sq(x)\"]], [[\"drop\",\"x\"]], [[\"replace\",\"x\",\"log(x)\"]].\nFor this task you may use only [\"add\",\"expr\"] actions. Choose useful additions to the starting model."
+        }
+      ],
+      "messages_sha256": "ae83928a06f850295e68f17ac1eeac1c32376a40bcdf55c3d79c37669028ad36"
+    },
+    {
+      "id": "bike/edit/83",
+      "kind": "bike",
+      "arm": "edit",
+      "format": "actions",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design a small feature plan for Lasso using only the supplied task description. Output one JSON array."
+        },
+        {
+          "role": "user",
+          "content": "Predict the next hour's rented-bike count. hour, dow and month are calendar values. workday is an indicator and trend is a time index. lag1, lag2, lag24, lag25, lag168 and lag169 are past counts exactly that many clock hours before the target. Weather values describe the previous completed hour. temp1, hum1 and wind1 are UCI-normalized temperature, humidity and wind speed.\nExact input identifiers, case sensitive: [\"hour\", \"dow\", \"month\", \"workday\", \"trend\", \"lag1\", \"lag2\", \"lag24\", \"lag25\", \"lag168\", \"lag169\", \"temp1\", \"hum1\", \"wind1\"]\nThe starting Lasso includes all numerical predictors and one-hot hour, dow and month when present. A separate analysis applies the same plan to a richer generic basis.\nReturn at most three action arrays in a single JSON array, with no commentary. An action is [\"add\",\"expr\"], [\"drop\",\"column\"], or [\"replace\",\"column\",\"expr\"]. Keep unspecified columns by default. [] keeps everything. Each formula uses only original input names, finite numeric literals from -10000 to 10000, parentheses, + - * /, and unary sq, pos, abs, log, sqrt, exp, sin, cos. Use protected division, positive-clipped natural log, nonnegative-clipped sqrt and bounded exp. The limit is 63 expression nodes and depth 12. Use a numeric literal such as 3.14159 for pi. Use sq() for squares. The ** operator is invalid. A raw identity or affine copy of one input is invalid. Across a plan, each input can be targeted only once by drop or replace. A replacement must reference its own target. It removes that target's default representations. Explicit formulas may still use a replaced column. No formula may use a dropped column. Actions are validated together.\nSyntax examples for a separate toy input x, each a separate plan: [[\"add\",\"sq(x)\"]], [[\"drop\",\"x\"]], [[\"replace\",\"x\",\"log(x)\"]].\nFor this task you may add, drop or replace. Consider dropping a redundant original input or replacing one with a more suitable transformation when justified. Every action is optional."
+        }
+      ],
+      "messages_sha256": "4a9245c49fa176a8b0155f31f8f27d591387fc5a9e08f9e75a7899c83ed0d29b"
+    },
+    {
+      "id": "bike/add/83",
+      "kind": "bike",
+      "arm": "add",
+      "format": "actions",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design a small feature plan for Lasso using only the supplied task description. Output one JSON array."
+        },
+        {
+          "role": "user",
+          "content": "Predict the next hour's rented-bike count. hour, dow and month are calendar values. workday is an indicator and trend is a time index. lag1, lag2, lag24, lag25, lag168 and lag169 are past counts exactly that many clock hours before the target. Weather values describe the previous completed hour. temp1, hum1 and wind1 are UCI-normalized temperature, humidity and wind speed.\nExact input identifiers, case sensitive: [\"hour\", \"dow\", \"month\", \"workday\", \"trend\", \"lag1\", \"lag2\", \"lag24\", \"lag25\", \"lag168\", \"lag169\", \"temp1\", \"hum1\", \"wind1\"]\nThe starting Lasso includes all numerical predictors and one-hot hour, dow and month when present. A separate analysis applies the same plan to a richer generic basis.\nReturn at most three action arrays in a single JSON array, with no commentary. An action is [\"add\",\"expr\"], [\"drop\",\"column\"], or [\"replace\",\"column\",\"expr\"]. Keep unspecified columns by default. [] keeps everything. Each formula uses only original input names, finite numeric literals from -10000 to 10000, parentheses, + - * /, and unary sq, pos, abs, log, sqrt, exp, sin, cos. Use protected division, positive-clipped natural log, nonnegative-clipped sqrt and bounded exp. The limit is 63 expression nodes and depth 12. Use a numeric literal such as 3.14159 for pi. Use sq() for squares. The ** operator is invalid. A raw identity or affine copy of one input is invalid. Across a plan, each input can be targeted only once by drop or replace. A replacement must reference its own target. It removes that target's default representations. Explicit formulas may still use a replaced column. No formula may use a dropped column. Actions are validated together.\nSyntax examples for a separate toy input x, each a separate plan: [[\"add\",\"sq(x)\"]], [[\"drop\",\"x\"]], [[\"replace\",\"x\",\"log(x)\"]].\nFor this task you may use only [\"add\",\"expr\"] actions. Choose useful additions to the starting model."
+        }
+      ],
+      "messages_sha256": "16f4a6cbe5121b82598b067f01249fcd93091fb06c9e305a0261746ab45947fa"
+    },
+    {
+      "id": "concrete/add/83",
+      "kind": "concrete",
+      "arm": "add",
+      "format": "actions",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design a small feature plan for Lasso using only the supplied task description. Output one JSON array."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength in MPa. cement, slag, ash, water, plastic (superplasticizer), coarse and fine (aggregates) are amounts in kg/m³. age is curing time in days.\nExact input identifiers, case sensitive: [\"cement\", \"slag\", \"ash\", \"water\", \"plastic\", \"coarse\", \"fine\", \"age\"]\nThe starting Lasso includes all numerical predictors and one-hot hour, dow and month when present. A separate analysis applies the same plan to a richer generic basis.\nReturn at most three action arrays in a single JSON array, with no commentary. An action is [\"add\",\"expr\"], [\"drop\",\"column\"], or [\"replace\",\"column\",\"expr\"]. Keep unspecified columns by default. [] keeps everything. Each formula uses only original input names, finite numeric literals from -10000 to 10000, parentheses, + - * /, and unary sq, pos, abs, log, sqrt, exp, sin, cos. Use protected division, positive-clipped natural log, nonnegative-clipped sqrt and bounded exp. The limit is 63 expression nodes and depth 12. Use a numeric literal such as 3.14159 for pi. Use sq() for squares. The ** operator is invalid. A raw identity or affine copy of one input is invalid. Across a plan, each input can be targeted only once by drop or replace. A replacement must reference its own target. It removes that target's default representations. Explicit formulas may still use a replaced column. No formula may use a dropped column. Actions are validated together.\nSyntax examples for a separate toy input x, each a separate plan: [[\"add\",\"sq(x)\"]], [[\"drop\",\"x\"]], [[\"replace\",\"x\",\"log(x)\"]].\nFor this task you may use only [\"add\",\"expr\"] actions. Choose useful additions to the starting model."
+        }
+      ],
+      "messages_sha256": "fca6c5e582910443d48b25bee1fc63b3f20794b7003c41e1504dadd823af563a"
+    },
+    {
+      "id": "concrete/edit/83",
+      "kind": "concrete",
+      "arm": "edit",
+      "format": "actions",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design a small feature plan for Lasso using only the supplied task description. Output one JSON array."
+        },
+        {
+          "role": "user",
+          "content": "Predict concrete compressive strength in MPa. cement, slag, ash, water, plastic (superplasticizer), coarse and fine (aggregates) are amounts in kg/m³. age is curing time in days.\nExact input identifiers, case sensitive: [\"cement\", \"slag\", \"ash\", \"water\", \"plastic\", \"coarse\", \"fine\", \"age\"]\nThe starting Lasso includes all numerical predictors and one-hot hour, dow and month when present. A separate analysis applies the same plan to a richer generic basis.\nReturn at most three action arrays in a single JSON array, with no commentary. An action is [\"add\",\"expr\"], [\"drop\",\"column\"], or [\"replace\",\"column\",\"expr\"]. Keep unspecified columns by default. [] keeps everything. Each formula uses only original input names, finite numeric literals from -10000 to 10000, parentheses, + - * /, and unary sq, pos, abs, log, sqrt, exp, sin, cos. Use protected division, positive-clipped natural log, nonnegative-clipped sqrt and bounded exp. The limit is 63 expression nodes and depth 12. Use a numeric literal such as 3.14159 for pi. Use sq() for squares. The ** operator is invalid. A raw identity or affine copy of one input is invalid. Across a plan, each input can be targeted only once by drop or replace. A replacement must reference its own target. It removes that target's default representations. Explicit formulas may still use a replaced column. No formula may use a dropped column. Actions are validated together.\nSyntax examples for a separate toy input x, each a separate plan: [[\"add\",\"sq(x)\"]], [[\"drop\",\"x\"]], [[\"replace\",\"x\",\"log(x)\"]].\nFor this task you may add, drop or replace. Consider dropping a redundant original input or replacing one with a more suitable transformation when justified. Every action is optional."
+        }
+      ],
+      "messages_sha256": "7e227f5767f00fd2844787ec30f9736024b9cad78915862bba11363354640999"
+    },
+    {
+      "id": "airfoil/edit/83",
+      "kind": "airfoil",
+      "arm": "edit",
+      "format": "actions",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design a small feature plan for Lasso using only the supplied task description. Output one JSON array."
+        },
+        {
+          "role": "user",
+          "content": "Predict airfoil sound pressure level in dB. frequency is Hz. angle is angle of attack in degrees. chord is chord length in m. speed is air speed in m/s. thickness is suction-side boundary-layer displacement thickness in m.\nExact input identifiers, case sensitive: [\"frequency\", \"angle\", \"chord\", \"speed\", \"thickness\"]\nThe starting Lasso includes all numerical predictors and one-hot hour, dow and month when present. A separate analysis applies the same plan to a richer generic basis.\nReturn at most three action arrays in a single JSON array, with no commentary. An action is [\"add\",\"expr\"], [\"drop\",\"column\"], or [\"replace\",\"column\",\"expr\"]. Keep unspecified columns by default. [] keeps everything. Each formula uses only original input names, finite numeric literals from -10000 to 10000, parentheses, + - * /, and unary sq, pos, abs, log, sqrt, exp, sin, cos. Use protected division, positive-clipped natural log, nonnegative-clipped sqrt and bounded exp. The limit is 63 expression nodes and depth 12. Use a numeric literal such as 3.14159 for pi. Use sq() for squares. The ** operator is invalid. A raw identity or affine copy of one input is invalid. Across a plan, each input can be targeted only once by drop or replace. A replacement must reference its own target. It removes that target's default representations. Explicit formulas may still use a replaced column. No formula may use a dropped column. Actions are validated together.\nSyntax examples for a separate toy input x, each a separate plan: [[\"add\",\"sq(x)\"]], [[\"drop\",\"x\"]], [[\"replace\",\"x\",\"log(x)\"]].\nFor this task you may add, drop or replace. Consider dropping a redundant original input or replacing one with a more suitable transformation when justified. Every action is optional."
+        }
+      ],
+      "messages_sha256": "a8bcf14750698b417e34b406118db014753d82836862cb33f9b8cb0f267bbdc0"
+    },
+    {
+      "id": "airfoil/add/83",
+      "kind": "airfoil",
+      "arm": "add",
+      "format": "actions",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design a small feature plan for Lasso using only the supplied task description. Output one JSON array."
+        },
+        {
+          "role": "user",
+          "content": "Predict airfoil sound pressure level in dB. frequency is Hz. angle is angle of attack in degrees. chord is chord length in m. speed is air speed in m/s. thickness is suction-side boundary-layer displacement thickness in m.\nExact input identifiers, case sensitive: [\"frequency\", \"angle\", \"chord\", \"speed\", \"thickness\"]\nThe starting Lasso includes all numerical predictors and one-hot hour, dow and month when present. A separate analysis applies the same plan to a richer generic basis.\nReturn at most three action arrays in a single JSON array, with no commentary. An action is [\"add\",\"expr\"], [\"drop\",\"column\"], or [\"replace\",\"column\",\"expr\"]. Keep unspecified columns by default. [] keeps everything. Each formula uses only original input names, finite numeric literals from -10000 to 10000, parentheses, + - * /, and unary sq, pos, abs, log, sqrt, exp, sin, cos. Use protected division, positive-clipped natural log, nonnegative-clipped sqrt and bounded exp. The limit is 63 expression nodes and depth 12. Use a numeric literal such as 3.14159 for pi. Use sq() for squares. The ** operator is invalid. A raw identity or affine copy of one input is invalid. Across a plan, each input can be targeted only once by drop or replace. A replacement must reference its own target. It removes that target's default representations. Explicit formulas may still use a replaced column. No formula may use a dropped column. Actions are validated together.\nSyntax examples for a separate toy input x, each a separate plan: [[\"add\",\"sq(x)\"]], [[\"drop\",\"x\"]], [[\"replace\",\"x\",\"log(x)\"]].\nFor this task you may use only [\"add\",\"expr\"] actions. Choose useful additions to the starting model."
+        }
+      ],
+      "messages_sha256": "83432fc4cccba05b5180d695bb021421fbfc90639ffd843ed4423701d80620f2"
+    },
+    {
+      "id": "seoul/add/83",
+      "kind": "seoul",
+      "arm": "add",
+      "format": "actions",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design a small feature plan for Lasso using only the supplied task description. Output one JSON array."
+        },
+        {
+          "role": "user",
+          "content": "Predict the next hour's rented-bike count. hour, dow and month are calendar values. workday is an indicator and trend is a time index. lag1, lag2, lag24, lag25, lag168 and lag169 are past counts exactly that many clock hours before the target. Weather values describe the previous completed hour. temp1 and dew1 are temperature and dew point in °C, hum1 is percent humidity, wind1 is m/s, visibility1 measures visibility in units of 10 m, solar1 is MJ/m², rain1 is mm, and snow1 is cm.\nExact input identifiers, case sensitive: [\"hour\", \"dow\", \"month\", \"workday\", \"trend\", \"lag1\", \"lag2\", \"lag24\", \"lag25\", \"lag168\", \"lag169\", \"temp1\", \"hum1\", \"wind1\", \"visibility1\", \"dew1\", \"solar1\", \"rain1\", \"snow1\"]\nThe starting Lasso includes all numerical predictors and one-hot hour, dow and month when present. A separate analysis applies the same plan to a richer generic basis.\nReturn at most three action arrays in a single JSON array, with no commentary. An action is [\"add\",\"expr\"], [\"drop\",\"column\"], or [\"replace\",\"column\",\"expr\"]. Keep unspecified columns by default. [] keeps everything. Each formula uses only original input names, finite numeric literals from -10000 to 10000, parentheses, + - * /, and unary sq, pos, abs, log, sqrt, exp, sin, cos. Use protected division, positive-clipped natural log, nonnegative-clipped sqrt and bounded exp. The limit is 63 expression nodes and depth 12. Use a numeric literal such as 3.14159 for pi. Use sq() for squares. The ** operator is invalid. A raw identity or affine copy of one input is invalid. Across a plan, each input can be targeted only once by drop or replace. A replacement must reference its own target. It removes that target's default representations. Explicit formulas may still use a replaced column. No formula may use a dropped column. Actions are validated together.\nSyntax examples for a separate toy input x, each a separate plan: [[\"add\",\"sq(x)\"]], [[\"drop\",\"x\"]], [[\"replace\",\"x\",\"log(x)\"]].\nFor this task you may use only [\"add\",\"expr\"] actions. Choose useful additions to the starting model."
+        }
+      ],
+      "messages_sha256": "ae83928a06f850295e68f17ac1eeac1c32376a40bcdf55c3d79c37669028ad36"
+    },
+    {
+      "id": "seoul/edit/83",
+      "kind": "seoul",
+      "arm": "edit",
+      "format": "actions",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design a small feature plan for Lasso using only the supplied task description. Output one JSON array."
+        },
+        {
+          "role": "user",
+          "content": "Predict the next hour's rented-bike count. hour, dow and month are calendar values. workday is an indicator and trend is a time index. lag1, lag2, lag24, lag25, lag168 and lag169 are past counts exactly that many clock hours before the target. Weather values describe the previous completed hour. temp1 and dew1 are temperature and dew point in °C, hum1 is percent humidity, wind1 is m/s, visibility1 measures visibility in units of 10 m, solar1 is MJ/m², rain1 is mm, and snow1 is cm.\nExact input identifiers, case sensitive: [\"hour\", \"dow\", \"month\", \"workday\", \"trend\", \"lag1\", \"lag2\", \"lag24\", \"lag25\", \"lag168\", \"lag169\", \"temp1\", \"hum1\", \"wind1\", \"visibility1\", \"dew1\", \"solar1\", \"rain1\", \"snow1\"]\nThe starting Lasso includes all numerical predictors and one-hot hour, dow and month when present. A separate analysis applies the same plan to a richer generic basis.\nReturn at most three action arrays in a single JSON array, with no commentary. An action is [\"add\",\"expr\"], [\"drop\",\"column\"], or [\"replace\",\"column\",\"expr\"]. Keep unspecified columns by default. [] keeps everything. Each formula uses only original input names, finite numeric literals from -10000 to 10000, parentheses, + - * /, and unary sq, pos, abs, log, sqrt, exp, sin, cos. Use protected division, positive-clipped natural log, nonnegative-clipped sqrt and bounded exp. The limit is 63 expression nodes and depth 12. Use a numeric literal such as 3.14159 for pi. Use sq() for squares. The ** operator is invalid. A raw identity or affine copy of one input is invalid. Across a plan, each input can be targeted only once by drop or replace. A replacement must reference its own target. It removes that target's default representations. Explicit formulas may still use a replaced column. No formula may use a dropped column. Actions are validated together.\nSyntax examples for a separate toy input x, each a separate plan: [[\"add\",\"sq(x)\"]], [[\"drop\",\"x\"]], [[\"replace\",\"x\",\"log(x)\"]].\nFor this task you may add, drop or replace. Consider dropping a redundant original input or replacing one with a more suitable transformation when justified. Every action is optional."
+        }
+      ],
+      "messages_sha256": "84e18525359c59e4da274b17dc0b6a365d3459c9f492111bee3cb993b3db3f9a"
+    }
+  ]
+}

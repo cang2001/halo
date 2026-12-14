@@ -1,0 +1,126 @@
+{
+  "frozen_scientific_protocol_commit": "b34b982d6a33a5fb748492e6c35ea32ddfc68210",
+  "frozen_requests_commit": "2bf4435b",
+  "fp32_runner_commit": "aba2356f0af47c0f1cc488aff5b27f73beecfa91",
+  "halo_image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "device": "CPU",
+  "requests_sha256": "431071c1579ca714cc805e2eed46c6161a6cbff3623fe9c7a2abc3750e4bb6b3",
+  "bf16_trace_sha256": "ebfcfd51d8f956ace5493e2f603a24734f883194b4883c3af729d5400b2ca3b5",
+  "generations_sha256": "706933dfb7a3900006b534173f6f3df846270ce551ba6e638f280f105892b149",
+  "generation": {
+    "checkpoint": {
+      "label": "july4b",
+      "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+    },
+    "bf16_attempts": 3,
+    "bf16_weight_loads": 0,
+    "bf16_completed_calls": 0,
+    "bf16_preflight": "All three allocations lacked a native BF16 CPU flag. MKLDNN was available and enabled in each.",
+    "fp32_attempts": 1,
+    "fp32_weight_loads": 1,
+    "fp32_completed_calls": 6,
+    "actual_dtype": "torch.float32",
+    "pytorch_threads": 16,
+    "call_id": "fc-01M98JFH1GWBPTVNFJQ4A8DTJN",
+    "status_as_recorded": "interrupted",
+    "error_as_recorded": "ConnectionError: Deadline exceeded",
+    "recovery": "The client drained all six row receipts and the model release receipt from the progress queue after the final RPC timed out. Each row matches its frozen task, message hash and checkpoint revision. Input and output token counts reconcile with the recorded IDs.",
+    "load_seconds": 17.180988829999997,
+    "summed_decode_seconds": 134.82169245400002,
+    "checkpoint_total_seconds": 153.248946531,
+    "worker_execution_limit_seconds": 300,
+    "local_client_seconds": 534.7820889949799,
+    "configured_client_limit_seconds": 340,
+    "client_overrun_seconds": 194.78208899497986
+  },
+  "official_image_checks": {
+    "app_id": "ap-FJxF701blZFXp3dWKB9mP5",
+    "call_id": "fc-01M98JD2FR9R6F7C77YG1DAADW",
+    "verified_source_tar_sha256": "7a7c1e909a3a2256f17c0a39aa33c6603b8120f46a4e3a689edcbf87958c9785",
+    "base_source_tar_sha256": "888863b5b1aa34229d10e93b28fb41b0a639f592e989063f33e1c2404989daa8",
+    "modal_stdout_sha256": "8d260ff618952555185cec3d084dd9b7a9a4a209df25ee4a23de693d98da5e10",
+    "checks": [
+      {
+        "command": [
+          "ruff",
+          "check",
+          "."
+        ],
+        "exit_code": 0,
+        "summary": "All checks passed!"
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "pytest",
+          "-q",
+          "--disable-warnings",
+          "competition/forecast_pilot"
+        ],
+        "exit_code": 0,
+        "summary": "106 passed, 139 subtests passed in 44.38s"
+      }
+    ],
+    "broad_cpu_conventions": {
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "--tb=short",
+        "--disable-warnings",
+        "-n",
+        "2",
+        "--dist",
+        "loadfile",
+        "-m",
+        "cpu",
+        "tests/cpu/conventions"
+      ],
+      "status": "unverified",
+      "summary": null,
+      "base_replay_this_stage": null,
+      "evidence": "The attached verification client disconnected. The available remote stdout ends after the pilot tests, and the final RPC report was unavailable.",
+      "previous_comparison": {
+        "receipt": "../capacity-format/verification.json",
+        "previous_pilot": [
+          "24 failed, 720 passed, 4 skipped, 59 warnings, 19 errors, 4083 subtests passed in 310.20s (0:05:10)"
+        ],
+        "unchanged_base_failed_ids_rerun": [
+          "24 failed, 36 warnings, 19 errors in 66.70s (0:01:06)"
+        ],
+        "previous_unique_failure_ids": 43,
+        "comparison_with_current_stage": "Current failure IDs and counts are unavailable."
+      }
+    },
+    "numeric_scorer_replay": {
+      "status": "not_run",
+      "detail": "The official-image job ran lint and tests. No numeric scorer replay app ran for this experiment."
+    }
+  },
+  "local_archived_input_replay": {
+    "status": "byte_identical",
+    "output_sha256": {
+      "scorecard.json": "c71ee0c265b9cb6f1f92f3fa557794898f6eb5a4872a301e8f984aa64621abec",
+      "daily_squared_errors.csv.gz": "b34587c0349681decc1cd787f85c86b23921ab5cb58271c9a76a9cd65b27c184",
+      "source_receipts.json": "3f7aadd3d972c395f1abb55a0569fd7f4ff7b80ad17d3397226295cc49ac2eb3"
+    }
+  },
+  "local_independent_bootstrap": {
+    "input": "daily_squared_errors.csv.gz",
+    "method": "Direct joint resampling of the dated losses in the archived CSV at every specified block length",
+    "pooled_comparisons": 12,
+    "largest_absolute_point_estimate_difference": 4.440892098500626e-16,
+    "paired_95_percent_intervals": 36,
+    "block_lengths": [
+      22,
+      63,
+      126
+    ],
+    "largest_absolute_endpoint_difference": 7.632783294297951e-16,
+    "check_script_sha256": "fc1a080af9e9a5050d7984ad228c0d47d31c64d7123a0bcd4341222c62d146ba",
+    "result_sha256": "f427eb19c3ccb4f9339dd0550278233aff199c9fad19e5324186e8bf7242feca"
+  }
+}

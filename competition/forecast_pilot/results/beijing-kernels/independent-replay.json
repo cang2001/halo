@@ -1,0 +1,35 @@
+{
+  "source_archive_sha256": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
+  "source_inner_sha256": "d1b9261c54132f04c374f762f1e5e512af19f95c95fd6bfa1e8ac7e927e3b0b8",
+  "fit_payload_sha256": "a39008c323b40c668d4e728a1969d865cf31cd27187b0731478e782de7201d05",
+  "predictions_sha256": "ef0a11334501226df73836207df9c34c08fb7851c25a3786d35e53001f64ea6c",
+  "scorecard_sha256": "41bc58fb2bb93594456eec8b93153bf3e614a24b242cc337f3974d08bcf2ccb9",
+  "source_observed_pm_hours": {
+    "Aotizhongxin": 8581,
+    "Changping": 8646,
+    "Dingling": 8477
+  },
+  "source_complete_targets_by_station": {
+    "Aotizhongxin": 310,
+    "Changping": 309,
+    "Dingling": 299
+  },
+  "calendar_days": 365,
+  "expected_rows": 1095,
+  "values_and_missing_masks_accounted": 1095,
+  "max_target_absolute_difference": 3.333298081997782e-10,
+  "forecast_methods_checked": 27,
+  "paired_comparisons_verified": 10,
+  "station_counts_per_pair": 3,
+  "half_years_per_pair": 2,
+  "replicates": 10000,
+  "block_calendar_days": 14,
+  "primary_decision_reproduced": true,
+  "max_abs_difference": {
+    "mse": 1.3351382222026587e-09,
+    "mae": 1.1382894626876805e-11,
+    "relative_gain": 2.0594637106796654e-12,
+    "interval_endpoint": 1.6456974671896774e-12
+  },
+  "method": "Source targets recomputed from complete hourly records using 19 explicit windows. Candidate and comparator squared losses are jointly resampled by individual calendar indices."
+}

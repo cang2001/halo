@@ -1,0 +1,317 @@
+{
+  "analysis": "Exploratory exact ordered expansion of the unedited known-intent responses",
+  "criterion": "Valid JSON and the assigned outer format, followed by exact equality to the expanded supplied feature triple under the construction grammar.",
+  "requests_sha256": "235671654b8e928c0296a2cef4512cdbe119f37d2a17afbe88307a25e51407eb",
+  "trace_sha256": "bc5ba4e18d7e2e6adf937c7f7f1f52ccf9c1db869daa05354347673266079e56",
+  "strict_audit_sha256": "5270b5671cc009ee6350222523aab8f126f9202532edfca924b2fb532b0cedda",
+  "cells": {
+    "format/selection/1101/simple": {
+      "returned": true,
+      "eligible_json_and_outer_shape": false,
+      "strict_accepted": false,
+      "strict_faithful": false,
+      "expanded_grammar_valid": null,
+      "expanded_meaning_equivalent": null
+    },
+    "format/selection/1101/document": {
+      "returned": true,
+      "eligible_json_and_outer_shape": true,
+      "strict_accepted": false,
+      "strict_faithful": false,
+      "expanded_grammar_valid": true,
+      "expanded_meaning_equivalent": true
+    },
+    "format/construction/1101/simple": {
+      "returned": true,
+      "eligible_json_and_outer_shape": false,
+      "strict_accepted": false,
+      "strict_faithful": false,
+      "expanded_grammar_valid": null,
+      "expanded_meaning_equivalent": null
+    },
+    "format/construction/1101/document": {
+      "returned": true,
+      "eligible_json_and_outer_shape": true,
+      "strict_accepted": false,
+      "strict_faithful": false,
+      "expanded_grammar_valid": false,
+      "expanded_meaning_equivalent": false
+    },
+    "format/selection/1202/document": {
+      "returned": true,
+      "eligible_json_and_outer_shape": true,
+      "strict_accepted": false,
+      "strict_faithful": false,
+      "expanded_grammar_valid": true,
+      "expanded_meaning_equivalent": true
+    },
+    "format/selection/1202/simple": {
+      "returned": true,
+      "eligible_json_and_outer_shape": false,
+      "strict_accepted": false,
+      "strict_faithful": false,
+      "expanded_grammar_valid": null,
+      "expanded_meaning_equivalent": null
+    },
+    "format/construction/1202/document": {
+      "returned": true,
+      "eligible_json_and_outer_shape": true,
+      "strict_accepted": false,
+      "strict_faithful": false,
+      "expanded_grammar_valid": false,
+      "expanded_meaning_equivalent": false
+    },
+    "format/construction/1202/simple": {
+      "returned": true,
+      "eligible_json_and_outer_shape": false,
+      "strict_accepted": false,
+      "strict_faithful": false,
+      "expanded_grammar_valid": null,
+      "expanded_meaning_equivalent": null
+    },
+    "format/selection/1303/simple": {
+      "returned": true,
+      "eligible_json_and_outer_shape": false,
+      "strict_accepted": false,
+      "strict_faithful": false,
+      "expanded_grammar_valid": null,
+      "expanded_meaning_equivalent": null
+    },
+    "format/selection/1303/document": {
+      "returned": true,
+      "eligible_json_and_outer_shape": true,
+      "strict_accepted": false,
+      "strict_faithful": false,
+      "expanded_grammar_valid": true,
+      "expanded_meaning_equivalent": true
+    },
+    "format/construction/1303/simple": {
+      "returned": true,
+      "eligible_json_and_outer_shape": false,
+      "strict_accepted": false,
+      "strict_faithful": false,
+      "expanded_grammar_valid": null,
+      "expanded_meaning_equivalent": null
+    },
+    "format/construction/1303/document": {
+      "returned": true,
+      "eligible_json_and_outer_shape": true,
+      "strict_accepted": false,
+      "strict_faithful": false,
+      "expanded_grammar_valid": false,
+      "expanded_meaning_equivalent": false
+    }
+  },
+  "groups": {
+    "selection/simple": {
+      "assigned": 3,
+      "returned": 3,
+      "eligible_json_and_outer_shape": 0,
+      "strict_accepted": 0,
+      "strict_faithful": 0,
+      "expanded_grammar_valid": 0,
+      "expanded_meaning_equivalent": 0
+    },
+    "selection/document": {
+      "assigned": 3,
+      "returned": 3,
+      "eligible_json_and_outer_shape": 3,
+      "strict_accepted": 0,
+      "strict_faithful": 0,
+      "expanded_grammar_valid": 3,
+      "expanded_meaning_equivalent": 3
+    },
+    "construction/simple": {
+      "assigned": 3,
+      "returned": 3,
+      "eligible_json_and_outer_shape": 0,
+      "strict_accepted": 0,
+      "strict_faithful": 0,
+      "expanded_grammar_valid": 0,
+      "expanded_meaning_equivalent": 0
+    },
+    "construction/document": {
+      "assigned": 3,
+      "returned": 3,
+      "eligible_json_and_outer_shape": 3,
+      "strict_accepted": 0,
+      "strict_faithful": 0,
+      "expanded_grammar_valid": 0,
+      "expanded_meaning_equivalent": 0
+    }
+  },
+  "strict_vs_expanded_discrepancies": [
+    {
+      "id": "format/selection/1101/document",
+      "original_error": "The selection arm accepts library references only.",
+      "raw_completion": "{\n  \"version\": 2,\n  \"features\": [\n    [\"value\", [\"fir\", \"pm\", [0.55, 0.3, 0.15]]],\n    [\"value\", [\"sub\", \"pm10\", \"pm\"]],\n    [\"kernel\", [\"rbf\", [\"pm\", \"last\"], 1], 75]\n  ]\n}",
+      "expected": [
+        [
+          "ref",
+          "pm_memory"
+        ],
+        [
+          "ref",
+          "coarse_pm"
+        ],
+        [
+          "ref",
+          "pm_high"
+        ]
+      ],
+      "ordered_expansion": [
+        [
+          "value",
+          [
+            "fir",
+            "pm",
+            [
+              0.55,
+              0.3,
+              0.15
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "sub",
+            "pm10",
+            "pm"
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "last"
+            ],
+            1.0
+          ],
+          75
+        ]
+      ]
+    },
+    {
+      "id": "format/selection/1202/document",
+      "original_error": "The selection arm accepts library references only.",
+      "raw_completion": "{\n  \"version\": 2,\n  \"features\": [\n    [\"value\", [\"fir\", \"wind\", [1, -1]]],\n    [\"value\", [\"mul\", \"pm\", [\"sub\", \"temp\", \"dew\"]]],\n    [\"kernel\", [\"laplace\", [\"temp\", \"dew\", \"wind\"], 2], 50]\n  ]\n}",
+      "expected": [
+        [
+          "ref",
+          "wind_change"
+        ],
+        [
+          "ref",
+          "pm_dryness"
+        ],
+        [
+          "ref",
+          "weather_middle"
+        ]
+      ],
+      "ordered_expansion": [
+        [
+          "value",
+          [
+            "fir",
+            "wind",
+            [
+              1.0,
+              -1.0
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            [
+              "sub",
+              "temp",
+              "dew"
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "laplace",
+            [
+              "temp",
+              "dew",
+              "wind"
+            ],
+            2.0
+          ],
+          50
+        ]
+      ]
+    },
+    {
+      "id": "format/selection/1303/document",
+      "original_error": "The selection arm accepts library references only.",
+      "raw_completion": "{\n  \"version\": 2,\n  \"features\": [\n    [\"value\", [\"fir\", \"pres\", [1, -1]]],\n    [\"value\", [\"sub\", \"peak\", \"last\"]],\n    [\"kernel\", [\"product\", [\"rbf\", [\"pm\", \"last\"], 1.5], [\"laplace\", [\"wind\"], 2]], 75]\n  ]\n}",
+      "expected": [
+        [
+          "ref",
+          "pressure_change"
+        ],
+        [
+          "ref",
+          "peak_end_gap"
+        ],
+        [
+          "ref",
+          "pollution_weather"
+        ]
+      ],
+      "ordered_expansion": [
+        [
+          "value",
+          [
+            "fir",
+            "pres",
+            [
+              1.0,
+              -1.0
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "sub",
+            "peak",
+            "last"
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "rbf",
+              [
+                "pm",
+                "last"
+              ],
+              1.5
+            ],
+            [
+              "laplace",
+              [
+                "wind"
+              ],
+              2.0
+            ]
+          ],
+          75
+        ]
+      ]
+    }
+  ]
+}

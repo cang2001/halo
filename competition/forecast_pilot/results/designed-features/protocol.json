@@ -1,0 +1,58 @@
+{
+  "experiment": "designer_headroom_22_v1",
+  "industries": ["Aero", "Chems", "Insur", "Mach", "Steel", "Util"],
+  "horizon": 22,
+  "target": "At the close of t, predict log(1e-12 + mean squared decimal industry returns from t+1 through t+22).",
+  "data": "Use the three frozen public snapshots in ../capacity-format/source_receipts.json. r and the equal-weight 49-industry market include today's close. ext is the most recent VIX close strictly before t, at most seven calendar days old. Cut the input panel at 2023-12-31 before constructing labels.",
+  "task_choice": "A one-trading-month horizon gives an economically motivated use of implied volatility. Six previously unused industry targets cover aircraft, chemicals, insurance, machinery, steel and utilities. Earlier five-session studies used other industries over the same calendar period.",
+  "fit": "Fit a separate Lasso per industry and feature specification using the existing purged expanding folds. Fit starts in 2010. Select alpha from the prior study's grid on 2019-2020 validation. Fit the development forecast using labels available by end-2020. Score all eligible origins from 2021 through the last date whose 22-session target matures in 2023. No development selection.",
+  "designer_primary": "market_updated_vix",
+  "proposals": {
+    "market_updated_vix": {
+      "expression": ["sub", ["logabs", "ext"], ["mul", ["logabs", "ext"], "market"]],
+      "rationale": "VIX arrives one close behind the market return. A down market today raises the prior log VIX, and an up market lowers it. Scaling the adjustment by prior log VIX permits a larger response when implied volatility is high. The same fixed expression applies to all six industries."
+    },
+    "sector_scaled_vix": {
+      "expression": ["mul", "ext", ["div", ["std", "r", 22], ["std", "market", 22]]],
+      "rationale": "Scale the implied market volatility by the industry's trailing volatility relative to the market. The result increases for a sector that has become relatively volatile."
+    },
+    "relative_return_volatility": {
+      "expression": ["logabs", ["std", ["sub", "r", "market"], 22]],
+      "rationale": "Measure trailing volatility in industry returns after subtracting the common market return. Two sectors with equal total volatility can differ in their exposure to industry-specific shocks. This formula uses returns alone."
+    }
+  },
+  "generation": "One greedy hard-constrained completion per industry from the previously pinned, untuned Qwen3-4B-Instruct-2507. Each prompt has the same static task, starting model and input definitions as the designer. No external browsing or feedback. A completed malformed or constant proposal retains the starting forecast. Missing model calls are reported as missing and preclude the pooled Qwen comparison.",
+  "controls": {
+    "starting": "Three trailing industry log mean squared returns, over 1, 5 and 22 sessions.",
+    "vix_level": "Starting columns plus ext.",
+    "log_vix": "Starting columns plus logabs(ext).",
+    "market_realized": "Starting columns plus the classical 22-session market log mean squared return.",
+    "log_vix_market_return": "Starting columns plus logabs(ext) and today's raw market return as separate, independently weighted columns.",
+    "log_vix_designed": "Starting columns plus logabs(ext) and market_updated_vix.",
+    "dictionary": "All 34 original returns-based dictionary columns.",
+    "dictionary_log_vix": "All 34 dictionary columns plus logabs(ext).",
+    "dictionary_log_vix_designed": "All 34 dictionary columns plus logabs(ext) and market_updated_vix."
+  },
+  "primary_contrast": ["market_updated_vix", "qwen"],
+  "planned_comparisons": [
+    ["market_updated_vix", "starting"],
+    ["qwen", "starting"],
+    ["market_updated_vix", "vix_level"],
+    ["market_updated_vix", "log_vix"],
+    ["market_updated_vix", "market_realized"],
+    ["market_updated_vix", "log_vix_market_return"],
+    ["market_updated_vix", "dictionary"],
+    ["log_vix_designed", "log_vix"],
+    ["dictionary_log_vix_designed", "dictionary_log_vix"],
+    ["sector_scaled_vix", "starting"],
+    ["relative_return_volatility", "starting"]
+  ],
+  "inference": {
+    "estimand": "One minus the ratio of pooled mean squared errors on identical forecast origins, equal weight per date and industry. Positive values favor the first method.",
+    "primary_block_length": 63,
+    "sensitivity_block_lengths": [22, 126],
+    "bootstrap_draws": 10000,
+    "seed": 20261207,
+    "interval": "Two-sided 95% percentile intervals from paired circular blocks of trading dates; resample entire industry cross-sections together. One primary comparison. All other comparisons and block-length checks are descriptive, without multiplicity adjustment."
+  }
+}

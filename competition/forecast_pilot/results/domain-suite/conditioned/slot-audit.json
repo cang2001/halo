@@ -1,0 +1,409 @@
+{
+  "experiment": "ten_task_feature_generation_v1",
+  "arm": "conditioned",
+  "requests_sha256": "b01ff75f7703b35916016d6fb246f0324c711841d83db3420d1724c540cffb5d",
+  "trace_sha256": "3775dbb4ea1300afea419ea2f4a4d61d47a09f7c253ef2ac5d12d40886dcc4cd",
+  "bank_sha256": "1051135c728a3949288ca2a94dc3ed7d853f1603a8d4a6e66ee154ae907b4b62",
+  "rows": {
+    "auto/conditioned/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(weight + 1000) - sqrt(disp / 100)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "abs(hp - 100) / (year + 1)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "sin(0.01 * accel) * (europe + japan)",
+          "error": null
+        }
+      ]
+    },
+    "abalone/conditioned/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(diam + 1) - log(length - 1)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "sqrt(whole - meat) * (female + 1)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "abs(height - (length + diam) * 0.3) / (viscera + 1)",
+          "error": null
+        }
+      ]
+    },
+    "wine/conditioned/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(volatile + 1) * sqrt(sulphate + 1)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "abs(ph - 3.5) * (free_so2 / total_so2 + 1)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "sqrt(density * 1000) - (alcohol + 12)",
+          "error": null
+        }
+      ]
+    },
+    "forest/conditioned/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(1 + ffmc) * sin(month_sin)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "sqrt(abs(dmc - temp)) + exp(-0.01 * wind)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "abs(rh - 50) * (ffmc * weekend)",
+          "error": null
+        }
+      ]
+    },
+    "power/conditioned/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(1 + abs(temp)) + sqrt(vacuum) * sin(0.01745 * pressure)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "abs(rh - 50) / (1 + exp(-0.05 * (temp - 20)))",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "sqrt(pressure * rh / 100) + exp(-0.001 * vacuum)",
+          "error": null
+        }
+      ]
+    },
+    "yacht/conditioned/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "sqrt(prism * (1 - prism)) * log(1 + froude)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "abs(slender - 1000) / (1 + froude)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "sin(pi * (beam_draft - 1)) * exp(-0.1 * (length_beam - 2))",
+          "error": "Unknown numeric input 'pi'."
+        }
+      ]
+    },
+    "building/conditioned/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(surface * (1 - compact))",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "sqrt(wall + roof) * (orient3 + orient4 + orient5)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "abs(glass - 0.5) * (dist1 + dist2 + dist3 + dist4 + dist5)",
+          "error": null
+        }
+      ]
+    },
+    "appliances/conditioned/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(lag1 + 1) * sin(sday)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "abs(ktemp1 - krh1) * cos(cday)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "lag144 / (lag1 + 1) * (1 + weekend)",
+          "error": null
+        }
+      ]
+    },
+    "traffic/conditioned/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "sqrt(lag1 * lag2)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "log(lag1 + 1) - log(lag2 + 1)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "sin(sweek) * (temp1 - 273.15) / (cloud1 + 1)",
+          "error": null
+        }
+      ]
+    },
+    "co2/conditioned/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "sqrt(lag1 - lag2)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "sin(trend) * log(lag13 + 100)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "abs(lag52 - lag53) / (trend + 1)",
+          "error": null
+        }
+      ]
+    },
+    "auto/conditioned/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(weight + 1000) - sqrt(disp / 100)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "abs(hp - disp / 10) / (weight / 100 + 1)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "sin(year * 0.01) * (cyl + 1) * exp(-0.001 * weight)",
+          "error": null
+        }
+      ]
+    },
+    "abalone/conditioned/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(diam + 1) - log(length - 1)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "sqrt(whole - meat) * (female + 1)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "abs(height - (length + diam) / 2.0) / (sqrt(whole) + 1)",
+          "error": null
+        }
+      ]
+    },
+    "wine/conditioned/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(volatile + 1) * sqrt(sulphate + 1)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "abs(ph - 3.5) * (free_so2 / total_so2 + 1)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "exp(-0.5 * (alcohol - 13.0) * (density - 0.99)) * (chloride / 100 + 1)",
+          "error": null
+        }
+      ]
+    },
+    "forest/conditioned/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(1 + ffmc) * sin(month_sin)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "sqrt(dmc + 100) / (1 + exp(-0.1 * (temp - 20)))",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "abs(wind - 10) * (month_cos + 0.1) * (1 + log(rain + 1))",
+          "error": null
+        }
+      ]
+    },
+    "power/conditioned/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(1 + abs(temp)) * sqrt(vacuum)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "pressure / (1 + exp(-0.01 * temp))",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "abs(rh - 50) * sin(0.01 * temp)",
+          "error": null
+        }
+      ]
+    },
+    "yacht/conditioned/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "sqrt(prism * (1 - prism)) * log(1 + froude)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "abs(slender - 1000) / (1 + froude)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "sin(pi * (beam_draft - length_beam)) * exp(-0.1 * (prism - 0.5))",
+          "error": "Unknown numeric input 'pi'."
+        }
+      ]
+    },
+    "building/conditioned/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(surface * (1 - compact))",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "sqrt(wall + roof) * (orient3 + orient4 + orient5)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "abs(glass - 0.1) * (dist1 + dist3 + dist5)",
+          "error": null
+        }
+      ]
+    },
+    "appliances/conditioned/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "sqrt(lag1 * lag6)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "sin(sday) * (ktemp1 - out1)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "log(lag1008 + 1) - log(lag144 + 1)",
+          "error": null
+        }
+      ]
+    },
+    "traffic/conditioned/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "sqrt(lag1 * lag24)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "log(lag1 + 1) - log(lag24 + 1)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "sin(sweek) * (temp1 - 293.15) / (cloud1 + 1)",
+          "error": null
+        }
+      ]
+    },
+    "co2/conditioned/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "sqrt(lag1 - lag2) * syear",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "log(lag13 + 100) - log(lag26 + 100)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "abs(trend - 52) * cos(cyear)",
+          "error": null
+        }
+      ]
+    }
+  }
+}

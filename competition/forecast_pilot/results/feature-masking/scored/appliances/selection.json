@@ -1,0 +1,1543 @@
+{
+  "sha256": "9b4c9730a33d62112c4837336ba395197db9fcf5290da4542bd5880e1c912dc4",
+  "payload": {
+    "pretest_sha256": "4f2d74afb3861a8f5b57fe68d3ae73e33b33bcdfa4e680f04e51f93f717f2a6e",
+    "n_train": 10554,
+    "n_valid": 4320,
+    "n_train_groups": 74,
+    "n_valid_groups": 30,
+    "training_columns": {
+      "raw": [
+        "raw/sday",
+        "raw/cday",
+        "raw/weekend",
+        "raw/lag1",
+        "raw/lag6",
+        "raw/lag144",
+        "raw/lag1008",
+        "raw/light1",
+        "raw/ktemp1",
+        "raw/krh1",
+        "raw/out1"
+      ],
+      "full": [
+        "raw/sday",
+        "raw/cday",
+        "raw/weekend",
+        "raw/lag1",
+        "raw/lag6",
+        "raw/lag144",
+        "raw/lag1008",
+        "raw/light1",
+        "raw/ktemp1",
+        "raw/krh1",
+        "raw/out1",
+        "square/sday",
+        "signed_log1p/sday",
+        "signed_sqrt/sday",
+        "hinge25/sday",
+        "hinge50/sday",
+        "hinge75/sday",
+        "signed_log1p/cday",
+        "signed_sqrt/cday",
+        "hinge25/cday",
+        "hinge50/cday",
+        "hinge75/cday",
+        "square/lag1",
+        "signed_log1p/lag1",
+        "signed_sqrt/lag1",
+        "hinge25/lag1",
+        "hinge50/lag1",
+        "hinge75/lag1",
+        "square/lag6",
+        "signed_log1p/lag6",
+        "signed_sqrt/lag6",
+        "hinge25/lag6",
+        "hinge50/lag6",
+        "hinge75/lag6",
+        "square/lag144",
+        "signed_log1p/lag144",
+        "signed_sqrt/lag144",
+        "hinge25/lag144",
+        "hinge50/lag144",
+        "hinge75/lag144",
+        "square/lag1008",
+        "signed_log1p/lag1008",
+        "signed_sqrt/lag1008",
+        "hinge25/lag1008",
+        "hinge50/lag1008",
+        "hinge75/lag1008",
+        "square/light1",
+        "signed_log1p/light1",
+        "signed_sqrt/light1",
+        "hinge75/light1",
+        "square/ktemp1",
+        "signed_log1p/ktemp1",
+        "signed_sqrt/ktemp1",
+        "hinge25/ktemp1",
+        "hinge50/ktemp1",
+        "hinge75/ktemp1",
+        "square/krh1",
+        "signed_log1p/krh1",
+        "signed_sqrt/krh1",
+        "hinge25/krh1",
+        "hinge50/krh1",
+        "hinge75/krh1",
+        "square/out1",
+        "signed_log1p/out1",
+        "signed_sqrt/out1",
+        "hinge25/out1",
+        "hinge50/out1",
+        "hinge75/out1",
+        "product/sday/cday",
+        "ratio/sday/cday",
+        "ratio/cday/sday",
+        "product/sday/weekend",
+        "ratio/sday/weekend",
+        "ratio/weekend/sday",
+        "product/sday/lag1",
+        "ratio/sday/lag1",
+        "ratio/lag1/sday",
+        "product/sday/lag6",
+        "ratio/sday/lag6",
+        "ratio/lag6/sday",
+        "product/sday/lag144",
+        "ratio/sday/lag144",
+        "ratio/lag144/sday",
+        "product/sday/lag1008",
+        "ratio/sday/lag1008",
+        "ratio/lag1008/sday",
+        "product/sday/light1",
+        "ratio/sday/light1",
+        "ratio/light1/sday",
+        "product/sday/ktemp1",
+        "ratio/sday/ktemp1",
+        "ratio/ktemp1/sday",
+        "product/sday/krh1",
+        "ratio/sday/krh1",
+        "ratio/krh1/sday",
+        "product/sday/out1",
+        "ratio/sday/out1",
+        "ratio/out1/sday",
+        "product/cday/weekend",
+        "ratio/cday/weekend",
+        "ratio/weekend/cday",
+        "product/cday/lag1",
+        "ratio/cday/lag1",
+        "ratio/lag1/cday",
+        "product/cday/lag6",
+        "ratio/cday/lag6",
+        "ratio/lag6/cday",
+        "product/cday/lag144",
+        "ratio/cday/lag144",
+        "ratio/lag144/cday",
+        "product/cday/lag1008",
+        "ratio/cday/lag1008",
+        "ratio/lag1008/cday",
+        "product/cday/light1",
+        "ratio/cday/light1",
+        "ratio/light1/cday",
+        "product/cday/ktemp1",
+        "ratio/cday/ktemp1",
+        "ratio/ktemp1/cday",
+        "product/cday/krh1",
+        "ratio/cday/krh1",
+        "ratio/krh1/cday",
+        "product/cday/out1",
+        "ratio/cday/out1",
+        "ratio/out1/cday",
+        "product/weekend/lag1",
+        "ratio/weekend/lag1",
+        "ratio/lag1/weekend",
+        "product/weekend/lag6",
+        "ratio/weekend/lag6",
+        "ratio/lag6/weekend",
+        "product/weekend/lag144",
+        "ratio/weekend/lag144",
+        "ratio/lag144/weekend",
+        "product/weekend/lag1008",
+        "ratio/weekend/lag1008",
+        "ratio/lag1008/weekend",
+        "product/weekend/light1",
+        "ratio/weekend/light1",
+        "ratio/light1/weekend",
+        "product/weekend/ktemp1",
+        "ratio/weekend/ktemp1",
+        "ratio/ktemp1/weekend",
+        "product/weekend/krh1",
+        "ratio/weekend/krh1",
+        "ratio/krh1/weekend",
+        "product/weekend/out1",
+        "ratio/weekend/out1",
+        "ratio/out1/weekend",
+        "product/lag1/lag6",
+        "ratio/lag1/lag6",
+        "ratio/lag6/lag1",
+        "product/lag1/lag144",
+        "ratio/lag1/lag144",
+        "ratio/lag144/lag1",
+        "product/lag1/lag1008",
+        "ratio/lag1/lag1008",
+        "ratio/lag1008/lag1",
+        "product/lag1/light1",
+        "ratio/lag1/light1",
+        "ratio/light1/lag1",
+        "product/lag1/ktemp1",
+        "ratio/lag1/ktemp1",
+        "ratio/ktemp1/lag1",
+        "product/lag1/krh1",
+        "ratio/lag1/krh1",
+        "ratio/krh1/lag1",
+        "product/lag1/out1",
+        "ratio/lag1/out1",
+        "ratio/out1/lag1",
+        "product/lag6/lag144",
+        "ratio/lag6/lag144",
+        "ratio/lag144/lag6",
+        "product/lag6/lag1008",
+        "ratio/lag6/lag1008",
+        "ratio/lag1008/lag6",
+        "product/lag6/light1",
+        "ratio/lag6/light1",
+        "ratio/light1/lag6",
+        "product/lag6/ktemp1",
+        "ratio/lag6/ktemp1",
+        "ratio/ktemp1/lag6",
+        "product/lag6/krh1",
+        "ratio/lag6/krh1",
+        "ratio/krh1/lag6",
+        "product/lag6/out1",
+        "ratio/lag6/out1",
+        "ratio/out1/lag6",
+        "product/lag144/lag1008",
+        "ratio/lag144/lag1008",
+        "ratio/lag1008/lag144",
+        "product/lag144/light1",
+        "ratio/lag144/light1",
+        "ratio/light1/lag144",
+        "product/lag144/ktemp1",
+        "ratio/lag144/ktemp1",
+        "ratio/ktemp1/lag144",
+        "product/lag144/krh1",
+        "ratio/lag144/krh1",
+        "ratio/krh1/lag144",
+        "product/lag144/out1",
+        "ratio/lag144/out1",
+        "ratio/out1/lag144",
+        "product/lag1008/light1",
+        "ratio/lag1008/light1",
+        "ratio/light1/lag1008",
+        "product/lag1008/ktemp1",
+        "ratio/lag1008/ktemp1",
+        "ratio/ktemp1/lag1008",
+        "product/lag1008/krh1",
+        "ratio/lag1008/krh1",
+        "ratio/krh1/lag1008",
+        "product/lag1008/out1",
+        "ratio/lag1008/out1",
+        "ratio/out1/lag1008",
+        "product/light1/ktemp1",
+        "ratio/light1/ktemp1",
+        "ratio/ktemp1/light1",
+        "product/light1/krh1",
+        "ratio/light1/krh1",
+        "ratio/krh1/light1",
+        "product/light1/out1",
+        "ratio/light1/out1",
+        "ratio/out1/light1",
+        "product/ktemp1/krh1",
+        "ratio/ktemp1/krh1",
+        "ratio/krh1/ktemp1",
+        "product/ktemp1/out1",
+        "ratio/ktemp1/out1",
+        "ratio/out1/ktemp1",
+        "product/krh1/out1",
+        "ratio/krh1/out1",
+        "ratio/out1/krh1"
+      ]
+    },
+    "search_sets": [
+      [
+        "(sqrt(lag1))*(1/krh1)",
+        "(log(lag1))*(sday*sq(sday))",
+        "(sqrt(lag6))*(sqrt(krh1))"
+      ],
+      [
+        "(lag1*sq(lag1))*(sday*sq(sday))",
+        "(sqrt(lag1))*(sqrt(lag6))",
+        "(log(lag1))*(sday*sq(sq(sday)))"
+      ]
+    ],
+    "skipped_candidates": [
+      {
+        "candidate": "poly_3",
+        "columns": 8008
+      }
+    ],
+    "candidates": {
+      "raw": {
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 11,
+        "columns_sha256": "66df6202d72e15c1b6bc1934ea774d1e0df6f0af0e7e3075a6376362276f71ff",
+        "alpha_ratio": 0.01,
+        "validation_mse": 4447.970271540304,
+        "validation_n_active": 8,
+        "validation_active_formulas": []
+      },
+      "full": {
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 233,
+        "columns_sha256": "1c43c3ddf2b0e179ebcd0dba4dd6c6a3acb677bf4781c8d174eac72a82e116b1",
+        "alpha_ratio": 0.01,
+        "validation_mse": 4346.386596685864,
+        "validation_n_active": 33,
+        "validation_active_formulas": []
+      },
+      "greedy": {
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [
+          "signed_log1p/lag1",
+          "ratio/sday/lag1"
+        ],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 13,
+        "columns_sha256": "4e9486fe5b3e596afcfb87bb3b9e51c5cb8bdf382dfb0cd762684b1982767f80",
+        "alpha_ratio": 0.003,
+        "validation_mse": 4355.906603646319,
+        "validation_n_active": 13,
+        "validation_active_formulas": []
+      },
+      "hgb": {
+        "kind": "hgb",
+        "max_leaf_nodes": 15,
+        "validation_mse": 4459.205445677141
+      },
+      "naive_lag1": {
+        "kind": "naive",
+        "field": "lag1",
+        "validation_mse": 5181.898148148148
+      },
+      "naive_lag144": {
+        "kind": "naive",
+        "field": "lag144",
+        "validation_mse": 16298.00925925926
+      },
+      "naive_lag1008": {
+        "kind": "naive",
+        "field": "lag1008",
+        "validation_mse": 17006.62037037037
+      },
+      "forest_0": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "validation_mse": 4860.337132716049,
+        "converged": true
+      },
+      "forest_1": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 1,
+          "max_features": 0.5
+        },
+        "validation_mse": 4527.237654578189,
+        "converged": true
+      },
+      "forest_2": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        "validation_mse": 4383.156812413083,
+        "converged": true
+      },
+      "forest_3": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "validation_mse": 4274.631768992462,
+        "converged": true
+      },
+      "boost_0": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 7,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 4358.426789482382,
+        "converged": true
+      },
+      "boost_1": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 7,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 4839.614437330228,
+        "converged": true
+      },
+      "boost_2": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 4490.594790153165,
+        "converged": true
+      },
+      "boost_3": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 4971.811735903515,
+        "converged": true
+      },
+      "boost_4": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 4635.075980574324,
+        "converged": true
+      },
+      "boost_5": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 5190.72478137349,
+        "converged": true
+      },
+      "boost_6": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 63,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 4698.217671093974,
+        "converged": true
+      },
+      "boost_7": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 63,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 5212.438500947967,
+        "converged": true
+      },
+      "mlp_0": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 0.0001
+        },
+        "validation_mse": 4536.312229544658,
+        "converged": true
+      },
+      "mlp_1": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 0.01
+        },
+        "validation_mse": 4535.679884461551,
+        "converged": true
+      },
+      "mlp_2": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 1.0
+        },
+        "validation_mse": 4445.168280404623,
+        "converged": true
+      },
+      "kernel_0": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.03,
+          "alpha": 0.001
+        },
+        "validation_mse": 4491.622964718701,
+        "converged": true
+      },
+      "kernel_1": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.03,
+          "alpha": 0.1
+        },
+        "validation_mse": 4412.088331769816,
+        "converged": true
+      },
+      "kernel_2": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.1,
+          "alpha": 0.001
+        },
+        "validation_mse": 5256.223854883566,
+        "converged": true
+      },
+      "kernel_3": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.1,
+          "alpha": 0.1
+        },
+        "validation_mse": 4426.319300974488,
+        "converged": true
+      },
+      "kernel_4": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.3,
+          "alpha": 0.001
+        },
+        "validation_mse": 7147.083290825743,
+        "converged": true
+      },
+      "kernel_5": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.3,
+          "alpha": 0.1
+        },
+        "validation_mse": 4649.906753362877,
+        "converged": true
+      },
+      "spline_0": {
+        "kind": "spline",
+        "params": {
+          "knots": 4
+        },
+        "alpha_ratio": 0.03,
+        "columns": 106,
+        "validation_mse": 4335.481495472729,
+        "converged": true
+      },
+      "spline_1": {
+        "kind": "spline",
+        "params": {
+          "knots": 8
+        },
+        "alpha_ratio": 0.03,
+        "columns": 146,
+        "validation_mse": 4322.425963517626,
+        "converged": true
+      },
+      "poly_0": {
+        "kind": "poly",
+        "params": {
+          "degree": 2
+        },
+        "alpha_ratio": 0.01,
+        "columns": 66,
+        "validation_mse": 4404.783390650439,
+        "converged": true
+      },
+      "poly_1": {
+        "kind": "poly",
+        "params": {
+          "degree": 3
+        },
+        "alpha_ratio": 0.01,
+        "columns": 286,
+        "validation_mse": 4363.717705358924,
+        "converged": true
+      },
+      "poly_2": {
+        "kind": "poly",
+        "params": {
+          "degree": 4
+        },
+        "alpha_ratio": 0.03,
+        "columns": 1001,
+        "validation_mse": 4421.668895647167,
+        "converged": true
+      },
+      "codex_1_raw": {
+        "arm": "codex",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(1+lag1)",
+          "light1*(1+cday)",
+          "pos(lag1-lag6)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(1+lag1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "light1*(1+cday)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "pos(lag1-lag6)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "ab88dfca61e9aa10d4d1a660926bdd57b3ea816c0c49b733f219056043a67d7c",
+        "alpha_ratio": 0.01,
+        "validation_mse": 4382.731927461705,
+        "validation_n_active": 10,
+        "validation_active_formulas": [
+          "log(1+lag1)",
+          "light1*(1+cday)"
+        ]
+      },
+      "codex_1_full": {
+        "arm": "codex",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(1+lag1)",
+          "light1*(1+cday)",
+          "pos(lag1-lag6)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(1+lag1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "light1*(1+cday)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "pos(lag1-lag6)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 236,
+        "columns_sha256": "e0d3189df841695a0ec89c31397312e2c5f57c8063ab93cd8e96206d8e9d0a15",
+        "alpha_ratio": 0.01,
+        "validation_mse": 4346.386596685863,
+        "validation_n_active": 33,
+        "validation_active_formulas": []
+      },
+      "codex_2_raw": {
+        "arm": "codex",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "lag1*light1/(10+light1)",
+          "lag144*(1+cday)",
+          "pos(lag6-lag1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "lag1*light1/(10+light1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "lag144*(1+cday)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "pos(lag6-lag1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "3f73cc687a4a47ae155705055b50e52b5849354fdbb6cbc19547ed77c93a74c0",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 4440.936478968888,
+        "validation_n_active": 14,
+        "validation_active_formulas": [
+          "lag1*light1/(10+light1)",
+          "lag144*(1+cday)",
+          "pos(lag6-lag1)"
+        ]
+      },
+      "codex_2_full": {
+        "arm": "codex",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "lag1*light1/(10+light1)",
+          "lag144*(1+cday)",
+          "pos(lag6-lag1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "lag1*light1/(10+light1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "lag144*(1+cday)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "pos(lag6-lag1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 236,
+        "columns_sha256": "d9d21cca850692ce2c8ce6a750daff50efaf5ca905780f92cec84e06e1d7ae99",
+        "alpha_ratio": 0.01,
+        "validation_mse": 4349.408168617817,
+        "validation_n_active": 32,
+        "validation_active_formulas": [
+          "lag1*light1/(10+light1)",
+          "lag144*(1+cday)"
+        ]
+      },
+      "qwen_1_raw": {
+        "arm": "qwen",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sday * cday",
+          "log(lag1 + 1) - log(lag6 + 1)",
+          "abs(ktemp1 - out1) * (weekend == 1 ? 1 : 0.5)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sday * cday",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(lag1 + 1) - log(lag6 + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(ktemp1 - out1) * (weekend == 1 ? 1 : 0.5)",
+            "compiled": false,
+            "reason": "Invalid scalar expression."
+          }
+        ],
+        "n_compiled": 2,
+        "n_retained": 2,
+        "n_columns": 13,
+        "columns_sha256": "987060dd433aff6e76b0237b17530f6f653e46ee74b160ea093c9d96acc90574",
+        "alpha_ratio": 0.003,
+        "validation_mse": 4447.92849594771,
+        "validation_n_active": 12,
+        "validation_active_formulas": [
+          "sday * cday",
+          "log(lag1 + 1) - log(lag6 + 1)"
+        ]
+      },
+      "qwen_1_full": {
+        "arm": "qwen",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sday * cday",
+          "log(lag1 + 1) - log(lag6 + 1)",
+          "abs(ktemp1 - out1) * (weekend == 1 ? 1 : 0.5)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sday * cday",
+            "compiled": true,
+            "reason": "affine_duplicate:product/sday/cday"
+          },
+          {
+            "formula": "log(lag1 + 1) - log(lag6 + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(ktemp1 - out1) * (weekend == 1 ? 1 : 0.5)",
+            "compiled": false,
+            "reason": "Invalid scalar expression."
+          }
+        ],
+        "n_compiled": 2,
+        "n_retained": 1,
+        "n_columns": 234,
+        "columns_sha256": "8ffa8d28a361e652eef84f6d8c6a018afcdb00074528d10c66309f0a5dcbe676",
+        "alpha_ratio": 0.01,
+        "validation_mse": 4346.386596685863,
+        "validation_n_active": 33,
+        "validation_active_formulas": []
+      },
+      "qwen_2_raw": {
+        "arm": "qwen",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sin(sday) * cos(cday) + lag1 * 0.3 - lag6 * 0.1",
+          "abs(ktemp1 - krh1) * log(1 + abs(out1 - ktemp1))",
+          "sqrt(lag144 * lag1008) + sin(weekend * 3.14159)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sin(sday) * cos(cday) + lag1 * 0.3 - lag6 * 0.1",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(ktemp1 - krh1) * log(1 + abs(out1 - ktemp1))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(lag144 * lag1008) + sin(weekend * 3.14159)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "c322243102575fdaed5dbe636036dbcde68cb2df0db972c2dcf7154bc90d3e26",
+        "alpha_ratio": 0.01,
+        "validation_mse": 4428.487052218798,
+        "validation_n_active": 7,
+        "validation_active_formulas": [
+          "sqrt(lag144 * lag1008) + sin(weekend * 3.14159)"
+        ]
+      },
+      "qwen_2_full": {
+        "arm": "qwen",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sin(sday) * cos(cday) + lag1 * 0.3 - lag6 * 0.1",
+          "abs(ktemp1 - krh1) * log(1 + abs(out1 - ktemp1))",
+          "sqrt(lag144 * lag1008) + sin(weekend * 3.14159)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sin(sday) * cos(cday) + lag1 * 0.3 - lag6 * 0.1",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(ktemp1 - krh1) * log(1 + abs(out1 - ktemp1))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(lag144 * lag1008) + sin(weekend * 3.14159)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 236,
+        "columns_sha256": "9710fc72d56893da73575ceaaed6e193d139295d575f5c8481f80f736a335d82",
+        "alpha_ratio": 0.01,
+        "validation_mse": 4346.386596685865,
+        "validation_n_active": 33,
+        "validation_active_formulas": []
+      },
+      "qwen_masked_1_raw": {
+        "arm": "qwen_masked",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sqrt(sday + cday)",
+          "abs(weekend - lag1) / (lag6 + 1)",
+          "log(lag144 + lag1008 + light1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(sday + cday)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(weekend - lag1) / (lag6 + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(lag144 + lag1008 + light1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "45194f58eab8fdd573abef8ccc95201c65bb97ff218e5c3eeba681b42e42dab2",
+        "alpha_ratio": 0.001,
+        "validation_mse": 4452.638059193688,
+        "validation_n_active": 13,
+        "validation_active_formulas": [
+          "sqrt(sday + cday)",
+          "abs(weekend - lag1) / (lag6 + 1)",
+          "log(lag144 + lag1008 + light1)"
+        ]
+      },
+      "qwen_masked_1_full": {
+        "arm": "qwen_masked",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sqrt(sday + cday)",
+          "abs(weekend - lag1) / (lag6 + 1)",
+          "log(lag144 + lag1008 + light1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(sday + cday)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(weekend - lag1) / (lag6 + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(lag144 + lag1008 + light1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 236,
+        "columns_sha256": "c1eb92e1bcd523bd3d676b5cfdace13ca07d548781101bbe81922be63d44a1b6",
+        "alpha_ratio": 0.01,
+        "validation_mse": 4349.841023492291,
+        "validation_n_active": 34,
+        "validation_active_formulas": [
+          "sqrt(sday + cday)"
+        ]
+      },
+      "qwen_masked_2_raw": {
+        "arm": "qwen_masked",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sqrt(sday + cday)",
+          "abs(weekend - lag1) * log(lag6 + 1)",
+          "exp(-0.1 * (lag144 + lag1008)) * (light1 + ktemp1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(sday + cday)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(weekend - lag1) * log(lag6 + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "exp(-0.1 * (lag144 + lag1008)) * (light1 + ktemp1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "c86db3db0791fd63852e6510c7378a2b6319241817df1e1c3985873c86924955",
+        "alpha_ratio": 0.001,
+        "validation_mse": 4457.441313284375,
+        "validation_n_active": 11,
+        "validation_active_formulas": [
+          "sqrt(sday + cday)"
+        ]
+      },
+      "qwen_masked_2_full": {
+        "arm": "qwen_masked",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sqrt(sday + cday)",
+          "abs(weekend - lag1) * log(lag6 + 1)",
+          "exp(-0.1 * (lag144 + lag1008)) * (light1 + ktemp1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sqrt(sday + cday)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(weekend - lag1) * log(lag6 + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "exp(-0.1 * (lag144 + lag1008)) * (light1 + ktemp1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 236,
+        "columns_sha256": "9714c101e987d6fd24e4c33c5b1b7320d84bf115307ab09957a41bac7cb9f6e5",
+        "alpha_ratio": 0.01,
+        "validation_mse": 4349.841023492292,
+        "validation_n_active": 34,
+        "validation_active_formulas": [
+          "sqrt(sday + cday)"
+        ]
+      },
+      "frontier_1_raw": {
+        "arm": "frontier",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(lag1+1)*log(lag6+1)/log(lag144+lag1008+2)",
+          "pos(lag1-lag6)*pos(cday)",
+          "(log(lag1+1)-log(lag6+1))*(sq(sday)+light1/10)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(lag1+1)*log(lag6+1)/log(lag144+lag1008+2)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "pos(lag1-lag6)*pos(cday)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(log(lag1+1)-log(lag6+1))*(sq(sday)+light1/10)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "5967ff842fce48d33eab975286399212f9e056e322f6c72f073230e831ced9c5",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 4385.943981408623,
+        "validation_n_active": 14,
+        "validation_active_formulas": [
+          "log(lag1+1)*log(lag6+1)/log(lag144+lag1008+2)",
+          "pos(lag1-lag6)*pos(cday)",
+          "(log(lag1+1)-log(lag6+1))*(sq(sday)+light1/10)"
+        ]
+      },
+      "frontier_1_full": {
+        "arm": "frontier",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(lag1+1)*log(lag6+1)/log(lag144+lag1008+2)",
+          "pos(lag1-lag6)*pos(cday)",
+          "(log(lag1+1)-log(lag6+1))*(sq(sday)+light1/10)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(lag1+1)*log(lag6+1)/log(lag144+lag1008+2)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "pos(lag1-lag6)*pos(cday)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(log(lag1+1)-log(lag6+1))*(sq(sday)+light1/10)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 236,
+        "columns_sha256": "140b0fe7623c481b835b1baf8a27795245b791e8f207a205cd2db4815eeef435",
+        "alpha_ratio": 0.01,
+        "validation_mse": 4345.347387002049,
+        "validation_n_active": 33,
+        "validation_active_formulas": [
+          "(log(lag1+1)-log(lag6+1))*(sq(sday)+light1/10)"
+        ]
+      },
+      "frontier_2_raw": {
+        "arm": "frontier",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(lag1)*(1+0.5*cday)",
+          "sqrt(lag1*lag144)+sqrt(lag1*lag1008)",
+          "light1*pos(-cday)+abs(lag1-lag6)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(lag1)*(1+0.5*cday)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(lag1*lag144)+sqrt(lag1*lag1008)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "light1*pos(-cday)+abs(lag1-lag6)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "cd7318b0ce365e64c119731aef86c0145449640315fbefdcf01c1e35c69ade80",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 4400.735191000448,
+        "validation_n_active": 13,
+        "validation_active_formulas": [
+          "log(lag1)*(1+0.5*cday)",
+          "sqrt(lag1*lag144)+sqrt(lag1*lag1008)",
+          "light1*pos(-cday)+abs(lag1-lag6)"
+        ]
+      },
+      "frontier_2_full": {
+        "arm": "frontier",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(lag1)*(1+0.5*cday)",
+          "sqrt(lag1*lag144)+sqrt(lag1*lag1008)",
+          "light1*pos(-cday)+abs(lag1-lag6)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(lag1)*(1+0.5*cday)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(lag1*lag144)+sqrt(lag1*lag1008)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "light1*pos(-cday)+abs(lag1-lag6)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 236,
+        "columns_sha256": "8d653156d48370d34d370e4e8f1b78d445ef778cbad3ea2f99507656768efbef",
+        "alpha_ratio": 0.01,
+        "validation_mse": 4345.4696553946205,
+        "validation_n_active": 35,
+        "validation_active_formulas": [
+          "sqrt(lag1*lag144)+sqrt(lag1*lag1008)"
+        ]
+      },
+      "frontier_masked_1_raw": {
+        "arm": "frontier_masked",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sday * cday / (1 + abs(weekend))",
+          "log(1 + abs(lag1 * lag6)) - sqrt(abs(lag144 - lag1008))",
+          "sin(light1) * ktemp1 + sq(krh1 - out1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sday * cday / (1 + abs(weekend))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(1 + abs(lag1 * lag6)) - sqrt(abs(lag144 - lag1008))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sin(light1) * ktemp1 + sq(krh1 - out1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "1771e86be080e50a0f3cfffdab964792c241a9bb5d61e07106fefd0925e860b2",
+        "alpha_ratio": 0.003,
+        "validation_mse": 4444.943265372131,
+        "validation_n_active": 12,
+        "validation_active_formulas": [
+          "sday * cday / (1 + abs(weekend))",
+          "log(1 + abs(lag1 * lag6)) - sqrt(abs(lag144 - lag1008))"
+        ]
+      },
+      "frontier_masked_1_full": {
+        "arm": "frontier_masked",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sday * cday / (1 + abs(weekend))",
+          "log(1 + abs(lag1 * lag6)) - sqrt(abs(lag144 - lag1008))",
+          "sin(light1) * ktemp1 + sq(krh1 - out1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sday * cday / (1 + abs(weekend))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(1 + abs(lag1 * lag6)) - sqrt(abs(lag144 - lag1008))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sin(light1) * ktemp1 + sq(krh1 - out1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 236,
+        "columns_sha256": "8cf95bbcf5fdd68bb5bcbf446d61fe6c0e5fccfb17c53f7d97b78e93b4cb954b",
+        "alpha_ratio": 0.01,
+        "validation_mse": 4346.386596685863,
+        "validation_n_active": 33,
+        "validation_active_formulas": []
+      },
+      "frontier_masked_2_raw": {
+        "arm": "frontier_masked",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "sday * cday / (1 + abs(weekend))",
+          "log(1 + abs(lag1 * lag6)) - sqrt(abs(lag144 - lag1008))",
+          "sin(3.14159 * light1) * ktemp1 + (krh1 - out1) / (1 + sq(krh1))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sday * cday / (1 + abs(weekend))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(1 + abs(lag1 * lag6)) - sqrt(abs(lag144 - lag1008))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sin(3.14159 * light1) * ktemp1 + (krh1 - out1) / (1 + sq(krh1))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "78d81b213643dde9d782cc759420d8108dcbe3f7733354156453d7c270969e8f",
+        "alpha_ratio": 0.003,
+        "validation_mse": 4444.943265372131,
+        "validation_n_active": 12,
+        "validation_active_formulas": [
+          "sday * cday / (1 + abs(weekend))",
+          "log(1 + abs(lag1 * lag6)) - sqrt(abs(lag144 - lag1008))"
+        ]
+      },
+      "frontier_masked_2_full": {
+        "arm": "frontier_masked",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "sday * cday / (1 + abs(weekend))",
+          "log(1 + abs(lag1 * lag6)) - sqrt(abs(lag144 - lag1008))",
+          "sin(3.14159 * light1) * ktemp1 + (krh1 - out1) / (1 + sq(krh1))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "sday * cday / (1 + abs(weekend))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "log(1 + abs(lag1 * lag6)) - sqrt(abs(lag144 - lag1008))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sin(3.14159 * light1) * ktemp1 + (krh1 - out1) / (1 + sq(krh1))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 236,
+        "columns_sha256": "127fd95cee5528801d77b2b7459ce2f1429a3f0c93478b1449f44605e0b42f4a",
+        "alpha_ratio": 0.01,
+        "validation_mse": 4346.386596685863,
+        "validation_n_active": 33,
+        "validation_active_formulas": []
+      },
+      "search_1_raw": {
+        "arm": "search",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "(sqrt(lag1))*(1/krh1)",
+          "(log(lag1))*(sday*sq(sday))",
+          "(sqrt(lag6))*(sqrt(krh1))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(sqrt(lag1))*(1/krh1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(log(lag1))*(sday*sq(sday))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sqrt(lag6))*(sqrt(krh1))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "cc2d53d1112e3f8688b47a84439a808b50d5cd69ab07cf7c89c5614fbddd6754",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 4339.6136979268385,
+        "validation_n_active": 14,
+        "validation_active_formulas": [
+          "(sqrt(lag1))*(1/krh1)",
+          "(log(lag1))*(sday*sq(sday))",
+          "(sqrt(lag6))*(sqrt(krh1))"
+        ]
+      },
+      "search_1_full": {
+        "arm": "search",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "(sqrt(lag1))*(1/krh1)",
+          "(log(lag1))*(sday*sq(sday))",
+          "(sqrt(lag6))*(sqrt(krh1))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(sqrt(lag1))*(1/krh1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(log(lag1))*(sday*sq(sday))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sqrt(lag6))*(sqrt(krh1))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 236,
+        "columns_sha256": "ecc92b8c28e84ac391aa6fb8baca816cba6d12939f1d8fcf838414450d17da4f",
+        "alpha_ratio": 0.01,
+        "validation_mse": 4343.8833613426805,
+        "validation_n_active": 32,
+        "validation_active_formulas": [
+          "(log(lag1))*(sday*sq(sday))"
+        ]
+      },
+      "search_2_raw": {
+        "arm": "search",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "(lag1*sq(lag1))*(sday*sq(sday))",
+          "(sqrt(lag1))*(sqrt(lag6))",
+          "(log(lag1))*(sday*sq(sq(sday)))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(lag1*sq(lag1))*(sday*sq(sday))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sqrt(lag1))*(sqrt(lag6))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(log(lag1))*(sday*sq(sq(sday)))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 14,
+        "columns_sha256": "287022a66c1fcb810269a9d0bc3ab7d79c64a0815f4ccd0e56c2981982dbe52c",
+        "alpha_ratio": 0.0003,
+        "validation_mse": 4396.011811884516,
+        "validation_n_active": 14,
+        "validation_active_formulas": [
+          "(lag1*sq(lag1))*(sday*sq(sday))",
+          "(sqrt(lag1))*(sqrt(lag6))",
+          "(log(lag1))*(sday*sq(sq(sday)))"
+        ]
+      },
+      "search_2_full": {
+        "arm": "search",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "(lag1*sq(lag1))*(sday*sq(sday))",
+          "(sqrt(lag1))*(sqrt(lag6))",
+          "(log(lag1))*(sday*sq(sq(sday)))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(lag1*sq(lag1))*(sday*sq(sday))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sqrt(lag1))*(sqrt(lag6))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(log(lag1))*(sday*sq(sq(sday)))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 236,
+        "columns_sha256": "ff0a67f17ab41ae9394d3116f8f8d74d329c24f24725516b7085e0f91a72450a",
+        "alpha_ratio": 0.01,
+        "validation_mse": 4337.332916467431,
+        "validation_n_active": 31,
+        "validation_active_formulas": [
+          "(log(lag1))*(sday*sq(sq(sday)))"
+        ]
+      }
+    },
+    "methods": {
+      "classical_champion": "full",
+      "strong_champion": "forest_3",
+      "search_plan": "search_2_full",
+      "codex_plan": "codex_1_full",
+      "qwen_plan": "qwen_1_full",
+      "search_policy": "search_2_full",
+      "codex_policy": "forest_3",
+      "qwen_policy": "forest_3",
+      "qwen_masked_plan": "qwen_masked_1_full",
+      "qwen_masked_policy": "forest_3",
+      "frontier_plan": "frontier_1_full",
+      "frontier_policy": "forest_3",
+      "frontier_masked_plan": "frontier_masked_1_full",
+      "frontier_masked_policy": "forest_3"
+    }
+  }
+}

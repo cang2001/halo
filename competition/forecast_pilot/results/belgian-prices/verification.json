@@ -1,0 +1,2571 @@
+{
+  "hourly_sha256": "a53c8b71d17581086f5980a97602b009973471a57605c104e58ad6fdb109f8ab",
+  "hourly_decompressed_sha256": "910f6ca9beab3f1715bc811cf10ea53e4eaedf06e5cf8188a4acd5d1e00956a8",
+  "daily_decompressed_sha256": "ba7a15ffef29811b4734d5df9bb9f91212d055a3fe2344392b47463ea8db84b4",
+  "scorecard_sha256": "c5e48394b0b83b31b111cb651f4f8bb13184982601bb28b17734a5fe707f414b",
+  "matches_official": {
+    "compared_loss_or_gain_values": 7370,
+    "max_absolute_differences": {
+      "absolute_loss": 1.4210854715202004e-13,
+      "relative_gain_or_limit": 2.6645352591003757e-15,
+      "daily_loss": 2.2737367544323206e-13
+    },
+    "positive_sets_using_official_tie_tolerance": [
+      "price_spikes",
+      "french_balance",
+      "price_coupling"
+    ],
+    "strict_threshold_checks": {
+      "any_at_least_half": false,
+      "any_strictly_over_half": false,
+      "majority_win": true
+    },
+    "selected_positive_in_both_halves_and_pooled_lower_positive": false
+  },
+  "independent_model_replay": {
+    "source_sha256": {
+      "BE.csv": "e05ce0b1d869bff23d81faac4737c623bfeedc65c1965d792c8b509e20c65a20",
+      "FR.csv": "ee8b07cbf9204de8a222954936695fb36fb5d344a7ab4a4a9e27d4107d633a5d",
+      "DE.csv": "e421cf4eb160cecfec6c7c8222e7168b3c751d0dd6771ba21401784f3f2a4565"
+    },
+    "fit_sha256": "720e9f958abed2e3a9d67d50d68b03320b87cd6c02fb60cdbb2e60075fe4626b",
+    "winning_basis": "wide",
+    "winning_bank": "net_ramps",
+    "training_raw_and_all_formula_bytes_sha256": "bef30fb25e4c3674eab9287237519b19f97f3b41e654485b99b2951b06aadf6e",
+    "primary_and_all_augmentations_checked_under_current_price_perturbation": true,
+    "all_hours_current_year_price_matches_snapshot": true,
+    "weekly_naive_matches_prior_week_in_raw_snapshot": true,
+    "forecast_start": "2014-01-01 00:00:00",
+    "forecast_stop": "2014-12-31 23:00:00",
+    "selected_by_pooled_four_quarters": true,
+    "predictions_replayed_from_raw_columns_and_lock": {
+      "price_spikes": {
+        "locked_hours": 24,
+        "largest_locked_prediction_difference": 5.684341886080802e-14,
+        "max_locked_primal_dual_gap": 2.8033131371785203e-15,
+        "max_locked_kkt_residual": 4.888450755302642e-15,
+        "refit_hours": 0,
+        "largest_sklearn_prediction_difference": 0.0,
+        "largest_absolute_alpha_max_difference": 0.0,
+        "maximum_sklearn_standardized_dual_gap": 0.0,
+        "sklearn_convergence_warnings": [],
+        "sklearn_vs_stored_forecast_rmse": null
+      },
+      "french_balance": {
+        "locked_hours": 24,
+        "largest_locked_prediction_difference": 5.684341886080802e-14,
+        "max_locked_primal_dual_gap": 3.58046925441613e-15,
+        "max_locked_kkt_residual": 5.061923102900323e-15,
+        "refit_hours": 0,
+        "largest_sklearn_prediction_difference": 0.0,
+        "largest_absolute_alpha_max_difference": 0.0,
+        "maximum_sklearn_standardized_dual_gap": 0.0,
+        "sklearn_convergence_warnings": [],
+        "sklearn_vs_stored_forecast_rmse": null
+      },
+      "german_renewables": {
+        "locked_hours": 24,
+        "largest_locked_prediction_difference": 4.263256414560601e-14,
+        "max_locked_primal_dual_gap": 2.7478019859472624e-15,
+        "max_locked_kkt_residual": 4.9960036108132044e-15,
+        "refit_hours": 0,
+        "largest_sklearn_prediction_difference": 0.0,
+        "largest_absolute_alpha_max_difference": 0.0,
+        "maximum_sklearn_standardized_dual_gap": 0.0,
+        "sklearn_convergence_warnings": [],
+        "sklearn_vs_stored_forecast_rmse": null
+      },
+      "net_ramps": {
+        "locked_hours": 24,
+        "largest_locked_prediction_difference": 4.973799150320701e-14,
+        "max_locked_primal_dual_gap": 2.4980018054066022e-15,
+        "max_locked_kkt_residual": 3.688022109926692e-15,
+        "refit_hours": 24,
+        "largest_sklearn_prediction_difference": 0.0007382602628034363,
+        "largest_absolute_alpha_max_difference": 8.881784197001252e-16,
+        "maximum_sklearn_standardized_dual_gap": 7.992210177564427e-07,
+        "sklearn_convergence_warnings": [],
+        "sklearn_vs_stored_forecast_rmse": 7.454546766615786e-05,
+        "agrees_within_solver_tolerance": true
+      },
+      "price_coupling": {
+        "locked_hours": 24,
+        "largest_locked_prediction_difference": 5.684341886080802e-14,
+        "max_locked_primal_dual_gap": 2.7755575615628914e-15,
+        "max_locked_kkt_residual": 4.888450755302642e-15,
+        "refit_hours": 0,
+        "largest_sklearn_prediction_difference": 0.0,
+        "largest_absolute_alpha_max_difference": 0.0,
+        "maximum_sklearn_standardized_dual_gap": 0.0,
+        "sklearn_convergence_warnings": [],
+        "sklearn_vs_stored_forecast_rmse": null
+      },
+      "classical": {
+        "locked_hours": 24,
+        "largest_locked_prediction_difference": 5.684341886080802e-14,
+        "max_locked_primal_dual_gap": 2.609024107869118e-15,
+        "max_locked_kkt_residual": 4.6351811278100286e-15,
+        "refit_hours": 0,
+        "largest_sklearn_prediction_difference": 0.0,
+        "largest_absolute_alpha_max_difference": 0.0,
+        "maximum_sklearn_standardized_dual_gap": 0.0,
+        "sklearn_convergence_warnings": [],
+        "sklearn_vs_stored_forecast_rmse": null
+      },
+      "compact_control": {
+        "locked_hours": 24,
+        "largest_locked_prediction_difference": 5.684341886080802e-14,
+        "max_locked_primal_dual_gap": 2.525757381022231e-15,
+        "max_locked_kkt_residual": 8.751679936302992e-16,
+        "refit_hours": 0,
+        "largest_sklearn_prediction_difference": 0.0,
+        "largest_absolute_alpha_max_difference": 0.0,
+        "maximum_sklearn_standardized_dual_gap": 0.0,
+        "sklearn_convergence_warnings": [],
+        "sklearn_vs_stored_forecast_rmse": null
+      },
+      "wide_control": {
+        "locked_hours": 24,
+        "largest_locked_prediction_difference": 6.394884621840902e-14,
+        "max_locked_primal_dual_gap": 2.7200464103316335e-15,
+        "max_locked_kkt_residual": 4.7531423241764514e-15,
+        "refit_hours": 24,
+        "largest_sklearn_prediction_difference": 0.00101742751214573,
+        "largest_absolute_alpha_max_difference": 8.881784197001252e-16,
+        "maximum_sklearn_standardized_dual_gap": 9.913435371030335e-07,
+        "sklearn_convergence_warnings": [],
+        "sklearn_vs_stored_forecast_rmse": 8.394962390702581e-05,
+        "agrees_within_solver_tolerance": true
+      }
+    },
+    "sklearn_refit_scope": "primary"
+  },
+  "paired_block_bootstrap": {
+    "draws": 10000,
+    "seed": 20261207,
+    "days_per_block": 28,
+    "fixed_feature_sets": [
+      "price_spikes",
+      "french_balance",
+      "german_renewables",
+      "net_ramps",
+      "price_coupling"
+    ]
+  },
+  "integrity": {
+    "control_exact_matches": {
+      "compact_control": false,
+      "wide_control": true
+    },
+    "weekly_naive_matching_in_archive_hours": 8592
+  },
+  "absolute_hourly_losses": {
+    "pooled": {
+      "days": 365,
+      "hours": 8760,
+      "methods": {
+        "control": {
+          "mse": 56.384640351714225,
+          "mae": 5.56392677817468
+        },
+        "compact_control": {
+          "mse": 59.48601554994194,
+          "mae": 5.663362560916858
+        },
+        "wide_control": {
+          "mse": 56.384640351714225,
+          "mae": 5.56392677817468
+        },
+        "weekly_naive": {
+          "mse": 111.14442076484004,
+          "mae": 7.432686073059357
+        },
+        "classical": {
+          "mse": 56.38464035171422,
+          "mae": 5.5639267781746815
+        },
+        "price_spikes": {
+          "mse": 55.861748362910475,
+          "mae": 5.507874084973567
+        },
+        "french_balance": {
+          "mse": 56.2894583851195,
+          "mae": 5.561603510091446
+        },
+        "german_renewables": {
+          "mse": 56.585984048804995,
+          "mae": 5.565050049063204
+        },
+        "net_ramps": {
+          "mse": 57.31581398250514,
+          "mae": 5.631298538126077
+        },
+        "price_coupling": {
+          "mse": 56.24657191821374,
+          "mae": 5.551262593194568
+        }
+      }
+    },
+    "first_half": {
+      "days": 181,
+      "hours": 4344,
+      "methods": {
+        "control": {
+          "mse": 61.56014418909898,
+          "mae": 5.58434309256327
+        },
+        "compact_control": {
+          "mse": 66.09750223844081,
+          "mae": 5.786643118499107
+        },
+        "wide_control": {
+          "mse": 61.56014418909898,
+          "mae": 5.58434309256327
+        },
+        "weekly_naive": {
+          "mse": 141.039124562615,
+          "mae": 8.272783149171264
+        },
+        "classical": {
+          "mse": 61.560144189098956,
+          "mae": 5.584343092563273
+        },
+        "price_spikes": {
+          "mse": 61.60059836830686,
+          "mae": 5.563856030161425
+        },
+        "french_balance": {
+          "mse": 61.48283309481987,
+          "mae": 5.582590112058718
+        },
+        "german_renewables": {
+          "mse": 61.82036959044727,
+          "mae": 5.582356430029642
+        },
+        "net_ramps": {
+          "mse": 62.54502153368679,
+          "mae": 5.64755236156824
+        },
+        "price_coupling": {
+          "mse": 61.719304647170716,
+          "mae": 5.593797346412499
+        }
+      }
+    },
+    "second_half": {
+      "days": 184,
+      "hours": 4416,
+      "methods": {
+        "control": {
+          "mse": 51.29351972906951,
+          "mae": 5.543843338477203
+        },
+        "compact_control": {
+          "mse": 52.98232484005977,
+          "mae": 5.542092012425628
+        },
+        "wide_control": {
+          "mse": 51.29351972906951,
+          "mae": 5.543843338477203
+        },
+        "weekly_naive": {
+          "mse": 81.73713061594205,
+          "mae": 6.60628623188406
+        },
+        "classical": {
+          "mse": 51.29351972906951,
+          "mae": 5.543843338477205
+        },
+        "price_spikes": {
+          "mse": 50.216466564123714,
+          "mae": 5.452804888892034
+        },
+        "french_balance": {
+          "mse": 51.18075826307725,
+          "mae": 5.540959080982336
+        },
+        "german_renewables": {
+          "mse": 51.4369417496895,
+          "mae": 5.548025837351654
+        },
+        "net_ramps": {
+          "mse": 52.17186525009282,
+          "mae": 5.61530972267481
+        },
+        "price_coupling": {
+          "mse": 50.86306852722878,
+          "mae": 5.509421341387796
+        }
+      }
+    }
+  },
+  "relative_to_comparator": {
+    "pooled": {
+      "control": {
+        "control": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "compact_control": {
+          "mse": {
+            "gain": -0.055003901397296495,
+            "lower": -0.10798002113531875,
+            "upper": 0.0017083143647507071,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.017871511740993773,
+            "lower": -0.05715056244045866,
+            "upper": 0.024001711168264536,
+            "undefined_draws": 0
+          }
+        },
+        "wide_control": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "weekly_naive": {
+          "mse": {
+            "gain": -0.9711825786516874,
+            "lower": -1.3270824464394626,
+            "upper": -0.6469025562017164,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.3358705765530847,
+            "lower": -0.47339368042229607,
+            "upper": -0.19851898064403045,
+            "undefined_draws": 0
+          }
+        },
+        "classical": {
+          "mse": {
+            "gain": 1.1102230246251565e-16,
+            "lower": -6.661338147750939e-16,
+            "upper": 6.661338147750939e-16,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -2.220446049250313e-16,
+            "lower": -4.440892098500626e-16,
+            "upper": 4.440892098500626e-16,
+            "undefined_draws": 0
+          }
+        },
+        "price_spikes": {
+          "mse": {
+            "gain": 0.009273660087961377,
+            "lower": -0.0019191109284644344,
+            "upper": 0.02346609780601723,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.010074304611805363,
+            "lower": 0.0018086994652811883,
+            "upper": 0.019429533548861247,
+            "undefined_draws": 0
+          }
+        },
+        "french_balance": {
+          "mse": {
+            "gain": 0.0016880832439649662,
+            "lower": -0.0006808823977559053,
+            "upper": 0.004379858954663138,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0004175590685964181,
+            "lower": -0.0015255429641929663,
+            "upper": 0.0027039765941980643,
+            "undefined_draws": 0
+          }
+        },
+        "german_renewables": {
+          "mse": {
+            "gain": -0.0035708961844012066,
+            "lower": -0.013362422300885213,
+            "upper": 0.004740486380110649,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.00020188455623304513,
+            "lower": -0.005218506760235536,
+            "upper": 0.004098975618087058,
+            "undefined_draws": 0
+          }
+        },
+        "net_ramps": {
+          "mse": {
+            "gain": -0.01651466826750103,
+            "lower": -0.0381116260798343,
+            "upper": 0.004221011672154127,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.012108671202445187,
+            "lower": -0.024625100966918095,
+            "upper": 0.0003925259174315309,
+            "undefined_draws": 0
+          }
+        },
+        "price_coupling": {
+          "mse": {
+            "gain": 0.0024486887322371365,
+            "lower": -0.0015180008552080182,
+            "upper": 0.006939820289113546,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.002276123587713119,
+            "lower": -4.4567365600761595e-05,
+            "upper": 0.004724234119185485,
+            "undefined_draws": 0
+          }
+        }
+      },
+      "compact_control": {
+        "control": {
+          "mse": {
+            "gain": 0.05213620662866436,
+            "lower": -0.0017112377025278677,
+            "upper": 0.09745665000650809,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.01755772858838134,
+            "lower": -0.024591960461606863,
+            "upper": 0.05406094879346579,
+            "undefined_draws": 0
+          }
+        },
+        "compact_control": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "wide_control": {
+          "mse": {
+            "gain": 0.05213620662866436,
+            "lower": -0.0017112377025278677,
+            "upper": 0.09745665000650809,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.01755772858838134,
+            "lower": -0.024591960461606863,
+            "upper": 0.05406094879346579,
+            "undefined_draws": 0
+          }
+        },
+        "weekly_naive": {
+          "mse": {
+            "gain": -0.8684125964282796,
+            "lower": -1.15395578703705,
+            "upper": -0.6108919961307091,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.3124157235407612,
+            "lower": -0.41520318246899107,
+            "upper": -0.21543274038074087,
+            "undefined_draws": 0
+          }
+        },
+        "classical": {
+          "mse": {
+            "gain": 0.05213620662866447,
+            "lower": -0.001711237702527629,
+            "upper": 0.09745665000650808,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.017557728588381005,
+            "lower": -0.024591960461606863,
+            "upper": 0.05406094879346579,
+            "undefined_draws": 0
+          }
+        },
+        "price_spikes": {
+          "mse": {
+            "gain": 0.06092637325807582,
+            "lower": 0.017128295592482717,
+            "upper": 0.10016970713669363,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.027455151294095925,
+            "lower": -0.007618641153558092,
+            "upper": 0.058416177669433876,
+            "undefined_draws": 0
+          }
+        },
+        "french_balance": {
+          "mse": {
+            "gain": 0.05373627961581562,
+            "lower": 0.0006620020864929899,
+            "upper": 0.09879273419247821,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.017967956268181706,
+            "lower": -0.02415694851419581,
+            "upper": 0.054233276743238676,
+            "undefined_draws": 0
+          }
+        },
+        "german_renewables": {
+          "mse": {
+            "gain": 0.048751483425582554,
+            "lower": -0.011371027172783474,
+            "upper": 0.09721398301258882,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.01735938866639286,
+            "lower": -0.027366678054499816,
+            "upper": 0.05534066670390716,
+            "undefined_draws": 0
+          }
+        },
+        "net_ramps": {
+          "mse": {
+            "gain": 0.03648255051836158,
+            "lower": -0.0358359807096198,
+            "upper": 0.09702907411200808,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.005661658148474635,
+            "lower": -0.04674421053436759,
+            "upper": 0.05140717707059761,
+            "undefined_draws": 0
+          }
+        },
+        "price_coupling": {
+          "mse": {
+            "gain": 0.05445723001918834,
+            "lower": 0.001071230963419219,
+            "upper": 0.1008750024224478,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.019793888615907806,
+            "lower": -0.02160363220614686,
+            "upper": 0.05618657554449156,
+            "undefined_draws": 0
+          }
+        }
+      },
+      "wide_control": {
+        "control": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "compact_control": {
+          "mse": {
+            "gain": -0.055003901397296495,
+            "lower": -0.10798002113531875,
+            "upper": 0.0017083143647507071,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.017871511740993773,
+            "lower": -0.05715056244045866,
+            "upper": 0.024001711168264536,
+            "undefined_draws": 0
+          }
+        },
+        "wide_control": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "weekly_naive": {
+          "mse": {
+            "gain": -0.9711825786516874,
+            "lower": -1.3270824464394626,
+            "upper": -0.6469025562017164,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.3358705765530847,
+            "lower": -0.47339368042229607,
+            "upper": -0.19851898064403045,
+            "undefined_draws": 0
+          }
+        },
+        "classical": {
+          "mse": {
+            "gain": 1.1102230246251565e-16,
+            "lower": -6.661338147750939e-16,
+            "upper": 6.661338147750939e-16,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -2.220446049250313e-16,
+            "lower": -4.440892098500626e-16,
+            "upper": 4.440892098500626e-16,
+            "undefined_draws": 0
+          }
+        },
+        "price_spikes": {
+          "mse": {
+            "gain": 0.009273660087961377,
+            "lower": -0.0019191109284644344,
+            "upper": 0.02346609780601723,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.010074304611805363,
+            "lower": 0.0018086994652811883,
+            "upper": 0.019429533548861247,
+            "undefined_draws": 0
+          }
+        },
+        "french_balance": {
+          "mse": {
+            "gain": 0.0016880832439649662,
+            "lower": -0.0006808823977559053,
+            "upper": 0.004379858954663138,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0004175590685964181,
+            "lower": -0.0015255429641929663,
+            "upper": 0.0027039765941980643,
+            "undefined_draws": 0
+          }
+        },
+        "german_renewables": {
+          "mse": {
+            "gain": -0.0035708961844012066,
+            "lower": -0.013362422300885213,
+            "upper": 0.004740486380110649,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.00020188455623304513,
+            "lower": -0.005218506760235536,
+            "upper": 0.004098975618087058,
+            "undefined_draws": 0
+          }
+        },
+        "net_ramps": {
+          "mse": {
+            "gain": -0.01651466826750103,
+            "lower": -0.0381116260798343,
+            "upper": 0.004221011672154127,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.012108671202445187,
+            "lower": -0.024625100966918095,
+            "upper": 0.0003925259174315309,
+            "undefined_draws": 0
+          }
+        },
+        "price_coupling": {
+          "mse": {
+            "gain": 0.0024486887322371365,
+            "lower": -0.0015180008552080182,
+            "upper": 0.006939820289113546,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.002276123587713119,
+            "lower": -4.4567365600761595e-05,
+            "upper": 0.004724234119185485,
+            "undefined_draws": 0
+          }
+        }
+      },
+      "weekly_naive": {
+        "control": {
+          "mse": {
+            "gain": 0.49269032162205284,
+            "lower": 0.3927995335075907,
+            "upper": 0.570277365282915,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.2514244886055681,
+            "lower": 0.16563691000604755,
+            "upper": 0.32129476758845127,
+            "undefined_draws": 0
+          }
+        },
+        "compact_control": {
+          "mse": {
+            "gain": 0.4647863100946581,
+            "lower": 0.3792259180591373,
+            "upper": 0.5357379169695294,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.23804631256466213,
+            "lower": 0.17724776798359004,
+            "upper": 0.2933876824682275,
+            "undefined_draws": 0
+          }
+        },
+        "wide_control": {
+          "mse": {
+            "gain": 0.49269032162205284,
+            "lower": 0.3927995335075907,
+            "upper": 0.570277365282915,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.2514244886055681,
+            "lower": 0.16563691000604755,
+            "upper": 0.32129476758845127,
+            "undefined_draws": 0
+          }
+        },
+        "weekly_naive": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "classical": {
+          "mse": {
+            "gain": 0.49269032162205295,
+            "lower": 0.3927995335075906,
+            "upper": 0.570277365282915,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.2514244886055679,
+            "lower": 0.16563691000604733,
+            "upper": 0.3212947675884515,
+            "undefined_draws": 0
+          }
+        },
+        "price_spikes": {
+          "mse": {
+            "gain": 0.49739493913866295,
+            "lower": 0.4040728822593232,
+            "upper": 0.5716298129871623,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.2589658663322937,
+            "lower": 0.18015979876992197,
+            "upper": 0.3236050160322899,
+            "undefined_draws": 0
+          }
+        },
+        "french_balance": {
+          "mse": {
+            "gain": 0.49354670258962396,
+            "lower": 0.39389979225842214,
+            "upper": 0.571244632959494,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.2517370630988801,
+            "lower": 0.1662664217808531,
+            "upper": 0.32174265671556473,
+            "undefined_draws": 0
+          }
+        },
+        "german_renewables": {
+          "mse": {
+            "gain": 0.49087877142722325,
+            "lower": 0.38849100364679884,
+            "upper": 0.5696680756253806,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.2512733627706434,
+            "lower": 0.1632128603964821,
+            "upper": 0.32214936597869986,
+            "undefined_draws": 0
+          }
+        },
+        "net_ramps": {
+          "mse": {
+            "gain": 0.48431227057474846,
+            "lower": 0.37567091260063284,
+            "upper": 0.5680535303472133,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.24236023386789074,
+            "lower": 0.14774676965788427,
+            "upper": 0.3174323713516929,
+            "undefined_draws": 0
+          }
+        },
+        "price_coupling": {
+          "mse": {
+            "gain": 0.49393256511525185,
+            "lower": 0.39508098333802616,
+            "upper": 0.5713044356632938,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.2531283389842375,
+            "lower": 0.1682431616890718,
+            "upper": 0.32214767070595296,
+            "undefined_draws": 0
+          }
+        }
+      },
+      "classical": {
+        "control": {
+          "mse": {
+            "gain": -2.220446049250313e-16,
+            "lower": -6.661338147750939e-16,
+            "upper": 7.771561172376096e-16,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 3.3306690738754696e-16,
+            "lower": -4.440892098500626e-16,
+            "upper": 5.551115123125783e-16,
+            "undefined_draws": 0
+          }
+        },
+        "compact_control": {
+          "mse": {
+            "gain": -0.05500390139729672,
+            "lower": -0.10798002113531875,
+            "upper": 0.0017083143647504684,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.01787151174099333,
+            "lower": -0.05715056244045866,
+            "upper": 0.024001711168264533,
+            "undefined_draws": 0
+          }
+        },
+        "wide_control": {
+          "mse": {
+            "gain": -2.220446049250313e-16,
+            "lower": -6.661338147750939e-16,
+            "upper": 7.771561172376096e-16,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 3.3306690738754696e-16,
+            "lower": -4.440892098500626e-16,
+            "upper": 5.551115123125783e-16,
+            "undefined_draws": 0
+          }
+        },
+        "weekly_naive": {
+          "mse": {
+            "gain": -0.9711825786516877,
+            "lower": -1.3270824464394626,
+            "upper": -0.6469025562017162,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.3358705765530845,
+            "lower": -0.47339368042229624,
+            "upper": -0.19851898064403023,
+            "undefined_draws": 0
+          }
+        },
+        "classical": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "price_spikes": {
+          "mse": {
+            "gain": 0.009273660087961266,
+            "lower": -0.0019191109284642177,
+            "upper": 0.023466097806017133,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.010074304611805696,
+            "lower": 0.0018086994652811883,
+            "upper": 0.019429533548861566,
+            "undefined_draws": 0
+          }
+        },
+        "french_balance": {
+          "mse": {
+            "gain": 0.0016880832439648552,
+            "lower": -0.0006808823977554834,
+            "upper": 0.004379858954663676,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0004175590685967512,
+            "lower": -0.0015255429641936324,
+            "upper": 0.0027039765941978505,
+            "undefined_draws": 0
+          }
+        },
+        "german_renewables": {
+          "mse": {
+            "gain": -0.0035708961844014286,
+            "lower": -0.013362422300884996,
+            "upper": 0.004740486380111068,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.00020188455623260104,
+            "lower": -0.005218506760235974,
+            "upper": 0.004098975618087174,
+            "undefined_draws": 0
+          }
+        },
+        "net_ramps": {
+          "mse": {
+            "gain": -0.016514668267501253,
+            "lower": -0.038111626079834524,
+            "upper": 0.004221011672154244,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.012108671202444965,
+            "lower": -0.024625100966918324,
+            "upper": 0.0003925259174321748,
+            "undefined_draws": 0
+          }
+        },
+        "price_coupling": {
+          "mse": {
+            "gain": 0.0024486887322370254,
+            "lower": -0.0015180008552084622,
+            "upper": 0.006939820289113437,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0022761235877134522,
+            "lower": -4.456736560011211e-05,
+            "upper": 0.004724234119185927,
+            "undefined_draws": 0
+          }
+        }
+      }
+    },
+    "first_half": {
+      "control": {
+        "control": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "compact_control": {
+          "mse": {
+            "gain": -0.073706098468582,
+            "lower": -0.11286903069415047,
+            "upper": -0.03334884936193923,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.036226288854859456,
+            "lower": -0.06510948999190788,
+            "upper": -0.007882203192708983,
+            "undefined_draws": 0
+          }
+        },
+        "wide_control": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "weekly_naive": {
+          "mse": {
+            "gain": -1.2910785284936046,
+            "lower": -1.7955831015176837,
+            "upper": -0.922794830343382,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.48142458513844155,
+            "lower": -0.6301026410719648,
+            "upper": -0.3514728910708198,
+            "undefined_draws": 0
+          }
+        },
+        "classical": {
+          "mse": {
+            "gain": 3.3306690738754696e-16,
+            "lower": -8.881784197001252e-16,
+            "upper": 5.551115123125783e-16,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -4.440892098500626e-16,
+            "lower": -6.661338147750939e-16,
+            "upper": 4.440892098500626e-16,
+            "undefined_draws": 0
+          }
+        },
+        "price_spikes": {
+          "mse": {
+            "gain": -0.0006571488702757922,
+            "lower": -0.007671620044606247,
+            "upper": 0.007408127537510367,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0036686611231191435,
+            "lower": -0.002625244295607437,
+            "upper": 0.010258733062679918,
+            "undefined_draws": 0
+          }
+        },
+        "french_balance": {
+          "mse": {
+            "gain": 0.0012558627874819095,
+            "lower": -0.0016292801533987044,
+            "upper": 0.004437582923607957,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.000313909886175745,
+            "lower": -0.0025463269728749683,
+            "upper": 0.003390642947979107,
+            "undefined_draws": 0
+          }
+        },
+        "german_renewables": {
+          "mse": {
+            "gain": -0.004227173356659675,
+            "lower": -0.012988293949676783,
+            "upper": 0.00436257326900426,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0003557558159837937,
+            "lower": -0.0050484719241686345,
+            "upper": 0.005227694783568484,
+            "undefined_draws": 0
+          }
+        },
+        "net_ramps": {
+          "mse": {
+            "gain": -0.015998619846673723,
+            "lower": -0.03384540239958917,
+            "upper": 0.003365741018054272,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.01131901603415919,
+            "lower": -0.02722332165006089,
+            "upper": 0.003836419198875923,
+            "undefined_draws": 0
+          }
+        },
+        "price_coupling": {
+          "mse": {
+            "gain": -0.0025854464795085352,
+            "lower": -0.00594850651832266,
+            "upper": 0.0018460487341117266,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.0016929930150277883,
+            "lower": -0.0036493431504164286,
+            "upper": 0.00021240904157007536,
+            "undefined_draws": 0
+          }
+        }
+      },
+      "compact_control": {
+        "control": {
+          "mse": {
+            "gain": 0.06864643739446796,
+            "lower": 0.03227259540411658,
+            "upper": 0.10142166560023477,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.03495982416629617,
+            "lower": 0.007820559778262215,
+            "upper": 0.06112938678980252,
+            "undefined_draws": 0
+          }
+        },
+        "compact_control": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "wide_control": {
+          "mse": {
+            "gain": 0.06864643739446796,
+            "lower": 0.03227259540411658,
+            "upper": 0.10142166560023477,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.03495982416629617,
+            "lower": 0.007820559778262215,
+            "upper": 0.06112938678980252,
+            "undefined_draws": 0
+          }
+        },
+        "weekly_naive": {
+          "mse": {
+            "gain": -1.1338041497215583,
+            "lower": -1.5878168566896975,
+            "upper": -0.7951275075274048,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.42963424212637324,
+            "lower": -0.5631220336985989,
+            "upper": -0.3133573888199622,
+            "undefined_draws": 0
+          }
+        },
+        "classical": {
+          "mse": {
+            "gain": 0.0686464373944683,
+            "lower": 0.03227259540411699,
+            "upper": 0.1014216656002339,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.03495982416629573,
+            "lower": 0.007820559778262202,
+            "upper": 0.061129386789802516,
+            "undefined_draws": 0
+          }
+        },
+        "price_spikes": {
+          "mse": {
+            "gain": 0.0680343994529744,
+            "lower": 0.03450967082619775,
+            "upper": 0.09881566359163954,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.03850022954162535,
+            "lower": 0.01406789253975391,
+            "upper": 0.062145358283278114,
+            "undefined_draws": 0
+          }
+        },
+        "french_balance": {
+          "mse": {
+            "gain": 0.06981608967573294,
+            "lower": 0.03282252560804489,
+            "upper": 0.10272813055931626,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.03526275981804716,
+            "lower": 0.007888795035148884,
+            "upper": 0.06125074433559057,
+            "undefined_draws": 0
+          }
+        },
+        "german_renewables": {
+          "mse": {
+            "gain": 0.06470944442899174,
+            "lower": 0.030545207058882116,
+            "upper": 0.09799991489698516,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.03530314282150715,
+            "lower": 0.007971461122340656,
+            "upper": 0.06312238587318388,
+            "undefined_draws": 0
+          }
+        },
+        "net_ramps": {
+          "mse": {
+            "gain": 0.053746065803496834,
+            "lower": 0.01100244900200168,
+            "upper": 0.09579539366104724,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.024036518942426643,
+            "lower": -0.010576062433056066,
+            "upper": 0.05823828876969689,
+            "undefined_draws": 0
+          }
+        },
+        "price_coupling": {
+          "mse": {
+            "gain": 0.06623847260485183,
+            "lower": 0.027656556373336173,
+            "upper": 0.10093630928431276,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.03332601788938849,
+            "lower": 0.005540216232287254,
+            "upper": 0.06057985362772823,
+            "undefined_draws": 0
+          }
+        }
+      },
+      "wide_control": {
+        "control": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "compact_control": {
+          "mse": {
+            "gain": -0.073706098468582,
+            "lower": -0.11286903069415047,
+            "upper": -0.03334884936193923,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.036226288854859456,
+            "lower": -0.06510948999190788,
+            "upper": -0.007882203192708983,
+            "undefined_draws": 0
+          }
+        },
+        "wide_control": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "weekly_naive": {
+          "mse": {
+            "gain": -1.2910785284936046,
+            "lower": -1.7955831015176837,
+            "upper": -0.922794830343382,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.48142458513844155,
+            "lower": -0.6301026410719648,
+            "upper": -0.3514728910708198,
+            "undefined_draws": 0
+          }
+        },
+        "classical": {
+          "mse": {
+            "gain": 3.3306690738754696e-16,
+            "lower": -8.881784197001252e-16,
+            "upper": 5.551115123125783e-16,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -4.440892098500626e-16,
+            "lower": -6.661338147750939e-16,
+            "upper": 4.440892098500626e-16,
+            "undefined_draws": 0
+          }
+        },
+        "price_spikes": {
+          "mse": {
+            "gain": -0.0006571488702757922,
+            "lower": -0.007671620044606247,
+            "upper": 0.007408127537510367,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0036686611231191435,
+            "lower": -0.002625244295607437,
+            "upper": 0.010258733062679918,
+            "undefined_draws": 0
+          }
+        },
+        "french_balance": {
+          "mse": {
+            "gain": 0.0012558627874819095,
+            "lower": -0.0016292801533987044,
+            "upper": 0.004437582923607957,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.000313909886175745,
+            "lower": -0.0025463269728749683,
+            "upper": 0.003390642947979107,
+            "undefined_draws": 0
+          }
+        },
+        "german_renewables": {
+          "mse": {
+            "gain": -0.004227173356659675,
+            "lower": -0.012988293949676783,
+            "upper": 0.00436257326900426,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0003557558159837937,
+            "lower": -0.0050484719241686345,
+            "upper": 0.005227694783568484,
+            "undefined_draws": 0
+          }
+        },
+        "net_ramps": {
+          "mse": {
+            "gain": -0.015998619846673723,
+            "lower": -0.03384540239958917,
+            "upper": 0.003365741018054272,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.01131901603415919,
+            "lower": -0.02722332165006089,
+            "upper": 0.003836419198875923,
+            "undefined_draws": 0
+          }
+        },
+        "price_coupling": {
+          "mse": {
+            "gain": -0.0025854464795085352,
+            "lower": -0.00594850651832266,
+            "upper": 0.0018460487341117266,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.0016929930150277883,
+            "lower": -0.0036493431504164286,
+            "upper": 0.00021240904157007536,
+            "undefined_draws": 0
+          }
+        }
+      },
+      "weekly_naive": {
+        "control": {
+          "mse": {
+            "gain": 0.5635243456026342,
+            "lower": 0.47992371065340766,
+            "upper": 0.6422928728258359,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.32497407560807534,
+            "lower": 0.260066549086013,
+            "upper": 0.3865416968646952,
+            "undefined_draws": 0
+          }
+        },
+        "compact_control": {
+          "mse": {
+            "gain": 0.5313534280404831,
+            "lower": 0.442936506582757,
+            "upper": 0.6135738903490513,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.30052039148653487,
+            "lower": 0.2385926263490879,
+            "upper": 0.3602546832333816,
+            "undefined_draws": 0
+          }
+        },
+        "wide_control": {
+          "mse": {
+            "gain": 0.5635243456026342,
+            "lower": 0.47992371065340766,
+            "upper": 0.6422928728258359,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.32497407560807534,
+            "lower": 0.260066549086013,
+            "upper": 0.3865416968646952,
+            "undefined_draws": 0
+          }
+        },
+        "weekly_naive": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "classical": {
+          "mse": {
+            "gain": 0.5635243456026343,
+            "lower": 0.47992371065340766,
+            "upper": 0.6422928728258356,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.324974075608075,
+            "lower": 0.260066549086013,
+            "upper": 0.38654169686469475,
+            "undefined_draws": 0
+          }
+        },
+        "price_spikes": {
+          "mse": {
+            "gain": 0.5632375161194441,
+            "lower": 0.4802906536100023,
+            "upper": 0.6413219095268896,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.3274505169739895,
+            "lower": 0.2645443497955778,
+            "upper": 0.38676867144497873,
+            "undefined_draws": 0
+          }
+        },
+        "french_balance": {
+          "mse": {
+            "gain": 0.5640724991346336,
+            "lower": 0.4796395386740273,
+            "upper": 0.6435922960855268,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.32518597291916684,
+            "lower": 0.26004130608649134,
+            "upper": 0.38777131732023534,
+            "undefined_draws": 0
+          }
+        },
+        "german_renewables": {
+          "mse": {
+            "gain": 0.561679287345535,
+            "lower": 0.4777694615855841,
+            "upper": 0.6410783680735659,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.3252142200066176,
+            "lower": 0.2585391987098492,
+            "upper": 0.38835912712950355,
+            "undefined_draws": 0
+          }
+        },
+        "net_ramps": {
+          "mse": {
+            "gain": 0.5565413375356025,
+            "lower": 0.46851085803131537,
+            "upper": 0.640615332117546,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.3173334463464099,
+            "lower": 0.2450280511943254,
+            "upper": 0.3859986038094523,
+            "undefined_draws": 0
+          }
+        },
+        "price_coupling": {
+          "mse": {
+            "gain": 0.5623958611585813,
+            "lower": 0.4783594879781212,
+            "upper": 0.6422730714543416,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.323831261433117,
+            "lower": 0.2586138120447009,
+            "upper": 0.385515209017082,
+            "undefined_draws": 0
+          }
+        }
+      },
+      "classical": {
+        "control": {
+          "mse": {
+            "gain": -4.440892098500626e-16,
+            "lower": -6.661338147750939e-16,
+            "upper": 8.881784197001252e-16,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 4.440892098500626e-16,
+            "lower": -4.440892098500626e-16,
+            "upper": 6.661338147750939e-16,
+            "undefined_draws": 0
+          }
+        },
+        "compact_control": {
+          "mse": {
+            "gain": -0.07370609846858223,
+            "lower": -0.11286903069414937,
+            "upper": -0.03334884936193964,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.03622628885485901,
+            "lower": -0.06510948999190787,
+            "upper": -0.007882203192708973,
+            "undefined_draws": 0
+          }
+        },
+        "wide_control": {
+          "mse": {
+            "gain": -4.440892098500626e-16,
+            "lower": -6.661338147750939e-16,
+            "upper": 8.881784197001252e-16,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 4.440892098500626e-16,
+            "lower": -4.440892098500626e-16,
+            "upper": 6.661338147750939e-16,
+            "undefined_draws": 0
+          }
+        },
+        "weekly_naive": {
+          "mse": {
+            "gain": -1.291078528493605,
+            "lower": -1.795583101517681,
+            "upper": -0.922794830343382,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.48142458513844066,
+            "lower": -0.6301026410719635,
+            "upper": -0.3514728910708198,
+            "undefined_draws": 0
+          }
+        },
+        "classical": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "price_spikes": {
+          "mse": {
+            "gain": -0.0006571488702762363,
+            "lower": -0.00767162004460582,
+            "upper": 0.007408127537510481,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0036686611231195876,
+            "lower": -0.0026252442956072207,
+            "upper": 0.010258733062679914,
+            "undefined_draws": 0
+          }
+        },
+        "french_balance": {
+          "mse": {
+            "gain": 0.0012558627874815764,
+            "lower": -0.0016292801533982603,
+            "upper": 0.004437582923607749,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0003139098861761891,
+            "lower": -0.0025463269728743187,
+            "upper": 0.00339064294797911,
+            "undefined_draws": 0
+          }
+        },
+        "german_renewables": {
+          "mse": {
+            "gain": -0.004227173356660119,
+            "lower": -0.012988293949676783,
+            "upper": 0.004362573269004252,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0003557558159843488,
+            "lower": -0.005048471924168629,
+            "upper": 0.005227694783568487,
+            "undefined_draws": 0
+          }
+        },
+        "net_ramps": {
+          "mse": {
+            "gain": -0.015998619846674167,
+            "lower": -0.03384540239958961,
+            "upper": 0.003365741018054608,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.011319016034158746,
+            "lower": -0.027223321650060455,
+            "upper": 0.003836419198875931,
+            "undefined_draws": 0
+          }
+        },
+        "price_coupling": {
+          "mse": {
+            "gain": -0.0025854464795087573,
+            "lower": -0.005948506518322444,
+            "upper": 0.0018460487341120679,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.0016929930150273442,
+            "lower": -0.0036493431504168615,
+            "upper": 0.00021240904157008092,
+            "undefined_draws": 0
+          }
+        }
+      }
+    },
+    "second_half": {
+      "control": {
+        "control": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "compact_control": {
+          "mse": {
+            "gain": -0.03292433663960792,
+            "lower": -0.13202213055285028,
+            "upper": 0.06217583630480835,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0003159046792357012,
+            "lower": -0.06670631366706091,
+            "upper": 0.06440670535283612,
+            "undefined_draws": 0
+          }
+        },
+        "wide_control": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "weekly_naive": {
+          "mse": {
+            "gain": -0.5935176811354452,
+            "lower": -0.9684574203779743,
+            "upper": -0.28015004657205966,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.19164374397684414,
+            "lower": -0.3483142272929356,
+            "upper": -0.047233083366539565,
+            "undefined_draws": 0
+          }
+        },
+        "classical": {
+          "mse": {
+            "gain": 0.0,
+            "lower": -2.220446049250313e-16,
+            "upper": 6.661338147750939e-16,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -4.440892098500626e-16,
+            "lower": -6.716849298982147e-16,
+            "upper": 3.3306690738754696e-16,
+            "undefined_draws": 0
+          }
+        },
+        "price_spikes": {
+          "mse": {
+            "gain": 0.020997840870245366,
+            "lower": 0.003887944199042953,
+            "upper": 0.04110937456881549,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0164215408024454,
+            "lower": 0.006387216255076519,
+            "upper": 0.027795619710202436,
+            "undefined_draws": 0
+          }
+        },
+        "french_balance": {
+          "mse": {
+            "gain": 0.00219835695791315,
+            "lower": -0.0017037691323456615,
+            "upper": 0.006837560547389329,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0005202631674037228,
+            "lower": -0.0018511537054654859,
+            "upper": 0.0032125055847048623,
+            "undefined_draws": 0
+          }
+        },
+        "german_renewables": {
+          "mse": {
+            "gain": -0.002796104096141949,
+            "lower": -0.023098011893211867,
+            "upper": 0.01074365432411877,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.0007544403077595074,
+            "lower": -0.009631795689279738,
+            "upper": 0.005478746050244828,
+            "undefined_draws": 0
+          }
+        },
+        "net_ramps": {
+          "mse": {
+            "gain": -0.017123908159601964,
+            "lower": -0.056327727273347075,
+            "upper": 0.02061533953139961,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.012891126215921922,
+            "lower": -0.030860565627944266,
+            "upper": 0.005719853425142996,
+            "undefined_draws": 0
+          }
+        },
+        "price_coupling": {
+          "mse": {
+            "gain": 0.008391921710858452,
+            "lower": 0.004491630161108181,
+            "upper": 0.01288212153941051,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.006209049388264609,
+            "lower": 0.004196213982768188,
+            "upper": 0.008237692428122905,
+            "undefined_draws": 0
+          }
+        }
+      },
+      "compact_control": {
+        "control": {
+          "mse": {
+            "gain": 0.031874877444286076,
+            "lower": -0.06629796810442563,
+            "upper": 0.11662504356270614,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.0003160045065380146,
+            "lower": -0.06884049481910293,
+            "upper": 0.06253484443749796,
+            "undefined_draws": 0
+          }
+        },
+        "compact_control": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "wide_control": {
+          "mse": {
+            "gain": 0.031874877444286076,
+            "lower": -0.06629796810442563,
+            "upper": 0.11662504356270614,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.0003160045065380146,
+            "lower": -0.06884049481910293,
+            "upper": 0.06253484443749796,
+            "undefined_draws": 0
+          }
+        },
+        "weekly_naive": {
+          "mse": {
+            "gain": -0.5427245003439498,
+            "lower": -0.7769597157700554,
+            "upper": -0.33886236117645924,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.19202030877012866,
+            "lower": -0.276940204251556,
+            "upper": -0.11123189550969502,
+            "undefined_draws": 0
+          }
+        },
+        "classical": {
+          "mse": {
+            "gain": 0.031874877444286076,
+            "lower": -0.06629796810442498,
+            "upper": 0.11662504356270657,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.0003160045065384587,
+            "lower": -0.06884049481910293,
+            "upper": 0.06253484443749797,
+            "undefined_draws": 0
+          }
+        },
+        "price_spikes": {
+          "mse": {
+            "gain": 0.05220341471019785,
+            "lower": -0.028527358792443832,
+            "upper": 0.12579943013719794,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.016110725576805263,
+            "lower": -0.042889214914008995,
+            "upper": 0.0719125729984816,
+            "undefined_draws": 0
+          }
+        },
+        "french_balance": {
+          "mse": {
+            "gain": 0.034003162043587,
+            "lower": -0.06429262967556237,
+            "upper": 0.11831491010701468,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.00020442306637125096,
+            "lower": -0.0687217808783414,
+            "upper": 0.06308085923151235,
+            "undefined_draws": 0
+          }
+        },
+        "german_renewables": {
+          "mse": {
+            "gain": 0.029167898823529992,
+            "lower": -0.08502432924674133,
+            "upper": 0.12124459561404091,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.0010706832208347006,
+            "lower": -0.07532888964937079,
+            "upper": 0.06529123151566839,
+            "undefined_draws": 0
+          }
+        },
+        "net_ramps": {
+          "mse": {
+            "gain": 0.01529679175863874,
+            "lower": -0.1229172317669811,
+            "upper": 0.12618335157777963,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.013211204376438301,
+            "lower": -0.10065190884179963,
+            "upper": 0.06482396060403184,
+            "undefined_draws": 0
+          }
+        },
+        "price_coupling": {
+          "mse": {
+            "gain": 0.03999930767908888,
+            "lower": -0.05743677238323444,
+            "upper": 0.1256778024123439,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0058950069693146645,
+            "lower": -0.06199890352384342,
+            "upper": 0.06849889462668758,
+            "undefined_draws": 0
+          }
+        }
+      },
+      "wide_control": {
+        "control": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "compact_control": {
+          "mse": {
+            "gain": -0.03292433663960792,
+            "lower": -0.13202213055285028,
+            "upper": 0.06217583630480835,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0003159046792357012,
+            "lower": -0.06670631366706091,
+            "upper": 0.06440670535283612,
+            "undefined_draws": 0
+          }
+        },
+        "wide_control": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "weekly_naive": {
+          "mse": {
+            "gain": -0.5935176811354452,
+            "lower": -0.9684574203779743,
+            "upper": -0.28015004657205966,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.19164374397684414,
+            "lower": -0.3483142272929356,
+            "upper": -0.047233083366539565,
+            "undefined_draws": 0
+          }
+        },
+        "classical": {
+          "mse": {
+            "gain": 0.0,
+            "lower": -2.220446049250313e-16,
+            "upper": 6.661338147750939e-16,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -4.440892098500626e-16,
+            "lower": -6.716849298982147e-16,
+            "upper": 3.3306690738754696e-16,
+            "undefined_draws": 0
+          }
+        },
+        "price_spikes": {
+          "mse": {
+            "gain": 0.020997840870245366,
+            "lower": 0.003887944199042953,
+            "upper": 0.04110937456881549,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0164215408024454,
+            "lower": 0.006387216255076519,
+            "upper": 0.027795619710202436,
+            "undefined_draws": 0
+          }
+        },
+        "french_balance": {
+          "mse": {
+            "gain": 0.00219835695791315,
+            "lower": -0.0017037691323456615,
+            "upper": 0.006837560547389329,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0005202631674037228,
+            "lower": -0.0018511537054654859,
+            "upper": 0.0032125055847048623,
+            "undefined_draws": 0
+          }
+        },
+        "german_renewables": {
+          "mse": {
+            "gain": -0.002796104096141949,
+            "lower": -0.023098011893211867,
+            "upper": 0.01074365432411877,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.0007544403077595074,
+            "lower": -0.009631795689279738,
+            "upper": 0.005478746050244828,
+            "undefined_draws": 0
+          }
+        },
+        "net_ramps": {
+          "mse": {
+            "gain": -0.017123908159601964,
+            "lower": -0.056327727273347075,
+            "upper": 0.02061533953139961,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.012891126215921922,
+            "lower": -0.030860565627944266,
+            "upper": 0.005719853425142996,
+            "undefined_draws": 0
+          }
+        },
+        "price_coupling": {
+          "mse": {
+            "gain": 0.008391921710858452,
+            "lower": 0.004491630161108181,
+            "upper": 0.01288212153941051,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.006209049388264609,
+            "lower": 0.004196213982768188,
+            "upper": 0.008237692428122905,
+            "undefined_draws": 0
+          }
+        }
+      },
+      "weekly_naive": {
+        "control": {
+          "mse": {
+            "gain": 0.37245754356019445,
+            "lower": 0.2188415703257205,
+            "upper": 0.491987985629397,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.16082301857875414,
+            "lower": 0.04510274158106936,
+            "upper": 0.2583331242201886,
+            "undefined_draws": 0
+          }
+        },
+        "compact_control": {
+          "mse": {
+            "gain": 0.35179612446872377,
+            "lower": 0.25309723355521735,
+            "upper": 0.4372410403127257,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.16108811851389193,
+            "lower": 0.10009782444956439,
+            "upper": 0.21687797380209564,
+            "undefined_draws": 0
+          }
+        },
+        "wide_control": {
+          "mse": {
+            "gain": 0.37245754356019445,
+            "lower": 0.2188415703257205,
+            "upper": 0.491987985629397,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.16082301857875414,
+            "lower": 0.04510274158106936,
+            "upper": 0.2583331242201886,
+            "undefined_draws": 0
+          }
+        },
+        "weekly_naive": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "classical": {
+          "mse": {
+            "gain": 0.37245754356019445,
+            "lower": 0.2188415703257207,
+            "upper": 0.49198798562939733,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.1608230185787537,
+            "lower": 0.045102741581068924,
+            "upper": 0.2583331242201885,
+            "undefined_draws": 0
+          }
+        },
+        "price_spikes": {
+          "mse": {
+            "gain": 0.3856345801998404,
+            "lower": 0.2481782140202045,
+            "upper": 0.49864795043768545,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.17460359761963606,
+            "lower": 0.06895613475841694,
+            "upper": 0.2652120213759738,
+            "undefined_draws": 0
+          }
+        },
+        "french_balance": {
+          "mse": {
+            "gain": 0.37383710588569485,
+            "lower": 0.22127911002336245,
+            "upper": 0.4927988425505986,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.16125961145312062,
+            "lower": 0.046089639204955825,
+            "upper": 0.2582714351011095,
+            "undefined_draws": 0
+          }
+        },
+        "german_renewables": {
+          "mse": {
+            "gain": 0.3707028695272401,
+            "lower": 0.20728575363143117,
+            "upper": 0.49371660721167776,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.160189909638626,
+            "lower": 0.040356101569762354,
+            "upper": 0.2596923447314384,
+            "undefined_draws": 0
+          }
+        },
+        "net_ramps": {
+          "mse": {
+            "gain": 0.36171156416986827,
+            "lower": 0.1798803839328123,
+            "upper": 0.4949584565864747,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.15000508219375652,
+            "lower": 0.018139303090109846,
+            "upper": 0.2590851893463864,
+            "undefined_draws": 0
+          }
+        },
+        "price_coupling": {
+          "mse": {
+            "gain": 0.37772383072487714,
+            "lower": 0.22518828491919635,
+            "upper": 0.49774454195351825,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.16603350990189347,
+            "lower": 0.051275642088664995,
+            "upper": 0.2633616795068002,
+            "undefined_draws": 0
+          }
+        }
+      },
+      "classical": {
+        "control": {
+          "mse": {
+            "gain": 0.0,
+            "lower": -6.661338147750939e-16,
+            "upper": 3.3306690738754696e-16,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 4.440892098500626e-16,
+            "lower": -2.220446049250313e-16,
+            "upper": 7.771561172376096e-16,
+            "undefined_draws": 0
+          }
+        },
+        "compact_control": {
+          "mse": {
+            "gain": -0.03292433663960792,
+            "lower": -0.13202213055285072,
+            "upper": 0.06217583630480781,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0003159046792361453,
+            "lower": -0.06670631366706091,
+            "upper": 0.06440670535283612,
+            "undefined_draws": 0
+          }
+        },
+        "wide_control": {
+          "mse": {
+            "gain": 0.0,
+            "lower": -6.661338147750939e-16,
+            "upper": 3.3306690738754696e-16,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 4.440892098500626e-16,
+            "lower": -2.220446049250313e-16,
+            "upper": 7.771561172376096e-16,
+            "undefined_draws": 0
+          }
+        },
+        "weekly_naive": {
+          "mse": {
+            "gain": -0.5935176811354452,
+            "lower": -0.9684574203779757,
+            "upper": -0.2801500465720599,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.19164374397684347,
+            "lower": -0.3483142272929354,
+            "upper": -0.047233083366539134,
+            "undefined_draws": 0
+          }
+        },
+        "classical": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "price_spikes": {
+          "mse": {
+            "gain": 0.020997840870245366,
+            "lower": 0.0038879441990429474,
+            "upper": 0.041109374568815485,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.016421540802445844,
+            "lower": 0.0063872162550772885,
+            "upper": 0.027795619710201995,
+            "undefined_draws": 0
+          }
+        },
+        "french_balance": {
+          "mse": {
+            "gain": 0.00219835695791315,
+            "lower": -0.0017037691323456671,
+            "upper": 0.006837560547388896,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.0005202631674041669,
+            "lower": -0.0018511537054648308,
+            "upper": 0.003212505584705631,
+            "undefined_draws": 0
+          }
+        },
+        "german_renewables": {
+          "mse": {
+            "gain": -0.002796104096141949,
+            "lower": -0.023098011893212318,
+            "upper": 0.010743654324118765,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.0007544403077590633,
+            "lower": -0.00963179568928016,
+            "upper": 0.005478746050244953,
+            "undefined_draws": 0
+          }
+        },
+        "net_ramps": {
+          "mse": {
+            "gain": -0.017123908159601964,
+            "lower": -0.056327727273347075,
+            "upper": 0.020615339531399705,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": -0.012891126215921256,
+            "lower": -0.030860565627944266,
+            "upper": 0.005719853425143012,
+            "undefined_draws": 0
+          }
+        },
+        "price_coupling": {
+          "mse": {
+            "gain": 0.008391921710858452,
+            "lower": 0.0044916301611079654,
+            "upper": 0.012882121539410506,
+            "undefined_draws": 0
+          },
+          "mae": {
+            "gain": 0.006209049388265053,
+            "lower": 0.004196213982767982,
+            "upper": 0.008237692428123245,
+            "undefined_draws": 0
+          }
+        }
+      }
+    }
+  },
+  "counts_and_fixed_set_rank": {
+    "pooled": {
+      "assigned": 5,
+      "strict_majority_needs": 3,
+      "counts": {
+        "positive": 3,
+        "at_least_half": 0,
+        "strictly_over_half": 0
+      },
+      "majority": {
+        "positive": true,
+        "at_least_half": false,
+        "strictly_over_half": false
+      },
+      "positive_banks": [
+        "price_spikes",
+        "french_balance",
+        "price_coupling"
+      ],
+      "banks_halving_mse": [],
+      "third_largest_mse_gain_paired_day_interval": {
+        "gain": 0.0016880832439649662,
+        "lower": -0.0015762112129544203,
+        "upper": 0.0042356513165216405,
+        "undefined_draws": 0
+      }
+    },
+    "first_half": {
+      "assigned": 5,
+      "strict_majority_needs": 3,
+      "counts": {
+        "positive": 1,
+        "at_least_half": 0,
+        "strictly_over_half": 0
+      },
+      "majority": {
+        "positive": false,
+        "at_least_half": false,
+        "strictly_over_half": false
+      },
+      "positive_banks": [
+        "french_balance"
+      ],
+      "banks_halving_mse": [],
+      "third_largest_mse_gain_paired_day_interval": {
+        "gain": -0.0025854464795085352,
+        "lower": -0.005775863258606656,
+        "upper": 0.0016486655332103438,
+        "undefined_draws": 0
+      }
+    },
+    "second_half": {
+      "assigned": 5,
+      "strict_majority_needs": 3,
+      "counts": {
+        "positive": 3,
+        "at_least_half": 0,
+        "strictly_over_half": 0
+      },
+      "majority": {
+        "positive": true,
+        "at_least_half": false,
+        "strictly_over_half": false
+      },
+      "positive_banks": [
+        "price_spikes",
+        "french_balance",
+        "price_coupling"
+      ],
+      "banks_halving_mse": [],
+      "third_largest_mse_gain_paired_day_interval": {
+        "gain": 0.00219835695791315,
+        "lower": -0.0012642951175222072,
+        "upper": 0.009836365166303884,
+        "undefined_draws": 0
+      }
+    },
+    "both_halves": {
+      "positive": [
+        "french_balance"
+      ],
+      "at_least_half": []
+    }
+  },
+  "selected_on_validation": {
+    "id": "net_ramps",
+    "vs_control": {
+      "pooled": {
+        "mse": {
+          "gain": -0.01651466826750103,
+          "lower": -0.0381116260798343,
+          "upper": 0.004221011672154127,
+          "undefined_draws": 0
+        },
+        "mae": {
+          "gain": -0.012108671202445187,
+          "lower": -0.024625100966918095,
+          "upper": 0.0003925259174315309,
+          "undefined_draws": 0
+        }
+      },
+      "first_half": {
+        "mse": {
+          "gain": -0.015998619846673723,
+          "lower": -0.03384540239958917,
+          "upper": 0.003365741018054272,
+          "undefined_draws": 0
+        },
+        "mae": {
+          "gain": -0.01131901603415919,
+          "lower": -0.02722332165006089,
+          "upper": 0.003836419198875923,
+          "undefined_draws": 0
+        }
+      },
+      "second_half": {
+        "mse": {
+          "gain": -0.017123908159601964,
+          "lower": -0.056327727273347075,
+          "upper": 0.02061533953139961,
+          "undefined_draws": 0
+        },
+        "mae": {
+          "gain": -0.012891126215921922,
+          "lower": -0.030860565627944266,
+          "upper": 0.005719853425142996,
+          "undefined_draws": 0
+        }
+      }
+    }
+  }
+}

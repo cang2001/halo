@@ -1,0 +1,33 @@
+{
+  "start_utc": "2026-12-08T02:59:36.339Z",
+  "end_utc": "2026-12-08T03:27:47.390Z",
+  "sessions": 4,
+  "record_counts": {
+    "primary": 124,
+    "halo_pilot": 41,
+    "reward_design": 45,
+    "asof_tasks": 41
+  },
+  "total_records": 251,
+  "excerpt_bytes": 357055,
+  "archive_bytes": 86051,
+  "archive_sha256": "4fc46aa7f882ec0e5c754983a3c40047c2c19f6e58f11e4918c2bf2b3cc785d1",
+  "archive_members": 5,
+  "readback_verified": true,
+  "uncompressed_offline_scan": {
+    "version": "trufflehog 3.100.1",
+    "return_code": 0,
+    "findings": 0,
+    "scope": "Four uncompressed JSONL excerpts and the manifest.",
+    "flags": [
+      "--no-update",
+      "--no-verification",
+      "--no-verification-cache",
+      "--no-ignore-tag",
+      "--no-color",
+      "--fail",
+      "--fail-on-scan-errors",
+      "--json"
+    ]
+  }
+}

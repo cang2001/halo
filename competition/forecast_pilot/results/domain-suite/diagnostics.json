@@ -1,0 +1,195 @@
+{
+  "schema": "suite_training_residuals_v1",
+  "tasks": {
+    "auto": {
+      "out_of_fold_rows": 244,
+      "rmse_in_target_sd": 0.436,
+      "residual": "observed minus predicted; signed Pearson r on training-only out-of-fold rows",
+      "strongest_shape_associations": [
+        {
+          "library_shape": "hinge75/weight",
+          "r": 0.234
+        },
+        {
+          "library_shape": "hinge75/disp",
+          "r": 0.21
+        },
+        {
+          "library_shape": "hinge75/hp",
+          "r": 0.181
+        }
+      ]
+    },
+    "abalone": {
+      "out_of_fold_rows": 2506,
+      "rmse_in_target_sd": 0.679,
+      "residual": "observed minus predicted; signed Pearson r on training-only out-of-fold rows",
+      "strongest_shape_associations": [
+        {
+          "library_shape": "ratio/whole/meat",
+          "r": 0.147
+        },
+        {
+          "library_shape": "ratio/shell/meat",
+          "r": 0.115
+        },
+        {
+          "library_shape": "ratio/whole/viscera",
+          "r": 0.086
+        }
+      ]
+    },
+    "wine": {
+      "out_of_fold_rows": 956,
+      "rmse_in_target_sd": 0.835,
+      "residual": "observed minus predicted; signed Pearson r on training-only out-of-fold rows",
+      "strongest_shape_associations": [
+        {
+          "library_shape": "ratio/volatile/total_so2",
+          "r": -0.106
+        },
+        {
+          "library_shape": "ratio/volatile/free_so2",
+          "r": -0.101
+        },
+        {
+          "library_shape": "hinge75/sulphate",
+          "r": -0.085
+        }
+      ]
+    },
+    "forest": {
+      "out_of_fold_rows": 323,
+      "rmse_in_target_sd": 1.077,
+      "residual": "observed minus predicted; signed Pearson r on training-only out-of-fold rows",
+      "strongest_shape_associations": [
+        {
+          "library_shape": "square/rain",
+          "r": 0.32
+        },
+        {
+          "library_shape": "product/temp/rain",
+          "r": 0.296
+        },
+        {
+          "library_shape": "ratio/rain/weekend",
+          "r": 0.296
+        }
+      ]
+    },
+    "power": {
+      "out_of_fold_rows": 5743,
+      "rmse_in_target_sd": 0.269,
+      "residual": "observed minus predicted; signed Pearson r on training-only out-of-fold rows",
+      "strongest_shape_associations": [
+        {
+          "library_shape": "hinge75/temp",
+          "r": 0.218
+        },
+        {
+          "library_shape": "ratio/pressure/temp",
+          "r": 0.123
+        },
+        {
+          "library_shape": "hinge50/temp",
+          "r": 0.119
+        }
+      ]
+    },
+    "yacht": {
+      "out_of_fold_rows": 182,
+      "rmse_in_target_sd": 0.583,
+      "residual": "observed minus predicted; signed Pearson r on training-only out-of-fold rows",
+      "strongest_shape_associations": [
+        {
+          "library_shape": "hinge75/froude",
+          "r": 0.713
+        },
+        {
+          "library_shape": "hinge50/froude",
+          "r": 0.382
+        },
+        {
+          "library_shape": "ratio/prism/froude",
+          "r": 0.214
+        }
+      ]
+    },
+    "building": {
+      "out_of_fold_rows": 448,
+      "rmse_in_target_sd": 1.336,
+      "residual": "observed minus predicted; signed Pearson r on training-only out-of-fold rows",
+      "strongest_shape_associations": [
+        {
+          "library_shape": "ratio/surface/height",
+          "r": -0.932
+        },
+        {
+          "library_shape": "ratio/height/surface",
+          "r": 0.927
+        },
+        {
+          "library_shape": "product/compact/height",
+          "r": 0.927
+        }
+      ]
+    },
+    "appliances": {
+      "out_of_fold_rows": 7915,
+      "rmse_in_target_sd": 0.674,
+      "residual": "observed minus predicted; signed Pearson r on training-only out-of-fold rows",
+      "strongest_shape_associations": [
+        {
+          "library_shape": "square/lag1",
+          "r": -0.077
+        },
+        {
+          "library_shape": "product/lag1/light1",
+          "r": -0.064
+        },
+        {
+          "library_shape": "ratio/lag6/cday",
+          "r": 0.062
+        }
+      ]
+    },
+    "traffic": {
+      "out_of_fold_rows": 612,
+      "rmse_in_target_sd": 0.3,
+      "residual": "observed minus predicted; signed Pearson r on training-only out-of-fold rows",
+      "strongest_shape_associations": [
+        {
+          "library_shape": "product/weekend/lag1",
+          "r": -0.229
+        },
+        {
+          "library_shape": "ratio/temp1/weekend",
+          "r": 0.224
+        },
+        {
+          "library_shape": "product/weekend/lag2",
+          "r": -0.223
+        }
+      ]
+    },
+    "co2": {
+      "out_of_fold_rows": 888,
+      "rmse_in_target_sd": 0.067,
+      "residual": "observed minus predicted; signed Pearson r on training-only out-of-fold rows",
+      "strongest_shape_associations": [
+        {
+          "library_shape": "product/syear/cyear",
+          "r": -0.202
+        },
+        {
+          "library_shape": "ratio/lag4/lag2",
+          "r": -0.181
+        },
+        {
+          "library_shape": "product/trend/cyear",
+          "r": 0.159
+        }
+      ]
+    }
+  }
+}

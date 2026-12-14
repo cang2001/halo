@@ -1,0 +1,547 @@
+{
+  "protocol_commit": "8bc769b2fb4c6a93777547d65345eb98386ff60e",
+  "pretest_commit": "80c9b402229a3383a7cf66b2a48891f0f8e97010",
+  "replay": "Clean archive of the private pretest commit on native CPU and in the offline official Linux x86_64 image. The image also repeated all validation decisions independently.",
+  "official_image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "image_digest": "sha256:aaeab65bf047504335f83964f88e41575e0d7d4b7e3562392b68f297701425c5",
+  "host_validation": {
+    "phase": "validate",
+    "started_utc": "2026-12-08T00:39:54.920105+00:00",
+    "machine": "arm64",
+    "python": "3.11.13",
+    "packages": {
+      "numpy": "2.3.3",
+      "scipy": "1.16.3",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.8.0"
+    },
+    "exit_code": 0,
+    "elapsed_seconds": 4.655,
+    "ended_utc": "2026-12-08T00:39:59.581497+00:00"
+  },
+  "host_test": {
+    "phase": "test",
+    "started_utc": "2026-12-08T00:44:04.008962+00:00",
+    "machine": "arm64",
+    "python": "3.11.13",
+    "packages": {
+      "numpy": "2.3.3",
+      "scipy": "1.16.3",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.8.0"
+    },
+    "exit_code": 0,
+    "elapsed_seconds": 3.048,
+    "ended_utc": "2026-12-08T00:44:07.064730+00:00"
+  },
+  "image_models": {
+    "python": "3.12.3",
+    "platform": "x86_64",
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.0",
+      "pytest": "9.0.3",
+      "ruff": "0.9.10"
+    },
+    "commands": {
+      "validate": {
+        "command": [
+          "/usr/bin/python",
+          "-m",
+          "competition.forecast_pilot.edit_evaluation",
+          "validate",
+          "--cache",
+          "/data",
+          "--proposals",
+          "competition/forecast_pilot/results/feature-edits/edit-bank.json",
+          "--output",
+          "/out/valid"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 11.94,
+        "last_line": ""
+      },
+      "test": {
+        "command": [
+          "/usr/bin/python",
+          "-m",
+          "competition.forecast_pilot.edit_evaluation",
+          "test",
+          "--cache",
+          "/data",
+          "--selection",
+          "competition/forecast_pilot/results/feature-edits/selection.json",
+          "--output",
+          "/out/test"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 5.23,
+        "last_line": ""
+      },
+      "reference_validate": {
+        "command": [
+          "/usr/bin/python",
+          "-m",
+          "competition.forecast_pilot.edit_evaluation",
+          "validate",
+          "--cache",
+          "/data",
+          "--proposals",
+          "competition/forecast_pilot/results/feature-edits/reference-bank.json",
+          "--output",
+          "/out/reference-valid"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 13.31,
+        "last_line": ""
+      },
+      "reference_test": {
+        "command": [
+          "/usr/bin/python",
+          "-m",
+          "competition.forecast_pilot.edit_evaluation",
+          "test",
+          "--cache",
+          "/data",
+          "--selection",
+          "competition/forecast_pilot/results/feature-edits/reference-selection.json",
+          "--output",
+          "/out/reference-test"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 8.56,
+        "last_line": ""
+      }
+    }
+  },
+  "image_tests": {
+    "python": "3.12.3",
+    "platform": "x86_64",
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.0",
+      "pytest": "9.0.3",
+      "ruff": "0.9.10"
+    },
+    "commands": {
+      "lint": {
+        "command": [
+          "ruff",
+          "check",
+          "--no-cache",
+          "."
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 9.17,
+        "last_line": "All checks passed!"
+      },
+      "format": {
+        "command": [
+          "ruff",
+          "format",
+          "--check",
+          "--no-cache",
+          "competition/forecast_pilot/domain_data.py",
+          "competition/forecast_pilot/domain_evaluation.py",
+          "competition/forecast_pilot/domain_formulas.py",
+          "competition/forecast_pilot/domain_generation.py",
+          "competition/forecast_pilot/edit_evaluation.py",
+          "competition/forecast_pilot/edit_generation.py",
+          "competition/forecast_pilot/feature_edits.py",
+          "competition/forecast_pilot/test_domain_data.py",
+          "competition/forecast_pilot/test_domain_evaluation.py",
+          "competition/forecast_pilot/test_domain_formulas.py",
+          "competition/forecast_pilot/test_domain_generation.py",
+          "competition/forecast_pilot/test_edit_evaluation.py",
+          "competition/forecast_pilot/test_edit_generation.py",
+          "competition/forecast_pilot/test_feature_edits.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.33,
+        "last_line": "14 files already formatted"
+      },
+      "forecast_tests": {
+        "command": [
+          "/usr/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "--tb=short",
+          "-p",
+          "no:cacheprovider",
+          "competition/forecast_pilot"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 118.43,
+        "last_line": "248 passed, 213 subtests passed in 112.71s (0:01:52)"
+      }
+    }
+  },
+  "older_three_task_validation_byte_identical_sha256": "fa8b8618eb9b411e4b486b8bc9d6016915f36ed3fca2516a661b8b4d94acd3a7",
+  "tasks": {
+    "bike": {
+      "same_pretest_fingerprint": true,
+      "test_rows": 3550,
+      "clusters": 23,
+      "bases": {
+        "raw": {
+          "independent_validation_choices_differ": [],
+          "max_abs_prediction_difference": 4.5645265345228836e-11,
+          "max_abs_test_mse_difference": 3.5925040720030665e-11,
+          "max_abs_paired_gain_or_interval_difference": 1.6848501760424739e-15,
+          "material_gain_decisions_differ": []
+        },
+        "full": {
+          "independent_validation_choices_differ": [],
+          "max_abs_prediction_difference": 7.950120561872609e-10,
+          "max_abs_test_mse_difference": 1.002263161353767e-09,
+          "max_abs_paired_gain_or_interval_difference": 0.0,
+          "material_gain_decisions_differ": []
+        }
+      }
+    },
+    "concrete": {
+      "same_pretest_fingerprint": true,
+      "test_rows": 215,
+      "clusters": 86,
+      "bases": {
+        "raw": {
+          "independent_validation_choices_differ": [],
+          "max_abs_prediction_difference": 8.952838470577262e-13,
+          "max_abs_test_mse_difference": 3.694822225952521e-13,
+          "max_abs_paired_gain_or_interval_difference": 2.1316282072803006e-14,
+          "material_gain_decisions_differ": []
+        },
+        "full": {
+          "independent_validation_choices_differ": [],
+          "max_abs_prediction_difference": 7.494804776797537e-11,
+          "max_abs_test_mse_difference": 2.1721291432186263e-11,
+          "max_abs_paired_gain_or_interval_difference": 0.0,
+          "material_gain_decisions_differ": []
+        }
+      }
+    },
+    "airfoil": {
+      "same_pretest_fingerprint": true,
+      "test_rows": 311,
+      "clusters": 22,
+      "bases": {
+        "raw": {
+          "independent_validation_choices_differ": [],
+          "max_abs_prediction_difference": 1.1795009413617663e-12,
+          "max_abs_test_mse_difference": 3.623767952376511e-13,
+          "max_abs_paired_gain_or_interval_difference": 3.039235529911366e-14,
+          "material_gain_decisions_differ": []
+        },
+        "full": {
+          "independent_validation_choices_differ": [],
+          "max_abs_prediction_difference": 1.5553780485788593e-10,
+          "max_abs_test_mse_difference": 1.4068746168049984e-12,
+          "max_abs_paired_gain_or_interval_difference": 2.3954449535068534e-12,
+          "material_gain_decisions_differ": []
+        }
+      }
+    },
+    "seoul": {
+      "same_pretest_fingerprint": true,
+      "test_rows": 2184,
+      "clusters": 14,
+      "bases": {
+        "raw": {
+          "independent_validation_choices_differ": [],
+          "max_abs_prediction_difference": 1.2005330063402653e-10,
+          "max_abs_test_mse_difference": 6.330083124339581e-10,
+          "max_abs_paired_gain_or_interval_difference": 4.451994328746878e-14,
+          "material_gain_decisions_differ": []
+        },
+        "full": {
+          "independent_validation_choices_differ": [],
+          "max_abs_prediction_difference": 2.1478854250744916e-09,
+          "max_abs_test_mse_difference": 3.965396899729967e-09,
+          "max_abs_paired_gain_or_interval_difference": 0.0,
+          "material_gain_decisions_differ": []
+        }
+      }
+    }
+  },
+  "framework_conventions": {
+    "command": [
+      "/usr/bin/python",
+      "-m",
+      "pytest",
+      "-p",
+      "no:cacheprovider",
+      "-q",
+      "--tb=short",
+      "-m",
+      "cpu",
+      "--junitxml=/qa/conventions.xml",
+      "-n",
+      "2",
+      "--dist=loadfile",
+      "tests/cpu/conventions"
+    ],
+    "exit_code": 1,
+    "summary": "1 failed, 762 passed, 4 skipped, 59 warnings, 4083 subtests passed in 760.05s (0:12:40)",
+    "log_sha256": "2ef0a4967e0f8814ffd323553debcc9d629a96b96999023510c4f4b1fda1e351",
+    "failed_or_errored_ids": [
+      "tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing[gpt_oss]"
+    ],
+    "elapsed_seconds": 761.942,
+    "source_commit_start": "2d487405f9a269e965b3aeae9d64ea7eedb3b4b2",
+    "source_commit_end": "80c9b402229a3383a7cf66b2a48891f0f8e97010",
+    "also_recorded_on_clean_base": [
+      "tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_pinned_on_its_own_picks_changes_nothing[gpt_oss]"
+    ],
+    "clean_base_reproduction": "../belgian-prices/replay-checks.json"
+  },
+  "qwen_selection_and_codex_plans_commit": "b5ead16283c2c84e5d79b37f51f8b7f2f2aa7f6d",
+  "method_commit": "6c159c64ffe711b47100fbcbcd6b2c29271b695e",
+  "supplemental_seoul": {
+    "other_three_task_scorecards_and_prediction_hashes_identical": true,
+    "host_reference_validation": {
+      "phase": "validate",
+      "started_utc": "2026-12-08T00:43:08.344747+00:00",
+      "machine": "arm64",
+      "python": "3.11.13",
+      "packages": {
+        "numpy": "2.3.3",
+        "scipy": "1.16.3",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.8.0"
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 5.476,
+      "ended_utc": "2026-12-08T00:43:13.829737+00:00"
+    },
+    "host_reference_test": {
+      "phase": "test",
+      "started_utc": "2026-12-08T00:44:04.008962+00:00",
+      "machine": "arm64",
+      "python": "3.11.13",
+      "packages": {
+        "numpy": "2.3.3",
+        "scipy": "1.16.3",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.8.0"
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 3.934,
+      "ended_utc": "2026-12-08T00:44:07.950416+00:00"
+    },
+    "bases": {
+      "raw": {
+        "independent_validation_choices_differ": [],
+        "max_abs_test_mse_difference": 1.673470251262188e-09,
+        "max_abs_prediction_difference": 1.5779733075760305e-10,
+        "max_abs_paired_gain_or_interval_difference": 8.563982856202301e-14
+      },
+      "full": {
+        "independent_validation_choices_differ": [],
+        "max_abs_test_mse_difference": 6.18092599324882e-09,
+        "max_abs_prediction_difference": 3.2420075513073243e-09,
+        "max_abs_paired_gain_or_interval_difference": 3.2209651612546963e-13
+      }
+    }
+  },
+  "independent_reconstruction": {
+    "qwen_selection_and_paired_metrics": {
+      "designs_checked": 100,
+      "tasks": {
+        "bike": {
+          "rows": 3550,
+          "groups": 23,
+          "paired_comparisons_checked": 26
+        },
+        "concrete": {
+          "rows": 215,
+          "groups": 86,
+          "paired_comparisons_checked": 26
+        },
+        "airfoil": {
+          "rows": 311,
+          "groups": 22,
+          "paired_comparisons_checked": 26
+        },
+        "seoul": {
+          "rows": 2184,
+          "groups": 14,
+          "paired_comparisons_checked": 26
+        }
+      }
+    },
+    "codex_selection_and_paired_metrics": {
+      "designs_checked": 100,
+      "tasks": {
+        "bike": {
+          "rows": 3550,
+          "groups": 23,
+          "paired_comparisons_checked": 26
+        },
+        "concrete": {
+          "rows": 215,
+          "groups": 86,
+          "paired_comparisons_checked": 26
+        },
+        "airfoil": {
+          "rows": 311,
+          "groups": 22,
+          "paired_comparisons_checked": 26
+        },
+        "seoul": {
+          "rows": 2184,
+          "groups": 14,
+          "paired_comparisons_checked": 26
+        }
+      }
+    },
+    "qwen_seoul_coordinate_descent": {
+      "dataset": "seoul",
+      "method": "Raw design reconstructed from original numeric columns, train-frozen indicator names and explicit original-frame expressions. A scikit-learn coordinate-descent Lasso fit the development rows directly at the locked penalty. The pilot solver uses its own path and dual-gap check.",
+      "n_train": 4919,
+      "n_valid": 1488,
+      "n_test": 2184,
+      "methods": {
+        "baseline": {
+          "mse": 43124.77280993842,
+          "relative_mse_difference": -9.942047185518277e-13,
+          "max_absolute_prediction_difference": 1.4097736311668996e-08,
+          "iterations": 333,
+          "standardized_dual_gap": 9.815626105299664e-13
+        },
+        "add": {
+          "mse": 41162.717029208696,
+          "relative_mse_difference": -2.96129787358268e-12,
+          "max_absolute_prediction_difference": 1.0134954209206626e-08,
+          "iterations": 7436,
+          "standardized_dual_gap": 9.828756784231144e-13
+        },
+        "edit": {
+          "mse": 43124.77280993842,
+          "relative_mse_difference": -9.942047185518277e-13,
+          "max_absolute_prediction_difference": 1.4097736311668996e-08,
+          "iterations": 333,
+          "standardized_dual_gap": 9.815626105299664e-13
+        },
+        "proposed_edit": {
+          "mse": 43124.77280993842,
+          "relative_mse_difference": -9.942047185518277e-13,
+          "max_absolute_prediction_difference": 1.4097736311668996e-08,
+          "iterations": 333,
+          "standardized_dual_gap": 9.815626105299664e-13
+        },
+        "keep": {
+          "mse": 43124.77280993842,
+          "relative_mse_difference": -9.942047185518277e-13,
+          "max_absolute_prediction_difference": 1.4097736311668996e-08,
+          "iterations": 333,
+          "standardized_dual_gap": 9.815626105299664e-13
+        },
+        "mask": {
+          "mse": 43124.77280993842,
+          "relative_mse_difference": -9.942047185518277e-13,
+          "max_absolute_prediction_difference": 1.4097736311668996e-08,
+          "iterations": 333,
+          "standardized_dual_gap": 9.815626105299664e-13
+        },
+        "proposed_keep": {
+          "mse": 43124.77280993842,
+          "relative_mse_difference": -9.942047185518277e-13,
+          "max_absolute_prediction_difference": 1.4097736311668996e-08,
+          "iterations": 333,
+          "standardized_dual_gap": 9.815626105299664e-13
+        },
+        "proposed_mask": {
+          "mse": 43124.77280993842,
+          "relative_mse_difference": -9.942047185518277e-13,
+          "max_absolute_prediction_difference": 1.4097736311668996e-08,
+          "iterations": 333,
+          "standardized_dual_gap": 9.815626105299664e-13
+        },
+        "backward": {
+          "mse": 43108.01600286784,
+          "relative_mse_difference": -9.803269307440132e-13,
+          "max_absolute_prediction_difference": 1.3916235275246436e-08,
+          "iterations": 332,
+          "standardized_dual_gap": 9.777831042969863e-13
+        }
+      }
+    },
+    "codex_seoul_coordinate_descent": {
+      "dataset": "seoul",
+      "method": "Raw design reconstructed from original numeric columns, train-frozen indicator names and explicit original-frame expressions. A scikit-learn coordinate-descent Lasso fit the development rows directly at the locked penalty. The pilot solver uses its own path and dual-gap check.",
+      "n_train": 4919,
+      "n_valid": 1488,
+      "n_test": 2184,
+      "methods": {
+        "baseline": {
+          "mse": 43124.77280993842,
+          "relative_mse_difference": -9.942047185518277e-13,
+          "max_absolute_prediction_difference": 1.4097736311668996e-08,
+          "iterations": 333,
+          "standardized_dual_gap": 9.815626105299664e-13
+        },
+        "add": {
+          "mse": 41162.717029208696,
+          "relative_mse_difference": -2.96129787358268e-12,
+          "max_absolute_prediction_difference": 1.0134954209206626e-08,
+          "iterations": 7436,
+          "standardized_dual_gap": 9.828756784231144e-13
+        },
+        "edit": {
+          "mse": 35849.0107743022,
+          "relative_mse_difference": 5.300204719560497e-13,
+          "max_absolute_prediction_difference": 1.0697021934902295e-08,
+          "iterations": 424,
+          "standardized_dual_gap": 3.691229033407082e-13
+        },
+        "proposed_edit": {
+          "mse": 35849.0107743022,
+          "relative_mse_difference": 5.300204719560497e-13,
+          "max_absolute_prediction_difference": 1.0697021934902295e-08,
+          "iterations": 424,
+          "standardized_dual_gap": 3.691229033407082e-13
+        },
+        "keep": {
+          "mse": 35084.8401669779,
+          "relative_mse_difference": 2.681632693679603e-12,
+          "max_absolute_prediction_difference": 2.964304712804733e-08,
+          "iterations": 1230,
+          "standardized_dual_gap": 9.883497520046843e-13
+        },
+        "mask": {
+          "mse": 47808.139993594516,
+          "relative_mse_difference": 7.423173187248722e-12,
+          "max_absolute_prediction_difference": 3.488048605504446e-08,
+          "iterations": 12035,
+          "standardized_dual_gap": 9.925994784966974e-13
+        },
+        "proposed_keep": {
+          "mse": 35084.8401669779,
+          "relative_mse_difference": 2.681632693679603e-12,
+          "max_absolute_prediction_difference": 2.964304712804733e-08,
+          "iterations": 1230,
+          "standardized_dual_gap": 9.883497520046843e-13
+        },
+        "proposed_mask": {
+          "mse": 47808.139993594516,
+          "relative_mse_difference": 7.423173187248722e-12,
+          "max_absolute_prediction_difference": 3.488048605504446e-08,
+          "iterations": 12035,
+          "standardized_dual_gap": 9.925994784966974e-13
+        },
+        "backward": {
+          "mse": 43108.01600286784,
+          "relative_mse_difference": -9.803269307440132e-13,
+          "max_absolute_prediction_difference": 1.3916235275246436e-08,
+          "iterations": 332,
+          "standardized_dual_gap": 9.777831042969863e-13
+        }
+      }
+    }
+  }
+}

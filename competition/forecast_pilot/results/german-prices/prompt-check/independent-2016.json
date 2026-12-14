@@ -1,0 +1,266 @@
+{
+  "requests_sha256": "876243da9f24e3aef461c539d1a6846a00a9c08065b9332ff5dc470d0c6d4083",
+  "generations_sha256": "7d553e3ab7918e6c31e6febdbebce2a549e2378fc99f5415e20a18831990c119",
+  "old_generations_sha256": "309926ef49b5b2c4aa5df8be38a5f73d3bc90a14e0160c95bb04c1655a8cf987",
+  "call_id": null,
+  "status": "complete",
+  "model": {
+    "label": "july4b",
+    "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+  },
+  "sampling": {
+    "do_sample": false,
+    "num_beams": 1,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 80
+  },
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "hardware_preflight_dtype": null,
+  "old_token_comparison": {
+    "fixed_scarcity": {
+      "input_ids_identical": true,
+      "output_ids_identical": true,
+      "decoded_expression_identical": true
+    },
+    "fixed_ramps": {
+      "input_ids_identical": true,
+      "output_ids_identical": true,
+      "decoded_expression_identical": true
+    },
+    "fixed_regime": {
+      "input_ids_identical": true,
+      "output_ids_identical": false,
+      "decoded_expression_identical": false
+    }
+  },
+  "design_hours": 8712,
+  "basis_columns": [
+    "r",
+    "market",
+    "r_lag_1",
+    "r_lag_24",
+    "r_lag_168",
+    "r_ramp_1",
+    "market_lag_1",
+    "market_lag_24",
+    "market_lag_168",
+    "market_ramp_1",
+    "product",
+    "squared_difference",
+    "ratio",
+    "ext",
+    "asinh_ext"
+  ],
+  "native_component_proof": [
+    {
+      "native_call_id": "fc-01M990BW5B0WHX0E5NPESNQGWG",
+      "native_status": "interrupted",
+      "requests_sha256": "876243da9f24e3aef461c539d1a6846a00a9c08065b9332ff5dc470d0c6d4083",
+      "generations_sha256": "715c5bcc8c42bc1bd674ab8fe6fc3263f5be647f7e54de0d826cdc66979cf41f",
+      "actual_rows": [
+        "fixed_scarcity",
+        "revised_scarcity",
+        "fixed_ramps",
+        "revised_ramps",
+        "fixed_regime"
+      ],
+      "stdout_only_rows": [],
+      "model_loads": [
+        {
+          "label": "july4b",
+          "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+          "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+          "available_host_ram_bytes": 30067109888,
+          "free_cache_bytes": 549755813888,
+          "required_bytes": 12884901888,
+          "required_ram_bytes": 23622320128,
+          "status": "released",
+          "dtype": "torch.float32",
+          "load_seconds": 17.355546151,
+          "total_seconds": 124.94036895800002
+        }
+      ],
+      "timings": {
+        "client_seconds": 538.5354449748993,
+        "supervisor_seconds": 540.0424189567566
+      },
+      "worker_event_extract_sha256": "3e3a233821191cfb7f747d51088bcbbb5f391931f848529a842a41ebb056ea05",
+      "full_native_log_sha256": "7202a08008d07134a874b794c5a3f01fd03ad705b8998347476980fae8a587d3",
+      "checked_full_native_log_bytes": true
+    },
+    {
+      "native_call_id": "fc-01M990PJW0YPDSF7N33KTP22EX",
+      "native_status": "complete",
+      "requests_sha256": "99c38e1d8477a26c501415ee0463684e8f87eaf96c3aa0d892bd8bace271b524",
+      "generations_sha256": "23240b9b4a88ad6948de4f00553324271942db07541e5c8c72b89078dad60cc4",
+      "actual_rows": [
+        "revised_regime"
+      ],
+      "stdout_only_rows": [],
+      "model_loads": [
+        {
+          "label": "july4b",
+          "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+          "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+          "available_host_ram_bytes": 30067257344,
+          "free_cache_bytes": 549755813888,
+          "required_bytes": 12884901888,
+          "required_ram_bytes": 23622320128,
+          "status": "released",
+          "dtype": "torch.float32",
+          "load_seconds": 20.781587808999994,
+          "total_seconds": 43.065720262999996
+        }
+      ],
+      "timings": {
+        "client_seconds": 189.0907711982727,
+        "supervisor_seconds": 193.66063618659973
+      },
+      "worker_event_extract_sha256": "d0de618a54e94e8a698e3243fee7110632eec6653fcc2f24149f9dba49aba7ff",
+      "full_native_log_sha256": "de92ac424df9f3efd9f72892f49cd9a5dc7d256797140819920794f20ff48dff",
+      "checked_full_native_log_bytes": true
+    }
+  ],
+  "summary": {
+    "fixed": {
+      "allocated": 3,
+      "actual": 3,
+      "missing": 0,
+      "compiled": 2,
+      "eos": 2,
+      "varying": 2,
+      "admitted": 0
+    },
+    "revised": {
+      "allocated": 3,
+      "actual": 3,
+      "missing": 0,
+      "compiled": 3,
+      "eos": 3,
+      "varying": 3,
+      "admitted": 0
+    }
+  },
+  "pairs": {
+    "scarcity": {
+      "fixed": {
+        "compiled": true,
+        "admitted": false,
+        "reasons": [
+          "in the linear span of the controls and admitted proposals"
+        ],
+        "formula": "abs(r+market-ext)",
+        "finite_hours": 8712,
+        "distinct_values": 8712,
+        "relative_projection_error": 7.911136464846749e-16,
+        "near_existing": [],
+        "near_prior_attempts": [],
+        "changes_when_outages_permuted": true
+      },
+      "revised": {
+        "compiled": true,
+        "admitted": false,
+        "reasons": [
+          "in the linear span of the controls and admitted proposals",
+          "near an existing predictor"
+        ],
+        "formula": "ext+r",
+        "finite_hours": 8712,
+        "distinct_values": 7929,
+        "relative_projection_error": 6.845434048346687e-16,
+        "near_existing": [
+          "r"
+        ],
+        "near_prior_attempts": [],
+        "changes_when_outages_permuted": true
+      }
+    },
+    "ramps": {
+      "fixed": {
+        "compiled": true,
+        "admitted": false,
+        "reasons": [
+          "in the linear span of the controls and admitted proposals",
+          "near an existing predictor"
+        ],
+        "formula": "ext+r",
+        "finite_hours": 8712,
+        "distinct_values": 7929,
+        "relative_projection_error": 6.845434048346687e-16,
+        "near_existing": [
+          "r"
+        ],
+        "near_prior_attempts": [],
+        "changes_when_outages_permuted": true
+      },
+      "revised": {
+        "compiled": true,
+        "admitted": false,
+        "reasons": [
+          "in the linear span of the controls and admitted proposals",
+          "near an existing predictor"
+        ],
+        "formula": "ext+ext",
+        "finite_hours": 8712,
+        "distinct_values": 62,
+        "relative_projection_error": 5.825832187268279e-16,
+        "near_existing": [
+          "ext"
+        ],
+        "near_prior_attempts": [],
+        "changes_when_outages_permuted": true
+      }
+    },
+    "regime": {
+      "fixed": {
+        "compiled": false,
+        "admitted": false,
+        "reasons": [
+          "incomplete generation",
+          "Unterminated string starting at: line 1 column 43 (char 42)"
+        ]
+      },
+      "revised": {
+        "compiled": true,
+        "admitted": false,
+        "reasons": [
+          "in the linear span of the controls and admitted proposals",
+          "near an existing predictor",
+          "repeats an earlier proposal in this arm"
+        ],
+        "formula": "ext+r",
+        "finite_hours": 8712,
+        "distinct_values": 7929,
+        "relative_projection_error": 6.845434048346687e-16,
+        "near_existing": [
+          "r"
+        ],
+        "near_prior_attempts": [
+          "revised_scarcity"
+        ],
+        "changes_when_outages_permuted": true
+      }
+    }
+  },
+  "official_audit_verification": {
+    "compared": true,
+    "all_decisions_match": true,
+    "maximum_projection_error_difference": 1.7470059014034785e-15,
+    "audit_sha256": "333b401d4dcbf06204f9ebe5a7c048c0d32d1410e903176c96bfef7eaea1338b"
+  },
+  "assistant_control_excluded_from_arms": {
+    "compiled": true,
+    "admitted": true,
+    "reasons": [],
+    "formula": "ext*(market-lag(market,2))",
+    "finite_hours": 8710,
+    "distinct_values": 8710,
+    "relative_projection_error": 0.2552928267012411,
+    "near_existing": [],
+    "near_prior_attempts": [],
+    "changes_when_outages_permuted": true
+  }
+}

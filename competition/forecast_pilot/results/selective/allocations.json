@@ -1,0 +1,58 @@
+{
+  "allocations": [
+    {
+      "attempt": "attempt1",
+      "status": "interrupted",
+      "requests_sha256": "5d8da0d40436a5a3c8a57199a325ac39df65fdf4b567368a8872ad3da295ec3c",
+      "generation_trace_sha256": "756d0728a1dc6ad1bacf59e944eadd4e3509c504874c3c907d25ee89012b4166",
+      "dtype": "torch.float32",
+      "cpu_native_bf16": false,
+      "mkldnn_available": true,
+      "weights_loaded": false,
+      "model_calls": 0,
+      "hardware_error": "Native BF16 required on unknown. CPU BF16 flag=False, MKLDNN available=True, enabled=True."
+    },
+    {
+      "attempt": "attempt2",
+      "status": "interrupted",
+      "requests_sha256": "5d8da0d40436a5a3c8a57199a325ac39df65fdf4b567368a8872ad3da295ec3c",
+      "generation_trace_sha256": "9e49e04e6552ef200b3c6889774a6a74fbda9211d7963a9bdd3288bcd1e98e8f",
+      "dtype": "torch.float32",
+      "cpu_native_bf16": false,
+      "mkldnn_available": true,
+      "weights_loaded": false,
+      "model_calls": 0,
+      "hardware_error": "Native BF16 required on unknown. CPU BF16 flag=False, MKLDNN available=True, enabled=True."
+    },
+    {
+      "attempt": "attempt3",
+      "status": "interrupted",
+      "requests_sha256": "5d8da0d40436a5a3c8a57199a325ac39df65fdf4b567368a8872ad3da295ec3c",
+      "generation_trace_sha256": "31861b37633c5dc14a52ca9f2da21b237d71217dcaf01f8af6824d13995ba4ac",
+      "dtype": "torch.float32",
+      "cpu_native_bf16": false,
+      "mkldnn_available": true,
+      "weights_loaded": false,
+      "model_calls": 0,
+      "hardware_error": "Native BF16 required on unknown. CPU BF16 flag=False, MKLDNN available=True, enabled=True."
+    },
+    {
+      "attempt": "attempt5",
+      "status": "complete",
+      "requests_sha256": "5d8da0d40436a5a3c8a57199a325ac39df65fdf4b567368a8872ad3da295ec3c",
+      "generation_trace_sha256": "4a8b6577fb05e2137f1307a09008d7b93322c2a6df3046fa5ed89c24169d7718",
+      "dtype": "torch.bfloat16",
+      "cpu_native_bf16": true,
+      "mkldnn_available": true,
+      "weights_loaded": true,
+      "model_calls": 8,
+      "hardware_error": null
+    }
+  ],
+  "unscheduled": [
+    {
+      "attempt": "attempt4",
+      "reason": "The workspace rejected AWS pool selection before allocating a container."
+    }
+  ]
+}

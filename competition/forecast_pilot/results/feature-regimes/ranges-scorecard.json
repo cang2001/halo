@@ -1,0 +1,1352 @@
+{
+  "schema": "feature_regimes_ranges_v1",
+  "tasks": [
+    "auto",
+    "abalone",
+    "wine",
+    "forest",
+    "power",
+    "yacht",
+    "building",
+    "airfoil",
+    "concrete"
+  ],
+  "fractions": null,
+  "repeats": null,
+  "seed": 20261208,
+  "range_axes": {
+    "auto": "year",
+    "abalone": "shell",
+    "wine": "alcohol",
+    "forest": "temp",
+    "power": "temp",
+    "yacht": "froude",
+    "building": "compact",
+    "airfoil": "frequency",
+    "concrete": "age"
+  },
+  "proposals_sha256": {
+    "suite": "463674bcb4d06bdf2612271ca6117a711187f8cc15119f470cfbea8426334d79",
+    "domain": "7da8969f6f40f7cf7109c08df6db368a932ab68cbf05394bd7c6b0417701a422"
+  },
+  "results": {
+    "auto": {
+      "range": {
+        "n_train": 244,
+        "n_train_groups": 181,
+        "n_test": 60,
+        "n_groups": 58,
+        "mse": {
+          "classical_champion": 13.421247036200686,
+          "strong_champion": 86.71791834174763,
+          "search_plan": 28.000640796273093,
+          "codex_plan": 18.903260957149524,
+          "qwen_plan": 19.165994517252777,
+          "codex_policy": 86.71791834174763,
+          "qwen_policy": 86.71791834174763
+        },
+        "candidates": {
+          "classical_champion": "greedy",
+          "strong_champion": "poly_2",
+          "search_plan": "search_1_raw",
+          "codex_plan": "codex_2_full",
+          "qwen_plan": "conditioned_1_full",
+          "codex_policy": "poly_2",
+          "qwen_policy": "poly_2"
+        },
+        "comparisons": {
+          "codex_policy_vs_strong_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "qwen_policy_vs_strong_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "strong_champion_vs_classical_champion": {
+            "gain": -5.461241500722419,
+            "percent": -546.124150072242,
+            "lower": -8.255761683812734,
+            "upper": -3.6323610638483386,
+            "familywise_lower": -10.0353622675872,
+            "familywise_upper": -2.9874169359176603,
+            "undefined_draws": 0
+          },
+          "codex_plan_vs_search_plan": {
+            "gain": 0.32489898732369127,
+            "percent": 32.48989873236913,
+            "lower": 0.21605017547532468,
+            "upper": 0.416278949135824,
+            "familywise_lower": 0.1657353471059561,
+            "familywise_upper": 0.44822667755268175,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_search_plan": {
+            "gain": 0.31551586062974,
+            "percent": 31.551586062974003,
+            "lower": 0.20683275738969933,
+            "upper": 0.4071504497304772,
+            "familywise_lower": 0.15333493374908036,
+            "familywise_upper": 0.43821464799631366,
+            "undefined_draws": 0
+          },
+          "search_policy_vs_classical_champion": {
+            "gain": -1.0862920353636207,
+            "percent": -108.62920353636207,
+            "lower": -1.7197937733119906,
+            "upper": -0.6373634392346634,
+            "familywise_lower": -1.9974453617958745,
+            "familywise_upper": -0.4571968176135668,
+            "undefined_draws": 0
+          },
+          "codex_policy_vs_classical_champion": {
+            "gain": -5.461241500722419,
+            "percent": -546.124150072242,
+            "lower": -8.255761683812734,
+            "upper": -3.6323610638483386,
+            "familywise_lower": -10.0353622675872,
+            "familywise_upper": -2.9874169359176603,
+            "undefined_draws": 0
+          },
+          "qwen_policy_vs_classical_champion": {
+            "gain": -5.461241500722419,
+            "percent": -546.124150072242,
+            "lower": -8.255761683812734,
+            "upper": -3.6323610638483386,
+            "familywise_lower": -10.0353622675872,
+            "familywise_upper": -2.9874169359176603,
+            "undefined_draws": 0
+          },
+          "codex_policy_vs_search_policy": {
+            "gain": -2.0969976356144633,
+            "percent": -209.69976356144633,
+            "lower": -2.983701994663454,
+            "upper": -1.4544218430280598,
+            "familywise_lower": -3.4737026438400918,
+            "familywise_upper": -1.258119306318305,
+            "undefined_draws": 0
+          },
+          "codex_plan_vs_strong_champion": {
+            "gain": 0.7820143596776222,
+            "percent": 78.20143596776222,
+            "lower": 0.7042511562263387,
+            "upper": 0.8413972560821918,
+            "familywise_lower": 0.6646237230937954,
+            "familywise_upper": 0.8618481117227257,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_strong_champion": {
+            "gain": 0.7789846102887146,
+            "percent": 77.89846102887145,
+            "lower": 0.7003838901971272,
+            "upper": 0.8390272345166881,
+            "familywise_lower": 0.6614336792765604,
+            "familywise_upper": 0.8601942681170578,
+            "undefined_draws": 0
+          }
+        },
+        "gates": {
+          "codex": {
+            "active_proposed_formula": false,
+            "point_gain_positive": false,
+            "gain_at_least_10pct": false,
+            "lower_95_positive": false,
+            "familywise_lower_positive": false,
+            "material_at_95": false,
+            "viable": false,
+            "halved_mse": false
+          },
+          "qwen": {
+            "active_proposed_formula": false,
+            "point_gain_positive": false,
+            "gain_at_least_10pct": false,
+            "lower_95_positive": false,
+            "familywise_lower_positive": false,
+            "material_at_95": false,
+            "viable": false,
+            "halved_mse": false
+          }
+        }
+      }
+    },
+    "abalone": {
+      "range": {
+        "n_train": 2528,
+        "n_train_groups": 2528,
+        "n_test": 833,
+        "n_groups": 833,
+        "mse": {
+          "classical_champion": 7.72552935403609,
+          "strong_champion": 7.956172339150906,
+          "search_plan": 932.8319540858735,
+          "codex_plan": 7.482388882628494,
+          "qwen_plan": 7.458563549725367,
+          "codex_policy": 7.956172339150906,
+          "qwen_policy": 7.956172339150906
+        },
+        "candidates": {
+          "classical_champion": "greedy",
+          "strong_champion": "kernel_3",
+          "search_plan": "search_2_raw",
+          "codex_plan": "codex_2_full",
+          "qwen_plan": "conditioned_1_full",
+          "codex_policy": "kernel_3",
+          "qwen_policy": "kernel_3"
+        },
+        "comparisons": {
+          "codex_policy_vs_strong_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "qwen_policy_vs_strong_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "strong_champion_vs_classical_champion": {
+            "gain": -0.02985465131840015,
+            "percent": -2.985465131840015,
+            "lower": -0.09458115298705766,
+            "upper": 0.026104535145987855,
+            "familywise_lower": -0.1280517290189586,
+            "familywise_upper": 0.04768705310823082,
+            "undefined_draws": 0
+          },
+          "codex_plan_vs_search_plan": {
+            "gain": 0.9919788458683741,
+            "percent": 99.19788458683742,
+            "lower": 0.9744439114143532,
+            "upper": 0.996251914793538,
+            "familywise_lower": 0.9603281556078346,
+            "familywise_upper": 0.9971253679405941,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_search_plan": {
+            "gain": 0.9920043867311188,
+            "percent": 99.20043867311188,
+            "lower": 0.9745146388518364,
+            "upper": 0.9962690049507742,
+            "familywise_lower": 0.9604528382780988,
+            "familywise_upper": 0.9971373044930123,
+            "undefined_draws": 0
+          },
+          "search_policy_vs_classical_champion": {
+            "gain": -119.74667137191436,
+            "percent": -11974.667137191436,
+            "lower": -260.00637548541437,
+            "upper": -36.81534468382518,
+            "familywise_lower": -340.18447923968745,
+            "familywise_upper": -23.119425589123548,
+            "undefined_draws": 0
+          },
+          "codex_policy_vs_classical_champion": {
+            "gain": -0.02985465131840015,
+            "percent": -2.985465131840015,
+            "lower": -0.09458115298705766,
+            "upper": 0.026104535145987855,
+            "familywise_lower": -0.1280517290189586,
+            "familywise_upper": 0.04768705310823082,
+            "undefined_draws": 0
+          },
+          "qwen_policy_vs_classical_champion": {
+            "gain": -0.02985465131840015,
+            "percent": -2.985465131840015,
+            "lower": -0.09458115298705766,
+            "upper": 0.026104535145987855,
+            "familywise_lower": -0.1280517290189586,
+            "familywise_upper": 0.04768705310823082,
+            "undefined_draws": 0
+          },
+          "codex_policy_vs_search_policy": {
+            "gain": 0.9914709478976333,
+            "percent": 99.14709478976333,
+            "lower": 0.9734718837417742,
+            "upper": 0.9959775001807538,
+            "familywise_lower": 0.9588178124351974,
+            "familywise_upper": 0.9968666994088117,
+            "undefined_draws": 0
+          },
+          "codex_plan_vs_strong_champion": {
+            "gain": 0.059549169666803126,
+            "percent": 5.954916966680313,
+            "lower": -0.002972269232403684,
+            "upper": 0.12117025592595586,
+            "familywise_lower": -0.027403575681602683,
+            "familywise_upper": 0.15036688525847547,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_strong_champion": {
+            "gain": 0.06254374191681256,
+            "percent": 6.254374191681256,
+            "lower": 0.0014490087848477847,
+            "upper": 0.12323779809327914,
+            "familywise_lower": -0.0226727641290089,
+            "familywise_upper": 0.15224585482982,
+            "undefined_draws": 0
+          }
+        },
+        "gates": {
+          "codex": {
+            "active_proposed_formula": false,
+            "point_gain_positive": false,
+            "gain_at_least_10pct": false,
+            "lower_95_positive": false,
+            "familywise_lower_positive": false,
+            "material_at_95": false,
+            "viable": false,
+            "halved_mse": false
+          },
+          "qwen": {
+            "active_proposed_formula": false,
+            "point_gain_positive": false,
+            "gain_at_least_10pct": false,
+            "lower_95_positive": false,
+            "familywise_lower_positive": false,
+            "material_at_95": false,
+            "viable": false,
+            "halved_mse": false
+          }
+        }
+      }
+    },
+    "wine": {
+      "range": {
+        "n_train": 983,
+        "n_train_groups": 835,
+        "n_test": 312,
+        "n_groups": 275,
+        "mse": {
+          "classical_champion": 0.520392705075802,
+          "strong_champion": 0.520392705075802,
+          "search_plan": 0.5203927050758022,
+          "codex_plan": 0.6193643221992513,
+          "qwen_plan": 0.5197860599130946,
+          "codex_policy": 0.6193643221992513,
+          "qwen_policy": 0.5197860599130946
+        },
+        "candidates": {
+          "classical_champion": "full",
+          "strong_champion": "full",
+          "search_plan": "search_2_full",
+          "codex_plan": "codex_1_raw",
+          "qwen_plan": "qwen_1_full",
+          "codex_policy": "codex_1_raw",
+          "qwen_policy": "qwen_1_full"
+        },
+        "comparisons": {
+          "codex_policy_vs_strong_champion": {
+            "gain": -0.1901864037641201,
+            "percent": -19.01864037641201,
+            "lower": -0.368125252543399,
+            "upper": -0.03625864521646012,
+            "familywise_lower": -0.4576082557788426,
+            "familywise_upper": 0.02382682469578618,
+            "undefined_draws": 0
+          },
+          "qwen_policy_vs_strong_champion": {
+            "gain": 0.0011657449399082864,
+            "percent": 0.11657449399082864,
+            "lower": -0.00012993185289694175,
+            "upper": 0.0025342092788193794,
+            "familywise_lower": -0.0006878443779038345,
+            "familywise_upper": 0.003067789532413732,
+            "undefined_draws": 0
+          },
+          "strong_champion_vs_classical_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "codex_plan_vs_search_plan": {
+            "gain": -0.19018640376411944,
+            "percent": -19.018640376411945,
+            "lower": -0.36812525254339945,
+            "upper": -0.03625864521646009,
+            "familywise_lower": -0.4576082557788427,
+            "familywise_upper": 0.023826824695787154,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_search_plan": {
+            "gain": 0.0011657449399089526,
+            "percent": 0.11657449399089526,
+            "lower": -0.00012993185289627562,
+            "upper": 0.002534209278819743,
+            "familywise_lower": -0.0006878443779034404,
+            "familywise_upper": 0.0030677895324147672,
+            "undefined_draws": 0
+          },
+          "search_policy_vs_classical_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "codex_policy_vs_classical_champion": {
+            "gain": -0.1901864037641201,
+            "percent": -19.01864037641201,
+            "lower": -0.368125252543399,
+            "upper": -0.03625864521646012,
+            "familywise_lower": -0.4576082557788426,
+            "familywise_upper": 0.02382682469578618,
+            "undefined_draws": 0
+          },
+          "qwen_policy_vs_classical_champion": {
+            "gain": 0.0011657449399082864,
+            "percent": 0.11657449399082864,
+            "lower": -0.00012993185289694175,
+            "upper": 0.0025342092788193794,
+            "familywise_lower": -0.0006878443779038345,
+            "familywise_upper": 0.003067789532413732,
+            "undefined_draws": 0
+          },
+          "codex_policy_vs_search_policy": {
+            "gain": -0.1901864037641201,
+            "percent": -19.01864037641201,
+            "lower": -0.368125252543399,
+            "upper": -0.03625864521646012,
+            "familywise_lower": -0.4576082557788426,
+            "familywise_upper": 0.02382682469578618,
+            "undefined_draws": 0
+          },
+          "codex_plan_vs_strong_champion": {
+            "gain": -0.1901864037641201,
+            "percent": -19.01864037641201,
+            "lower": -0.368125252543399,
+            "upper": -0.03625864521646012,
+            "familywise_lower": -0.4576082557788426,
+            "familywise_upper": 0.02382682469578618,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_strong_champion": {
+            "gain": 0.0011657449399082864,
+            "percent": 0.11657449399082864,
+            "lower": -0.00012993185289694175,
+            "upper": 0.0025342092788193794,
+            "familywise_lower": -0.0006878443779038345,
+            "familywise_upper": 0.003067789532413732,
+            "undefined_draws": 0
+          }
+        },
+        "gates": {
+          "codex": {
+            "active_proposed_formula": true,
+            "point_gain_positive": false,
+            "gain_at_least_10pct": false,
+            "lower_95_positive": false,
+            "familywise_lower_positive": false,
+            "material_at_95": false,
+            "viable": false,
+            "halved_mse": false
+          },
+          "qwen": {
+            "active_proposed_formula": true,
+            "point_gain_positive": true,
+            "gain_at_least_10pct": false,
+            "lower_95_positive": false,
+            "familywise_lower_positive": false,
+            "material_at_95": false,
+            "viable": false,
+            "halved_mse": false
+          }
+        }
+      }
+    },
+    "forest": {
+      "range": {
+        "n_train": 314,
+        "n_train_groups": 29,
+        "n_test": 103,
+        "n_groups": 28,
+        "mse": {
+          "classical_champion": 2.556687447048187,
+          "strong_champion": 2.804108004651295,
+          "search_plan": 2.556687447048187,
+          "codex_plan": 2.556687447048187,
+          "qwen_plan": 2.556687447048187,
+          "codex_policy": 2.804108004651295,
+          "qwen_policy": 2.804108004651295
+        },
+        "candidates": {
+          "classical_champion": "raw",
+          "strong_champion": "poly_0",
+          "search_plan": "search_1_raw",
+          "codex_plan": "codex_1_raw",
+          "qwen_plan": "qwen_1_raw",
+          "codex_policy": "poly_0",
+          "qwen_policy": "poly_0"
+        },
+        "comparisons": {
+          "codex_policy_vs_strong_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "qwen_policy_vs_strong_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "strong_champion_vs_classical_champion": {
+            "gain": -0.09677387742047472,
+            "percent": -9.677387742047472,
+            "lower": -0.44877124934131674,
+            "upper": 0.07622370374448653,
+            "familywise_lower": -0.7020210954844001,
+            "familywise_upper": 0.1085731308280971,
+            "undefined_draws": 0
+          },
+          "codex_plan_vs_search_plan": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_search_plan": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0,
+            "undefined_draws": 0
+          },
+          "search_policy_vs_classical_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "codex_policy_vs_classical_champion": {
+            "gain": -0.09677387742047472,
+            "percent": -9.677387742047472,
+            "lower": -0.44877124934131674,
+            "upper": 0.07622370374448653,
+            "familywise_lower": -0.7020210954844001,
+            "familywise_upper": 0.1085731308280971,
+            "undefined_draws": 0
+          },
+          "qwen_policy_vs_classical_champion": {
+            "gain": -0.09677387742047472,
+            "percent": -9.677387742047472,
+            "lower": -0.44877124934131674,
+            "upper": 0.07622370374448653,
+            "familywise_lower": -0.7020210954844001,
+            "familywise_upper": 0.1085731308280971,
+            "undefined_draws": 0
+          },
+          "codex_policy_vs_search_policy": {
+            "gain": -0.09677387742047472,
+            "percent": -9.677387742047472,
+            "lower": -0.44877124934131674,
+            "upper": 0.07622370374448653,
+            "familywise_lower": -0.7020210954844001,
+            "familywise_upper": 0.1085731308280971,
+            "undefined_draws": 0
+          },
+          "codex_plan_vs_strong_champion": {
+            "gain": 0.08823503131573418,
+            "percent": 8.823503131573418,
+            "lower": -0.08251316267106407,
+            "upper": 0.30975990556033955,
+            "familywise_lower": -0.12179712054705896,
+            "familywise_upper": 0.4124631752778755,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_strong_champion": {
+            "gain": 0.08823503131573418,
+            "percent": 8.823503131573418,
+            "lower": -0.08251316267106407,
+            "upper": 0.30975990556033955,
+            "familywise_lower": -0.12179712054705896,
+            "familywise_upper": 0.4124631752778755,
+            "undefined_draws": 0
+          }
+        },
+        "gates": {
+          "codex": {
+            "active_proposed_formula": false,
+            "point_gain_positive": false,
+            "gain_at_least_10pct": false,
+            "lower_95_positive": false,
+            "familywise_lower_positive": false,
+            "material_at_95": false,
+            "viable": false,
+            "halved_mse": false
+          },
+          "qwen": {
+            "active_proposed_formula": false,
+            "point_gain_positive": false,
+            "gain_at_least_10pct": false,
+            "lower_95_positive": false,
+            "familywise_lower_positive": false,
+            "material_at_95": false,
+            "viable": false,
+            "halved_mse": false
+          }
+        }
+      }
+    },
+    "power": {
+      "range": {
+        "n_train": 5742,
+        "n_train_groups": 5721,
+        "n_test": 1913,
+        "n_groups": 1903,
+        "mse": {
+          "classical_champion": 24.322154348663418,
+          "strong_champion": 24.322154348663418,
+          "search_plan": 22.844075355549077,
+          "codex_plan": 23.879383388198008,
+          "qwen_plan": 24.29422793096535,
+          "codex_policy": 24.322154348663418,
+          "qwen_policy": 24.29422793096535
+        },
+        "candidates": {
+          "classical_champion": "full",
+          "strong_champion": "full",
+          "search_plan": "search_2_full",
+          "codex_plan": "codex_1_full",
+          "qwen_plan": "qwen_2_full",
+          "codex_policy": "full",
+          "qwen_policy": "qwen_2_full"
+        },
+        "comparisons": {
+          "codex_policy_vs_strong_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "qwen_policy_vs_strong_champion": {
+            "gain": 0.0011481884909421147,
+            "percent": 0.11481884909421147,
+            "lower": -0.009981383690229412,
+            "upper": 0.012575246494019799,
+            "familywise_lower": -0.01435171822413967,
+            "familywise_upper": 0.01773520393073147,
+            "undefined_draws": 0
+          },
+          "strong_champion_vs_classical_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "codex_plan_vs_search_plan": {
+            "gain": -0.04532063638099659,
+            "percent": -4.532063638099659,
+            "lower": -0.05027217300443041,
+            "upper": -0.04022667241437635,
+            "familywise_lower": -0.05250298854091015,
+            "familywise_upper": -0.038211951996873696,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_search_plan": {
+            "gain": -0.06348046716034128,
+            "percent": -6.348046716034128,
+            "lower": -0.07965628621730196,
+            "upper": -0.047220157468777425,
+            "familywise_lower": -0.08762703618773914,
+            "familywise_upper": -0.04108543871195597,
+            "undefined_draws": 0
+          },
+          "search_policy_vs_classical_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "codex_policy_vs_classical_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "qwen_policy_vs_classical_champion": {
+            "gain": 0.0011481884909421147,
+            "percent": 0.11481884909421147,
+            "lower": -0.009981383690229412,
+            "upper": 0.012575246494019799,
+            "familywise_lower": -0.01435171822413967,
+            "familywise_upper": 0.01773520393073147,
+            "undefined_draws": 0
+          },
+          "codex_policy_vs_search_policy": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "codex_plan_vs_strong_champion": {
+            "gain": 0.018204430171694597,
+            "percent": 1.8204430171694597,
+            "lower": 0.014088117496183768,
+            "upper": 0.022225498202421902,
+            "familywise_lower": 0.012241627808022348,
+            "familywise_upper": 0.024140760107850805,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_strong_champion": {
+            "gain": 0.0011481884909421147,
+            "percent": 0.11481884909421147,
+            "lower": -0.009981383690229412,
+            "upper": 0.012575246494019799,
+            "familywise_lower": -0.01435171822413967,
+            "familywise_upper": 0.01773520393073147,
+            "undefined_draws": 0
+          }
+        },
+        "gates": {
+          "codex": {
+            "active_proposed_formula": false,
+            "point_gain_positive": false,
+            "gain_at_least_10pct": false,
+            "lower_95_positive": false,
+            "familywise_lower_positive": false,
+            "material_at_95": false,
+            "viable": false,
+            "halved_mse": false
+          },
+          "qwen": {
+            "active_proposed_formula": true,
+            "point_gain_positive": true,
+            "gain_at_least_10pct": false,
+            "lower_95_positive": false,
+            "familywise_lower_positive": false,
+            "material_at_95": false,
+            "viable": false,
+            "halved_mse": false
+          }
+        }
+      }
+    },
+    "yacht": {
+      "range": {
+        "n_train": 189,
+        "n_train_groups": 21,
+        "n_test": 42,
+        "n_groups": 21,
+        "mse": {
+          "classical_champion": 230.67550816928446,
+          "strong_champion": 59.431781680249905,
+          "search_plan": 90.10479327014488,
+          "codex_plan": 15.107363521289509,
+          "qwen_plan": 391.97928776592187,
+          "codex_policy": 15.107363521289509,
+          "qwen_policy": 59.431781680249905
+        },
+        "candidates": {
+          "classical_champion": "greedy",
+          "strong_champion": "poly_3",
+          "search_plan": "search_1_full",
+          "codex_plan": "codex_2_raw",
+          "qwen_plan": "conditioned_1_raw",
+          "codex_policy": "codex_2_raw",
+          "qwen_policy": "poly_3"
+        },
+        "comparisons": {
+          "codex_policy_vs_strong_champion": {
+            "gain": 0.7458032874974381,
+            "percent": 74.58032874974381,
+            "lower": 0.6165505657790857,
+            "upper": 0.873357081140294,
+            "familywise_lower": 0.5604840114006158,
+            "familywise_upper": 0.9095081566932184,
+            "undefined_draws": 0
+          },
+          "qwen_policy_vs_strong_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "strong_champion_vs_classical_champion": {
+            "gain": 0.7423576427687544,
+            "percent": 74.23576427687544,
+            "lower": 0.686513066666036,
+            "upper": 0.7939984654755192,
+            "familywise_lower": 0.6639850531356875,
+            "familywise_upper": 0.8146590098364875,
+            "undefined_draws": 0
+          },
+          "codex_plan_vs_search_plan": {
+            "gain": 0.8323356286274823,
+            "percent": 83.23356286274823,
+            "lower": 0.7544055961139469,
+            "upper": 0.9143924232668792,
+            "familywise_lower": 0.7177103506401382,
+            "familywise_upper": 0.9406618959339783,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_search_plan": {
+            "gain": -3.3502601087016677,
+            "percent": -335.0260108701668,
+            "lower": -4.238844288593032,
+            "upper": -2.721710439276453,
+            "familywise_lower": -4.640116584191516,
+            "familywise_upper": -2.507900914362715,
+            "undefined_draws": 0
+          },
+          "search_policy_vs_classical_champion": {
+            "gain": 0.6093872557808772,
+            "percent": 60.93872557808771,
+            "lower": 0.5653216035331078,
+            "upper": 0.6592569765530125,
+            "familywise_lower": 0.5471061901426039,
+            "familywise_upper": 0.6810491619438928,
+            "undefined_draws": 0
+          },
+          "codex_policy_vs_classical_champion": {
+            "gain": 0.9345081597904067,
+            "percent": 93.45081597904067,
+            "lower": 0.9023643574187826,
+            "upper": 0.9686377874515458,
+            "familywise_lower": 0.8887695174052425,
+            "familywise_upper": 0.9782851546343244,
+            "undefined_draws": 0
+          },
+          "qwen_policy_vs_classical_champion": {
+            "gain": 0.7423576427687544,
+            "percent": 74.23576427687544,
+            "lower": 0.686513066666036,
+            "upper": 0.7939984654755192,
+            "familywise_lower": 0.6639850531356875,
+            "familywise_upper": 0.8146590098364875,
+            "undefined_draws": 0
+          },
+          "codex_policy_vs_search_policy": {
+            "gain": 0.8323356286274823,
+            "percent": 83.23356286274823,
+            "lower": 0.7544055961139469,
+            "upper": 0.9143924232668792,
+            "familywise_lower": 0.7177103506401382,
+            "familywise_upper": 0.9406618959339783,
+            "undefined_draws": 0
+          },
+          "codex_plan_vs_strong_champion": {
+            "gain": 0.7458032874974381,
+            "percent": 74.58032874974381,
+            "lower": 0.6165505657790857,
+            "upper": 0.873357081140294,
+            "familywise_lower": 0.5604840114006158,
+            "familywise_upper": 0.9095081566932184,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_strong_champion": {
+            "gain": -5.59544904567757,
+            "percent": -559.5449045677569,
+            "lower": -7.22469987251234,
+            "upper": -4.557767415890794,
+            "familywise_lower": -8.12085697182679,
+            "familywise_upper": -4.241007038061633,
+            "undefined_draws": 0
+          }
+        },
+        "gates": {
+          "codex": {
+            "active_proposed_formula": true,
+            "point_gain_positive": true,
+            "gain_at_least_10pct": true,
+            "lower_95_positive": true,
+            "familywise_lower_positive": true,
+            "material_at_95": true,
+            "viable": true,
+            "halved_mse": true
+          },
+          "qwen": {
+            "active_proposed_formula": false,
+            "point_gain_positive": false,
+            "gain_at_least_10pct": false,
+            "lower_95_positive": false,
+            "familywise_lower_positive": false,
+            "material_at_95": false,
+            "viable": false,
+            "halved_mse": false
+          }
+        }
+      }
+    },
+    "building": {
+      "range": {
+        "n_train": 512,
+        "n_train_groups": 8,
+        "n_test": 128,
+        "n_groups": 2,
+        "mse": {
+          "classical_champion": 32.428131632272695,
+          "strong_champion": 32.428131632272695,
+          "search_plan": 32.428131632272695,
+          "codex_plan": 32.428131632272695,
+          "qwen_plan": 32.428131632272695,
+          "codex_policy": 32.428131632272695,
+          "qwen_policy": 32.428131632272695
+        },
+        "candidates": {
+          "classical_champion": "full",
+          "strong_champion": "full",
+          "search_plan": "search_1_full",
+          "codex_plan": "codex_1_full",
+          "qwen_plan": "qwen_1_full",
+          "codex_policy": "full",
+          "qwen_policy": "qwen_1_full"
+        },
+        "comparisons": {
+          "codex_policy_vs_strong_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "qwen_policy_vs_strong_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0,
+            "undefined_draws": 0
+          },
+          "strong_champion_vs_classical_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "codex_plan_vs_search_plan": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_search_plan": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0,
+            "undefined_draws": 0
+          },
+          "search_policy_vs_classical_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "codex_policy_vs_classical_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "qwen_policy_vs_classical_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0,
+            "undefined_draws": 0
+          },
+          "codex_policy_vs_search_policy": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "codex_plan_vs_strong_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_strong_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0,
+            "undefined_draws": 0
+          }
+        },
+        "gates": {
+          "codex": {
+            "active_proposed_formula": false,
+            "point_gain_positive": false,
+            "gain_at_least_10pct": false,
+            "lower_95_positive": false,
+            "familywise_lower_positive": false,
+            "material_at_95": false,
+            "viable": false,
+            "halved_mse": false
+          },
+          "qwen": {
+            "active_proposed_formula": false,
+            "point_gain_positive": false,
+            "gain_at_least_10pct": false,
+            "lower_95_positive": false,
+            "familywise_lower_positive": false,
+            "material_at_95": false,
+            "viable": false,
+            "halved_mse": false
+          }
+        }
+      }
+    },
+    "airfoil": {
+      "range": {
+        "n_train": 976,
+        "n_train_groups": 106,
+        "n_test": 227,
+        "n_groups": 89,
+        "mse": {
+          "classical_champion": 26.55481661326003,
+          "strong_champion": 6.855942053808281,
+          "search_plan": 51.61168341478575,
+          "codex_plan": 32.40299918237733,
+          "qwen_plan": 51.61168341478575,
+          "codex_policy": 6.855942053808281,
+          "qwen_policy": 6.855942053808281
+        },
+        "candidates": {
+          "classical_champion": "greedy",
+          "strong_champion": "mlp_1",
+          "search_plan": "search_2_full",
+          "codex_plan": "codex_2_full",
+          "qwen_plan": "qwen_1_full",
+          "codex_policy": "mlp_1",
+          "qwen_policy": "mlp_1"
+        },
+        "comparisons": {
+          "codex_policy_vs_strong_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "qwen_policy_vs_strong_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "strong_champion_vs_classical_champion": {
+            "gain": 0.7418192656474685,
+            "percent": 74.18192656474685,
+            "lower": 0.5434518738620003,
+            "upper": 0.8468427359447238,
+            "familywise_lower": 0.41185565005884806,
+            "familywise_upper": 0.878402799461567,
+            "undefined_draws": 0
+          },
+          "codex_plan_vs_search_plan": {
+            "gain": 0.372177052975286,
+            "percent": 37.2177052975286,
+            "lower": 0.2793260479892984,
+            "upper": 0.45442204810733916,
+            "familywise_lower": 0.2372790984410747,
+            "familywise_upper": 0.4844955255746407,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_search_plan": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0,
+            "undefined_draws": 0
+          },
+          "search_policy_vs_classical_champion": {
+            "gain": 0.0,
+            "percent": 0.0,
+            "lower": 0.0,
+            "upper": 0.0,
+            "familywise_lower": 0.0,
+            "familywise_upper": 0.0
+          },
+          "codex_policy_vs_classical_champion": {
+            "gain": 0.7418192656474685,
+            "percent": 74.18192656474685,
+            "lower": 0.5434518738620003,
+            "upper": 0.8468427359447238,
+            "familywise_lower": 0.41185565005884806,
+            "familywise_upper": 0.878402799461567,
+            "undefined_draws": 0
+          },
+          "qwen_policy_vs_classical_champion": {
+            "gain": 0.7418192656474685,
+            "percent": 74.18192656474685,
+            "lower": 0.5434518738620003,
+            "upper": 0.8468427359447238,
+            "familywise_lower": 0.41185565005884806,
+            "familywise_upper": 0.878402799461567,
+            "undefined_draws": 0
+          },
+          "codex_policy_vs_search_policy": {
+            "gain": 0.7418192656474685,
+            "percent": 74.18192656474685,
+            "lower": 0.5434518738620003,
+            "upper": 0.8468427359447238,
+            "familywise_lower": 0.41185565005884806,
+            "familywise_upper": 0.878402799461567,
+            "undefined_draws": 0
+          },
+          "codex_plan_vs_strong_champion": {
+            "gain": -3.7262650308396905,
+            "percent": -372.62650308396906,
+            "lower": -5.512617433283435,
+            "upper": -2.2530033397411886,
+            "familywise_lower": -6.408514616218024,
+            "familywise_upper": -1.7435381850026788,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_strong_champion": {
+            "gain": -6.5280221171234825,
+            "percent": -652.8022117123483,
+            "lower": -9.583939025595381,
+            "upper": -4.141536979597331,
+            "familywise_lower": -11.243565330962497,
+            "familywise_upper": -3.4275912607690366,
+            "undefined_draws": 0
+          }
+        },
+        "gates": {
+          "codex": {
+            "active_proposed_formula": false,
+            "point_gain_positive": false,
+            "gain_at_least_10pct": false,
+            "lower_95_positive": false,
+            "familywise_lower_positive": false,
+            "material_at_95": false,
+            "viable": false,
+            "halved_mse": false
+          },
+          "qwen": {
+            "active_proposed_formula": false,
+            "point_gain_positive": false,
+            "gain_at_least_10pct": false,
+            "lower_95_positive": false,
+            "familywise_lower_positive": false,
+            "material_at_95": false,
+            "viable": false,
+            "halved_mse": false
+          }
+        }
+      }
+    },
+    "concrete": {
+      "range": {
+        "n_train": 749,
+        "n_train_groups": 425,
+        "n_test": 190,
+        "n_groups": 126,
+        "mse": {
+          "classical_champion": 705.9295122551624,
+          "strong_champion": 2910.3388675320402,
+          "search_plan": 2910.3388675320402,
+          "codex_plan": 371.8033269030738,
+          "qwen_plan": 578.128723536955,
+          "codex_policy": 371.8033269030738,
+          "qwen_policy": 578.128723536955
+        },
+        "candidates": {
+          "classical_champion": "full",
+          "strong_champion": "search_2_full",
+          "search_plan": "search_2_full",
+          "codex_plan": "codex_2_full",
+          "qwen_plan": "qwen_demo_1_full",
+          "codex_policy": "codex_2_full",
+          "qwen_policy": "qwen_demo_1_full"
+        },
+        "comparisons": {
+          "codex_policy_vs_strong_champion": {
+            "gain": 0.8722474104129454,
+            "percent": 87.22474104129454,
+            "lower": 0.8291001571104335,
+            "upper": 0.9185985934539567,
+            "familywise_lower": 0.8082622479493358,
+            "familywise_upper": 0.9369520314546119,
+            "undefined_draws": 0
+          },
+          "qwen_policy_vs_strong_champion": {
+            "gain": 0.801353467808645,
+            "percent": 80.13534678086451,
+            "lower": 0.7438640948725683,
+            "upper": 0.8684441130363173,
+            "familywise_lower": 0.7182698327676337,
+            "familywise_upper": 0.899037458270296,
+            "undefined_draws": 0
+          },
+          "strong_champion_vs_classical_champion": {
+            "gain": -3.1227046284474946,
+            "percent": -312.2704628447495,
+            "lower": -4.783715907435621,
+            "upper": -2.3277879615561083,
+            "familywise_lower": -5.928987653505121,
+            "familywise_upper": -2.0748136921129996,
+            "undefined_draws": 0
+          },
+          "codex_plan_vs_search_plan": {
+            "gain": 0.8722474104129454,
+            "percent": 87.22474104129454,
+            "lower": 0.8291001571104335,
+            "upper": 0.9185985934539567,
+            "familywise_lower": 0.8082622479493358,
+            "familywise_upper": 0.9369520314546119,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_search_plan": {
+            "gain": 0.801353467808645,
+            "percent": 80.13534678086451,
+            "lower": 0.7438640948725683,
+            "upper": 0.8684441130363173,
+            "familywise_lower": 0.7182698327676337,
+            "familywise_upper": 0.899037458270296,
+            "undefined_draws": 0
+          },
+          "search_policy_vs_classical_champion": {
+            "gain": -3.1227046284474946,
+            "percent": -312.2704628447495,
+            "lower": -4.783715907435621,
+            "upper": -2.3277879615561083,
+            "familywise_lower": -5.928987653505121,
+            "familywise_upper": -2.0748136921129996,
+            "undefined_draws": 0
+          },
+          "codex_policy_vs_classical_champion": {
+            "gain": 0.4733138076132971,
+            "percent": 47.33138076132971,
+            "lower": 0.37494050012827146,
+            "upper": 0.5594149842364667,
+            "familywise_lower": 0.3013406137479713,
+            "familywise_upper": 0.6123644997127966,
+            "undefined_draws": 0
+          },
+          "qwen_policy_vs_classical_champion": {
+            "gain": 0.18103902230965663,
+            "percent": 18.103902230965662,
+            "lower": 0.11991118288296201,
+            "upper": 0.26223497511928123,
+            "familywise_lower": 0.08598306161563594,
+            "familywise_upper": 0.3162332409900629,
+            "undefined_draws": 0
+          },
+          "codex_policy_vs_search_policy": {
+            "gain": 0.8722474104129454,
+            "percent": 87.22474104129454,
+            "lower": 0.8291001571104335,
+            "upper": 0.9185985934539567,
+            "familywise_lower": 0.8082622479493358,
+            "familywise_upper": 0.9369520314546119,
+            "undefined_draws": 0
+          },
+          "codex_plan_vs_strong_champion": {
+            "gain": 0.8722474104129454,
+            "percent": 87.22474104129454,
+            "lower": 0.8291001571104335,
+            "upper": 0.9185985934539567,
+            "familywise_lower": 0.8082622479493358,
+            "familywise_upper": 0.9369520314546119,
+            "undefined_draws": 0
+          },
+          "qwen_plan_vs_strong_champion": {
+            "gain": 0.801353467808645,
+            "percent": 80.13534678086451,
+            "lower": 0.7438640948725683,
+            "upper": 0.8684441130363173,
+            "familywise_lower": 0.7182698327676337,
+            "familywise_upper": 0.899037458270296,
+            "undefined_draws": 0
+          }
+        },
+        "gates": {
+          "codex": {
+            "active_proposed_formula": true,
+            "point_gain_positive": true,
+            "gain_at_least_10pct": true,
+            "lower_95_positive": true,
+            "familywise_lower_positive": true,
+            "material_at_95": true,
+            "viable": true,
+            "halved_mse": true
+          },
+          "qwen": {
+            "active_proposed_formula": true,
+            "point_gain_positive": true,
+            "gain_at_least_10pct": true,
+            "lower_95_positive": true,
+            "familywise_lower_positive": true,
+            "material_at_95": true,
+            "viable": true,
+            "halved_mse": true
+          }
+        }
+      }
+    }
+  }
+}

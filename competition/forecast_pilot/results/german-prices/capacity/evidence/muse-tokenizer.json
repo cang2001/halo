@@ -1,0 +1,35 @@
+{
+  "revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+  "kwargs": {
+    "reasoning_strength": "low"
+  },
+  "prefill": " to=user<|message|>",
+  "eos": 200001,
+  "control_tokens": 15,
+  "probes": {
+    "fixed_scarcity": {
+      "tokens": 587,
+      "input_ids_sha256": "fdef3617929ee7e0beddd8f4dc9093e04920e893bd1dfeecb1768261b8050134"
+    },
+    "revised_scarcity": {
+      "tokens": 725,
+      "input_ids_sha256": "18fdc5bbc4cf5f924f919f9df920b5384217a18104f66e8e543c009c8553a923"
+    },
+    "fixed_ramps": {
+      "tokens": 589,
+      "input_ids_sha256": "14fd79de0c32e295d527556a762a5c4922a649e5ec79c7e704a651138f67eea9"
+    },
+    "revised_ramps": {
+      "tokens": 727,
+      "input_ids_sha256": "94e1fb999e0402c51916689d08235a1812dfa29df84b07e02772de1754c477ec"
+    },
+    "fixed_regime": {
+      "tokens": 588,
+      "input_ids_sha256": "72b78568faf9da6d854f95e82e0f4a1389898ba0206c1612e5dd1aa887fcdb6d"
+    },
+    "revised_regime": {
+      "tokens": 726,
+      "input_ids_sha256": "0968824ac6995fe88ae4f1baa46b48595f02ea8c81c372db078f1d9e783f480e"
+    }
+  }
+}

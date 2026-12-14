@@ -1,0 +1,139 @@
+{
+  "arm": "conditioned",
+  "requests_sha256": "b01ff75f7703b35916016d6fb246f0324c711841d83db3420d1724c540cffb5d",
+  "trace_sha256": "3775dbb4ea1300afea419ea2f4a4d61d47a09f7c253ef2ac5d12d40886dcc4cd",
+  "upstream_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "public_asset_hashes": {
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+    "generation_config.json": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48"
+  },
+  "upstream_eos_ids": [
+    151643,
+    151645
+  ],
+  "assigned": 20,
+  "returned": 20,
+  "cells": {
+    "auto/conditioned/17": {
+      "input_tokens": 374,
+      "output_tokens": 60,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "abalone/conditioned/17": {
+      "input_tokens": 387,
+      "output_tokens": 59,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "wine/conditioned/17": {
+      "input_tokens": 400,
+      "output_tokens": 66,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "forest/conditioned/17": {
+      "input_tokens": 423,
+      "output_tokens": 54,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "power/conditioned/17": {
+      "input_tokens": 353,
+      "output_tokens": 85,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "yacht/conditioned/17": {
+      "input_tokens": 381,
+      "output_tokens": 69,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "building/conditioned/17": {
+      "input_tokens": 437,
+      "output_tokens": 61,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "appliances/conditioned/17": {
+      "input_tokens": 518,
+      "output_tokens": 54,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "traffic/conditioned/17": {
+      "input_tokens": 548,
+      "output_tokens": 59,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "co2/conditioned/17": {
+      "input_tokens": 498,
+      "output_tokens": 51,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "auto/conditioned/83": {
+      "input_tokens": 374,
+      "output_tokens": 78,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "abalone/conditioned/83": {
+      "input_tokens": 387,
+      "output_tokens": 60,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "wine/conditioned/83": {
+      "input_tokens": 400,
+      "output_tokens": 86,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "forest/conditioned/83": {
+      "input_tokens": 423,
+      "output_tokens": 77,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "power/conditioned/83": {
+      "input_tokens": 353,
+      "output_tokens": 55,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "yacht/conditioned/83": {
+      "input_tokens": 381,
+      "output_tokens": 71,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "building/conditioned/83": {
+      "input_tokens": 437,
+      "output_tokens": 55,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "appliances/conditioned/83": {
+      "input_tokens": 518,
+      "output_tokens": 52,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "traffic/conditioned/83": {
+      "input_tokens": 548,
+      "output_tokens": 61,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    },
+    "co2/conditioned/83": {
+      "input_tokens": 498,
+      "output_tokens": 57,
+      "last_token_id": 151645,
+      "stop_reason": "eos"
+    }
+  }
+}

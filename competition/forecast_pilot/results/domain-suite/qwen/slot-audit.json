@@ -1,0 +1,409 @@
+{
+  "experiment": "ten_task_feature_generation_v1",
+  "arm": "qwen",
+  "requests_sha256": "703b93700afdf2e1ba0501c08713e0b242931cc0408ad782ea5a6fac9c3b2ee8",
+  "trace_sha256": "ffc095e03a66b4fdc62b71c7832d83c94300ee4f7cbf311c9a64ab7b177fcdbe",
+  "bank_sha256": "01e74e990019257eefda7e41bd71915e051e034a9afca499bbc63ebf8b117926",
+  "rows": {
+    "auto/qwen/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(disp + 100)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "sqrt(weight) - sqrt(hp)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "abs(year - 20) * (europe + japan) / 2",
+          "error": null
+        }
+      ]
+    },
+    "abalone/qwen/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(length + diam + height)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "sqrt((whole - meat) * (viscera / shell))",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "abs(length - diam) * (female ? 1 : 0) + (infant ? 0.5 : 0.1)",
+          "error": "Invalid scalar expression."
+        }
+      ]
+    },
+    "wine/qwen/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(volatile + 1) + sqrt(citric)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "abs(ph - 3.5) * (alcohol / 10)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "free_so2 / (total_so2 + 1)",
+          "error": null
+        }
+      ]
+    },
+    "forest/qwen/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(1 + ffmc) + sin(month_sin) * cos(month_cos)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "sqrt(wind * temp) - abs(rh - 50) * 0.1",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "exp(-0.01 * (ffmc + dmc)) * (1 + sin(month_sin)) * (1 + weekend)",
+          "error": null
+        }
+      ]
+    },
+    "power/qwen/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(vacuum + 10)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "sqrt(pressure * rh / 100)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "abs(temp - 20) * (pressure / 1000)",
+          "error": null
+        }
+      ]
+    },
+    "yacht/qwen/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "sqrt(prism * (1 - slender))",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "log(1 + buoy * (slender + beam_draft))",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "abs(froude - (prism / (length_beam + 0.1))) * sqrt(slender)",
+          "error": null
+        }
+      ]
+    },
+    "building/qwen/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(glass + 0.01) * (surface - wall - roof) / (height + 1)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "abs(orient3 - orient4) * (dist1 + dist3) * sqrt(wall * roof)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "exp(-0.01 * (compact + glass)) * (surface + wall + roof) / (height * (orient5 + 1))",
+          "error": null
+        }
+      ]
+    },
+    "appliances/qwen/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "sday * cday",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "log(lag1 + 1) - log(lag6 + 1)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "abs(ktemp1 - out1) * (weekend == 1 ? 1 : 0.5)",
+          "error": "Invalid scalar expression."
+        }
+      ]
+    },
+    "traffic/qwen/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "lag1 * cos(sweek)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "sqrt(lag1 - lag2) + sin(syear)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "exp(-0.01 * (temp1 - 293.15)) * (rain1 > 0 ? 1 : 0)",
+          "error": "Invalid scalar expression."
+        }
+      ]
+    },
+    "co2/qwen/17": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "lag1 - lag2 + lag4",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "syear * cos(trend * 0.01)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "sqrt(lag13 * lag26) / (lag52 + 1)",
+          "error": null
+        }
+      ]
+    },
+    "auto/qwen/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(disp + 100)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "sqrt(weight) - sqrt(hp)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "abs(year - 30) * (europe + japan) / 2",
+          "error": null
+        }
+      ]
+    },
+    "abalone/qwen/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(length + diam + height)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "sqrt((whole - meat) * (viscera / shell))",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "abs(length - (diam + height)) / (1 + exp(-0.1 * (meat - whole)))",
+          "error": null
+        }
+      ]
+    },
+    "wine/qwen/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(volatile + 1) + sqrt(citric * 0.1)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "abs(ph - 3.5) * (free_so2 / total_so2 + 1)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "alcohol * (sulphate / 100 + 0.1) * (density - 0.99)",
+          "error": null
+        }
+      ]
+    },
+    "forest/qwen/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(1 + ffmc) + sin(month_sin) * cos(month_cos)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "sqrt(abs(wind - temp) * (ffmc + dmc)) / (1 + exp(-0.01 * (temp - 20)))",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "log(1 + (ffmc * dmc) / (isi + 1)) * (weekend ? 1.2 : 1.0)",
+          "error": "Invalid scalar expression."
+        }
+      ]
+    },
+    "power/qwen/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "sqrt(temp + 273.15) * log(abs(vacuum) + 1)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "pressure / (rh + 1) * (temp + 273.15) / 1000",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "exp(-0.001 * (temp - 20) * (pressure - 1013)) + abs(vacuum) * 0.01",
+          "error": null
+        }
+      ]
+    },
+    "yacht/qwen/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "sqrt(prism * (1 - slender))",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "log(1 + froude * beam_draft)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "abs(prism - slender * length_beam) / (1 + froude)",
+          "error": null
+        }
+      ]
+    },
+    "building/qwen/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "log(glass + 1e-5) * (surface - wall - roof) / (height + 1)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "abs(orient3 - orient4) * (dist1 + dist3) * sqrt(glass)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "exp(-0.1 * (wall + roof)) * (surface * 0.01 + orient5 * 0.1)",
+          "error": null
+        }
+      ]
+    },
+    "appliances/qwen/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "sin(sday) * cos(cday) + lag1 * 0.3 - lag6 * 0.1",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "abs(ktemp1 - krh1) * log(1 + abs(out1 - ktemp1))",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "sqrt(lag144 * lag1008) + sin(weekend * 3.14159)",
+          "error": null
+        }
+      ]
+    },
+    "traffic/qwen/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "lag1 * cos(sweek)",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "sqrt(lag1 - lag2) + sin(syear)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "exp(-0.01 * (temp1 - 293.15)) * (rain1 > 0 ? 1 : 0)",
+          "error": "Invalid scalar expression."
+        }
+      ]
+    },
+    "co2/qwen/83": {
+      "outer_error": null,
+      "slots": [
+        {
+          "position": 1,
+          "value": "lag1 - lag2 + lag4",
+          "error": null
+        },
+        {
+          "position": 2,
+          "value": "syear * cos(trend * 0.01)",
+          "error": null
+        },
+        {
+          "position": 3,
+          "value": "sqrt(lag13 * lag26) + abs(lag52 - lag53)",
+          "error": null
+        }
+      ]
+    }
+  }
+}

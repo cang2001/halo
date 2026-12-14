@@ -1,0 +1,410 @@
+{
+  "proposals": [
+    {
+      "id": "oil-raw-31",
+      "industry": "Oil",
+      "arm": "raw",
+      "seed": 31,
+      "source_symbol": null,
+      "status": "invalid",
+      "error": "Unterminated string starting at: line 6 column 20 (char 148)"
+    },
+    {
+      "id": "oil-raw-47",
+      "industry": "Oil",
+      "arm": "raw",
+      "seed": 47,
+      "source_symbol": null,
+      "status": "invalid",
+      "error": "Unknown function or incorrect argument count: log"
+    },
+    {
+      "id": "oil-web-31",
+      "industry": "Oil",
+      "arm": "web",
+      "seed": 31,
+      "source_symbol": "OVX",
+      "source_controls": {
+        "1": "Oil/OVX/1",
+        "2": "Oil/OVX/2"
+      },
+      "status": "invalid",
+      "error": "Unknown function or incorrect argument count: log"
+    },
+    {
+      "id": "oil-web-47",
+      "industry": "Oil",
+      "arm": "web",
+      "seed": 47,
+      "source_symbol": "OVX",
+      "source_controls": {
+        "1": "Oil/OVX/1",
+        "2": "Oil/OVX/2"
+      },
+      "status": "invalid",
+      "error": "Unknown function or incorrect argument count: log"
+    },
+    {
+      "id": "banks-raw-31",
+      "industry": "Banks",
+      "arm": "raw",
+      "seed": 31,
+      "source_symbol": null,
+      "status": "invalid",
+      "error": "Unknown function or incorrect argument count: log"
+    },
+    {
+      "id": "banks-raw-47",
+      "industry": "Banks",
+      "arm": "raw",
+      "seed": 47,
+      "source_symbol": null,
+      "status": "invalid",
+      "error": "Unknown function or incorrect argument count: log"
+    },
+    {
+      "id": "banks-web-31",
+      "industry": "Banks",
+      "arm": "web",
+      "seed": 31,
+      "source_symbol": "VIX",
+      "source_controls": {
+        "1": "Banks/VIX/1",
+        "2": "Banks/VIX/2"
+      },
+      "status": "invalid",
+      "error": "Unknown function or incorrect argument count: log"
+    },
+    {
+      "id": "banks-web-47",
+      "industry": "Banks",
+      "arm": "web",
+      "seed": 47,
+      "source_symbol": "VIX",
+      "source_controls": {
+        "1": "Banks/VIX/1",
+        "2": "Banks/VIX/2"
+      },
+      "status": "invalid",
+      "error": "Unknown function or incorrect argument count: log"
+    }
+  ],
+  "same_source_controls": {
+    "Oil/OVX/1": {
+      "mse": 0.6171632112749962,
+      "baseline_mse": 0.5796141766033285,
+      "gain": -0.06478280930206637,
+      "validation_mse": 1.0098552925010442,
+      "validation_gain": 0.062167279587933555,
+      "validation_alpha_by_year": {
+        "2019": 0.1,
+        "2020": 0.1
+      },
+      "n_eval": 748,
+      "evaluation_start": "2021-01-04",
+      "evaluation_end": "2023-12-21",
+      "n_added": 1,
+      "features": [
+        "log_rv_1",
+        "log_rv_5",
+        "log_rv_22",
+        "external_level"
+      ],
+      "active": [
+        "external_level"
+      ],
+      "alpha": 0.1,
+      "drop_one_gain": {
+        "external_level": -0.06478280930206647
+      },
+      "validation_drop_one_gain": {
+        "external_level": 0.06216727958793352
+      }
+    },
+    "Oil/OVX/2": {
+      "mse": 0.6171632112749962,
+      "baseline_mse": 0.5796141766033285,
+      "gain": -0.06478280930206637,
+      "validation_mse": 1.0220598290103442,
+      "validation_gain": 0.050833166907751304,
+      "validation_alpha_by_year": {
+        "2019": 0.01,
+        "2020": 0.1
+      },
+      "n_eval": 748,
+      "evaluation_start": "2021-01-04",
+      "evaluation_end": "2023-12-21",
+      "n_added": 2,
+      "features": [
+        "log_rv_1",
+        "log_rv_5",
+        "log_rv_22",
+        "external_level",
+        "external_change_5"
+      ],
+      "active": [
+        "external_level"
+      ],
+      "alpha": 0.1,
+      "drop_one_gain": {
+        "external_level": -0.05765540751795277,
+        "external_change_5": 0.0
+      },
+      "validation_drop_one_gain": {
+        "external_level": 0.052005310404973214,
+        "external_change_5": -0.011334112680182196
+      }
+    },
+    "Banks/VIX/1": {
+      "mse": 0.656586735402131,
+      "baseline_mse": 0.8080017040037378,
+      "gain": 0.18739436792191022,
+      "validation_mse": 0.9860310852306577,
+      "validation_gain": 0.22280000857296134,
+      "validation_alpha_by_year": {
+        "2019": 0.001,
+        "2020": 0.001
+      },
+      "n_eval": 748,
+      "evaluation_start": "2021-01-04",
+      "evaluation_end": "2023-12-21",
+      "n_added": 1,
+      "features": [
+        "log_rv_1",
+        "log_rv_5",
+        "log_rv_22",
+        "external_level"
+      ],
+      "active": [
+        "external_level"
+      ],
+      "alpha": 0.1,
+      "drop_one_gain": {
+        "external_level": 0.18739436792191025
+      },
+      "validation_drop_one_gain": {
+        "external_level": 0.22280000857296137
+      }
+    },
+    "Banks/VIX/2": {
+      "mse": 0.656586735402131,
+      "baseline_mse": 0.8080017040037378,
+      "gain": 0.18739436792191022,
+      "validation_mse": 1.0037532172872057,
+      "validation_gain": 0.20883123914091462,
+      "validation_alpha_by_year": {
+        "2019": 0.001,
+        "2020": 0.001
+      },
+      "n_eval": 748,
+      "evaluation_start": "2021-01-04",
+      "evaluation_end": "2023-12-21",
+      "n_added": 2,
+      "features": [
+        "log_rv_1",
+        "log_rv_5",
+        "log_rv_22",
+        "external_level",
+        "external_change_5"
+      ],
+      "active": [
+        "external_level"
+      ],
+      "alpha": 0.1,
+      "drop_one_gain": {
+        "external_level": 0.14483401498291257,
+        "external_change_5": 0.0
+      },
+      "validation_drop_one_gain": {
+        "external_level": 0.0758719812942746,
+        "external_change_5": -0.013968769432046757
+      }
+    }
+  },
+  "expanded_start_baselines": {
+    "Oil": {
+      "mse": 0.5968213748373895,
+      "baseline_mse": 0.5796141766033285,
+      "gain": -0.029687331553722718,
+      "validation_mse": 1.1077965345013392,
+      "validation_gain": -0.028788822843522688,
+      "validation_alpha_by_year": {
+        "2019": 0.1,
+        "2020": 0.1
+      },
+      "n_eval": 748,
+      "evaluation_start": "2021-01-04",
+      "evaluation_end": "2023-12-21",
+      "n_added": 2,
+      "features": [
+        "log_rv_1",
+        "log_rv_5",
+        "log_rv_22",
+        "market_log_rv_5",
+        "downside_log_rv_22"
+      ],
+      "active": [
+        "market_log_rv_5",
+        "downside_log_rv_22"
+      ],
+      "alpha": 0.001,
+      "drop_one_gain": {
+        "market_log_rv_5": 0.008460234496367658,
+        "downside_log_rv_22": -0.03163400268741723
+      },
+      "validation_drop_one_gain": {
+        "market_log_rv_5": -0.005847831301250494,
+        "downside_log_rv_22": -0.024481112567064492
+      }
+    },
+    "Banks": {
+      "mse": 0.7853707189014216,
+      "baseline_mse": 0.8080017040037378,
+      "gain": 0.028008585860867852,
+      "validation_mse": 1.2224573562023622,
+      "validation_gain": 0.036446354489782506,
+      "validation_alpha_by_year": {
+        "2019": 0.1,
+        "2020": 0.1
+      },
+      "n_eval": 748,
+      "evaluation_start": "2021-01-04",
+      "evaluation_end": "2023-12-21",
+      "n_added": 2,
+      "features": [
+        "log_rv_1",
+        "log_rv_5",
+        "log_rv_22",
+        "market_log_rv_5",
+        "downside_log_rv_22"
+      ],
+      "active": [
+        "market_log_rv_5",
+        "downside_log_rv_22"
+      ],
+      "alpha": 0.001,
+      "drop_one_gain": {
+        "market_log_rv_5": -0.011671252910189852,
+        "downside_log_rv_22": 0.03515113137697482
+      },
+      "validation_drop_one_gain": {
+        "market_log_rv_5": 0.02353130989990082,
+        "downside_log_rv_22": 0.003751828511109952
+      }
+    }
+  },
+  "summary": {
+    "Oil/raw": {
+      "assigned": 2,
+      "valid": 0,
+      "invalid": 2,
+      "missing": 0,
+      "mean_development_gain": 0.0,
+      "external_sets": 0,
+      "reward_selections": [
+        {
+          "weight": 0.0,
+          "selected_on_validation": "baseline",
+          "validation_reward": 0.0,
+          "development_gain": 0.0
+        },
+        {
+          "weight": 0.0025,
+          "selected_on_validation": "baseline",
+          "validation_reward": 0.0,
+          "development_gain": 0.0
+        },
+        {
+          "weight": 0.01,
+          "selected_on_validation": "baseline",
+          "validation_reward": 0.0,
+          "development_gain": 0.0
+        }
+      ]
+    },
+    "Oil/web": {
+      "assigned": 2,
+      "valid": 0,
+      "invalid": 2,
+      "missing": 0,
+      "mean_development_gain": 0.0,
+      "external_sets": 0,
+      "reward_selections": [
+        {
+          "weight": 0.0,
+          "selected_on_validation": "baseline",
+          "validation_reward": 0.0,
+          "development_gain": 0.0
+        },
+        {
+          "weight": 0.0025,
+          "selected_on_validation": "baseline",
+          "validation_reward": 0.0,
+          "development_gain": 0.0
+        },
+        {
+          "weight": 0.01,
+          "selected_on_validation": "baseline",
+          "validation_reward": 0.0,
+          "development_gain": 0.0
+        }
+      ]
+    },
+    "Banks/raw": {
+      "assigned": 2,
+      "valid": 0,
+      "invalid": 2,
+      "missing": 0,
+      "mean_development_gain": 0.0,
+      "external_sets": 0,
+      "reward_selections": [
+        {
+          "weight": 0.0,
+          "selected_on_validation": "baseline",
+          "validation_reward": 0.0,
+          "development_gain": 0.0
+        },
+        {
+          "weight": 0.0025,
+          "selected_on_validation": "baseline",
+          "validation_reward": 0.0,
+          "development_gain": 0.0
+        },
+        {
+          "weight": 0.01,
+          "selected_on_validation": "baseline",
+          "validation_reward": 0.0,
+          "development_gain": 0.0
+        }
+      ]
+    },
+    "Banks/web": {
+      "assigned": 2,
+      "valid": 0,
+      "invalid": 2,
+      "missing": 0,
+      "mean_development_gain": 0.0,
+      "external_sets": 0,
+      "reward_selections": [
+        {
+          "weight": 0.0,
+          "selected_on_validation": "baseline",
+          "validation_reward": 0.0,
+          "development_gain": 0.0
+        },
+        {
+          "weight": 0.0025,
+          "selected_on_validation": "baseline",
+          "validation_reward": 0.0,
+          "development_gain": 0.0
+        },
+        {
+          "weight": 0.01,
+          "selected_on_validation": "baseline",
+          "validation_reward": 0.0,
+          "development_gain": 0.0
+        }
+      ]
+    }
+  }
+}

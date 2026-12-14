@@ -1,0 +1,1226 @@
+{
+  "sha256": "210498f8c47c90ab2fa479052d9b8879bb50eb852063c3700dd67ce72655602f",
+  "payload": {
+    "pretest_sha256": "8bf1dc56b37f2652d3dd9ad7da3a1690cf5c995ba6835228dbe017711c80b642",
+    "n_train": 512,
+    "n_valid": 128,
+    "n_train_groups": 8,
+    "n_valid_groups": 2,
+    "training_columns": {
+      "raw": [
+        "raw/compact",
+        "raw/surface",
+        "raw/wall",
+        "raw/roof",
+        "raw/height",
+        "raw/glass",
+        "raw/orient3",
+        "raw/orient4",
+        "raw/orient5",
+        "raw/dist1",
+        "raw/dist2",
+        "raw/dist3",
+        "raw/dist4",
+        "raw/dist5"
+      ],
+      "full": [
+        "raw/compact",
+        "raw/surface",
+        "raw/wall",
+        "raw/roof",
+        "raw/height",
+        "raw/glass",
+        "raw/orient3",
+        "raw/orient4",
+        "raw/orient5",
+        "raw/dist1",
+        "raw/dist2",
+        "raw/dist3",
+        "raw/dist4",
+        "raw/dist5",
+        "square/compact",
+        "signed_log1p/compact",
+        "signed_sqrt/compact",
+        "hinge25/compact",
+        "hinge50/compact",
+        "hinge75/compact",
+        "square/surface",
+        "signed_log1p/surface",
+        "signed_sqrt/surface",
+        "hinge25/surface",
+        "hinge50/surface",
+        "hinge75/surface",
+        "square/wall",
+        "signed_log1p/wall",
+        "signed_sqrt/wall",
+        "hinge25/wall",
+        "hinge50/wall",
+        "hinge75/wall",
+        "square/roof",
+        "signed_log1p/roof",
+        "signed_sqrt/roof",
+        "square/glass",
+        "signed_log1p/glass",
+        "signed_sqrt/glass",
+        "hinge25/glass",
+        "hinge50/glass",
+        "product/compact/surface",
+        "ratio/compact/surface",
+        "ratio/surface/compact",
+        "product/compact/wall",
+        "ratio/compact/wall",
+        "ratio/wall/compact",
+        "product/compact/roof",
+        "ratio/compact/roof",
+        "ratio/roof/compact",
+        "product/compact/height",
+        "ratio/compact/height",
+        "ratio/height/compact",
+        "product/compact/glass",
+        "ratio/compact/glass",
+        "ratio/glass/compact",
+        "product/compact/orient3",
+        "ratio/compact/orient3",
+        "ratio/orient3/compact",
+        "product/compact/orient4",
+        "ratio/compact/orient4",
+        "ratio/orient4/compact",
+        "product/compact/orient5",
+        "ratio/compact/orient5",
+        "ratio/orient5/compact",
+        "product/compact/dist1",
+        "ratio/compact/dist1",
+        "ratio/dist1/compact",
+        "product/compact/dist2",
+        "ratio/compact/dist2",
+        "ratio/dist2/compact",
+        "product/compact/dist3",
+        "ratio/compact/dist3",
+        "ratio/dist3/compact",
+        "product/compact/dist4",
+        "ratio/compact/dist4",
+        "ratio/dist4/compact",
+        "product/compact/dist5",
+        "ratio/compact/dist5",
+        "ratio/dist5/compact",
+        "product/surface/wall",
+        "ratio/surface/wall",
+        "ratio/wall/surface",
+        "product/surface/roof",
+        "ratio/surface/roof",
+        "ratio/roof/surface",
+        "product/surface/height",
+        "ratio/surface/height",
+        "ratio/height/surface",
+        "product/surface/glass",
+        "ratio/surface/glass",
+        "ratio/glass/surface",
+        "product/surface/orient3",
+        "ratio/surface/orient3",
+        "ratio/orient3/surface",
+        "product/surface/orient4",
+        "ratio/surface/orient4",
+        "ratio/orient4/surface",
+        "product/surface/orient5",
+        "ratio/surface/orient5",
+        "ratio/orient5/surface",
+        "product/surface/dist1",
+        "ratio/surface/dist1",
+        "ratio/dist1/surface",
+        "product/surface/dist2",
+        "ratio/surface/dist2",
+        "ratio/dist2/surface",
+        "product/surface/dist3",
+        "ratio/surface/dist3",
+        "ratio/dist3/surface",
+        "product/surface/dist4",
+        "ratio/surface/dist4",
+        "ratio/dist4/surface",
+        "product/surface/dist5",
+        "ratio/surface/dist5",
+        "ratio/dist5/surface",
+        "product/wall/roof",
+        "ratio/wall/roof",
+        "ratio/roof/wall",
+        "product/wall/height",
+        "ratio/wall/height",
+        "ratio/height/wall",
+        "product/wall/glass",
+        "ratio/wall/glass",
+        "ratio/glass/wall",
+        "product/wall/orient3",
+        "ratio/wall/orient3",
+        "ratio/orient3/wall",
+        "product/wall/orient4",
+        "ratio/wall/orient4",
+        "ratio/orient4/wall",
+        "product/wall/orient5",
+        "ratio/wall/orient5",
+        "ratio/orient5/wall",
+        "product/wall/dist1",
+        "ratio/wall/dist1",
+        "ratio/dist1/wall",
+        "product/wall/dist2",
+        "ratio/wall/dist2",
+        "ratio/dist2/wall",
+        "product/wall/dist3",
+        "ratio/wall/dist3",
+        "ratio/dist3/wall",
+        "product/wall/dist4",
+        "ratio/wall/dist4",
+        "ratio/dist4/wall",
+        "product/wall/dist5",
+        "ratio/wall/dist5",
+        "ratio/dist5/wall",
+        "ratio/roof/height",
+        "ratio/height/roof",
+        "product/roof/glass",
+        "ratio/roof/glass",
+        "ratio/glass/roof",
+        "product/roof/orient3",
+        "ratio/roof/orient3",
+        "ratio/orient3/roof",
+        "product/roof/orient4",
+        "ratio/roof/orient4",
+        "ratio/orient4/roof",
+        "product/roof/orient5",
+        "ratio/roof/orient5",
+        "ratio/orient5/roof",
+        "product/roof/dist1",
+        "ratio/roof/dist1",
+        "ratio/dist1/roof",
+        "product/roof/dist2",
+        "ratio/roof/dist2",
+        "ratio/dist2/roof",
+        "product/roof/dist3",
+        "ratio/roof/dist3",
+        "ratio/dist3/roof",
+        "product/roof/dist4",
+        "ratio/roof/dist4",
+        "ratio/dist4/roof",
+        "product/roof/dist5",
+        "ratio/roof/dist5",
+        "ratio/dist5/roof",
+        "product/height/glass",
+        "ratio/height/glass",
+        "ratio/glass/height",
+        "product/height/orient3",
+        "ratio/height/orient3",
+        "ratio/orient3/height",
+        "product/height/orient4",
+        "ratio/height/orient4",
+        "ratio/orient4/height",
+        "product/height/orient5",
+        "ratio/height/orient5",
+        "ratio/orient5/height",
+        "product/height/dist1",
+        "ratio/height/dist1",
+        "ratio/dist1/height",
+        "product/height/dist2",
+        "ratio/height/dist2",
+        "ratio/dist2/height",
+        "product/height/dist3",
+        "ratio/height/dist3",
+        "ratio/dist3/height",
+        "product/height/dist4",
+        "ratio/height/dist4",
+        "ratio/dist4/height",
+        "product/height/dist5",
+        "ratio/height/dist5",
+        "ratio/dist5/height",
+        "product/glass/orient3",
+        "ratio/glass/orient3",
+        "ratio/orient3/glass",
+        "product/glass/orient4",
+        "ratio/glass/orient4",
+        "ratio/orient4/glass",
+        "product/glass/orient5",
+        "ratio/glass/orient5",
+        "ratio/orient5/glass",
+        "product/glass/dist1",
+        "ratio/glass/dist1",
+        "ratio/dist1/glass",
+        "product/glass/dist2",
+        "ratio/glass/dist2",
+        "ratio/dist2/glass",
+        "product/glass/dist3",
+        "ratio/glass/dist3",
+        "ratio/dist3/glass",
+        "product/glass/dist4",
+        "ratio/glass/dist4",
+        "ratio/dist4/glass",
+        "product/glass/dist5",
+        "ratio/glass/dist5",
+        "ratio/dist5/glass",
+        "product/orient3/dist1",
+        "ratio/orient3/dist1",
+        "ratio/dist1/orient3",
+        "product/orient3/dist2",
+        "ratio/orient3/dist2",
+        "ratio/dist2/orient3",
+        "product/orient3/dist3",
+        "ratio/orient3/dist3",
+        "ratio/dist3/orient3",
+        "product/orient3/dist4",
+        "ratio/orient3/dist4",
+        "ratio/dist4/orient3",
+        "product/orient3/dist5",
+        "ratio/orient3/dist5",
+        "ratio/dist5/orient3",
+        "product/orient4/dist1",
+        "ratio/orient4/dist1",
+        "ratio/dist1/orient4",
+        "product/orient4/dist2",
+        "ratio/orient4/dist2",
+        "ratio/dist2/orient4",
+        "product/orient4/dist3",
+        "ratio/orient4/dist3",
+        "ratio/dist3/orient4",
+        "product/orient4/dist4",
+        "ratio/orient4/dist4",
+        "ratio/dist4/orient4",
+        "product/orient4/dist5",
+        "ratio/orient4/dist5",
+        "ratio/dist5/orient4",
+        "product/orient5/dist1",
+        "ratio/orient5/dist1",
+        "ratio/dist1/orient5",
+        "product/orient5/dist2",
+        "ratio/orient5/dist2",
+        "ratio/dist2/orient5",
+        "product/orient5/dist3",
+        "ratio/orient5/dist3",
+        "ratio/dist3/orient5",
+        "product/orient5/dist4",
+        "ratio/orient5/dist4",
+        "ratio/dist4/orient5",
+        "product/orient5/dist5",
+        "ratio/orient5/dist5",
+        "ratio/dist5/orient5"
+      ]
+    },
+    "search_sets": [
+      [
+        "(sqrt(glass))*(sq(roof))",
+        "(log(wall))*(1/surface)",
+        "(sq(compact))*(sqrt(surface))"
+      ],
+      [
+        "(sq(wall)*sq(sq(wall)))*(sq(glass))",
+        "(sq(glass)*sq(sq(glass)))*(wall*sq(sq(wall)))",
+        "(sqrt(glass))*(sq(sq(wall)))"
+      ]
+    ],
+    "skipped_candidates": [],
+    "candidates": {
+      "raw": {
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 14,
+        "columns_sha256": "964b191b72eaa6284d01f06540c1752d8df421d2e0a12bafbdefd564c83350c8",
+        "alpha_ratio": 0.3,
+        "validation_mse": 35.30638130676659,
+        "validation_n_active": 1,
+        "validation_active_formulas": []
+      },
+      "full": {
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 273,
+        "columns_sha256": "dce6741e5b356af215c6ce9b838cc7de42d4ed38f3b2789c2c9afcbe2c0e2be8",
+        "alpha_ratio": 0.3,
+        "validation_mse": 24.989993061474536,
+        "validation_n_active": 4,
+        "validation_active_formulas": []
+      },
+      "greedy": {
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [
+          "ratio/glass/roof"
+        ],
+        "formulas": [],
+        "formula_checks": [],
+        "n_compiled": 0,
+        "n_retained": 0,
+        "n_columns": 15,
+        "columns_sha256": "5772791c81f8790daf4ef57ca93ea75ee6e71578060a92c0097711e17478b907",
+        "alpha_ratio": 0.3,
+        "validation_mse": 33.74707869028779,
+        "validation_n_active": 2,
+        "validation_active_formulas": []
+      },
+      "hgb": {
+        "kind": "hgb",
+        "max_leaf_nodes": 15,
+        "validation_mse": 137.9149870864599
+      },
+      "forest_0": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 1,
+          "max_features": 1.0
+        },
+        "validation_mse": 135.96469417704878,
+        "converged": true
+      },
+      "forest_1": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 1,
+          "max_features": 0.5
+        },
+        "validation_mse": 124.42933946553828,
+        "converged": true
+      },
+      "forest_2": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        "validation_mse": 134.63771470126267,
+        "converged": true
+      },
+      "forest_3": {
+        "kind": "forest",
+        "params": {
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "validation_mse": 125.22834225031299,
+        "converged": true
+      },
+      "boost_0": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 7,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 136.46953746415798,
+        "converged": true
+      },
+      "boost_1": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 7,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 135.26834659165792,
+        "converged": true
+      },
+      "boost_2": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 138.06908408417266,
+        "converged": true
+      },
+      "boost_3": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 137.2887544889034,
+        "converged": true
+      },
+      "boost_4": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 137.6766821510811,
+        "converged": true
+      },
+      "boost_5": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 137.2594617229024,
+        "converged": true
+      },
+      "boost_6": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 63,
+          "learning_rate": 0.03
+        },
+        "validation_mse": 137.6766821510811,
+        "converged": true
+      },
+      "boost_7": {
+        "kind": "boost",
+        "params": {
+          "max_leaf_nodes": 63,
+          "learning_rate": 0.1
+        },
+        "validation_mse": 137.2594617229024,
+        "converged": true
+      },
+      "mlp_0": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 0.0001
+        },
+        "validation_mse": 252.58638053039635,
+        "converged": true
+      },
+      "mlp_1": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 0.01
+        },
+        "validation_mse": 252.90582824880983,
+        "converged": true
+      },
+      "mlp_2": {
+        "kind": "mlp",
+        "params": {
+          "alpha": 1.0
+        },
+        "validation_mse": 225.48863716267374,
+        "converged": true
+      },
+      "kernel_0": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.03,
+          "alpha": 0.001
+        },
+        "validation_mse": 174.88839823144042,
+        "converged": true
+      },
+      "kernel_1": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.03,
+          "alpha": 0.1
+        },
+        "validation_mse": 88.15573623453588,
+        "converged": true
+      },
+      "kernel_2": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.1,
+          "alpha": 0.001
+        },
+        "validation_mse": 277.3224165896739,
+        "converged": true
+      },
+      "kernel_3": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.1,
+          "alpha": 0.1
+        },
+        "validation_mse": 162.98676566333302,
+        "converged": true
+      },
+      "kernel_4": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.3,
+          "alpha": 0.001
+        },
+        "validation_mse": 186.5554521170535,
+        "converged": true
+      },
+      "kernel_5": {
+        "kind": "kernel",
+        "params": {
+          "gamma": 0.3,
+          "alpha": 0.1
+        },
+        "validation_mse": 186.9104508764077,
+        "converged": true
+      },
+      "spline_0": {
+        "kind": "spline",
+        "params": {
+          "knots": 4
+        },
+        "alpha_ratio": 0.3,
+        "columns": 125,
+        "validation_mse": 59.99129045766543,
+        "converged": false
+      },
+      "spline_1": {
+        "kind": "spline",
+        "params": {
+          "knots": 8
+        },
+        "alpha_ratio": 0.3,
+        "columns": 145,
+        "validation_mse": 59.99128690582582,
+        "converged": true
+      },
+      "poly_0": {
+        "kind": "poly",
+        "params": {
+          "degree": 2
+        },
+        "alpha_ratio": 0.3,
+        "columns": 29,
+        "validation_mse": 52.46133004779969,
+        "converged": true
+      },
+      "poly_1": {
+        "kind": "poly",
+        "params": {
+          "degree": 3
+        },
+        "alpha_ratio": 0.3,
+        "columns": 64,
+        "validation_mse": 52.46132629244643,
+        "converged": false
+      },
+      "poly_2": {
+        "kind": "poly",
+        "params": {
+          "degree": 4
+        },
+        "alpha_ratio": 1.0,
+        "columns": 134,
+        "validation_mse": 73.26757492713928,
+        "converged": true
+      },
+      "poly_3": {
+        "kind": "poly",
+        "params": {
+          "degree": 6
+        },
+        "alpha_ratio": 1.0,
+        "columns": 470,
+        "validation_mse": 73.26757492713928,
+        "converged": false
+      },
+      "codex_1_raw": {
+        "arm": "codex",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "surface/height",
+          "glass*wall",
+          "roof*height"
+        ],
+        "formula_checks": [
+          {
+            "formula": "surface/height",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "glass*wall",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "roof*height",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 17,
+        "columns_sha256": "74e1b62e556ae269dda33f34ee7f24da9ee7a5e480f1c2fe9144d5aeb30c0bbb",
+        "alpha_ratio": 0.3,
+        "validation_mse": 35.30638130676659,
+        "validation_n_active": 1,
+        "validation_active_formulas": []
+      },
+      "codex_1_full": {
+        "arm": "codex",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "surface/height",
+          "glass*wall",
+          "roof*height"
+        ],
+        "formula_checks": [
+          {
+            "formula": "surface/height",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "glass*wall",
+            "compiled": true,
+            "reason": "affine_duplicate:product/wall/glass"
+          },
+          {
+            "formula": "roof*height",
+            "compiled": true,
+            "reason": "affine_duplicate:hinge75/compact"
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 1,
+        "n_columns": 274,
+        "columns_sha256": "e5430ee1ea6ece42dbb3af3216bd56c96fbbf8710453bd94a649dbc95e15bdee",
+        "alpha_ratio": 0.3,
+        "validation_mse": 24.989993061474536,
+        "validation_n_active": 4,
+        "validation_active_formulas": []
+      },
+      "codex_2_raw": {
+        "arm": "codex",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "wall/(0.1+roof)",
+          "height*sqrt(roof)",
+          "glass*dist1"
+        ],
+        "formula_checks": [
+          {
+            "formula": "wall/(0.1+roof)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "height*sqrt(roof)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "glass*dist1",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 17,
+        "columns_sha256": "b643e632d6c619087ff2b14d1870e3e9bbea1e45bf9c64bb06be814d7a983ad6",
+        "alpha_ratio": 0.3,
+        "validation_mse": 46.01746855366656,
+        "validation_n_active": 2,
+        "validation_active_formulas": [
+          "height*sqrt(roof)"
+        ]
+      },
+      "codex_2_full": {
+        "arm": "codex",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "wall/(0.1+roof)",
+          "height*sqrt(roof)",
+          "glass*dist1"
+        ],
+        "formula_checks": [
+          {
+            "formula": "wall/(0.1+roof)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "height*sqrt(roof)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "glass*dist1",
+            "compiled": true,
+            "reason": "affine_duplicate:product/glass/dist1"
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 2,
+        "n_columns": 275,
+        "columns_sha256": "cbe79fb2ec62118a26024f9ce7c33125a32481dcbe1f47993d2d8caeb8416682",
+        "alpha_ratio": 0.3,
+        "validation_mse": 28.631176177701633,
+        "validation_n_active": 3,
+        "validation_active_formulas": [
+          "height*sqrt(roof)"
+        ]
+      },
+      "qwen_1_raw": {
+        "arm": "qwen",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(glass + 0.01) * (surface - wall - roof) / (height + 1)",
+          "abs(orient3 - orient4) * (dist1 + dist3) * sqrt(wall * roof)",
+          "exp(-0.01 * (compact + glass)) * (surface + wall + roof) / (height * (orient5 + 1))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(glass + 0.01) * (surface - wall - roof) / (height + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(orient3 - orient4) * (dist1 + dist3) * sqrt(wall * roof)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "exp(-0.01 * (compact + glass)) * (surface + wall + roof) / (height * (orient5 + 1))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 17,
+        "columns_sha256": "29da2afe16b2f7101216af2ea779dd5161299b8e3561e43fa8b2558cd2eb86a5",
+        "alpha_ratio": 0.3,
+        "validation_mse": 34.47833358548876,
+        "validation_n_active": 2,
+        "validation_active_formulas": [
+          "log(glass + 0.01) * (surface - wall - roof) / (height + 1)"
+        ]
+      },
+      "qwen_1_full": {
+        "arm": "qwen",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(glass + 0.01) * (surface - wall - roof) / (height + 1)",
+          "abs(orient3 - orient4) * (dist1 + dist3) * sqrt(wall * roof)",
+          "exp(-0.01 * (compact + glass)) * (surface + wall + roof) / (height * (orient5 + 1))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(glass + 0.01) * (surface - wall - roof) / (height + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(orient3 - orient4) * (dist1 + dist3) * sqrt(wall * roof)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "exp(-0.01 * (compact + glass)) * (surface + wall + roof) / (height * (orient5 + 1))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 276,
+        "columns_sha256": "77385611d52157afe678b0854b2c05998eccb5d4587f15968d972751bec8c165",
+        "alpha_ratio": 0.3,
+        "validation_mse": 24.989982622704296,
+        "validation_n_active": 4,
+        "validation_active_formulas": []
+      },
+      "qwen_2_raw": {
+        "arm": "qwen",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(glass + 1e-5) * (surface - wall - roof) / (height + 1)",
+          "abs(orient3 - orient4) * (dist1 + dist3) * sqrt(glass)",
+          "exp(-0.1 * (wall + roof)) * (surface * 0.01 + orient5 * 0.1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(glass + 1e-5) * (surface - wall - roof) / (height + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(orient3 - orient4) * (dist1 + dist3) * sqrt(glass)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "exp(-0.1 * (wall + roof)) * (surface * 0.01 + orient5 * 0.1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 17,
+        "columns_sha256": "e9bc6b29cb5b851c5e676725f23da93d61466e5b1c99107bcbb04710f3dcca86",
+        "alpha_ratio": 0.3,
+        "validation_mse": 35.30638130676659,
+        "validation_n_active": 1,
+        "validation_active_formulas": []
+      },
+      "qwen_2_full": {
+        "arm": "qwen",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(glass + 1e-5) * (surface - wall - roof) / (height + 1)",
+          "abs(orient3 - orient4) * (dist1 + dist3) * sqrt(glass)",
+          "exp(-0.1 * (wall + roof)) * (surface * 0.01 + orient5 * 0.1)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(glass + 1e-5) * (surface - wall - roof) / (height + 1)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(orient3 - orient4) * (dist1 + dist3) * sqrt(glass)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "exp(-0.1 * (wall + roof)) * (surface * 0.01 + orient5 * 0.1)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 276,
+        "columns_sha256": "4ccb4a15f136a9713d5bca635ae848ab0bb625242b50168f819441d3fc55ab63",
+        "alpha_ratio": 0.3,
+        "validation_mse": 24.989982622704296,
+        "validation_n_active": 4,
+        "validation_active_formulas": []
+      },
+      "conditioned_1_raw": {
+        "arm": "conditioned",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(surface * (1 - compact))",
+          "sqrt(wall + roof) * (orient3 + orient4 + orient5)",
+          "abs(glass - 0.5) * (dist1 + dist2 + dist3 + dist4 + dist5)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(surface * (1 - compact))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(wall + roof) * (orient3 + orient4 + orient5)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(glass - 0.5) * (dist1 + dist2 + dist3 + dist4 + dist5)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 17,
+        "columns_sha256": "b8907c89141e42b2b0496e34100827578b0d9e8fbc85dc166e5efd4684a126b1",
+        "alpha_ratio": 0.3,
+        "validation_mse": 35.30638130676659,
+        "validation_n_active": 1,
+        "validation_active_formulas": []
+      },
+      "conditioned_1_full": {
+        "arm": "conditioned",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(surface * (1 - compact))",
+          "sqrt(wall + roof) * (orient3 + orient4 + orient5)",
+          "abs(glass - 0.5) * (dist1 + dist2 + dist3 + dist4 + dist5)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(surface * (1 - compact))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(wall + roof) * (orient3 + orient4 + orient5)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(glass - 0.5) * (dist1 + dist2 + dist3 + dist4 + dist5)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 276,
+        "columns_sha256": "cfaac25c08aa08fdeefa1995a9bb56c1776b004e683113f6e5bb4f1bfff33062",
+        "alpha_ratio": 0.3,
+        "validation_mse": 24.989993061474536,
+        "validation_n_active": 4,
+        "validation_active_formulas": []
+      },
+      "conditioned_2_raw": {
+        "arm": "conditioned",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "log(surface * (1 - compact))",
+          "sqrt(wall + roof) * (orient3 + orient4 + orient5)",
+          "abs(glass - 0.1) * (dist1 + dist3 + dist5)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(surface * (1 - compact))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(wall + roof) * (orient3 + orient4 + orient5)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(glass - 0.1) * (dist1 + dist3 + dist5)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 17,
+        "columns_sha256": "160c8843e787c2801f55bcc76bc21c26b136c0cbb8fad5cfd0d47bdbdaa54f2a",
+        "alpha_ratio": 0.3,
+        "validation_mse": 35.30638130676659,
+        "validation_n_active": 1,
+        "validation_active_formulas": []
+      },
+      "conditioned_2_full": {
+        "arm": "conditioned",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "log(surface * (1 - compact))",
+          "sqrt(wall + roof) * (orient3 + orient4 + orient5)",
+          "abs(glass - 0.1) * (dist1 + dist3 + dist5)"
+        ],
+        "formula_checks": [
+          {
+            "formula": "log(surface * (1 - compact))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "sqrt(wall + roof) * (orient3 + orient4 + orient5)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "abs(glass - 0.1) * (dist1 + dist3 + dist5)",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 276,
+        "columns_sha256": "083c03f762c66828a5bfe2b00b0339e65030298b950d070703f9ee37c1da167a",
+        "alpha_ratio": 0.3,
+        "validation_mse": 24.989993061474536,
+        "validation_n_active": 4,
+        "validation_active_formulas": []
+      },
+      "search_1_raw": {
+        "arm": "search",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "(sqrt(glass))*(sq(roof))",
+          "(log(wall))*(1/surface)",
+          "(sq(compact))*(sqrt(surface))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(sqrt(glass))*(sq(roof))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(log(wall))*(1/surface)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sq(compact))*(sqrt(surface))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 17,
+        "columns_sha256": "0e2ad0b1b781ee4c64a02e65298ca20d907efd7eb7b071861f4da70b1374e84e",
+        "alpha_ratio": 0.3,
+        "validation_mse": 35.30638130676659,
+        "validation_n_active": 1,
+        "validation_active_formulas": []
+      },
+      "search_1_full": {
+        "arm": "search",
+        "set": 1,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "(sqrt(glass))*(sq(roof))",
+          "(log(wall))*(1/surface)",
+          "(sq(compact))*(sqrt(surface))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(sqrt(glass))*(sq(roof))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(log(wall))*(1/surface)",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sq(compact))*(sqrt(surface))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 276,
+        "columns_sha256": "a2145afa7d4f6d9c58f4bea093e9a2b8b3b1f13653edf82d8115900b4ce21138",
+        "alpha_ratio": 0.3,
+        "validation_mse": 24.989993061474536,
+        "validation_n_active": 4,
+        "validation_active_formulas": []
+      },
+      "search_2_raw": {
+        "arm": "search",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "raw",
+        "generic": [],
+        "formulas": [
+          "(sq(wall)*sq(sq(wall)))*(sq(glass))",
+          "(sq(glass)*sq(sq(glass)))*(wall*sq(sq(wall)))",
+          "(sqrt(glass))*(sq(sq(wall)))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(sq(wall)*sq(sq(wall)))*(sq(glass))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sq(glass)*sq(sq(glass)))*(wall*sq(sq(wall)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sqrt(glass))*(sq(sq(wall)))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 17,
+        "columns_sha256": "e1d2bb1dec9fc752de90bb1d8123aba79414f59ef09c05797ba0d04f5fc9da03",
+        "alpha_ratio": 0.3,
+        "validation_mse": 32.38396762687614,
+        "validation_n_active": 2,
+        "validation_active_formulas": [
+          "(sqrt(glass))*(sq(sq(wall)))"
+        ]
+      },
+      "search_2_full": {
+        "arm": "search",
+        "set": 2,
+        "kind": "lasso",
+        "basis": "full",
+        "generic": [],
+        "formulas": [
+          "(sq(wall)*sq(sq(wall)))*(sq(glass))",
+          "(sq(glass)*sq(sq(glass)))*(wall*sq(sq(wall)))",
+          "(sqrt(glass))*(sq(sq(wall)))"
+        ],
+        "formula_checks": [
+          {
+            "formula": "(sq(wall)*sq(sq(wall)))*(sq(glass))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sq(glass)*sq(sq(glass)))*(wall*sq(sq(wall)))",
+            "compiled": true,
+            "reason": null
+          },
+          {
+            "formula": "(sqrt(glass))*(sq(sq(wall)))",
+            "compiled": true,
+            "reason": null
+          }
+        ],
+        "n_compiled": 3,
+        "n_retained": 3,
+        "n_columns": 276,
+        "columns_sha256": "419ebce1bf0a86663919a8b0bd862dd7496f0fc108f2017aa389fc2e744cd478",
+        "alpha_ratio": 0.3,
+        "validation_mse": 24.989993061474536,
+        "validation_n_active": 4,
+        "validation_active_formulas": []
+      }
+    },
+    "methods": {
+      "classical_champion": "full",
+      "strong_champion": "full",
+      "search_plan": "search_1_full",
+      "codex_plan": "codex_1_full",
+      "qwen_plan": "qwen_1_full",
+      "search_policy": "full",
+      "codex_policy": "full",
+      "qwen_policy": "qwen_1_full"
+    }
+  }
+}

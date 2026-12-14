@@ -1,0 +1,413 @@
+{
+  "lock_sha256": "a39008c323b40c668d4e728a1969d865cf31cd27187b0731478e782de7201d05",
+  "test_period": [
+    "2016-03-01",
+    "2017-02-28"
+  ],
+  "observed_by_station": {
+    "Aotizhongxin": 310,
+    "Changping": 309,
+    "Dingling": 299
+  },
+  "station_days": 918,
+  "winners": {
+    "selection": "raw",
+    "construction": "construction_101"
+  },
+  "random_winner": "random_4",
+  "literal_selection_winner": "literal_selection_101",
+  "attempt_counts": {
+    "selection": {
+      "attempts": 5,
+      "valid": 0,
+      "better_than_raw": 0,
+      "halved_raw_mse": 0
+    },
+    "construction": {
+      "attempts": 5,
+      "valid": 4,
+      "better_than_raw": 4,
+      "halved_raw_mse": 0
+    }
+  },
+  "metrics": {
+    "raw": {
+      "mse": 2849.586415167203,
+      "mae": 36.8488409442454,
+      "gain_vs_raw": 0.0
+    },
+    "catalog": {
+      "mse": 2786.814791647898,
+      "mae": 36.34457757213634,
+      "gain_vs_raw": 0.02202832775493213
+    },
+    "analyst": {
+      "mse": 2839.6781373583412,
+      "mae": 36.51063650430934,
+      "gain_vs_raw": 0.003477093291898048
+    },
+    "random_1": {
+      "mse": 2846.31179929185,
+      "mae": 36.79301845398636,
+      "gain_vs_raw": 0.001149154788892659
+    },
+    "random_2": {
+      "mse": 2821.8010765112654,
+      "mae": 36.71458286198048,
+      "gain_vs_raw": 0.009750656624430643
+    },
+    "random_3": {
+      "mse": 2850.40835386154,
+      "mae": 36.849629829489025,
+      "gain_vs_raw": -0.00028844139976325067
+    },
+    "random_4": {
+      "mse": 2814.0369848921755,
+      "mae": 36.396934424367664,
+      "gain_vs_raw": 0.012475294690419747
+    },
+    "random_5": {
+      "mse": 2827.934789751073,
+      "mae": 36.758435116824444,
+      "gain_vs_raw": 0.00759816417599668
+    },
+    "greedy": {
+      "mse": 2806.2278389477083,
+      "mae": 36.429240598695365,
+      "gain_vs_raw": 0.015215743586056707
+    },
+    "selection_101": {
+      "mse": 2849.586415167203,
+      "mae": 36.8488409442454,
+      "gain_vs_raw": 0.0
+    },
+    "literal_selection_101": {
+      "mse": 2831.1722023324155,
+      "mae": 36.62612826229224,
+      "gain_vs_raw": 0.0064620650690837556
+    },
+    "construction_101": {
+      "mse": 2807.559955791205,
+      "mae": 36.29917137726724,
+      "gain_vs_raw": 0.014748266328161841
+    },
+    "construction_202": {
+      "mse": 2807.559955791205,
+      "mae": 36.29917137726724,
+      "gain_vs_raw": 0.014748266328161841
+    },
+    "selection_202": {
+      "mse": 2849.586415167203,
+      "mae": 36.8488409442454,
+      "gain_vs_raw": 0.0
+    },
+    "literal_selection_202": {
+      "mse": 2850.020367194459,
+      "mae": 36.85770022858074,
+      "gain_vs_raw": -0.00015228596856942112
+    },
+    "selection_303": {
+      "mse": 2849.586415167203,
+      "mae": 36.8488409442454,
+      "gain_vs_raw": 0.0
+    },
+    "literal_selection_303": {
+      "mse": 2850.407557972471,
+      "mae": 36.849684846430506,
+      "gain_vs_raw": -0.0002881620999093393
+    },
+    "construction_303": {
+      "mse": 2814.5685207030506,
+      "mae": 36.42439129782657,
+      "gain_vs_raw": 0.012288763828240623
+    },
+    "construction_404": {
+      "mse": 2849.586415167203,
+      "mae": 36.8488409442454,
+      "gain_vs_raw": 0.0
+    },
+    "selection_404": {
+      "mse": 2849.586415167203,
+      "mae": 36.8488409442454,
+      "gain_vs_raw": 0.0
+    },
+    "literal_selection_404": {
+      "mse": 2850.020367194459,
+      "mae": 36.85770022858074,
+      "gain_vs_raw": -0.00015228596856942112
+    },
+    "selection_505": {
+      "mse": 2849.586415167203,
+      "mae": 36.8488409442454,
+      "gain_vs_raw": 0.0
+    },
+    "literal_selection_505": {
+      "mse": 2850.020367194459,
+      "mae": 36.85770022858074,
+      "gain_vs_raw": -0.00015228596856942112
+    },
+    "construction_505": {
+      "mse": 2807.113215045106,
+      "mae": 36.29708211037801,
+      "gain_vs_raw": 0.014905040217776722
+    },
+    "construction_without_kernels": {
+      "mse": 2829.383652490384,
+      "mae": 36.5934252135009,
+      "gain_vs_raw": 0.007089717500507353
+    },
+    "catalog_plus_new": {
+      "mse": 2787.6381301903198,
+      "mae": 36.33344988948219,
+      "gain_vs_raw": 0.021739395109113935
+    },
+    "persistence": {
+      "mse": 6917.576978939724,
+      "mae": 56.58061002178649,
+      "gain_vs_raw": -1.4275722757942142
+    }
+  },
+  "comparisons": {
+    "construction_vs_selection": {
+      "gain": 0.014748266328161619,
+      "n_dates": 365,
+      "n_industries": 3,
+      "draws": 10000,
+      "seed": 20261207,
+      "intervals": [
+        {
+          "block_length": 14,
+          "lower": 0.0012526799164550104,
+          "upper": 0.03248923716597243,
+          "undefined_draws": 0
+        }
+      ],
+      "by_station": {
+        "Aotizhongxin": 0.01583146387812262,
+        "Changping": 0.012886108644368344,
+        "Dingling": 0.015291312859446071
+      },
+      "by_half": {
+        "mar_aug": 0.02185770180747626,
+        "sep_feb": 0.01202084147507021
+      }
+    },
+    "construction_vs_literal_selection": {
+      "gain": 0.008340095498874489,
+      "n_dates": 365,
+      "n_industries": 3,
+      "draws": 10000,
+      "seed": 20261207,
+      "intervals": [
+        {
+          "block_length": 14,
+          "lower": -0.00705579962992367,
+          "upper": 0.02390386082853291,
+          "undefined_draws": 0
+        }
+      ],
+      "by_station": {
+        "Aotizhongxin": 0.008833506976132832,
+        "Changping": 0.001215489512298995,
+        "Dingling": 0.015340105014081895
+      },
+      "by_half": {
+        "mar_aug": 0.02010548085365893,
+        "sep_feb": 0.0037970552777211175
+      }
+    },
+    "construction_vs_greedy": {
+      "gain": -0.00047470017402284626,
+      "n_dates": 365,
+      "n_industries": 3,
+      "draws": 10000,
+      "seed": 20261207,
+      "intervals": [
+        {
+          "block_length": 14,
+          "lower": -0.012514142714721677,
+          "upper": 0.012579704283136525,
+          "undefined_draws": 0
+        }
+      ],
+      "by_station": {
+        "Aotizhongxin": 0.0031244813876772914,
+        "Changping": 0.0030310663181489783,
+        "Dingling": -0.00934825528541694
+      },
+      "by_half": {
+        "mar_aug": 0.009051386595120392,
+        "sep_feb": -0.0041410173986200505
+      }
+    },
+    "construction_vs_matched_random_search": {
+      "gain": 0.0023016858469682155,
+      "n_dates": 365,
+      "n_industries": 3,
+      "draws": 10000,
+      "seed": 20261207,
+      "intervals": [
+        {
+          "block_length": 14,
+          "lower": -0.004526755828446499,
+          "upper": 0.01078835377978263,
+          "undefined_draws": 0
+        }
+      ],
+      "by_station": {
+        "Aotizhongxin": 0.007163695212414778,
+        "Changping": -0.0017514636380602244,
+        "Dingling": 6.645206611310961e-06
+      },
+      "by_half": {
+        "mar_aug": 0.006619044332585644,
+        "sep_feb": 0.0006520391382315305
+      }
+    },
+    "selection_vs_raw": {
+      "gain": 0.0,
+      "n_dates": 365,
+      "n_industries": 3,
+      "draws": 10000,
+      "seed": 20261207,
+      "intervals": [
+        {
+          "block_length": 14,
+          "lower": 0.0,
+          "upper": 0.0,
+          "undefined_draws": 0
+        }
+      ],
+      "by_station": {
+        "Aotizhongxin": 0.0,
+        "Changping": 0.0,
+        "Dingling": 0.0
+      },
+      "by_half": {
+        "mar_aug": 0.0,
+        "sep_feb": 0.0
+      }
+    },
+    "construction_vs_raw": {
+      "gain": 0.014748266328161619,
+      "n_dates": 365,
+      "n_industries": 3,
+      "draws": 10000,
+      "seed": 20261207,
+      "intervals": [
+        {
+          "block_length": 14,
+          "lower": 0.0012526799164550104,
+          "upper": 0.03248923716597243,
+          "undefined_draws": 0
+        }
+      ],
+      "by_station": {
+        "Aotizhongxin": 0.01583146387812262,
+        "Changping": 0.012886108644368344,
+        "Dingling": 0.015291312859446071
+      },
+      "by_half": {
+        "mar_aug": 0.02185770180747626,
+        "sep_feb": 0.01202084147507021
+      }
+    },
+    "catalog_vs_raw": {
+      "gain": 0.022028327754931798,
+      "n_dates": 365,
+      "n_industries": 3,
+      "draws": 10000,
+      "seed": 20261207,
+      "intervals": [
+        {
+          "block_length": 14,
+          "lower": 0.002473360470432862,
+          "upper": 0.040403274161316054,
+          "undefined_draws": 0
+        }
+      ],
+      "by_station": {
+        "Aotizhongxin": 0.014258541061192065,
+        "Changping": 0.013373916161225075,
+        "Dingling": 0.04211766282571705
+      },
+      "by_half": {
+        "mar_aug": 0.016412891929996398,
+        "sep_feb": 0.024182602770780104
+      }
+    },
+    "analyst_vs_raw": {
+      "gain": 0.003477093291897937,
+      "n_dates": 365,
+      "n_industries": 3,
+      "draws": 10000,
+      "seed": 20261207,
+      "intervals": [
+        {
+          "block_length": 14,
+          "lower": -0.011756452381314985,
+          "upper": 0.016808480809080276,
+          "undefined_draws": 0
+        }
+      ],
+      "by_station": {
+        "Aotizhongxin": 0.004780751479631085,
+        "Changping": 0.014519538779315111,
+        "Dingling": -0.01034355960057698
+      },
+      "by_half": {
+        "mar_aug": -0.009548559810400814,
+        "sep_feb": 0.008474183440943972
+      }
+    },
+    "construction_vs_without_kernels": {
+      "gain": 0.007713233474000658,
+      "n_dates": 365,
+      "n_industries": 3,
+      "draws": 10000,
+      "seed": 20261207,
+      "intervals": [
+        {
+          "block_length": 14,
+          "lower": -0.003975592565271168,
+          "upper": 0.020586276646517212,
+          "undefined_draws": 0
+        }
+      ],
+      "by_station": {
+        "Aotizhongxin": 0.01328605706888153,
+        "Changping": 0.007685335284492778,
+        "Dingling": 0.0
+      },
+      "by_half": {
+        "mar_aug": 0.003503875663282696,
+        "sep_feb": 0.00930270641680997
+      }
+    },
+    "catalog_plus_new_vs_catalog": {
+      "gain": -0.00029544071062392874,
+      "n_dates": 365,
+      "n_industries": 3,
+      "draws": 10000,
+      "seed": 20261207,
+      "intervals": [
+        {
+          "block_length": 14,
+          "lower": -0.0033378540536846356,
+          "upper": 0.0032330147683238527,
+          "undefined_draws": 0
+        }
+      ],
+      "by_station": {
+        "Aotizhongxin": 0.0,
+        "Changping": -0.0009303158699180969,
+        "Dingling": 0.0
+      },
+      "by_half": {
+        "mar_aug": 0.0008406124116489,
+        "sep_feb": -0.0007347400874671006
+      }
+    }
+  },
+  "practical_gate_passed": false
+}

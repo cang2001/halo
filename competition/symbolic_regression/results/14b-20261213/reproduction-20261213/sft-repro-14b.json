@@ -1,0 +1,46 @@
+{
+  "completed": true,
+  "model": "Qwen/Qwen3-14B",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "stop_reason": "max_budget",
+  "train_converged": false,
+  "validation_plateau": false,
+  "overfit_warning": false,
+  "steps": 320,
+  "completed_epochs": 5.0,
+  "selected_best_step": 256,
+  "best_checkpoint_path": "/model-cache/convergence/repro-14b/checkpoints/checkpoint-256",
+  "last_checkpoint_path": "/model-cache/convergence/repro-14b/checkpoints/checkpoint-320",
+  "best_validation_loss": 0.3586273800383037,
+  "last_train_probe_loss": 0.2715602427259076,
+  "train_metrics": {
+    "train_runtime": 1412.1025,
+    "train_samples_per_second": 3.626,
+    "train_steps_per_second": 0.227,
+    "total_flos": 5.459420407719936e+16,
+    "train_loss": 0.3424930771905565,
+    "epoch": 5.0
+  },
+  "initial_weights": {
+    "sha256": "61fac51470dbd57b7cb4e6cf5eeb900c676e78630719503aa1c9e32f6504fa6d",
+    "l2_norm": 109.30039714746411,
+    "parameters": 513802240
+  },
+  "terminal_weights": {
+    "sha256": "c8c3bb47ab71ca004d7a987ab7015066794ceb395590c0df1c843069f161da99",
+    "l2_norm": 110.17989578539884,
+    "parameters": 513802240
+  },
+  "weights_changed": true,
+  "max_epochs": 5,
+  "elapsed_seconds": 1414.454230892,
+  "peak_gpu_memory_bytes": 40115777536,
+  "criterion": {
+    "minimum_epochs": 4,
+    "window_points": 4,
+    "consecutive_windows": 2,
+    "relative_range": 0.005,
+    "absolute_range_floor": 0.0005,
+    "absolute_slope": 0.001
+  }
+}

@@ -1,0 +1,3534 @@
+{
+  "experiment": "designer_headroom_22_v1",
+  "horizon_sessions": 22,
+  "industries": [
+    "Aero",
+    "Chems",
+    "Insur",
+    "Mach",
+    "Steel",
+    "Util"
+  ],
+  "forecast_dates": [
+    "2021-01-04",
+    "2023-11-28"
+  ],
+  "n_dates": 731,
+  "n_industry_dates": 4386,
+  "pooled_mse": {
+    "starting": 0.25728010012683034,
+    "vix_level": 0.21324693197488873,
+    "log_vix": 0.2140997894186258,
+    "market_realized": 0.2545294306226894,
+    "log_vix_market_return": 0.21139062173549492,
+    "log_vix_designed": 0.21083695008447192,
+    "dictionary": 0.22442389561755585,
+    "dictionary_log_vix": 0.21664453463219316,
+    "dictionary_log_vix_designed": 0.21702365006320254,
+    "market_updated_vix": 0.2112664360552652,
+    "sector_scaled_vix": 0.2534127912315999,
+    "relative_return_volatility": 0.2569649209745042,
+    "qwen": 0.2558855179482364
+  },
+  "contrasts": [
+    {
+      "candidate": "market_updated_vix",
+      "comparator": "qwen",
+      "statistics": {
+        "gain": 0.17437126669277636,
+        "n_dates": 731,
+        "n_industries": 6,
+        "draws": 10000,
+        "seed": 20261207,
+        "intervals": [
+          {
+            "block_length": 63,
+            "lower": 0.058497158445556,
+            "upper": 0.2796982343630209,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 22,
+            "lower": 0.03655702114579968,
+            "upper": 0.2914466675821747,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 126,
+            "lower": 0.03532685210132577,
+            "upper": 0.2929926757512333,
+            "undefined_draws": 0
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "market_updated_vix",
+      "comparator": "starting",
+      "statistics": {
+        "gain": 0.17884657246666946,
+        "n_dates": 731,
+        "n_industries": 6,
+        "draws": 10000,
+        "seed": 20261207,
+        "intervals": [
+          {
+            "block_length": 63,
+            "lower": 0.0606343762840233,
+            "upper": 0.28586212917159165,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 22,
+            "lower": 0.0394998731857205,
+            "upper": 0.29686734695526895,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 126,
+            "lower": 0.03643125616141167,
+            "upper": 0.29902583924099335,
+            "undefined_draws": 0
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "qwen",
+      "comparator": "starting",
+      "statistics": {
+        "gain": 0.005420482104548707,
+        "n_dates": 731,
+        "n_industries": 6,
+        "draws": 10000,
+        "seed": 20261207,
+        "intervals": [
+          {
+            "block_length": 63,
+            "lower": 9.651605942734306e-05,
+            "upper": 0.009963354628293486,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 22,
+            "lower": -0.001083751811635064,
+            "upper": 0.01108522187770739,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 126,
+            "lower": -9.990389396962155e-05,
+            "upper": 0.010219216980756493,
+            "undefined_draws": 0
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "market_updated_vix",
+      "comparator": "vix_level",
+      "statistics": {
+        "gain": 0.00928733605347598,
+        "n_dates": 731,
+        "n_industries": 6,
+        "draws": 10000,
+        "seed": 20261207,
+        "intervals": [
+          {
+            "block_length": 63,
+            "lower": -0.0641563287553895,
+            "upper": 0.08215958541835772,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 22,
+            "lower": -0.07538416923617355,
+            "upper": 0.08647720230594837,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 126,
+            "lower": -0.07042280836307321,
+            "upper": 0.08931350389350581,
+            "undefined_draws": 0
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "market_updated_vix",
+      "comparator": "log_vix",
+      "statistics": {
+        "gain": 0.01323379799230251,
+        "n_dates": 731,
+        "n_industries": 6,
+        "draws": 10000,
+        "seed": 20261207,
+        "intervals": [
+          {
+            "block_length": 63,
+            "lower": 0.0029502734196382497,
+            "upper": 0.023529135863455203,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 22,
+            "lower": 0.0028206821912610844,
+            "upper": 0.023876959390042952,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 126,
+            "lower": 0.002086811474294603,
+            "upper": 0.02535628222382161,
+            "undefined_draws": 0
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "market_updated_vix",
+      "comparator": "market_realized",
+      "statistics": {
+        "gain": 0.16997246432989754,
+        "n_dates": 731,
+        "n_industries": 6,
+        "draws": 10000,
+        "seed": 20261207,
+        "intervals": [
+          {
+            "block_length": 63,
+            "lower": 0.060414671083425055,
+            "upper": 0.271501711072901,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 22,
+            "lower": 0.034672677231596304,
+            "upper": 0.285948401184245,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 126,
+            "lower": 0.03989064366850338,
+            "upper": 0.2828021826857239,
+            "undefined_draws": 0
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "market_updated_vix",
+      "comparator": "log_vix_market_return",
+      "statistics": {
+        "gain": 0.0005874701498588264,
+        "n_dates": 731,
+        "n_industries": 6,
+        "draws": 10000,
+        "seed": 20261207,
+        "intervals": [
+          {
+            "block_length": 63,
+            "lower": -0.00824750272844244,
+            "upper": 0.012010852471661724,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 22,
+            "lower": -0.009982914000952586,
+            "upper": 0.01300179714687585,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 126,
+            "lower": -0.008657096761117021,
+            "upper": 0.01145425831587617,
+            "undefined_draws": 0
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "market_updated_vix",
+      "comparator": "dictionary",
+      "statistics": {
+        "gain": 0.05862771219653251,
+        "n_dates": 731,
+        "n_industries": 6,
+        "draws": 10000,
+        "seed": 20261207,
+        "intervals": [
+          {
+            "block_length": 63,
+            "lower": -0.06867780907055183,
+            "upper": 0.17517053604365798,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 22,
+            "lower": -0.09420170778361396,
+            "upper": 0.17903670954856665,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 126,
+            "lower": -0.08762049941914131,
+            "upper": 0.17776774976859885,
+            "undefined_draws": 0
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "log_vix_designed",
+      "comparator": "log_vix",
+      "statistics": {
+        "gain": 0.0152398063679271,
+        "n_dates": 731,
+        "n_industries": 6,
+        "draws": 10000,
+        "seed": 20261207,
+        "intervals": [
+          {
+            "block_length": 63,
+            "lower": 0.004475938632636317,
+            "upper": 0.026108249231215703,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 22,
+            "lower": 0.0033491795603229073,
+            "upper": 0.027007796341347198,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 126,
+            "lower": 0.004040023161420764,
+            "upper": 0.02761110616540417,
+            "undefined_draws": 0
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "dictionary_log_vix_designed",
+      "comparator": "dictionary_log_vix",
+      "statistics": {
+        "gain": -0.0017499422805793419,
+        "n_dates": 731,
+        "n_industries": 6,
+        "draws": 10000,
+        "seed": 20261207,
+        "intervals": [
+          {
+            "block_length": 63,
+            "lower": -0.009395394199973994,
+            "upper": 0.005763982190247928,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 22,
+            "lower": -0.009997791244325965,
+            "upper": 0.0067703671110236445,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 126,
+            "lower": -0.009417204225033426,
+            "upper": 0.006048288718440489,
+            "undefined_draws": 0
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "sector_scaled_vix",
+      "comparator": "starting",
+      "statistics": {
+        "gain": 0.015031511933196406,
+        "n_dates": 731,
+        "n_industries": 6,
+        "draws": 10000,
+        "seed": 20261207,
+        "intervals": [
+          {
+            "block_length": 63,
+            "lower": -0.05670080320671752,
+            "upper": 0.08851247440084672,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 22,
+            "lower": -0.07987787565359111,
+            "upper": 0.09604523971125539,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 126,
+            "lower": -0.05829267562607768,
+            "upper": 0.09135426598598904,
+            "undefined_draws": 0
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "relative_return_volatility",
+      "comparator": "starting",
+      "statistics": {
+        "gain": 0.0012250428702832439,
+        "n_dates": 731,
+        "n_industries": 6,
+        "draws": 10000,
+        "seed": 20261207,
+        "intervals": [
+          {
+            "block_length": 63,
+            "lower": -0.05372017883654385,
+            "upper": 0.04340036549550397,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 22,
+            "lower": -0.048429298492044026,
+            "upper": 0.04058252648171955,
+            "undefined_draws": 0
+          },
+          {
+            "block_length": 126,
+            "lower": -0.06564814754819842,
+            "upper": 0.052374622981334246,
+            "undefined_draws": 0
+          }
+        ]
+      }
+    }
+  ],
+  "by_industry": {
+    "Aero": {
+      "forecasts": {
+        "starting": {
+          "mse": 0.3167996199289397,
+          "baseline_mse": 0.3167996199289397,
+          "gain": 0.0,
+          "validation_mse": 1.3766430197627382,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.001,
+            "2020": 0.03
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 0,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22"
+          ],
+          "active": [],
+          "alpha": 0.001
+        },
+        "vix_level": {
+          "mse": 0.2600475803557378,
+          "baseline_mse": 0.3167996199289397,
+          "gain": 0.179141753976636,
+          "validation_mse": 1.452765349330551,
+          "validation_gain": -0.05529562019711709,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "vix_level"
+          ],
+          "active": [
+            "vix_level"
+          ],
+          "alpha": 0.001
+        },
+        "log_vix": {
+          "mse": 0.2589529929173603,
+          "baseline_mse": 0.3167996199289397,
+          "gain": 0.182596895237926,
+          "validation_mse": 1.63720754285069,
+          "validation_gain": -0.18927530183740715,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix"
+          ],
+          "active": [
+            "log_vix"
+          ],
+          "alpha": 0.001
+        },
+        "market_realized": {
+          "mse": 0.3169314830020093,
+          "baseline_mse": 0.3167996199289397,
+          "gain": -0.0004162349471859006,
+          "validation_mse": 1.6601663706408982,
+          "validation_gain": -0.20595270292150603,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "market_log_rv_22"
+          ],
+          "active": [
+            "market_log_rv_22"
+          ],
+          "alpha": 0.001
+        },
+        "log_vix_market_return": {
+          "mse": 0.25561540990103504,
+          "baseline_mse": 0.3167996199289397,
+          "gain": 0.19313220780261253,
+          "validation_mse": 1.63720754285069,
+          "validation_gain": -0.18927530183740715,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 2,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix",
+            "market_return"
+          ],
+          "active": [
+            "log_vix",
+            "market_return"
+          ],
+          "alpha": 0.001
+        },
+        "log_vix_designed": {
+          "mse": 0.2547530393799111,
+          "baseline_mse": 0.3167996199289397,
+          "gain": 0.19585434023862158,
+          "validation_mse": 1.62958819326765,
+          "validation_gain": -0.18374057026672497,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 2,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix",
+            "generated"
+          ],
+          "active": [
+            "log_vix",
+            "generated"
+          ],
+          "alpha": 0.001
+        },
+        "dictionary": {
+          "mse": 0.26209022952255323,
+          "baseline_mse": 0.3167996199289397,
+          "gain": 0.17269399003274732,
+          "validation_mse": 1.1888679532213877,
+          "validation_gain": 0.13640069636477958,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 31,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22"
+          ],
+          "active": [
+            "log_rv_10",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "autocorr_10",
+            "market_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_66",
+            "market_mean_abs_5"
+          ],
+          "alpha": 0.03
+        },
+        "dictionary_log_vix": {
+          "mse": 0.2846243989692126,
+          "baseline_mse": 0.3167996199289397,
+          "gain": 0.10156331932135587,
+          "validation_mse": 1.3248423702761234,
+          "validation_gain": 0.03762823676361826,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 32,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22",
+            "log_vix"
+          ],
+          "active": [
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "autocorr_10",
+            "market_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_66",
+            "market_mean_abs_22",
+            "log_vix"
+          ],
+          "alpha": 0.01
+        },
+        "dictionary_log_vix_designed": {
+          "mse": 0.2878675302421098,
+          "baseline_mse": 0.3167996199289397,
+          "gain": 0.09132615024386559,
+          "validation_mse": 1.344825684220058,
+          "validation_gain": 0.023112263009304912,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 33,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22",
+            "log_vix",
+            "generated"
+          ],
+          "active": [
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "autocorr_10",
+            "residual_log_rv_22",
+            "market_corr_66",
+            "market_mean_abs_22",
+            "generated"
+          ],
+          "alpha": 0.01
+        },
+        "market_updated_vix": {
+          "mse": 0.25500711898266515,
+          "baseline_mse": 0.3167996199289397,
+          "gain": 0.19505232032833564,
+          "validation_mse": 1.6295802340630017,
+          "validation_gain": -0.18373478866282755,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.001
+        },
+        "sector_scaled_vix": {
+          "mse": 0.29457041094888936,
+          "baseline_mse": 0.3167996199289397,
+          "gain": 0.07016804182099867,
+          "validation_mse": 0.9625560149659933,
+          "validation_gain": 0.3007947585918912,
+          "validation_alpha_by_year": {
+            "2019": 0.003,
+            "2020": 0.03
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.01
+        },
+        "relative_return_volatility": {
+          "mse": 0.3149870923191741,
+          "baseline_mse": 0.3167996199289397,
+          "gain": 0.005721369268599896,
+          "validation_mse": 1.6175222243718095,
+          "validation_gain": -0.17497579339819436,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.01
+        },
+        "qwen": {
+          "mse": 0.31509753320058004,
+          "baseline_mse": 0.3167996199289397,
+          "gain": 0.005372754957033821,
+          "validation_mse": 1.3766401871869964,
+          "validation_gain": 2.057596414695162e-06,
+          "validation_alpha_by_year": {
+            "2019": 0.001,
+            "2020": 0.03
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.001
+        }
+      },
+      "feature_checks": {
+        "market_updated_vix": {
+          "expression": "logabs(ext)-logabs(ext)*market",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": true,
+          "correlation_with_log_vix_on_design": 0.9929491069724282
+        },
+        "sector_scaled_vix": {
+          "expression": "ext*(std(r,22)/std(market,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": true,
+          "correlation_with_log_vix_on_design": 0.7476183412605274
+        },
+        "relative_return_volatility": {
+          "expression": "logabs(std(r-market,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": false,
+          "correlation_with_log_vix_on_design": 0.435117355158127
+        },
+        "qwen": {
+          "expression": "logabs((r-market)*lag(r,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": false,
+          "correlation_with_log_vix_on_design": 0.2836839591846754
+        }
+      },
+      "splits": {
+        "2018": {
+          "fit_rows": 1991,
+          "last_fit_label": "2017-12-29",
+          "first_forecast": "2018-01-02",
+          "last_forecast": "2018-11-27",
+          "last_scored_label": "2018-12-31"
+        },
+        "2019": {
+          "fit_rows": 2242,
+          "last_fit_label": "2018-12-31",
+          "first_forecast": "2019-01-02",
+          "last_forecast": "2019-11-27",
+          "last_scored_label": "2019-12-31"
+        },
+        "2020": {
+          "fit_rows": 2494,
+          "last_fit_label": "2019-12-31",
+          "first_forecast": "2020-01-02",
+          "last_forecast": "2020-11-30",
+          "last_scored_label": "2020-12-31"
+        },
+        "development": {
+          "fit_rows": 2747,
+          "last_fit_label": "2020-12-31",
+          "first_forecast": "2021-01-04",
+          "last_forecast": "2023-11-28",
+          "last_scored_label": "2023-12-29"
+        }
+      }
+    },
+    "Chems": {
+      "forecasts": {
+        "starting": {
+          "mse": 0.2343157448921843,
+          "baseline_mse": 0.2343157448921843,
+          "gain": 0.0,
+          "validation_mse": 0.8266991483256441,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 0,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22"
+          ],
+          "active": [],
+          "alpha": 0.001
+        },
+        "vix_level": {
+          "mse": 0.1762508583878489,
+          "baseline_mse": 0.2343157448921843,
+          "gain": 0.24780616655126098,
+          "validation_mse": 0.6609393286661436,
+          "validation_gain": 0.20050803245076798,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "vix_level"
+          ],
+          "active": [
+            "vix_level"
+          ],
+          "alpha": 0.1
+        },
+        "log_vix": {
+          "mse": 0.1739744693555723,
+          "baseline_mse": 0.2343157448921843,
+          "gain": 0.25752121593184807,
+          "validation_mse": 0.7040566701805574,
+          "validation_gain": 0.14835200736988874,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix"
+          ],
+          "active": [
+            "log_vix"
+          ],
+          "alpha": 0.001
+        },
+        "market_realized": {
+          "mse": 0.2365205499406131,
+          "baseline_mse": 0.2343157448921843,
+          "gain": -0.009409547145213581,
+          "validation_mse": 0.8266991483256441,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "market_log_rv_22"
+          ],
+          "active": [
+            "market_log_rv_22"
+          ],
+          "alpha": 0.001
+        },
+        "log_vix_market_return": {
+          "mse": 0.17130978639751787,
+          "baseline_mse": 0.2343157448921843,
+          "gain": 0.26889340502345394,
+          "validation_mse": 0.7029247640484388,
+          "validation_gain": 0.14972119486017588,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 2,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix",
+            "market_return"
+          ],
+          "active": [
+            "log_vix",
+            "market_return"
+          ],
+          "alpha": 0.003
+        },
+        "log_vix_designed": {
+          "mse": 0.171073408355424,
+          "baseline_mse": 0.2343157448921843,
+          "gain": 0.2699022063833567,
+          "validation_mse": 0.6881152584712016,
+          "validation_gain": 0.16763521546517068,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 2,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.003
+        },
+        "dictionary": {
+          "mse": 0.1899008268831901,
+          "baseline_mse": 0.2343157448921843,
+          "gain": 0.1895515729403111,
+          "validation_mse": 0.6661277050034146,
+          "validation_gain": 0.19423201735170892,
+          "validation_alpha_by_year": {
+            "2019": 0.01,
+            "2020": 0.03
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 31,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22"
+          ],
+          "active": [
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "mean_abs_5",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "residual_log_rv_22",
+            "market_mean_abs_5"
+          ],
+          "alpha": 0.03
+        },
+        "dictionary_log_vix": {
+          "mse": 0.1632838542771013,
+          "baseline_mse": 0.2343157448921843,
+          "gain": 0.3031460418836426,
+          "validation_mse": 0.5943134877197526,
+          "validation_gain": 0.28110064111781663,
+          "validation_alpha_by_year": {
+            "2019": 0.01,
+            "2020": 0.01
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 32,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22",
+            "log_vix"
+          ],
+          "active": [
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_66",
+            "downside_log_rv_5",
+            "downside_log_rv_66",
+            "mean_abs_5",
+            "autocorr_10",
+            "autocorr_22",
+            "residual_log_rv_22",
+            "market_corr_66",
+            "log_vix"
+          ],
+          "alpha": 0.03
+        },
+        "dictionary_log_vix_designed": {
+          "mse": 0.16329821065958813,
+          "baseline_mse": 0.2343157448921843,
+          "gain": 0.30308477249479526,
+          "validation_mse": 0.5959605624212493,
+          "validation_gain": 0.27910829032752893,
+          "validation_alpha_by_year": {
+            "2019": 0.01,
+            "2020": 0.01
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 33,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22",
+            "log_vix",
+            "generated"
+          ],
+          "active": [
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_66",
+            "downside_log_rv_5",
+            "downside_log_rv_66",
+            "mean_abs_5",
+            "autocorr_10",
+            "autocorr_22",
+            "residual_log_rv_22",
+            "market_corr_66",
+            "generated"
+          ],
+          "alpha": 0.03
+        },
+        "market_updated_vix": {
+          "mse": 0.17137277552215752,
+          "baseline_mse": 0.2343157448921843,
+          "gain": 0.268624583461042,
+          "validation_mse": 0.688113911940935,
+          "validation_gain": 0.16763684426842929,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.001
+        },
+        "sector_scaled_vix": {
+          "mse": 0.2494355170807173,
+          "baseline_mse": 0.2343157448921843,
+          "gain": -0.06452734192271237,
+          "validation_mse": 0.669450302256427,
+          "validation_gain": 0.19021290440143934,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.03
+        },
+        "relative_return_volatility": {
+          "mse": 0.2351879914382179,
+          "baseline_mse": 0.2343157448921843,
+          "gain": -0.003722526398876713,
+          "validation_mse": 0.8266991483256441,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.001
+        },
+        "qwen": {
+          "mse": 0.23418044541192917,
+          "baseline_mse": 0.2343157448921843,
+          "gain": 0.0005774237677342864,
+          "validation_mse": 0.8266991483256441,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.001
+        }
+      },
+      "feature_checks": {
+        "market_updated_vix": {
+          "expression": "logabs(ext)-logabs(ext)*market",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": true,
+          "correlation_with_log_vix_on_design": 0.9929491069724282
+        },
+        "sector_scaled_vix": {
+          "expression": "ext*(std(r,22)/std(market,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": true,
+          "correlation_with_log_vix_on_design": 0.8814565052320981
+        },
+        "relative_return_volatility": {
+          "expression": "logabs(std(r-market,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": false,
+          "correlation_with_log_vix_on_design": 0.46953570686943513
+        },
+        "qwen": {
+          "expression": "logabs((r-market)*lag(r,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": false,
+          "correlation_with_log_vix_on_design": 0.24620870987164314
+        }
+      },
+      "splits": {
+        "2018": {
+          "fit_rows": 1991,
+          "last_fit_label": "2017-12-29",
+          "first_forecast": "2018-01-02",
+          "last_forecast": "2018-11-27",
+          "last_scored_label": "2018-12-31"
+        },
+        "2019": {
+          "fit_rows": 2242,
+          "last_fit_label": "2018-12-31",
+          "first_forecast": "2019-01-02",
+          "last_forecast": "2019-11-27",
+          "last_scored_label": "2019-12-31"
+        },
+        "2020": {
+          "fit_rows": 2494,
+          "last_fit_label": "2019-12-31",
+          "first_forecast": "2020-01-02",
+          "last_forecast": "2020-11-30",
+          "last_scored_label": "2020-12-31"
+        },
+        "development": {
+          "fit_rows": 2747,
+          "last_fit_label": "2020-12-31",
+          "first_forecast": "2021-01-04",
+          "last_forecast": "2023-11-28",
+          "last_scored_label": "2023-12-29"
+        }
+      }
+    },
+    "Insur": {
+      "forecasts": {
+        "starting": {
+          "mse": 0.24461725258063935,
+          "baseline_mse": 0.24461725258063935,
+          "gain": 0.0,
+          "validation_mse": 1.0813773579100194,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 0,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22"
+          ],
+          "active": [],
+          "alpha": 0.001
+        },
+        "vix_level": {
+          "mse": 0.1828270074487741,
+          "baseline_mse": 0.24461725258063935,
+          "gain": 0.2525997021060311,
+          "validation_mse": 0.8996565651063904,
+          "validation_gain": 0.1680456794054217,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "vix_level"
+          ],
+          "active": [
+            "vix_level"
+          ],
+          "alpha": 0.1
+        },
+        "log_vix": {
+          "mse": 0.2371518926433159,
+          "baseline_mse": 0.24461725258063935,
+          "gain": 0.030518533989594476,
+          "validation_mse": 0.9686210223332252,
+          "validation_gain": 0.10427103429899687,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix"
+          ],
+          "active": [
+            "log_vix"
+          ],
+          "alpha": 0.003
+        },
+        "market_realized": {
+          "mse": 0.2256084359026273,
+          "baseline_mse": 0.24461725258063935,
+          "gain": 0.07770840559067149,
+          "validation_mse": 1.152676264216263,
+          "validation_gain": -0.0659334188798284,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "market_log_rv_22"
+          ],
+          "active": [
+            "market_log_rv_22"
+          ],
+          "alpha": 0.001
+        },
+        "log_vix_market_return": {
+          "mse": 0.24025944467381738,
+          "baseline_mse": 0.24461725258063935,
+          "gain": 0.01781480194405094,
+          "validation_mse": 0.965791735520565,
+          "validation_gain": 0.10688740756774029,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 2,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix",
+            "market_return"
+          ],
+          "active": [
+            "log_vix",
+            "market_return"
+          ],
+          "alpha": 0.003
+        },
+        "log_vix_designed": {
+          "mse": 0.2387666863939761,
+          "baseline_mse": 0.24461725258063935,
+          "gain": 0.023917226299214445,
+          "validation_mse": 0.9446764957271178,
+          "validation_gain": 0.12641365309063224,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 2,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.01
+        },
+        "dictionary": {
+          "mse": 0.19972827070027316,
+          "baseline_mse": 0.24461725258063935,
+          "gain": 0.18350701517084655,
+          "validation_mse": 1.0506106703458238,
+          "validation_gain": 0.028451388721193904,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 31,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22"
+          ],
+          "active": [
+            "log_rv_10",
+            "log_rv_66",
+            "mean_return_5",
+            "downside_log_rv_22",
+            "negative_fraction_5",
+            "max_abs_5",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_22",
+            "market_mean_abs_5"
+          ],
+          "alpha": 0.1
+        },
+        "dictionary_log_vix": {
+          "mse": 0.24946326614950004,
+          "baseline_mse": 0.24461725258063935,
+          "gain": -0.01981059601371804,
+          "validation_mse": 0.9588578982218896,
+          "validation_gain": 0.11329944980993822,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 32,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22",
+            "log_vix"
+          ],
+          "active": [
+            "mean_return_1",
+            "mean_return_5",
+            "downside_log_rv_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "autocorr_10",
+            "autocorr_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "log_vix"
+          ],
+          "alpha": 0.03
+        },
+        "dictionary_log_vix_designed": {
+          "mse": 0.25572101331315367,
+          "baseline_mse": 0.24461725258063935,
+          "gain": -0.045392385922795375,
+          "validation_mse": 0.9397631356824182,
+          "validation_gain": 0.13095726592731638,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 33,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22",
+            "log_vix",
+            "generated"
+          ],
+          "active": [
+            "mean_return_1",
+            "mean_return_5",
+            "downside_log_rv_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "autocorr_10",
+            "autocorr_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_66",
+            "generated"
+          ],
+          "alpha": 0.03
+        },
+        "market_updated_vix": {
+          "mse": 0.23876854369756903,
+          "baseline_mse": 0.24461725258063935,
+          "gain": 0.023909633606657654,
+          "validation_mse": 0.9446764957271178,
+          "validation_gain": 0.12641365309063224,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.01
+        },
+        "sector_scaled_vix": {
+          "mse": 0.25311268213808313,
+          "baseline_mse": 0.24461725258063935,
+          "gain": -0.034729478267863545,
+          "validation_mse": 0.8287310919621245,
+          "validation_gain": 0.233633767250486,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.03
+        },
+        "relative_return_volatility": {
+          "mse": 0.2609451480654617,
+          "baseline_mse": 0.24461725258063935,
+          "gain": -0.06674874855541835,
+          "validation_mse": 1.0813773579100194,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.001
+        },
+        "qwen": {
+          "mse": 0.24367728072401804,
+          "baseline_mse": 0.24461725258063935,
+          "gain": 0.003842622900489978,
+          "validation_mse": 1.0813773579100194,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.001
+        }
+      },
+      "feature_checks": {
+        "market_updated_vix": {
+          "expression": "logabs(ext)-logabs(ext)*market",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": true,
+          "correlation_with_log_vix_on_design": 0.9929491069724282
+        },
+        "sector_scaled_vix": {
+          "expression": "ext*(std(r,22)/std(market,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": true,
+          "correlation_with_log_vix_on_design": 0.8784727638272193
+        },
+        "relative_return_volatility": {
+          "expression": "logabs(std(r-market,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": false,
+          "correlation_with_log_vix_on_design": 0.4869352744837638
+        },
+        "qwen": {
+          "expression": "logabs((r-market)*lag(r,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": false,
+          "correlation_with_log_vix_on_design": 0.2688536371120936
+        }
+      },
+      "splits": {
+        "2018": {
+          "fit_rows": 1991,
+          "last_fit_label": "2017-12-29",
+          "first_forecast": "2018-01-02",
+          "last_forecast": "2018-11-27",
+          "last_scored_label": "2018-12-31"
+        },
+        "2019": {
+          "fit_rows": 2242,
+          "last_fit_label": "2018-12-31",
+          "first_forecast": "2019-01-02",
+          "last_forecast": "2019-11-27",
+          "last_scored_label": "2019-12-31"
+        },
+        "2020": {
+          "fit_rows": 2494,
+          "last_fit_label": "2019-12-31",
+          "first_forecast": "2020-01-02",
+          "last_forecast": "2020-11-30",
+          "last_scored_label": "2020-12-31"
+        },
+        "development": {
+          "fit_rows": 2747,
+          "last_fit_label": "2020-12-31",
+          "first_forecast": "2021-01-04",
+          "last_forecast": "2023-11-28",
+          "last_scored_label": "2023-12-29"
+        }
+      }
+    },
+    "Mach": {
+      "forecasts": {
+        "starting": {
+          "mse": 0.20265637086924526,
+          "baseline_mse": 0.20265637086924526,
+          "gain": 0.0,
+          "validation_mse": 0.7607044236512412,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 0,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22"
+          ],
+          "active": [],
+          "alpha": 0.001
+        },
+        "vix_level": {
+          "mse": 0.1490987969177906,
+          "baseline_mse": 0.20265637086924526,
+          "gain": 0.26427777089727045,
+          "validation_mse": 0.6666278343889657,
+          "validation_gain": 0.12367035912677526,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "vix_level"
+          ],
+          "active": [
+            "vix_level"
+          ],
+          "alpha": 0.1
+        },
+        "log_vix": {
+          "mse": 0.13686006669894082,
+          "baseline_mse": 0.20265637086924526,
+          "gain": 0.32466931036062263,
+          "validation_mse": 0.6811225291974264,
+          "validation_gain": 0.10461605319952838,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix"
+          ],
+          "active": [
+            "log_vix"
+          ],
+          "alpha": 0.03
+        },
+        "market_realized": {
+          "mse": 0.2056973425254791,
+          "baseline_mse": 0.20265637086924526,
+          "gain": -0.015005556663184816,
+          "validation_mse": 0.7607044236512412,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "market_log_rv_22"
+          ],
+          "active": [
+            "market_log_rv_22"
+          ],
+          "alpha": 0.001
+        },
+        "log_vix_market_return": {
+          "mse": 0.1320736487372273,
+          "baseline_mse": 0.20265637086924526,
+          "gain": 0.3482877041036042,
+          "validation_mse": 0.6811225291974264,
+          "validation_gain": 0.10461605319952838,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 2,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix",
+            "market_return"
+          ],
+          "active": [
+            "log_vix",
+            "market_return"
+          ],
+          "alpha": 0.03
+        },
+        "log_vix_designed": {
+          "mse": 0.13226504206639983,
+          "baseline_mse": 0.20265637086924526,
+          "gain": 0.34734328114590685,
+          "validation_mse": 0.6681084488504315,
+          "validation_gain": 0.12172398624470471,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 2,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.03
+        },
+        "dictionary": {
+          "mse": 0.18248619442363112,
+          "baseline_mse": 0.20265637086924526,
+          "gain": 0.09952895316884969,
+          "validation_mse": 0.7242636374851005,
+          "validation_gain": 0.04790400191342614,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 31,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22"
+          ],
+          "active": [
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "downside_log_rv_5",
+            "negative_fraction_5",
+            "mean_abs_5",
+            "mean_abs_22",
+            "autocorr_22",
+            "residual_log_rv_22",
+            "market_mean_abs_5"
+          ],
+          "alpha": 0.03
+        },
+        "dictionary_log_vix": {
+          "mse": 0.14720662837439477,
+          "baseline_mse": 0.20265637086924526,
+          "gain": 0.2736146031679749,
+          "validation_mse": 0.6719733054344151,
+          "validation_gain": 0.11664335773273549,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 32,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22",
+            "log_vix"
+          ],
+          "active": [
+            "log_rv_66",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_66",
+            "negative_fraction_5",
+            "mean_abs_5",
+            "autocorr_10",
+            "autocorr_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "log_vix"
+          ],
+          "alpha": 0.03
+        },
+        "dictionary_log_vix_designed": {
+          "mse": 0.14634911108806806,
+          "baseline_mse": 0.20265637086924526,
+          "gain": 0.27784598894996937,
+          "validation_mse": 0.6583491024922133,
+          "validation_gain": 0.13455334026814414,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 33,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22",
+            "log_vix",
+            "generated"
+          ],
+          "active": [
+            "log_rv_66",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_66",
+            "negative_fraction_5",
+            "mean_abs_5",
+            "autocorr_10",
+            "autocorr_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "generated"
+          ],
+          "alpha": 0.03
+        },
+        "market_updated_vix": {
+          "mse": 0.13226520955361587,
+          "baseline_mse": 0.20265637086924526,
+          "gain": 0.34734245468673697,
+          "validation_mse": 0.6681069879335704,
+          "validation_gain": 0.12172590672369199,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.03
+        },
+        "sector_scaled_vix": {
+          "mse": 0.18514813116412845,
+          "baseline_mse": 0.20265637086924526,
+          "gain": 0.08639372959270641,
+          "validation_mse": 0.6573954682990865,
+          "validation_gain": 0.13580696015449845,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.03
+        },
+        "relative_return_volatility": {
+          "mse": 0.20671174405153797,
+          "baseline_mse": 0.20265637086924526,
+          "gain": -0.020011081639813133,
+          "validation_mse": 0.7607044236512412,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.001
+        },
+        "qwen": {
+          "mse": 0.20268919683269662,
+          "baseline_mse": 0.20265637086924526,
+          "gain": -0.00016197844316745424,
+          "validation_mse": 0.7607044236512412,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.001
+        }
+      },
+      "feature_checks": {
+        "market_updated_vix": {
+          "expression": "logabs(ext)-logabs(ext)*market",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": true,
+          "correlation_with_log_vix_on_design": 0.9929491069724282
+        },
+        "sector_scaled_vix": {
+          "expression": "ext*(std(r,22)/std(market,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": true,
+          "correlation_with_log_vix_on_design": 0.8681056517710461
+        },
+        "relative_return_volatility": {
+          "expression": "logabs(std(r-market,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": false,
+          "correlation_with_log_vix_on_design": 0.504269290011626
+        },
+        "qwen": {
+          "expression": "logabs((r-market)*lag(r,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": false,
+          "correlation_with_log_vix_on_design": 0.24448611723586927
+        }
+      },
+      "splits": {
+        "2018": {
+          "fit_rows": 1991,
+          "last_fit_label": "2017-12-29",
+          "first_forecast": "2018-01-02",
+          "last_forecast": "2018-11-27",
+          "last_scored_label": "2018-12-31"
+        },
+        "2019": {
+          "fit_rows": 2242,
+          "last_fit_label": "2018-12-31",
+          "first_forecast": "2019-01-02",
+          "last_forecast": "2019-11-27",
+          "last_scored_label": "2019-12-31"
+        },
+        "2020": {
+          "fit_rows": 2494,
+          "last_fit_label": "2019-12-31",
+          "first_forecast": "2020-01-02",
+          "last_forecast": "2020-11-30",
+          "last_scored_label": "2020-12-31"
+        },
+        "development": {
+          "fit_rows": 2747,
+          "last_fit_label": "2020-12-31",
+          "first_forecast": "2021-01-04",
+          "last_forecast": "2023-11-28",
+          "last_scored_label": "2023-12-29"
+        }
+      }
+    },
+    "Steel": {
+      "forecasts": {
+        "starting": {
+          "mse": 0.21683956590644723,
+          "baseline_mse": 0.21683956590644723,
+          "gain": 0.0,
+          "validation_mse": 0.7307668992476071,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 0,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22"
+          ],
+          "active": [],
+          "alpha": 0.001
+        },
+        "vix_level": {
+          "mse": 0.21634252459194442,
+          "baseline_mse": 0.21683956590644723,
+          "gain": 0.0022922076624948273,
+          "validation_mse": 0.5846737180014399,
+          "validation_gain": 0.1999176227010061,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "vix_level"
+          ],
+          "active": [
+            "vix_level"
+          ],
+          "alpha": 0.03
+        },
+        "log_vix": {
+          "mse": 0.1847839162677886,
+          "baseline_mse": 0.21683956590644723,
+          "gain": 0.14783118341275714,
+          "validation_mse": 0.629013366105867,
+          "validation_gain": 0.13924212118324575,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix"
+          ],
+          "active": [
+            "log_vix"
+          ],
+          "alpha": 0.001
+        },
+        "market_realized": {
+          "mse": 0.22238825163461778,
+          "baseline_mse": 0.21683956590644723,
+          "gain": -0.02558889889386906,
+          "validation_mse": 0.7307668992476071,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "market_log_rv_22"
+          ],
+          "active": [
+            "market_log_rv_22"
+          ],
+          "alpha": 0.001
+        },
+        "log_vix_market_return": {
+          "mse": 0.18220160308007066,
+          "baseline_mse": 0.21683956590644723,
+          "gain": 0.15974004873870984,
+          "validation_mse": 0.629013366105867,
+          "validation_gain": 0.13924212118324575,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 2,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix",
+            "market_return"
+          ],
+          "active": [
+            "log_vix",
+            "market_return"
+          ],
+          "alpha": 0.001
+        },
+        "log_vix_designed": {
+          "mse": 0.18168908324918015,
+          "baseline_mse": 0.21683956590644723,
+          "gain": 0.16210363874474976,
+          "validation_mse": 0.6167001371294547,
+          "validation_gain": 0.15609185669957792,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 2,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix",
+            "generated"
+          ],
+          "active": [
+            "log_vix",
+            "generated"
+          ],
+          "alpha": 0.001
+        },
+        "dictionary": {
+          "mse": 0.2068436853739674,
+          "baseline_mse": 0.21683956590644723,
+          "gain": 0.04609804714695109,
+          "validation_mse": 0.6019642380089966,
+          "validation_gain": 0.1762568356218993,
+          "validation_alpha_by_year": {
+            "2019": 0.03,
+            "2020": 0.03
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 31,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22"
+          ],
+          "active": [
+            "log_rv_126",
+            "mean_return_5",
+            "mean_return_66",
+            "negative_fraction_5",
+            "autocorr_22",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_22",
+            "market_mean_abs_5"
+          ],
+          "alpha": 0.03
+        },
+        "dictionary_log_vix": {
+          "mse": 0.16102158646280423,
+          "baseline_mse": 0.21683956590644723,
+          "gain": 0.25741602650009443,
+          "validation_mse": 0.5212757293684827,
+          "validation_gain": 0.2866730418342911,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.01
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 32,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22",
+            "log_vix"
+          ],
+          "active": [
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_66",
+            "autocorr_22",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_mean_abs_5",
+            "log_vix"
+          ],
+          "alpha": 0.03
+        },
+        "dictionary_log_vix_designed": {
+          "mse": 0.1577598178235347,
+          "baseline_mse": 0.21683956590644723,
+          "gain": 0.2724583395836614,
+          "validation_mse": 0.5796963601790872,
+          "validation_gain": 0.20672876566256781,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 33,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22",
+            "log_vix",
+            "generated"
+          ],
+          "active": [
+            "log_rv_126",
+            "mean_return_5",
+            "mean_return_66",
+            "autocorr_22",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_mean_abs_5",
+            "generated"
+          ],
+          "alpha": 0.03
+        },
+        "market_updated_vix": {
+          "mse": 0.18200571644195526,
+          "baseline_mse": 0.21683956590644723,
+          "gain": 0.1606434200275083,
+          "validation_mse": 0.6167003765538945,
+          "validation_gain": 0.1560915290650886,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.001
+        },
+        "sector_scaled_vix": {
+          "mse": 0.20112858113287033,
+          "baseline_mse": 0.21683956590644723,
+          "gain": 0.07245441904433259,
+          "validation_mse": 0.6792780318802962,
+          "validation_gain": 0.07045867488021618,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.001
+        },
+        "relative_return_volatility": {
+          "mse": 0.20170355450133637,
+          "baseline_mse": 0.21683956590644723,
+          "gain": 0.06980281177855296,
+          "validation_mse": 0.733879852660938,
+          "validation_gain": -0.004259844577711558,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.001
+        },
+        "qwen": {
+          "mse": 0.2133132397951963,
+          "baseline_mse": 0.21683956590644723,
+          "gain": 0.016262373965332144,
+          "validation_mse": 0.7307668992476071,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.001
+        }
+      },
+      "feature_checks": {
+        "market_updated_vix": {
+          "expression": "logabs(ext)-logabs(ext)*market",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": true,
+          "correlation_with_log_vix_on_design": 0.9929491069724282
+        },
+        "sector_scaled_vix": {
+          "expression": "ext*(std(r,22)/std(market,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": true,
+          "correlation_with_log_vix_on_design": 0.6802134788016497
+        },
+        "relative_return_volatility": {
+          "expression": "logabs(std(r-market,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": false,
+          "correlation_with_log_vix_on_design": 0.3731258482040262
+        },
+        "qwen": {
+          "expression": "logabs(mean(r-market,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": false,
+          "correlation_with_log_vix_on_design": 0.09547200949468942
+        }
+      },
+      "splits": {
+        "2018": {
+          "fit_rows": 1991,
+          "last_fit_label": "2017-12-29",
+          "first_forecast": "2018-01-02",
+          "last_forecast": "2018-11-27",
+          "last_scored_label": "2018-12-31"
+        },
+        "2019": {
+          "fit_rows": 2242,
+          "last_fit_label": "2018-12-31",
+          "first_forecast": "2019-01-02",
+          "last_forecast": "2019-11-27",
+          "last_scored_label": "2019-12-31"
+        },
+        "2020": {
+          "fit_rows": 2494,
+          "last_fit_label": "2019-12-31",
+          "first_forecast": "2020-01-02",
+          "last_forecast": "2020-11-30",
+          "last_scored_label": "2020-12-31"
+        },
+        "development": {
+          "fit_rows": 2747,
+          "last_fit_label": "2020-12-31",
+          "first_forecast": "2021-01-04",
+          "last_forecast": "2023-11-28",
+          "last_scored_label": "2023-12-29"
+        }
+      }
+    },
+    "Util": {
+      "forecasts": {
+        "starting": {
+          "mse": 0.32845204658352606,
+          "baseline_mse": 0.32845204658352606,
+          "gain": 0.0,
+          "validation_mse": 1.2080885330625089,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 0,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22"
+          ],
+          "active": [],
+          "alpha": 0.001
+        },
+        "vix_level": {
+          "mse": 0.2949148241472366,
+          "baseline_mse": 0.32845204658352606,
+          "gain": 0.10210690657931676,
+          "validation_mse": 1.1375874123047893,
+          "validation_gain": 0.058357577965746366,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "vix_level"
+          ],
+          "active": [
+            "vix_level"
+          ],
+          "alpha": 0.001
+        },
+        "log_vix": {
+          "mse": 0.2928753986287769,
+          "baseline_mse": 0.32845204658352606,
+          "gain": 0.10831610983949824,
+          "validation_mse": 1.1742708031356694,
+          "validation_gain": 0.027992757981992744,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix"
+          ],
+          "active": [
+            "log_vix"
+          ],
+          "alpha": 0.001
+        },
+        "market_realized": {
+          "mse": 0.32003052073078986,
+          "baseline_mse": 0.32845204658352606,
+          "gain": 0.025640046820638696,
+          "validation_mse": 1.2080885330625089,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "market_log_rv_22"
+          ],
+          "active": [
+            "market_log_rv_22"
+          ],
+          "alpha": 0.001
+        },
+        "log_vix_market_return": {
+          "mse": 0.2868838376233011,
+          "baseline_mse": 0.32845204658352606,
+          "gain": 0.12655792342476413,
+          "validation_mse": 1.1742708031356694,
+          "validation_gain": 0.027992757981992744,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 2,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix",
+            "market_return"
+          ],
+          "active": [
+            "log_vix",
+            "market_return"
+          ],
+          "alpha": 0.001
+        },
+        "log_vix_designed": {
+          "mse": 0.2864744410619405,
+          "baseline_mse": 0.32845204658352606,
+          "gain": 0.12780436583734478,
+          "validation_mse": 1.1627942085460283,
+          "validation_gain": 0.03749255396180218,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 2,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_vix",
+            "generated"
+          ],
+          "active": [
+            "log_vix",
+            "generated"
+          ],
+          "alpha": 0.001
+        },
+        "dictionary": {
+          "mse": 0.30549416680172015,
+          "baseline_mse": 0.32845204658352606,
+          "gain": 0.06989720423607615,
+          "validation_mse": 1.1967603042153687,
+          "validation_gain": 0.009376985657187697,
+          "validation_alpha_by_year": {
+            "2019": 0.001,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 31,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22"
+          ],
+          "active": [
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "mean_return_1",
+            "mean_return_5",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "autocorr_22",
+            "market_log_rv_5",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_mean_abs_5"
+          ],
+          "alpha": 0.03
+        },
+        "dictionary_log_vix": {
+          "mse": 0.29426747356014615,
+          "baseline_mse": 0.32845204658352606,
+          "gain": 0.10407782012308664,
+          "validation_mse": 1.1999656350901617,
+          "validation_gain": 0.006723760510958243,
+          "validation_alpha_by_year": {
+            "2019": 0.001,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 32,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22",
+            "log_vix"
+          ],
+          "active": [
+            "log_rv_10",
+            "mean_return_1",
+            "mean_return_5",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "autocorr_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_mean_abs_5",
+            "log_vix"
+          ],
+          "alpha": 0.03
+        },
+        "dictionary_log_vix_designed": {
+          "mse": 0.2911462172527605,
+          "baseline_mse": 0.32845204658352606,
+          "gain": 0.11358074860184675,
+          "validation_mse": 1.2031675690795935,
+          "validation_gain": 0.0040733471498488605,
+          "validation_alpha_by_year": {
+            "2019": 0.001,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 33,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "log_rv_2",
+            "log_rv_10",
+            "log_rv_66",
+            "log_rv_126",
+            "mean_return_1",
+            "mean_return_5",
+            "mean_return_22",
+            "mean_return_66",
+            "upside_log_rv_5",
+            "upside_log_rv_22",
+            "upside_log_rv_66",
+            "downside_log_rv_5",
+            "downside_log_rv_22",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "negative_fraction_22",
+            "max_abs_22",
+            "mean_abs_22",
+            "autocorr_10",
+            "autocorr_22",
+            "market_log_rv_1",
+            "market_log_rv_5",
+            "market_log_rv_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_corr_22",
+            "market_corr_66",
+            "market_mean_abs_5",
+            "market_mean_abs_22",
+            "log_vix",
+            "generated"
+          ],
+          "active": [
+            "log_rv_10",
+            "mean_return_5",
+            "downside_log_rv_66",
+            "negative_fraction_5",
+            "max_abs_5",
+            "mean_abs_5",
+            "autocorr_22",
+            "residual_log_rv_5",
+            "residual_log_rv_22",
+            "market_mean_abs_5",
+            "generated"
+          ],
+          "alpha": 0.03
+        },
+        "market_updated_vix": {
+          "mse": 0.28817925213362827,
+          "baseline_mse": 0.32845204658352606,
+          "gain": 0.1226139245250717,
+          "validation_mse": 1.1627944355037292,
+          "validation_gain": 0.037492366096679164,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.001
+        },
+        "sector_scaled_vix": {
+          "mse": 0.3370814249249109,
+          "baseline_mse": 0.32845204658352606,
+          "gain": -0.026272871279522825,
+          "validation_mse": 1.1435249612617218,
+          "validation_gain": 0.05344274863458742,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.001
+        },
+        "relative_return_volatility": {
+          "mse": 0.3222539954712973,
+          "baseline_mse": 0.32845204658352606,
+          "gain": 0.018870490157389175,
+          "validation_mse": 1.2080885330625089,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.001
+        },
+        "qwen": {
+          "mse": 0.326355411724998,
+          "baseline_mse": 0.32845204658352606,
+          "gain": 0.0063833819284633275,
+          "validation_mse": 1.2080885330625089,
+          "validation_gain": 0.0,
+          "validation_alpha_by_year": {
+            "2019": 0.1,
+            "2020": 0.1
+          },
+          "n_eval": 731,
+          "evaluation_start": "2021-01-04",
+          "evaluation_end": "2023-11-28",
+          "n_added": 1,
+          "features": [
+            "log_rv_1",
+            "log_rv_5",
+            "log_rv_22",
+            "generated"
+          ],
+          "active": [
+            "generated"
+          ],
+          "alpha": 0.001
+        }
+      },
+      "feature_checks": {
+        "market_updated_vix": {
+          "expression": "logabs(ext)-logabs(ext)*market",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": true,
+          "correlation_with_log_vix_on_design": 0.9929491069724282
+        },
+        "sector_scaled_vix": {
+          "expression": "ext*(std(r,22)/std(market,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": true,
+          "correlation_with_log_vix_on_design": 0.6241343442247611
+        },
+        "relative_return_volatility": {
+          "expression": "logabs(std(r-market,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": false,
+          "correlation_with_log_vix_on_design": 0.4620450542315544
+        },
+        "qwen": {
+          "expression": "logabs(mean(r-market,22))",
+          "status": "scored",
+          "reason": null,
+          "near_dictionary_on_design": [],
+          "changes_when_vix_reordered_on_design": false,
+          "correlation_with_log_vix_on_design": 0.1745575407922548
+        }
+      },
+      "splits": {
+        "2018": {
+          "fit_rows": 1991,
+          "last_fit_label": "2017-12-29",
+          "first_forecast": "2018-01-02",
+          "last_forecast": "2018-11-27",
+          "last_scored_label": "2018-12-31"
+        },
+        "2019": {
+          "fit_rows": 2242,
+          "last_fit_label": "2018-12-31",
+          "first_forecast": "2019-01-02",
+          "last_forecast": "2019-11-27",
+          "last_scored_label": "2019-12-31"
+        },
+        "2020": {
+          "fit_rows": 2494,
+          "last_fit_label": "2019-12-31",
+          "first_forecast": "2020-01-02",
+          "last_forecast": "2020-11-30",
+          "last_scored_label": "2020-12-31"
+        },
+        "development": {
+          "fit_rows": 2747,
+          "last_fit_label": "2020-12-31",
+          "first_forecast": "2021-01-04",
+          "last_forecast": "2023-11-28",
+          "last_scored_label": "2023-12-29"
+        }
+      }
+    }
+  }
+}

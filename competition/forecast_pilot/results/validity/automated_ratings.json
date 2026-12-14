@@ -1,0 +1,15 @@
+{
+  "review_type": "blinded automated review, not human",
+  "ratings": [
+    {
+      "id": "9bf4ff0353ab",
+      "rating": "partly matches",
+      "reason": "The inner mean summarizes five sessions of log absolute returns. The outer logabs takes the log of that mean’s magnitude, so for decimal return magnitudes below one the feature falls as those magnitudes rise. It discards return signs. A positive forecast error after a down day concerns future squared returns and does not establish a downside-specific forecasting bias."
+    },
+    {
+      "id": "cb3aa986980b",
+      "rating": "partly matches",
+      "reason": "The formula measures today’s return spread. A negative value means retail outperformed the market, which can happen in a rising or falling market. The spread alone identifies neither mispricing nor exposure to a systematic shock. Its proposed link to future tail risk is a hypothesis."
+    }
+  ]
+}

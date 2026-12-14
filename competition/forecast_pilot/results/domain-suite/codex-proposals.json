@@ -1,0 +1,42 @@
+{
+  "auto": [
+    ["1000/weight", "hp/weight", "(year-70)*1000/weight"],
+    ["1/(0.25+disp/100)", "sqrt(hp/weight)", "(year-70)*hp/weight"]
+  ],
+  "abalone": [
+    ["shell/(0.001+length*diam)", "log(0.001+shell)", "whole/(0.001+length*diam*height)"],
+    ["shell/(0.01+whole)", "log(0.001+length*diam*height)", "sqrt(shell/(0.01+meat))"]
+  ],
+  "wine": [
+    ["free_so2/(1+exp(2.30259*(ph-1.81)))", "volatile/(0.1+alcohol)", "alcohol*(1-density)"],
+    ["log(1+sugar)", "sulphate/(0.1+volatile)", "free_so2/(1+total_so2)"]
+  ],
+  "forest": [
+    ["log(1+isi)*log(1+dmc)", "wind*(1-rh/100)*pos(temp)", "log(1+dc)/(1+rain)"],
+    ["pos(temp-20)*pos(50-rh)", "sqrt(isi)*log(1+dc)", "ffmc/(1+rain)"]
+  ],
+  "power": [
+    ["pressure/(273.15+temp)", "rh*exp(17.27*temp/(237.3+temp))/(273.15+temp)", "vacuum/(273.15+temp)"],
+    ["vacuum*temp", "pressure/(273.15+temp)", "pos(temp-20)*vacuum"]
+  ],
+  "yacht": [
+    ["sq(sq(froude))*sq(froude)", "exp(12*froude)", "sq(sq(froude))*prism"],
+    ["sq(sq(sq(froude)))", "sq(pos(froude-0.3))", "sq(sq(froude))/slender"]
+  ],
+  "building": [
+    ["surface/height", "glass*wall", "roof*height"],
+    ["wall/(0.1+roof)", "height*sqrt(roof)", "glass*dist1"]
+  ],
+  "appliances": [
+    ["log(1+lag1)", "light1*(1+cday)", "pos(lag1-lag6)"],
+    ["lag1*light1/(10+light1)", "lag144*(1+cday)", "pos(lag6-lag1)"]
+  ],
+  "traffic": [
+    ["weekend*(lag168-lag24)", "(lag24-lag1)*(1-weekend)", "lag1*rain1/(1+rain1)"],
+    ["pos(lag2-lag1)", "weekend*lag1", "lag24*lag1/(100+lag168)"]
+  ],
+  "co2": [
+    ["2*syear*cyear", "sq(cyear)-sq(syear)", "trend*syear"],
+    ["sq(trend)", "cyear*(lag1-lag52)", "syear*(lag1-lag52)"]
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "completed": true,
+  "cell": "sft_grpo",
+  "model": "Qwen/Qwen3-14B",
+  "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+  "optimizer_steps": 52,
+  "actual_updates": 52,
+  "stop_reason": "arm_wall_budget",
+  "failure": null,
+  "best_adapter_path": "/model-cache/matrix-factorial/9aafd318a80c4a8ca350280799e84d49/training/sft_grpo/best_adapter",
+  "best_step": 32,
+  "best_validation_reward": 0.35523449492357395,
+  "selected_initial_policy": false,
+  "last_adapter_path": "/model-cache/matrix-factorial/9aafd318a80c4a8ca350280799e84d49/training/sft_grpo/last_adapter",
+  "last_weights_changed": true,
+  "last_validated": true,
+  "last_validation_step": 52,
+  "skipped_validation_steps": [],
+  "fresh_rollout_rounds": 13,
+  "mixed_reward_groups": 49,
+  "positive_gradient_steps": 52,
+  "policy_versions": [
+    {
+      "round": 0,
+      "step": 0,
+      "tensor_fingerprint": {
+        "sha256": "8feba83a5f865786f17352b403121a1111c779713cd31f1df3de1310ca962221",
+        "parameters": 513802240
+      },
+      "tasks": [
+        "matrix-00267",
+        "matrix-00262",
+        "matrix-00008",
+        "matrix-00050"
+      ],
+      "rollout_seconds": 135.400686199
+    },
+    {
+      "round": 1,
+      "step": 4,
+      "tensor_fingerprint": {
+        "sha256": "a8002c2ce644714d41b49d7d920660cae70ea09f53224123c40063f598ec3d00",
+        "parameters": 513802240
+      },
+      "tasks": [
+        "matrix-00083",
+        "matrix-00196",
+        "matrix-00158",
+        "matrix-00149"
+      ],
+      "rollout_seconds": 106.25006646600002
+    },
+    {
+      "round": 2,
+      "step": 8,
+      "tensor_fingerprint": {
+        "sha256": "5d172080d5d9e96a7e9f686cfeab53eba5a2ebddea36a24ad51b6bd800d918b3",
+        "parameters": 513802240
+      },
+      "tasks": [
+        "matrix-00247",
+        "matrix-00165",
+        "matrix-00087",
+        "matrix-00130"
+      ],
+      "rollout_seconds": 128.79981683100004
+    },
+    {
+      "round": 3,
+      "step": 12,
+      "tensor_fingerprint": {
+        "sha256": "e8cf6b806cbf1606c4de9b78780895496e1a554080fc5ea1afd08d7865c25631",
+        "parameters": 513802240
+      },
+      "tasks": [
+        "matrix-00041",
+        "matrix-00156",
+        "matrix-00042",
+        "matrix-00091"
+      ],
+      "rollout_seconds": 162.63388419300009
+    },
+    {
+      "round": 4,
+      "step": 16,
+      "tensor_fingerprint": {
+        "sha256": "7abfec06aefb7e04e8bee5959625a5d1e1893cdeef0a03a57443a336d0050a5e",
+        "parameters": 513802240
+      },
+      "tasks": [
+        "matrix-00086",
+        "matrix-00222",
+        "matrix-00172",
+        "matrix-00212"
+      ],
+      "rollout_seconds": 136.84177617399973
+    },
+    {
+      "round": 5,
+      "step": 20,
+      "tensor_fingerprint": {
+        "sha256": "ea662464883d8a4308fb4e4b75179b539033fe2f697325b6427234a94ce2476a",
+        "parameters": 513802240
+      },
+      "tasks": [
+        "matrix-00193",
+        "matrix-00182",
+        "matrix-00252",
+        "matrix-00109"
+      ],
+      "rollout_seconds": 132.56607008100036
+    },
+    {
+      "round": 6,
+      "step": 24,
+      "tensor_fingerprint": {
+        "sha256": "55c97b7a8780166bd930619a3896a723c51e8e126577571a3b71a809b02dd5bc",
+        "parameters": 513802240
+      },
+      "tasks": [
+        "matrix-00188",
+        "matrix-00249",
+        "matrix-00128",
+        "matrix-00143"
+      ],
+      "rollout_seconds": 152.324295935
+    },
+    {
+      "round": 7,
+      "step": 28,
+      "tensor_fingerprint": {
+        "sha256": "bfe5b2958a7a0943ab6ef72d8188d7e5188e08e21086252aa9fb2855d95d8767",
+        "parameters": 513802240
+      },
+      "tasks": [
+        "matrix-00258",
+        "matrix-00276",
+        "matrix-00169",
+        "matrix-00285"
+      ],
+      "rollout_seconds": 122.17263033800009
+    },
+    {
+      "round": 8,
+      "step": 32,
+      "tensor_fingerprint": {
+        "sha256": "d81a9d72980d1973d32d9a3c5f079654c760db3a07620351462c201df1743ba8",
+        "parameters": 513802240
+      },
+      "tasks": [
+        "matrix-00040",
+        "matrix-00194",
+        "matrix-00152",
+        "matrix-00031"
+      ],
+      "rollout_seconds": 118.42512996699998
+    },
+    {
+      "round": 9,
+      "step": 36,
+      "tensor_fingerprint": {
+        "sha256": "f44d3825d32a891f0f0222db77eba65925ce35478fbb7d45bc0d0dbe3e42faea",
+        "parameters": 513802240
+      },
+      "tasks": [
+        "matrix-00004",
+        "matrix-00003",
+        "matrix-00203",
+        "matrix-00175"
+      ],
+      "rollout_seconds": 126.05319637999946
+    },
+    {
+      "round": 10,
+      "step": 40,
+      "tensor_fingerprint": {
+        "sha256": "917410032608142aa2426c733c214b8714d514bb1958ca256e09a8fe35155606",
+        "parameters": 513802240
+      },
+      "tasks": [
+        "matrix-00082",
+        "matrix-00090",
+        "matrix-00070",
+        "matrix-00161"
+      ],
+      "rollout_seconds": 166.1077474369995
+    },
+    {
+      "round": 11,
+      "step": 44,
+      "tensor_fingerprint": {
+        "sha256": "c2d7a2e700eff6bcb0873ae5ac8194c476a59883ca33384ae868ef73b3c076b7",
+        "parameters": 513802240
+      },
+      "tasks": [
+        "matrix-00074",
+        "matrix-00272",
+        "matrix-00060",
+        "matrix-00237"
+      ],
+      "rollout_seconds": 132.8032710159996
+    },
+    {
+      "round": 12,
+      "step": 48,
+      "tensor_fingerprint": {
+        "sha256": "b5bfbe2ea895072ce756c0390edc0aec82260ddba40ef89442cd02dc506b97bf",
+        "parameters": 513802240
+      },
+      "tasks": [
+        "matrix-00073",
+        "matrix-00056",
+        "matrix-00190",
+        "matrix-00066"
+      ],
+      "rollout_seconds": 145.24575025599916
+    }
+  ],
+  "initial_tensor_fingerprint": {
+    "sha256": "8feba83a5f865786f17352b403121a1111c779713cd31f1df3de1310ca962221",
+    "parameters": 513802240
+  },
+  "last_tensor_fingerprint": {
+    "sha256": "760d431f44b61a363e3d26b57345e571a8c1670e4dcd53c7f29fbb53696c30e4",
+    "parameters": 513802240
+  },
+  "unique_generated_structures": 202,
+  "distinct_training_tasks_sampled": 52,
+  "held_out_used_for_training": false,
+  "checkpoint_test_rows_scored": false,
+  "elapsed_seconds": 6192.356793117,
+  "convergence_claim": false,
+  "checkpoint_resume_tested": false,
+  "latest_optimizer_checkpoint": "/model-cache/matrix-factorial/9aafd318a80c4a8ca350280799e84d49/training/sft_grpo/checkpoints/checkpoint-52"
+}

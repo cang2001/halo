@@ -1,0 +1,201 @@
+/pg_objective_std': '0.327', 'negative/pg_objective_min': '-1.311', 'negative/pg_objective_max': '-0.105', 'negative/pg_objective_range': '1.206', 'positive/logps_mean': '-1.738', 'positive/logps_std': '0.4904', 'positive/logps_min': '-3.04', 'positive/logps_max': '-0.7879', 'positive/logps_range': '2.252', 'positive/pg_objective_mean': '0.6028', 'positive/pg_objective_std': '0.4366', 'positive/pg_objective_min': '0', 'positive/pg_objective_max': '1.402', 'positive/pg_objective_range': '1.402', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 117032, 'epoch': '1.084'}
+
+ 54%|█████▍    | 65/120 [02:17<01:52,  2.04s/it]
+ 55%|█████▌    | 66/120 [02:19<01:48,  2.01s/it]
+ 56%|█████▌    | 67/120 [02:21<01:45,  2.00s/it]
+ 57%|█████▋    | 68/120 [02:24<01:50,  2.13s/it]
+ 57%|█████▊    | 69/120 [02:26<01:46,  2.08s/it]
+ 58%|█████▊    | 70/120 [02:28<01:42,  2.05s/it]
+                                                
+{'loss': '-0.1447', 'grad_norm': '0.1631', 'learning_rate': '2.058e-05', 'negative/logps_mean': '-0.6198', 'negative/logps_std': '0.1682', 'negative/logps_min': '-0.9798', 'negative/logps_max': '-0.256', 'negative/logps_range': '0.7238', 'negative/logps_unclamped_mean': '-1.784', 'negative/logps_unclamped_std': '0.4841', 'negative/logps_unclamped_min': '-2.973', 'negative/logps_unclamped_max': '-0.8606', 'negative/logps_unclamped_range': '2.113', 'negative/pg_objective_mean': '-0.4198', 'negative/pg_objective_std': '0.2943', 'negative/pg_objective_min': '-1.26', 'negative/pg_objective_max': '-0.112', 'negative/pg_objective_range': '1.148', 'positive/logps_mean': '-1.592', 'positive/logps_std': '0.5058', 'positive/logps_min': '-2.809', 'positive/logps_max': '-0.6689', 'positive/logps_range': '2.141', 'positive/pg_objective_mean': '0.5511', 'positive/pg_objective_std': '0.3888', 'positive/pg_objective_min': '0', 'positive/pg_objective_max': '1.388', 'positive/pg_objective_range': '1.388', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 126136, 'epoch': '1.168'}
+
+ 58%|█████▊    | 70/120 [02:28<01:42,  2.05s/it]
+ 59%|█████▉    | 71/120 [02:30<01:39,  2.04s/it]
+ 60%|██████    | 72/120 [02:32<01:37,  2.02s/it]
+ 61%|██████    | 73/120 [02:34<01:33,  2.00s/it]
+ 62%|██████▏   | 74/120 [02:36<01:31,  1.99s/it]
+ 62%|██████▎   | 75/120 [02:38<01:29,  1.98s/it]
+                                                
+{'loss': '0.0005032', 'grad_norm': '0.1328', 'learning_rate': '1.727e-05', 'negative/logps_mean': '-0.5943', 'negative/logps_std': '0.1587', 'negative/logps_min': '-1.077', 'negative/logps_max': '-0.2003', 'negative/logps_range': '0.8766', 'negative/logps_unclamped_mean': '-1.647', 'negative/logps_unclamped_std': '0.452', 'negative/logps_unclamped_min': '-3.126', 'negative/logps_unclamped_max': '-0.7559', 'negative/logps_unclamped_range': '2.37', 'negative/pg_objective_mean': '-0.5401', 'negative/pg_objective_std': '0.3462', 'negative/pg_objective_min': '-1.345', 'negative/pg_objective_max': '-0.1069', 'negative/pg_objective_range': '1.238', 'positive/logps_mean': '-1.415', 'positive/logps_std': '0.3916', 'positive/logps_min': '-2.363', 'positive/logps_max': '-0.6373', 'positive/logps_range': '1.725', 'positive/pg_objective_mean': '0.6271', 'positive/pg_objective_std': '0.4029', 'positive/pg_objective_min': '0', 'positive/pg_objective_max': '1.358', 'positive/pg_objective_range': '1.358', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 135192, 'epoch': '1.252'}
+
+ 62%|██████▎   | 75/120 [02:38<01:29,  1.98s/it]
+ 63%|██████▎   | 76/120 [02:40<01:33,  2.12s/it]
+ 64%|██████▍   | 77/120 [02:42<01:29,  2.09s/it]
+ 65%|██████▌   | 78/120 [02:44<01:27,  2.08s/it]
+ 66%|██████▌   | 79/120 [02:46<01:23,  2.04s/it]
+ 67%|██████▋   | 80/120 [02:48<01:20,  2.02s/it]
+                                                
+{'loss': '-0.01473', 'grad_norm': '0.1279', 'learning_rate': '1.411e-05', 'negative/logps_mean': '-0.5517', 'negative/logps_std': '0.1507', 'negative/logps_min': '-1.029', 'negative/logps_max': '-0.2199', 'negative/logps_range': '0.8089', 'negative/logps_unclamped_mean': '-1.521', 'negative/logps_unclamped_std': '0.4168', 'negative/logps_unclamped_min': '-2.571', 'negative/logps_unclamped_max': '-0.772', 'negative/logps_unclamped_range': '1.799', 'negative/pg_objective_mean': '-0.6115', 'negative/pg_objective_std': '0.4205', 'negative/pg_objective_min': '-1.295', 'negative/pg_objective_max': '-0.1106', 'negative/pg_objective_range': '1.184', 'positive/logps_mean': '-1.36', 'positive/logps_std': '0.3752', 'positive/logps_min': '-2.274', 'positive/logps_max': '-0.6972', 'positive/logps_range': '1.577', 'positive/pg_objective_mean': '0.5219', 'positive/pg_objective_std': '0.3778', 'positive/pg_objective_min': '0', 'positive/pg_objective_max': '1.315', 'positive/pg_objective_range': '1.315', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 144550, 'epoch': '1.336'}
+
+ 67%|██████▋   | 80/120 [02:48<01:20,  2.02s/it]
+ 68%|██████▊   | 81/120 [02:50<01:17,  2.00s/it]
+ 68%|██████▊   | 82/120 [02:52<01:15,  1.99s/it]
+ 69%|██████▉   | 83/120 [02:54<01:13,  1.98s/it]
+ 70%|███████   | 84/120 [02:56<01:16,  2.13s/it]
+ 71%|███████   | 85/120 [02:58<01:12,  2.07s/it]
+                                                
+{'loss': '0.02168', 'grad_norm': '0.1836', 'learning_rate': '1.115e-05', 'negative/logps_mean': '-0.5977', 'negative/logps_std': '0.1605', 'negative/logps_min': '-0.9812', 'negative/logps_max': '-0.3154', 'negative/logps_range': '0.6657', 'negative/logps_unclamped_mean': '-1.615', 'negative/logps_unclamped_std': '0.4192', 'negative/logps_unclamped_min': '-2.804', 'negative/logps_unclamped_max': '-0.9069', 'negative/logps_unclamped_range': '1.897', 'negative/pg_objective_mean': '-0.6081', 'negative/pg_objective_std': '0.3898', 'negative/pg_objective_min': '-1.315', 'negative/pg_objective_max': '-0.1135', 'negative/pg_objective_range': '1.202', 'positive/logps_mean': '-1.429', 'positive/logps_std': '0.4059', 'positive/logps_min': '-2.547', 'positive/logps_max': '-0.6525', 'positive/logps_range': '1.894', 'positive/pg_objective_mean': '0.5508', 'positive/pg_objective_std': '0.38', 'positive/pg_objective_min': '0', 'positive/pg_objective_max': '1.329', 'positive/pg_objective_range': '1.329', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 153441, 'epoch': '1.42'}
+
+ 71%|███████   | 85/120 [02:58<01:12,  2.07s/it]
+ 72%|███████▏  | 86/120 [03:00<01:09,  2.04s/it]
+ 72%|███████▎  | 87/120 [03:02<01:06,  2.03s/it]
+ 73%|███████▎  | 88/120 [03:04<01:04,  2.02s/it]
+ 74%|███████▍  | 89/120 [03:06<01:02,  2.00s/it]
+ 75%|███████▌  | 90/120 [03:08<00:59,  1.98s/it]
+                                                
+{'loss': '-0.0677', 'grad_norm': '0.1196', 'learning_rate': '8.442e-06', 'negative/logps_mean': '-0.6146', 'negative/logps_std': '0.1462', 'negative/logps_min': '-1.003', 'negative/logps_max': '-0.2846', 'negative/logps_range': '0.7186', 'negative/logps_unclamped_mean': '-1.693', 'negative/logps_unclamped_std': '0.4256', 'negative/logps_unclamped_min': '-2.624', 'negative/logps_unclamped_max': '-0.7661', 'negative/logps_unclamped_range': '1.858', 'negative/pg_objective_mean': '-0.5032', 'negative/pg_objective_std': '0.3063', 'negative/pg_objective_min': '-1.272', 'negative/pg_objective_max': '-0.1085', 'negative/pg_objective_range': '1.164', 'positive/logps_mean': '-1.388', 'positive/logps_std': '0.3906', 'positive/logps_min': '-2.412', 'positive/logps_max': '-0.6864', 'positive/logps_range': '1.726', 'positive/pg_objective_mean': '0.5088', 'positive/pg_objective_std': '0.3693', 'positive/pg_objective_min': '0', 'positive/pg_objective_max': '1.34', 'positive/pg_objective_range': '1.34', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 162529, 'epoch': '1.504'}
+
+ 75%|███████▌  | 90/120 [03:08<00:59,  1.98s/it]
+ 76%|███████▌  | 91/120 [03:10<00:56,  1.96s/it]
+ 77%|███████▋  | 92/120 [03:13<00:59,  2.11s/it]
+ 78%|███████▊  | 93/120 [03:15<00:56,  2.08s/it]
+ 78%|███████▊  | 94/120 [03:16<00:53,  2.04s/it]
+ 79%|███████▉  | 95/120 [03:18<00:50,  2.02s/it]
+                                                
+{'loss': '-0.025', 'grad_norm': '0.1924', 'learning_rate': '6.045e-06', 'negative/logps_mean': '-0.5738', 'negative/logps_std': '0.1607', 'negative/logps_min': '-1.032', 'negative/logps_max': '-0.2554', 'negative/logps_range': '0.7765', 'negative/logps_unclamped_mean': '-1.6', 'negative/logps_unclamped_std': '0.3939', 'negative/logps_unclamped_min': '-2.693', 'negative/logps_unclamped_max': '-0.9179', 'negative/logps_unclamped_range': '1.775', 'negative/pg_objective_mean': '-0.5104', 'negative/pg_objective_std': '0.3097', 'negative/pg_objective_min': '-1.292', 'negative/pg_objective_max': '-0.1154', 'negative/pg_objective_range': '1.177', 'positive/logps_mean': '-1.364', 'positive/logps_std': '0.4144', 'positive/logps_min': '-2.76', 'positive/logps_max': '-0.5939', 'positive/logps_range': '2.166', 'positive/pg_objective_mean': '0.6416', 'positive/pg_objective_std': '0.3936', 'positive/pg_objective_min': '0', 'positive/pg_objective_max': '1.376', 'positive/pg_objective_range': '1.376', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 171456, 'epoch': '1.588'}
+
+ 79%|███████▉  | 95/120 [03:18<00:50,  2.02s/it]
+ 80%|████████  | 96/120 [03:20<00:47,  2.00s/it]
+ 81%|████████  | 97/120 [03:22<00:45,  1.99s/it]
+ 82%|████████▏ | 98/120 [03:24<00:43,  1.97s/it]
+ 82%|████████▎ | 99/120 [03:26<00:41,  1.97s/it]
+ 83%|████████▎ | 100/120 [03:29<00:42,  2.14s/it]
+                                                 
+{'loss': '-0.06049', 'grad_norm': '0.1572', 'learning_rate': '4.002e-06', 'negative/logps_mean': '-0.6223', 'negative/logps_std': '0.2032', 'negative/logps_min': '-1.191', 'negative/logps_max': '-0.1582', 'negative/logps_range': '1.033', 'negative/logps_unclamped_mean': '-1.699', 'negative/logps_unclamped_std': '0.4956', 'negative/logps_unclamped_min': '-3.092', 'negative/logps_unclamped_max': '-0.6825', 'negative/logps_unclamped_range': '2.41', 'negative/pg_objective_mean': '-0.5076', 'negative/pg_objective_std': '0.3478', 'negative/pg_objective_min': '-1.338', 'negative/pg_objective_max': '-0.09734', 'negative/pg_objective_range': '1.241', 'positive/logps_mean': '-1.403', 'positive/logps_std': '0.3839', 'positive/logps_min': '-2.387', 'positive/logps_max': '-0.6039', 'positive/logps_range': '1.783', 'positive/pg_objective_mean': '0.474', 'positive/pg_objective_std': '0.4031', 'positive/pg_objective_min': '0', 'positive/pg_objective_max': '1.42', 'positive/pg_objective_range': '1.42', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 180560, 'epoch': '1.672'}
+
+ 83%|████████▎ | 100/120 [03:29<00:42,  2.14s/it]
+ 84%|████████▍ | 101/120 [03:31<00:39,  2.08s/it]
+ 85%|████████▌ | 102/120 [03:33<00:36,  2.04s/it]
+ 86%|████████▌ | 103/120 [03:35<00:34,  2.01s/it]
+ 87%|████████▋ | 104/120 [03:37<00:31,  1.99s/it]
+ 88%|████████▊ | 105/120 [03:39<00:29,  1.99s/it]
+                                                 
+{'loss': '0.01231', 'grad_norm': '0.1377', 'learning_rate': '2.35e-06', 'negative/logps_mean': '-0.5986', 'negative/logps_std': '0.1499', 'negative/logps_min': '-0.982', 'negative/logps_max': '-0.2792', 'negative/logps_range': '0.7027', 'negative/logps_unclamped_mean': '-1.632', 'negative/logps_unclamped_std': '0.389', 'negative/logps_unclamped_min': '-2.846', 'negative/logps_unclamped_max': '-0.8916', 'negative/logps_unclamped_range': '1.955', 'negative/pg_objective_mean': '-0.5812', 'negative/pg_objective_std': '0.3822', 'negative/pg_objective_min': '-1.307', 'negative/pg_objective_max': '-0.1151', 'negative/pg_objective_range': '1.192', 'positive/logps_mean': '-1.414', 'positive/logps_std': '0.3792', 'positive/logps_min': '-2.315', 'positive/logps_max': '-0.7364', 'positive/logps_range': '1.579', 'positive/pg_objective_mean': '0.6394', 'positive/pg_objective_std': '0.4517', 'positive/pg_objective_min': '0', 'positive/pg_objective_max': '1.378', 'positive/pg_objective_range': '1.378', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 189443, 'epoch': '1.756'}
+
+ 88%|████████▊ | 105/120 [03:39<00:29,  1.99s/it]
+ 88%|████████▊ | 106/120 [03:41<00:27,  1.98s/it]
+ 89%|████████▉ | 107/120 [03:42<00:25,  1.97s/it]
+ 90%|█████████ | 108/120 [03:45<00:25,  2.11s/it]
+ 91%|█████████ | 109/120 [03:47<00:22,  2.07s/it]
+ 92%|█████████▏| 110/120 [03:49<00:20,  2.05s/it]
+                                                 
+{'loss': '0.01341', 'grad_norm': '0.1416', 'learning_rate': '1.12e-06', 'negative/logps_mean': '-0.5992', 'negative/logps_std': '0.1436', 'negative/logps_min': '-0.9781', 'negative/logps_max': '-0.2564', 'negative/logps_range': '0.7217', 'negative/logps_unclamped_mean': '-1.655', 'negative/logps_unclamped_std': '0.4434', 'negative/logps_unclamped_min': '-2.854', 'negative/logps_unclamped_max': '-0.7179', 'negative/logps_unclamped_range': '2.136', 'negative/pg_objective_mean': '-0.5677', 'negative/pg_objective_std': '0.3328', 'negative/pg_objective_min': '-1.32', 'negative/pg_objective_max': '-0.1104', 'negative/pg_objective_range': '1.209', 'positive/logps_mean': '-1.26', 'positive/logps_std': '0.3483', 'positive/logps_min': '-2.03', 'positive/logps_max': '-0.6485', 'positive/logps_range': '1.381', 'positive/pg_objective_mean': '0.5562', 'positive/pg_objective_std': '0.3931', 'positive/pg_objective_min': '0', 'positive/pg_objective_max': '1.426', 'positive/pg_objective_range': '1.426', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 198468, 'epoch': '1.84'}
+
+ 92%|█████████▏| 110/120 [03:49<00:20,  2.05s/it]
+ 92%|█████████▎| 111/120 [03:51<00:18,  2.03s/it]
+ 93%|█████████▎| 112/120 [03:53<00:16,  2.01s/it]
+ 94%|█████████▍| 113/120 [03:55<00:13,  1.99s/it]
+ 95%|█████████▌| 114/120 [03:57<00:11,  1.98s/it]
+ 96%|█████████▌| 115/120 [03:59<00:09,  1.99s/it]
+                                                 
+{'loss': '0.04173', 'grad_norm': '0.1533', 'learning_rate': '3.351e-07', 'negative/logps_mean': '-0.6259', 'negative/logps_std': '0.1707', 'negative/logps_min': '-1.139', 'negative/logps_max': '-0.1925', 'negative/logps_range': '0.9467', 'negative/logps_unclamped_mean': '-1.664', 'negative/logps_unclamped_std': '0.4471', 'negative/logps_unclamped_min': '-2.839', 'negative/logps_unclamped_max': '-0.7106', 'negative/logps_unclamped_range': '2.129', 'negative/pg_objective_mean': '-0.6306', 'negative/pg_objective_std': '0.3646', 'negative/pg_objective_min': '-1.349', 'negative/pg_objective_max': '-0.09667', 'negative/pg_objective_range': '1.252', 'positive/logps_mean': '-1.403', 'positive/logps_std': '0.3611', 'positive/logps_min': '-2.676', 'positive/logps_max': '-0.7057', 'positive/logps_range': '1.97', 'positive/pg_objective_mean': '0.5707', 'positive/pg_objective_std': '0.3625', 'positive/pg_objective_min': '0', 'positive/pg_objective_max': '1.348', 'positive/pg_objective_range': '1.348', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 207646, 'epoch': '1.924'}
+
+ 96%|█████████▌| 115/120 [03:59<00:09,  1.99s/it]
+ 97%|█████████▋| 116/120 [04:01<00:08,  2.12s/it]
+ 98%|█████████▊| 117/120 [04:03<00:06,  2.06s/it]
+ 98%|█████████▊| 118/120 [04:05<00:04,  2.04s/it]
+ 99%|█████████▉| 119/120 [04:07<00:02,  2.02s/it]
+100%|██████████| 120/120 [04:08<00:00,  1.70s/it]
+                                                 
+{'loss': '0.0201', 'grad_norm': '0.1875', 'learning_rate': '9.328e-09', 'negative/logps_mean': '-0.6207', 'negative/logps_std': '0.1556', 'negative/logps_min': '-1.061', 'negative/logps_max': '-0.2809', 'negative/logps_range': '0.7798', 'negative/logps_unclamped_mean': '-1.651', 'negative/logps_unclamped_std': '0.3926', 'negative/logps_unclamped_min': '-2.574', 'negative/logps_unclamped_max': '-0.8955', 'negative/logps_unclamped_range': '1.679', 'negative/pg_objective_mean': '-0.5697', 'negative/pg_objective_std': '0.3335', 'negative/pg_objective_min': '-1.301', 'negative/pg_objective_max': '-0.1073', 'negative/pg_objective_range': '1.194', 'positive/logps_mean': '-1.389', 'positive/logps_std': '0.3312', 'positive/logps_min': '-2.174', 'positive/logps_max': '-0.7449', 'positive/logps_range': '1.429', 'positive/pg_objective_mean': '0.6234', 'positive/pg_objective_std': '0.4176', 'positive/pg_objective_min': '0', 'positive/pg_objective_max': '1.348', 'positive/pg_objective_range': '1.348', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 215604, 'epoch': '2'}
+
+100%|██████████| 120/120 [04:08<00:00,  1.70s/it][INFO|tokenization_utils_base.py:3417] 2026-12-11 20:46:05,886 >> chat template saved in checkpoints/law-sft/checkpoint-120/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-11 20:46:05,887 >> tokenizer config file saved in checkpoints/law-sft/checkpoint-120/tokenizer_config.json
+[INFO|configuration_utils.py:1037] 2026-12-11 20:46:06,351 >> loading configuration file config.json from cache at /tmp/hf/hub/models--Qwen--Qwen3-14B/snapshots/40c069824f4251a91eefaf281ebe4c544efd3e18/config.json
+[INFO|configuration_utils.py:1109] 2026-12-11 20:46:06,352 >> Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 5120,
+  "initializer_range": 0.02,
+  "intermediate_size": 17408,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 40,
+  "model_type": "qwen3",
+  "num_attention_heads": 40,
+  "num_hidden_layers": 40,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+12/11/2026 20:46:06 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to checkpoints/law-sft/checkpoint-120
+12/11/2026 20:46:06 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to checkpoints/law-sft/checkpoint-120
+[INFO|trainer.py:2003] 2026-12-11 20:46:06,699 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+
+                                                 
+{'train_runtime': '249.4', 'train_samples_per_second': '15.27', 'train_steps_per_second': '0.481', 'train_loss': '-0.01351', 'min_log_prob_restriction': '-3', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 215604, 'epoch': '2'}
+
+100%|██████████| 120/120 [04:09<00:00,  1.70s/it]
+100%|██████████| 120/120 [04:09<00:00,  2.08s/it]
+12/11/2026 20:46:06 - INFO - halo.entrypoints.script - Offline GRPO training completed successfully!
+
+--- stderr ---
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[INFO|training_args.py:1845] 2026-12-11 20:40:47,534 >> PyTorch: setting up devices

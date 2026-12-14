@@ -1,0 +1,461 @@
+{
+  "scope": "Exploratory row-level diagnostics. Frozen selections are untouched. Rows parsed from malformed envelopes are counted separately; their total is unknown.",
+  "trace_sha256": "71d57ca88f6a48a3f0a1a02b60b6567e78b462c20f27d50ad846e234a0144c79",
+  "trace_status": "complete",
+  "summary": [
+    {
+      "interface": "infix",
+      "stage": "first",
+      "formula_turns": 4,
+      "valid_sets": 0,
+      "parsed_rows": 6,
+      "individually_valid_rows": 1,
+      "individually_invalid_rows": 5,
+      "valid_rows_in_invalid_sets": 1,
+      "mixed_sets": 1
+    },
+    {
+      "interface": "infix",
+      "stage": "second",
+      "formula_turns": 4,
+      "valid_sets": 0,
+      "parsed_rows": 6,
+      "individually_valid_rows": 1,
+      "individually_invalid_rows": 5,
+      "valid_rows_in_invalid_sets": 1,
+      "mixed_sets": 1
+    },
+    {
+      "interface": "typed",
+      "stage": "first",
+      "formula_turns": 4,
+      "valid_sets": 0,
+      "parsed_rows": 8,
+      "individually_valid_rows": 4,
+      "individually_invalid_rows": 4,
+      "valid_rows_in_invalid_sets": 4,
+      "mixed_sets": 4
+    },
+    {
+      "interface": "typed",
+      "stage": "second",
+      "formula_turns": 4,
+      "valid_sets": 1,
+      "parsed_rows": 8,
+      "individually_valid_rows": 5,
+      "individually_invalid_rows": 3,
+      "valid_rows_in_invalid_sets": 3,
+      "mixed_sets": 3
+    }
+  ],
+  "keep_turns": [],
+  "formula_turns": [
+    {
+      "ref": "chips-raw-31-infix/features",
+      "interface": "infix",
+      "stage": "first",
+      "set_valid": false,
+      "set_error": "Unknown function or incorrect argument count: log",
+      "json_error": null,
+      "feature_array_decoded": true,
+      "at_output_token_limit": false,
+      "rows": [
+        {
+          "ref": "chips-raw-31-infix/features/row-1",
+          "individually_valid": false,
+          "probe_error": "Unknown function or incorrect argument count: log",
+          "observed_diagnostics": [
+            "unknown input 'log_rv_5'",
+            "unknown input 'log_rv_5_market_ratio_baseline'",
+            "unsupported infix function 'log'"
+          ]
+        },
+        {
+          "ref": "chips-raw-31-infix/features/row-2",
+          "individually_valid": false,
+          "probe_error": "market_return_zscore_1 requires 100 finite observations and a varying value on the probe",
+          "observed_diagnostics": [
+            "zscore with a one-observation window has zero standard deviation"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "chips-raw-31-infix/repair",
+      "interface": "infix",
+      "stage": "second",
+      "set_valid": false,
+      "set_error": "Unknown function or incorrect argument count: log",
+      "json_error": null,
+      "feature_array_decoded": true,
+      "at_output_token_limit": false,
+      "rows": [
+        {
+          "ref": "chips-raw-31-infix/repair/row-1",
+          "individually_valid": false,
+          "probe_error": "Unknown function or incorrect argument count: log",
+          "observed_diagnostics": [
+            "unknown input 'log_rv_5'",
+            "unsupported infix function 'log'"
+          ]
+        },
+        {
+          "ref": "chips-raw-31-infix/repair/row-2",
+          "individually_valid": false,
+          "probe_error": "market_return_zscore_1 requires 100 finite observations and a varying value on the probe",
+          "observed_diagnostics": [
+            "zscore with a one-observation window has zero standard deviation"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "chips-raw-31-typed/features",
+      "interface": "typed",
+      "stage": "first",
+      "set_valid": false,
+      "set_error": "Unknown typed operator or incorrect argument count",
+      "json_error": null,
+      "feature_array_decoded": true,
+      "at_output_token_limit": false,
+      "rows": [
+        {
+          "ref": "chips-raw-31-typed/features/row-1",
+          "individually_valid": true,
+          "probe_error": null,
+          "observed_diagnostics": []
+        },
+        {
+          "ref": "chips-raw-31-typed/features/row-2",
+          "individually_valid": false,
+          "probe_error": "Unknown typed operator or incorrect argument count",
+          "observed_diagnostics": [
+            "unsupported typed operator 'log'"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "chips-raw-31-typed/repair",
+      "interface": "typed",
+      "stage": "second",
+      "set_valid": false,
+      "set_error": "Unknown typed operator or incorrect argument count",
+      "json_error": null,
+      "feature_array_decoded": true,
+      "at_output_token_limit": false,
+      "rows": [
+        {
+          "ref": "chips-raw-31-typed/repair/row-1",
+          "individually_valid": true,
+          "probe_error": null,
+          "observed_diagnostics": []
+        },
+        {
+          "ref": "chips-raw-31-typed/repair/row-2",
+          "individually_valid": false,
+          "probe_error": "Unknown typed operator or incorrect argument count",
+          "observed_diagnostics": [
+            "unsupported typed operator 'log'"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "rtail-web-31-typed/features",
+      "interface": "typed",
+      "stage": "first",
+      "set_valid": false,
+      "set_error": "Unknown typed operator or incorrect argument count",
+      "json_error": null,
+      "feature_array_decoded": true,
+      "at_output_token_limit": false,
+      "rows": [
+        {
+          "ref": "rtail-web-31-typed/features/row-1",
+          "individually_valid": true,
+          "probe_error": null,
+          "observed_diagnostics": []
+        },
+        {
+          "ref": "rtail-web-31-typed/features/row-2",
+          "individually_valid": false,
+          "probe_error": "Unknown typed operator or incorrect argument count",
+          "observed_diagnostics": [
+            "unsupported typed operator 'log'",
+            "unsupported typed operator 'log_rv_5'"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "rtail-web-31-typed/repair",
+      "interface": "typed",
+      "stage": "second",
+      "set_valid": false,
+      "set_error": "Unknown typed operator or incorrect argument count",
+      "json_error": null,
+      "feature_array_decoded": true,
+      "at_output_token_limit": false,
+      "rows": [
+        {
+          "ref": "rtail-web-31-typed/repair/row-1",
+          "individually_valid": true,
+          "probe_error": null,
+          "observed_diagnostics": []
+        },
+        {
+          "ref": "rtail-web-31-typed/repair/row-2",
+          "individually_valid": false,
+          "probe_error": "Unknown typed operator or incorrect argument count",
+          "observed_diagnostics": [
+            "unsupported typed operator 'log'",
+            "unsupported typed operator 'log_rv_5'"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "rtail-web-31-infix/features",
+      "interface": "infix",
+      "stage": "first",
+      "set_valid": false,
+      "set_error": "Unsupported feature expression or unavailable input",
+      "json_error": null,
+      "feature_array_decoded": true,
+      "at_output_token_limit": false,
+      "rows": [
+        {
+          "ref": "rtail-web-31-infix/features/row-1",
+          "individually_valid": false,
+          "probe_error": "Unsupported feature expression or unavailable input",
+          "observed_diagnostics": [
+            "unknown input 'log_rv_1'",
+            "unknown input 'log_rv_5'"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "rtail-web-31-infix/repair",
+      "interface": "infix",
+      "stage": "second",
+      "set_valid": false,
+      "set_error": "Unknown function or incorrect argument count: log",
+      "json_error": null,
+      "feature_array_decoded": true,
+      "at_output_token_limit": false,
+      "rows": [
+        {
+          "ref": "rtail-web-31-infix/repair/row-1",
+          "individually_valid": false,
+          "probe_error": "Unknown function or incorrect argument count: log",
+          "observed_diagnostics": [
+            "unsupported infix function 'log'"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "chips-web-47-infix/features",
+      "interface": "infix",
+      "stage": "first",
+      "set_valid": false,
+      "set_error": "Unsupported feature expression or unavailable input",
+      "json_error": null,
+      "feature_array_decoded": true,
+      "at_output_token_limit": false,
+      "rows": [
+        {
+          "ref": "chips-web-47-infix/features/row-1",
+          "individually_valid": false,
+          "probe_error": "Unsupported feature expression or unavailable input",
+          "observed_diagnostics": [
+            "unknown input 'VIX'",
+            "unknown input 'log_rv_1'"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "chips-web-47-infix/repair",
+      "interface": "infix",
+      "stage": "second",
+      "set_valid": false,
+      "set_error": "Unsupported feature expression or unavailable input",
+      "json_error": null,
+      "feature_array_decoded": true,
+      "at_output_token_limit": false,
+      "rows": [
+        {
+          "ref": "chips-web-47-infix/repair/row-1",
+          "individually_valid": false,
+          "probe_error": "Unsupported feature expression or unavailable input",
+          "observed_diagnostics": [
+            "unknown input 'VIX'",
+            "unknown input 'log_rv_1'"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "chips-web-47-typed/features",
+      "interface": "typed",
+      "stage": "first",
+      "set_valid": false,
+      "set_error": "Unknown typed operator or incorrect argument count",
+      "json_error": null,
+      "feature_array_decoded": true,
+      "at_output_token_limit": false,
+      "rows": [
+        {
+          "ref": "chips-web-47-typed/features/row-1",
+          "individually_valid": true,
+          "probe_error": null,
+          "observed_diagnostics": []
+        },
+        {
+          "ref": "chips-web-47-typed/features/row-2",
+          "individually_valid": false,
+          "probe_error": "Unknown typed operator or incorrect argument count",
+          "observed_diagnostics": [
+            "unsupported typed operator 'log'",
+            "unsupported typed operator 'pow'"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "chips-web-47-typed/repair",
+      "interface": "typed",
+      "stage": "second",
+      "set_valid": false,
+      "set_error": "Unknown typed operator or incorrect argument count",
+      "json_error": null,
+      "feature_array_decoded": true,
+      "at_output_token_limit": false,
+      "rows": [
+        {
+          "ref": "chips-web-47-typed/repair/row-1",
+          "individually_valid": true,
+          "probe_error": null,
+          "observed_diagnostics": []
+        },
+        {
+          "ref": "chips-web-47-typed/repair/row-2",
+          "individually_valid": false,
+          "probe_error": "Unknown typed operator or incorrect argument count",
+          "observed_diagnostics": [
+            "unsupported typed operator 'log'",
+            "unsupported typed operator 'pow'"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "rtail-raw-47-typed/features",
+      "interface": "typed",
+      "stage": "first",
+      "set_valid": false,
+      "set_error": "Unknown typed operator or incorrect argument count",
+      "json_error": null,
+      "feature_array_decoded": true,
+      "at_output_token_limit": false,
+      "rows": [
+        {
+          "ref": "rtail-raw-47-typed/features/row-1",
+          "individually_valid": true,
+          "probe_error": null,
+          "observed_diagnostics": []
+        },
+        {
+          "ref": "rtail-raw-47-typed/features/row-2",
+          "individually_valid": false,
+          "probe_error": "Unknown typed operator or incorrect argument count",
+          "observed_diagnostics": [
+            "sub expects 2 operands; received 1",
+            "unsupported typed operator 'market'"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "rtail-raw-47-typed/repair",
+      "interface": "typed",
+      "stage": "second",
+      "set_valid": true,
+      "set_error": null,
+      "json_error": null,
+      "feature_array_decoded": true,
+      "at_output_token_limit": false,
+      "rows": [
+        {
+          "ref": "rtail-raw-47-typed/repair/row-1",
+          "individually_valid": true,
+          "probe_error": null,
+          "observed_diagnostics": []
+        },
+        {
+          "ref": "rtail-raw-47-typed/repair/row-2",
+          "individually_valid": true,
+          "probe_error": null,
+          "observed_diagnostics": []
+        }
+      ]
+    },
+    {
+      "ref": "rtail-raw-47-infix/features",
+      "interface": "infix",
+      "stage": "first",
+      "set_valid": false,
+      "set_error": "Unsupported feature expression or unavailable input",
+      "json_error": null,
+      "feature_array_decoded": true,
+      "at_output_token_limit": false,
+      "rows": [
+        {
+          "ref": "rtail-raw-47-infix/features/row-1",
+          "individually_valid": false,
+          "probe_error": "Unsupported feature expression or unavailable input",
+          "observed_diagnostics": [
+            "unknown input 'log_rv_1'",
+            "unknown input 'log_rv_5'"
+          ]
+        },
+        {
+          "ref": "rtail-raw-47-infix/features/row-2",
+          "individually_valid": true,
+          "probe_error": null,
+          "observed_diagnostics": []
+        }
+      ]
+    },
+    {
+      "ref": "rtail-raw-47-infix/repair",
+      "interface": "infix",
+      "stage": "second",
+      "set_valid": false,
+      "set_error": "Unsupported feature expression or unavailable input",
+      "json_error": null,
+      "feature_array_decoded": true,
+      "at_output_token_limit": false,
+      "rows": [
+        {
+          "ref": "rtail-raw-47-infix/repair/row-1",
+          "individually_valid": false,
+          "probe_error": "Unsupported feature expression or unavailable input",
+          "observed_diagnostics": [
+            "unknown input 'log_rv_1'",
+            "unknown input 'log_rv_5'"
+          ]
+        },
+        {
+          "ref": "rtail-raw-47-infix/repair/row-2",
+          "individually_valid": true,
+          "probe_error": null,
+          "observed_diagnostics": []
+        }
+      ]
+    }
+  ]
+}

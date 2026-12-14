@@ -1,0 +1,128 @@
+{
+  "requests_sha256": "83eaa5e3edce72164a866539c14f594741b21fd9c16d23396678fe264b1ba5c3",
+  "generations_sha256": "309926ef49b5b2c4aa5df8be38a5f73d3bc90a14e0160c95bb04c1655a8cf987",
+  "design_end": "2016-12-31",
+  "design_hours": 8712,
+  "baseline_columns": [
+    "r",
+    "market",
+    "r_lag_1",
+    "r_lag_24",
+    "r_lag_168",
+    "r_ramp_1",
+    "market_lag_1",
+    "market_lag_24",
+    "market_lag_168",
+    "market_ramp_1",
+    "product",
+    "squared_difference",
+    "ratio",
+    "ext",
+    "asinh_ext"
+  ],
+  "qwen": {
+    "fixed_scarcity": {
+      "compiled": true,
+      "admitted": false,
+      "reasons": [
+        "in the linear span of the controls and admitted proposals"
+      ],
+      "formula": "abs(r+market-ext)",
+      "finite_hours": 8712,
+      "distinct_values": 8712,
+      "relative_projection_error": 2.5381195478881535e-15,
+      "changes_when_outages_permuted": true,
+      "near_existing": [],
+      "near_prior_attempts": []
+    },
+    "fixed_ramps": {
+      "compiled": true,
+      "admitted": false,
+      "reasons": [
+        "in the linear span of the controls and admitted proposals",
+        "near an existing predictor"
+      ],
+      "formula": "ext+r",
+      "finite_hours": 8712,
+      "distinct_values": 7929,
+      "relative_projection_error": 7.032071255507209e-16,
+      "changes_when_outages_permuted": true,
+      "near_existing": [
+        "r"
+      ],
+      "near_prior_attempts": []
+    },
+    "fixed_regime": {
+      "compiled": true,
+      "admitted": false,
+      "reasons": [
+        "constant or empty on design hours"
+      ],
+      "formula": "abs(r+market-(r+market))",
+      "finite_hours": 8712,
+      "distinct_values": 1
+    },
+    "choice_scarcity": {
+      "compiled": true,
+      "admitted": false,
+      "reasons": [
+        "in the linear span of the controls and admitted proposals"
+      ],
+      "formula": "ext+(r-market)",
+      "finite_hours": 8712,
+      "distinct_values": 8712,
+      "relative_projection_error": 3.249034856787616e-15,
+      "changes_when_outages_permuted": true,
+      "near_existing": [],
+      "near_prior_attempts": []
+    },
+    "choice_ramps": {
+      "compiled": true,
+      "admitted": false,
+      "reasons": [
+        "in the linear span of the controls and admitted proposals",
+        "repeats an earlier proposal in this arm"
+      ],
+      "formula": "ext+(r-market)",
+      "finite_hours": 8712,
+      "distinct_values": 8712,
+      "relative_projection_error": 3.249034856787616e-15,
+      "changes_when_outages_permuted": true,
+      "near_existing": [],
+      "near_prior_attempts": [
+        "choice_scarcity"
+      ]
+    },
+    "choice_regime": {
+      "compiled": true,
+      "admitted": false,
+      "reasons": [
+        "in the linear span of the controls and admitted proposals",
+        "repeats an earlier proposal in this arm"
+      ],
+      "formula": "ext+(r-market)",
+      "finite_hours": 8712,
+      "distinct_values": 8712,
+      "relative_projection_error": 3.249034856787616e-15,
+      "changes_when_outages_permuted": true,
+      "near_existing": [],
+      "near_prior_attempts": [
+        "choice_scarcity",
+        "choice_ramps"
+      ]
+    }
+  },
+  "assistant_control": {
+    "json": "[\"mul\",\"ext\",[\"sub\",\"market\",[\"lag\",\"market\",2]]]",
+    "compiled": true,
+    "admitted": true,
+    "reasons": [],
+    "formula": "ext*(market-lag(market,2))",
+    "finite_hours": 8710,
+    "distinct_values": 8710,
+    "relative_projection_error": 0.2552928267012411,
+    "changes_when_outages_permuted": true,
+    "near_existing": [],
+    "near_prior_attempts": []
+  }
+}

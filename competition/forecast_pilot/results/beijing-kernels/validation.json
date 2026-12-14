@@ -1,0 +1,1874 @@
+{
+  "lock_sha256": "a39008c323b40c668d4e728a1969d865cf31cd27187b0731478e782de7201d05",
+  "winners": {
+    "selection": "raw",
+    "construction": "construction_101"
+  },
+  "random_winner": "random_4",
+  "literal_selection_winner": "literal_selection_101",
+  "greedy_rounds_validation_mse": [
+    {
+      "pm_memory": 3191.197035778343,
+      "peak_memory": 3189.7866393507607,
+      "wind_memory": 3191.197035778343,
+      "pm_trend": 3192.5619396171087,
+      "pressure_change": 3191.5551585626777,
+      "wind_change": 3196.1745970150414,
+      "coarse_pm": 3189.896611574235,
+      "dew_gap": 3191.197035778343,
+      "peak_end_gap": 3191.197035778343,
+      "abs_peak_end_gap": 3191.6459607300953,
+      "pm_wind": 3189.9706736973567,
+      "pm_dryness": 3165.6569706054647,
+      "no2_wind": 3191.197035778343,
+      "pm_rain": 3191.197035778343,
+      "pm_square": 3189.9613695807716,
+      "pm_low": 3179.121895907445,
+      "pm_middle": 3179.8754194080143,
+      "pm_high": 3155.438434763849,
+      "wind_pm_low": 3132.263821017415,
+      "wind_pm_high": 3191.197035778343,
+      "weather_middle": 3194.5748581507896,
+      "weather_high": 3191.197035778343,
+      "pressure_rain": 3186.232063044523,
+      "pollution_weather": 3144.4343133518114
+    },
+    {
+      "pm_memory": 3132.2638210174146,
+      "peak_memory": 3134.7675848386557,
+      "wind_memory": 3132.2638210174146,
+      "pm_trend": 3133.294560405294,
+      "pressure_change": 3133.11221264386,
+      "wind_change": 3137.6218268135913,
+      "coarse_pm": 3130.190950682536,
+      "dew_gap": 3131.9965905329636,
+      "peak_end_gap": 3132.2638210174146,
+      "abs_peak_end_gap": 3133.16277377742,
+      "pm_wind": 3132.165832044173,
+      "pm_dryness": 3118.8413479645455,
+      "no2_wind": 3132.2951432326017,
+      "pm_rain": 3132.2638210174146,
+      "pm_square": 3132.2638210174146,
+      "pm_low": 3123.056135464985,
+      "pm_middle": 3138.873513213194,
+      "pm_high": 3122.9773644342486,
+      "wind_pm_high": 3131.503578794613,
+      "weather_middle": 3133.715630949293,
+      "weather_high": 3132.2638210174146,
+      "pressure_rain": 3126.580599798085,
+      "pollution_weather": 3129.3654620358934
+    },
+    {
+      "pm_memory": 3118.8413479645455,
+      "peak_memory": 3122.0688928602503,
+      "wind_memory": 3118.8413479645455,
+      "pm_trend": 3118.8413479645455,
+      "pressure_change": 3120.427296541421,
+      "wind_change": 3125.505327510451,
+      "coarse_pm": 3117.274723763714,
+      "dew_gap": 3118.8413479645455,
+      "peak_end_gap": 3119.9770705725746,
+      "abs_peak_end_gap": 3121.146080708498,
+      "pm_wind": 3118.8413479645455,
+      "no2_wind": 3118.9588497626023,
+      "pm_rain": 3118.8413479645455,
+      "pm_square": 3118.8413479645455,
+      "pm_low": 3110.2023323773515,
+      "pm_middle": 3124.922802019408,
+      "pm_high": 3109.5548913813795,
+      "wind_pm_high": 3118.790497794585,
+      "weather_middle": 3119.598130173532,
+      "weather_high": 3118.8413479645455,
+      "pressure_rain": 3114.2348692628934,
+      "pollution_weather": 3116.0742468563217
+    }
+  ],
+  "construction_fraction_outside_catalog_span": {
+    "Aotizhongxin": [
+      0.21281230304604692,
+      6.262441911023317e-30,
+      0.01996446709961908
+    ],
+    "Changping": [
+      0.04580755906879844,
+      2.6422418366159448e-30,
+      0.016349079305817967
+    ],
+    "Dingling": [
+      0.07192391611834781,
+      4.4304162809526616e-30,
+      0.011596663272559616
+    ]
+  },
+  "alpha_ratios": [
+    0.3,
+    0.1,
+    0.03,
+    0.01,
+    0.003,
+    0.001
+  ],
+  "methods": {
+    "raw": {
+      "bank": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "mse": 3191.197035778343,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3269.74881024826,
+        3191.197035778343,
+        3294.6675136878675,
+        3361.235580699113,
+        3397.614246118654
+      ],
+      "station_days": 929,
+      "specs": []
+    },
+    "catalog": {
+      "bank": "0924f136be279c678c75bfcf51abb0d88d518d7f7d7c46b6179b19f51fa4c255",
+      "mse": 3117.4041856528843,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.4731579503095,
+        3230.268766337471,
+        3117.4041856528843,
+        3213.786688451987,
+        3317.542174972893,
+        3396.815751669942
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "value",
+          [
+            "fir",
+            "pm",
+            [
+              0.55,
+              0.3,
+              0.15
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "peak",
+            [
+              0.4,
+              0.3,
+              0.2,
+              0.1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "wind",
+            [
+              0.5,
+              0.3,
+              0.2
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "pm",
+            [
+              1,
+              0,
+              -1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "pres",
+            [
+              1,
+              -1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "wind",
+            [
+              1,
+              -1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "sub",
+            "pm10",
+            "pm"
+          ]
+        ],
+        [
+          "value",
+          [
+            "sub",
+            "temp",
+            "dew"
+          ]
+        ],
+        [
+          "value",
+          [
+            "sub",
+            "peak",
+            "last"
+          ]
+        ],
+        [
+          "value",
+          [
+            "abs",
+            [
+              "sub",
+              "peak",
+              "last"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            "wind"
+          ]
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            [
+              "sub",
+              "temp",
+              "dew"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "no2",
+            "wind"
+          ]
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            "rain"
+          ]
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            "pm"
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "last"
+            ],
+            1
+          ],
+          25
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "last"
+            ],
+            1
+          ],
+          50
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "last"
+            ],
+            1
+          ],
+          75
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "wind",
+              "pm"
+            ],
+            1.5
+          ],
+          25
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "wind",
+              "pm"
+            ],
+            1.5
+          ],
+          75
+        ],
+        [
+          "kernel",
+          [
+            "laplace",
+            [
+              "temp",
+              "dew",
+              "wind"
+            ],
+            2
+          ],
+          50
+        ],
+        [
+          "kernel",
+          [
+            "laplace",
+            [
+              "temp",
+              "dew",
+              "wind"
+            ],
+            2
+          ],
+          75
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pres",
+              "rain"
+            ],
+            1
+          ],
+          50
+        ],
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "rbf",
+              [
+                "pm",
+                "last"
+              ],
+              1.5
+            ],
+            [
+              "laplace",
+              [
+                "wind"
+              ],
+              2
+            ]
+          ],
+          75
+        ]
+      ]
+    },
+    "analyst": {
+      "bank": "47ff2634646fcfcc772623f21bbfd9fe5d1b582d1e9f20b7333e495aa38742b3",
+      "mse": 3153.1329986465357,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.285565637356,
+        3264.296409963587,
+        3153.1329986465357,
+        3229.7352095554993,
+        3318.6458883542878,
+        3360.150100938909
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "value",
+          [
+            "mul",
+            [
+              "fir",
+              "pm",
+              [
+                0.5,
+                0.3,
+                0.2
+              ]
+            ],
+            [
+              "sub",
+              "temp",
+              "dew"
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "rbf",
+              [
+                "last",
+                [
+                  "fir",
+                  "pm",
+                  [
+                    0.6,
+                    0.3,
+                    0.1
+                  ]
+                ]
+              ],
+              1.4
+            ],
+            [
+              "laplace",
+              [
+                "wind",
+                [
+                  "sub",
+                  "temp",
+                  "dew"
+                ]
+              ],
+              1.8
+            ]
+          ],
+          75
+        ],
+        [
+          "kernel",
+          [
+            "sum",
+            [
+              "rbf",
+              [
+                [
+                  "fir",
+                  "pres",
+                  [
+                    1.0,
+                    -1.0
+                  ]
+                ],
+                "wind"
+              ],
+              0.9
+            ],
+            [
+              "rbf",
+              [
+                [
+                  "sub",
+                  "peak",
+                  "last"
+                ],
+                "no2"
+              ],
+              1.2
+            ]
+          ],
+          25
+        ]
+      ]
+    },
+    "random_1": {
+      "bank": "6061dcf4367c5b42df0d748b74eac6541a4aa7e485f1ecd8e46e087b0d5663a7",
+      "refs": [
+        "dew_gap",
+        "coarse_pm",
+        "weather_middle"
+      ],
+      "valid": true,
+      "mse": 3193.2744339466813,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3269.74881024826,
+        3193.2744339466813,
+        3283.2774862495526,
+        3367.953579187728,
+        3405.8101395284184
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "value",
+          [
+            "sub",
+            "temp",
+            "dew"
+          ]
+        ],
+        [
+          "value",
+          [
+            "sub",
+            "pm10",
+            "pm"
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "laplace",
+            [
+              "temp",
+              "dew",
+              "wind"
+            ],
+            2
+          ],
+          50
+        ]
+      ]
+    },
+    "random_2": {
+      "bank": "62ab9833a6c13a774245c0ac47521759cff026bb49b64969fc9d36afc195082a",
+      "refs": [
+        "pm_square",
+        "coarse_pm",
+        "dew_gap"
+      ],
+      "valid": true,
+      "mse": 3188.6609453766628,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3269.74881024826,
+        3188.6609453766628,
+        3231.2192539939265,
+        3277.317608570896,
+        3317.320890821118
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            "pm"
+          ]
+        ],
+        [
+          "value",
+          [
+            "sub",
+            "pm10",
+            "pm"
+          ]
+        ],
+        [
+          "value",
+          [
+            "sub",
+            "temp",
+            "dew"
+          ]
+        ]
+      ]
+    },
+    "random_3": {
+      "bank": "b1ea1a6240bc0b283bfb34fc50fa71868ce55029f5197e0e5b640bd39e3c45b4",
+      "refs": [
+        "weather_middle",
+        "peak_memory",
+        "abs_peak_end_gap"
+      ],
+      "valid": true,
+      "mse": 3193.2374168770007,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3269.74881024826,
+        3193.2374168770007,
+        3305.4157267995324,
+        3383.0897595726165,
+        3421.459144228094
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "kernel",
+          [
+            "laplace",
+            [
+              "temp",
+              "dew",
+              "wind"
+            ],
+            2
+          ],
+          50
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "peak",
+            [
+              0.4,
+              0.3,
+              0.2,
+              0.1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "abs",
+            [
+              "sub",
+              "peak",
+              "last"
+            ]
+          ]
+        ]
+      ]
+    },
+    "random_4": {
+      "bank": "99746ab746c681e8f987ddd8e4561870eb01c79b132d3d72e3a02c05a8005b9c",
+      "refs": [
+        "pollution_weather",
+        "pm_dryness",
+        "pressure_rain"
+      ],
+      "valid": true,
+      "mse": 3124.6534989725255,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.4731579503095,
+        3238.3621605133703,
+        3124.6534989725255,
+        3201.8961870549356,
+        3288.179243086754,
+        3330.725585041752
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "rbf",
+              [
+                "pm",
+                "last"
+              ],
+              1.5
+            ],
+            [
+              "laplace",
+              [
+                "wind"
+              ],
+              2
+            ]
+          ],
+          75
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            [
+              "sub",
+              "temp",
+              "dew"
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pres",
+              "rain"
+            ],
+            1
+          ],
+          50
+        ]
+      ]
+    },
+    "random_5": {
+      "bank": "c365886121bd823872528ff44a62121bdb313b7a4d0ca35197c972056abf6f6a",
+      "refs": [
+        "wind_pm_high",
+        "pm_middle",
+        "pressure_change"
+      ],
+      "valid": true,
+      "mse": 3181.260453053982,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3260.7134706220236,
+        3181.260453053982,
+        3296.6028957462213,
+        3353.351458361763,
+        3385.704141864079
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "wind",
+              "pm"
+            ],
+            1.5
+          ],
+          75
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "last"
+            ],
+            1
+          ],
+          50
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "pres",
+            [
+              1,
+              -1
+            ]
+          ]
+        ]
+      ]
+    },
+    "greedy": {
+      "bank": "b79ef28fba1047bf01ca86cf38f46df72de3c674d6cfeee262eb08013bb112b8",
+      "refs": [
+        "wind_pm_low",
+        "pm_dryness",
+        "pm_high"
+      ],
+      "mse": 3109.5548913813795,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3226.1652701951934,
+        3109.5548913813795,
+        3195.286574051903,
+        3289.902322665072,
+        3341.2241240459266
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "wind",
+              "pm"
+            ],
+            1.5
+          ],
+          25
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            [
+              "sub",
+              "temp",
+              "dew"
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "last"
+            ],
+            1
+          ],
+          75
+        ]
+      ]
+    },
+    "selection_101": {
+      "bank": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "valid": false,
+      "id": "forecast/selection/101/document",
+      "error": "The selection arm accepts library references only.",
+      "kernel_count": 0,
+      "outside_catalog": 0,
+      "new_kernels": 0,
+      "mse": 3191.197035778343,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3269.74881024826,
+        3191.197035778343,
+        3294.6675136878675,
+        3361.235580699113,
+        3397.614246118654
+      ],
+      "station_days": 929,
+      "specs": []
+    },
+    "literal_selection_101": {
+      "bank": "b9337a3633229b6c088a630357fe4d5c0882ec58e99807d1d0f07a3633438085",
+      "valid": true,
+      "repaired": true,
+      "id": "forecast/selection/101/document",
+      "mse": 3148.431073045585,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.4731579503095,
+        3243.4487861144034,
+        3148.431073045585,
+        3238.397642135995,
+        3293.630392360845,
+        3328.807612972323
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "value",
+          [
+            "fir",
+            "pm",
+            [
+              0.55,
+              0.3,
+              0.15
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "wind",
+            [
+              1.0,
+              -1.0
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "rbf",
+              [
+                "pm",
+                "last"
+              ],
+              1.5
+            ],
+            [
+              "laplace",
+              [
+                "wind"
+              ],
+              2.0
+            ]
+          ],
+          75
+        ]
+      ]
+    },
+    "construction_101": {
+      "bank": "acd225c95e14ec6d91ec26fd0254db2a0c332830b0388f239c4f2fcebf3585bd",
+      "valid": true,
+      "id": "forecast/construction/101/document",
+      "error": null,
+      "kernel_count": 2,
+      "outside_catalog": 2,
+      "new_kernels": 2,
+      "mse": 3112.434609229464,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3252.074222457323,
+        3112.434609229464,
+        3189.671100501537,
+        3271.3569146381064,
+        3312.555080315202
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "rbf",
+              [
+                "pm",
+                "last"
+              ],
+              1.2
+            ],
+            [
+              "rbf",
+              [
+                "wind",
+                "last"
+              ],
+              0.8
+            ]
+          ],
+          50
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            [
+              "sub",
+              "temp",
+              "dew"
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "last"
+            ],
+            1.5
+          ],
+          75
+        ]
+      ]
+    },
+    "construction_202": {
+      "bank": "acd225c95e14ec6d91ec26fd0254db2a0c332830b0388f239c4f2fcebf3585bd",
+      "valid": true,
+      "id": "forecast/construction/202/document",
+      "error": null,
+      "kernel_count": 2,
+      "outside_catalog": 2,
+      "new_kernels": 2,
+      "mse": 3112.434609229464,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3252.074222457323,
+        3112.434609229464,
+        3189.671100501537,
+        3271.3569146381064,
+        3312.555080315202
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "rbf",
+              [
+                "pm",
+                "last"
+              ],
+              1.2
+            ],
+            [
+              "rbf",
+              [
+                "wind",
+                "last"
+              ],
+              0.8
+            ]
+          ],
+          50
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            [
+              "sub",
+              "temp",
+              "dew"
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "last"
+            ],
+            1.5
+          ],
+          75
+        ]
+      ]
+    },
+    "selection_202": {
+      "bank": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "valid": false,
+      "id": "forecast/selection/202/document",
+      "error": "The selection arm accepts library references only.",
+      "kernel_count": 0,
+      "outside_catalog": 0,
+      "new_kernels": 0,
+      "mse": 3191.197035778343,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3269.74881024826,
+        3191.197035778343,
+        3294.6675136878675,
+        3361.235580699113,
+        3397.614246118654
+      ],
+      "station_days": 929,
+      "specs": []
+    },
+    "literal_selection_202": {
+      "bank": "03565474e34378e1f91084241a276d333722026c56522a5b7dfc96828f376ec7",
+      "valid": true,
+      "repaired": true,
+      "id": "forecast/selection/202/document",
+      "mse": 3191.2096242812213,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3271.3155437611513,
+        3191.2096242812213,
+        3293.985103522416,
+        3365.094734659165,
+        3401.56000811842
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "value",
+          [
+            "fir",
+            "pm",
+            [
+              0.55,
+              0.3,
+              0.15
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "wind",
+            [
+              1.0,
+              -1.0
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pres",
+              "rain"
+            ],
+            1.0
+          ],
+          50
+        ]
+      ]
+    },
+    "selection_303": {
+      "bank": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "valid": false,
+      "id": "forecast/selection/303/document",
+      "error": "The selection arm accepts library references only.",
+      "kernel_count": 0,
+      "outside_catalog": 0,
+      "new_kernels": 0,
+      "mse": 3191.197035778343,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3269.74881024826,
+        3191.197035778343,
+        3294.6675136878675,
+        3361.235580699113,
+        3397.614246118654
+      ],
+      "station_days": 929,
+      "specs": []
+    },
+    "literal_selection_303": {
+      "bank": "ef1092577a6c62704f4ecfad346d715fb5b8c3cbaa88e52f0af5cef4a21a5798",
+      "valid": true,
+      "repaired": true,
+      "id": "forecast/selection/303/document",
+      "mse": 3188.811162799394,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3269.74881024826,
+        3188.811162799394,
+        3291.7675579760844,
+        3351.956567364538,
+        3395.5171351033655
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            "rain"
+          ]
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            "wind"
+          ]
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "peak",
+            [
+              0.4,
+              0.3,
+              0.2,
+              0.1
+            ]
+          ]
+        ]
+      ]
+    },
+    "construction_303": {
+      "bank": "bdc82dda200d96bd6ac1ff945a901c2088e210ad0481e1927f9842dd310bb7e5",
+      "valid": true,
+      "id": "forecast/construction/303/document",
+      "error": null,
+      "kernel_count": 2,
+      "outside_catalog": 2,
+      "new_kernels": 2,
+      "mse": 3123.5401465238906,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3263.8639600066504,
+        3123.5401465238906,
+        3193.022726586654,
+        3281.267792296992,
+        3328.97177222455
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "rbf",
+              [
+                "pm",
+                "last"
+              ],
+              1.2
+            ],
+            [
+              "rbf",
+              [
+                "wind",
+                "last"
+              ],
+              0.8
+            ]
+          ],
+          50
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            [
+              "sub",
+              "temp",
+              "dew"
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "peak"
+            ],
+            1.5
+          ],
+          75
+        ]
+      ]
+    },
+    "construction_404": {
+      "bank": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "valid": false,
+      "id": "forecast/construction/404/document",
+      "error": "Expected an expanded value or kernel feature with its declared arguments and quartile.",
+      "kernel_count": 0,
+      "outside_catalog": 0,
+      "new_kernels": 0,
+      "mse": 3191.197035778343,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3269.74881024826,
+        3191.197035778343,
+        3294.6675136878675,
+        3361.235580699113,
+        3397.614246118654
+      ],
+      "station_days": 929,
+      "specs": []
+    },
+    "selection_404": {
+      "bank": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "valid": false,
+      "id": "forecast/selection/404/document",
+      "error": "The selection arm accepts library references only.",
+      "kernel_count": 0,
+      "outside_catalog": 0,
+      "new_kernels": 0,
+      "mse": 3191.197035778343,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3269.74881024826,
+        3191.197035778343,
+        3294.6675136878675,
+        3361.235580699113,
+        3397.614246118654
+      ],
+      "station_days": 929,
+      "specs": []
+    },
+    "literal_selection_404": {
+      "bank": "db2ce4612bb9539aaeb7dcab00b3ad81188b6c5ddec871da64c84a34f9c50cac",
+      "valid": true,
+      "repaired": true,
+      "id": "forecast/selection/404/document",
+      "mse": 3196.1745970150414,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3271.3155437611513,
+        3196.1745970150414,
+        3302.5090038917697,
+        3369.1477506657416,
+        3408.413692390008
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "value",
+          [
+            "fir",
+            "pm",
+            [
+              0.55,
+              0.3,
+              0.15
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "wind",
+            [
+              1.0,
+              -1.0
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            "rain"
+          ]
+        ]
+      ]
+    },
+    "selection_505": {
+      "bank": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "valid": false,
+      "id": "forecast/selection/505/document",
+      "error": "The selection arm accepts library references only.",
+      "kernel_count": 0,
+      "outside_catalog": 0,
+      "new_kernels": 0,
+      "mse": 3191.197035778343,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3269.74881024826,
+        3191.197035778343,
+        3294.6675136878675,
+        3361.235580699113,
+        3397.614246118654
+      ],
+      "station_days": 929,
+      "specs": []
+    },
+    "literal_selection_505": {
+      "bank": "c328242c6650ad8098e2b816150d310078a066b096247e212f55b9e48248e70f",
+      "valid": true,
+      "repaired": true,
+      "id": "forecast/selection/505/document",
+      "mse": 3196.1745970150414,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3271.3155437611513,
+        3196.1745970150414,
+        3302.5090038917697,
+        3369.1477506657416,
+        3408.4136923900082
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            "rain"
+          ]
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "wind",
+            [
+              1.0,
+              -1.0
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "pm",
+            [
+              0.55,
+              0.3,
+              0.15
+            ]
+          ]
+        ]
+      ]
+    },
+    "construction_505": {
+      "bank": "c0ee1a5e0be1a27caeee1eb589f59c63fee1a96c36f98e7d63174f7ce0fd6f47",
+      "valid": true,
+      "id": "forecast/construction/505/document",
+      "error": null,
+      "kernel_count": 2,
+      "outside_catalog": 2,
+      "new_kernels": 2,
+      "mse": 3113.3151374214667,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3249.4191295560054,
+        3113.3151374214667,
+        3191.758187013487,
+        3273.861709074901,
+        3315.8357458818805
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "rbf",
+              [
+                "pm",
+                "last"
+              ],
+              1.2
+            ],
+            [
+              "rbf",
+              [
+                "wind",
+                "last"
+              ],
+              1.0
+            ]
+          ],
+          50
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            [
+              "sub",
+              "temp",
+              "dew"
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "last"
+            ],
+            1.5
+          ],
+          75
+        ]
+      ]
+    },
+    "construction_without_kernels": {
+      "bank": "01a78e4d156a07f2f8f022757cbb798da9b3a2bf4501b3b3e931991777650b4c",
+      "mse": 3165.6569706054647,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.47315795031,
+        3264.102950742457,
+        3165.6569706054647,
+        3254.4524552740468,
+        3336.4588962177518,
+        3375.9816676510827
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            [
+              "sub",
+              "temp",
+              "dew"
+            ]
+          ]
+        ]
+      ]
+    },
+    "catalog_plus_new": {
+      "bank": "c5810d7344b16f832432449c3f0a8d960ccd1edba91190f6872d3591a7b4234b",
+      "mse": 3110.0999264790125,
+      "ratio": 0.03,
+      "mse_by_ratio": [
+        3837.4731579503095,
+        3230.268766337471,
+        3110.0999264790125,
+        3200.517689935075,
+        3320.906448624988,
+        3416.0153450702583
+      ],
+      "station_days": 929,
+      "specs": [
+        [
+          "value",
+          [
+            "fir",
+            "pm",
+            [
+              0.55,
+              0.3,
+              0.15
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "peak",
+            [
+              0.4,
+              0.3,
+              0.2,
+              0.1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "wind",
+            [
+              0.5,
+              0.3,
+              0.2
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "pm",
+            [
+              1,
+              0,
+              -1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "pres",
+            [
+              1,
+              -1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "fir",
+            "wind",
+            [
+              1,
+              -1
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "sub",
+            "pm10",
+            "pm"
+          ]
+        ],
+        [
+          "value",
+          [
+            "sub",
+            "temp",
+            "dew"
+          ]
+        ],
+        [
+          "value",
+          [
+            "sub",
+            "peak",
+            "last"
+          ]
+        ],
+        [
+          "value",
+          [
+            "abs",
+            [
+              "sub",
+              "peak",
+              "last"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            "wind"
+          ]
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            [
+              "sub",
+              "temp",
+              "dew"
+            ]
+          ]
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "no2",
+            "wind"
+          ]
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            "rain"
+          ]
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            "pm"
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "last"
+            ],
+            1
+          ],
+          25
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "last"
+            ],
+            1
+          ],
+          50
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "last"
+            ],
+            1
+          ],
+          75
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "wind",
+              "pm"
+            ],
+            1.5
+          ],
+          25
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "wind",
+              "pm"
+            ],
+            1.5
+          ],
+          75
+        ],
+        [
+          "kernel",
+          [
+            "laplace",
+            [
+              "temp",
+              "dew",
+              "wind"
+            ],
+            2
+          ],
+          50
+        ],
+        [
+          "kernel",
+          [
+            "laplace",
+            [
+              "temp",
+              "dew",
+              "wind"
+            ],
+            2
+          ],
+          75
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pres",
+              "rain"
+            ],
+            1
+          ],
+          50
+        ],
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "rbf",
+              [
+                "pm",
+                "last"
+              ],
+              1.5
+            ],
+            [
+              "laplace",
+              [
+                "wind"
+              ],
+              2
+            ]
+          ],
+          75
+        ],
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "rbf",
+              [
+                "pm",
+                "last"
+              ],
+              1.2
+            ],
+            [
+              "rbf",
+              [
+                "wind",
+                "last"
+              ],
+              0.8
+            ]
+          ],
+          50
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "last"
+            ],
+            1.5
+          ],
+          75
+        ]
+      ]
+    }
+  }
+}

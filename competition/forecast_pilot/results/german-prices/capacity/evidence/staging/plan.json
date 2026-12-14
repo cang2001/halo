@@ -1,0 +1,77 @@
+{
+  "app": "halo-forecast-pilot-german-capacity-recovery",
+  "workspace": "pilanci-78609",
+  "stage_mode": "direct_muse",
+  "public_manifest_sha256": "e1426a2da9b5d3824025dda474b97b32b825502dbcca33ba055a63e79e12d16d",
+  "native_code_commit": "7f22c28d958ef942ba4cf9fb272481807b29364e",
+  "source_sha256": {
+    "modal_diagnostic.py": "343c8370b574c24f6678976fea27159e6fa787b2f3b4996967292eac26f8fc9f",
+    "modal_german.py": "c0284aaa986633db536100f27807cad59f97d0ab21992400b73eeb1ce7f5402a",
+    "diagnostic_grammar.py": "5280be03f3e7b744ac695069cdde6de768c1912d7dee389f7a28ffc666a0dd5e",
+    "formula_formats.py": "55120f2a55fa196b1ff8c299202d152bec747f6ffacf15618ce73044297e6c13",
+    "pilot.py": "e1799c60cb1e92224392e9af8d120f448012bf51b118f54baa7a08e796c5ecc5",
+    "evaluation.py": "8f59b1cdd7de4a468da36e54fe8f5b5bc25de7fa7d8413420804778643eb3751",
+    "sources.py": "1cb638132b444c03f590cb5b8e28ebce1d0b110c356b79e598dbf0b05c066553",
+    "diagnostic_requests.py": "8568da3ec1290f3fe5c7e102d0daf4399fad2094e4b66d8b673bf48b0d1b9efa",
+    "german_sources.py": "4a4e3ddbd5855d6952a88eeb0d8513712c1827b6660a21167aecb10ad968f45c",
+    "german_capacity_models.py": "9db812255f3336931421601a90924ab8ce28bed4d5b96a0fa07cc6d17d16fd5f",
+    "german_capacity_inference.py": "8deff48d3ceeaa9b2723628985499b76da6b2ad674ae9bc0cb439dcc111b14e8",
+    "recovery_worker.py": "1664d231c8b2dd5482f6ad9b4f8c32c5fe0e110bd142950dcbb25e5f65c0a07a",
+    "recovery.py": "9b5e0d3b7a2dcff2348f5f5fd2039eeb02174214bb0f008d10b60038863aafb6",
+    "direct_muse.py": "94a519a30e6d6ba842503fd9ad4327c9230d1cce33ed44e69a798589e73f5bce"
+  },
+  "canonical_requests_sha256": "64c4ed8d0e20c85f97ed5df3508d085d4d7122d8ed87e9f1c81bd404ba156924",
+  "requests_sha256": "7958e44a1a13dc1bad74db6e5e2b492dc78460580ae260918ce4b011cd17c55f",
+  "prior_receipt_sha256": "31337b16a3d621dd3282d0b41aa1e5b78bbf609777cda269d36a0ec3e860fe40",
+  "prior_call_id": "fc-01M991ZD4HD471WX7M86RZFB8G",
+  "prior_stage_sha256": "a1fe800499dedeff80eaed4570a00f674e78cb820aed6c4af065441174411ba6",
+  "prior_stage_call_id": "fc-01M992QSGM7YD5DH55QSW5MVWR",
+  "prior_stage_app_id": "ap-KRsaT1ZioROdL1DSJfK00A",
+  "models": [
+    "muse30b"
+  ],
+  "excluded_prior_rows": [
+    {
+      "model": "gemma26b",
+      "task_id": "fixed_scarcity",
+      "mode": "hard"
+    },
+    {
+      "model": "gemma26b",
+      "task_id": "revised_scarcity",
+      "mode": "hard"
+    },
+    {
+      "model": "gemma26b",
+      "task_id": "fixed_ramps",
+      "mode": "hard"
+    },
+    {
+      "model": "gemma26b",
+      "task_id": "revised_ramps",
+      "mode": "hard"
+    },
+    {
+      "model": "gemma26b",
+      "task_id": "fixed_regime",
+      "mode": "hard"
+    },
+    {
+      "model": "gemma26b",
+      "task_id": "revised_regime",
+      "mode": "hard"
+    }
+  ],
+  "first_attempt_rule": "All six frozen formulas in blocks with no prior model-load event, started formula, or returned row.",
+  "upload_wall": 900,
+  "gpu_wall": 118,
+  "approval_wait": 300,
+  "total_usd": "0.273",
+  "budget_usd": {
+    "cpu_compute": "0.03165",
+    "external_download_tx_allowance": "0.060",
+    "h100_compute": "0.1698413333333333333333333333",
+    "volume_allowance": "0.003586566666666666666666666667",
+    "traffic_allowance": "0.005"
+  }
+}

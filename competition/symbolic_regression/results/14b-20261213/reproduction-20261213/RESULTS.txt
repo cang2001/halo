@@ -1,0 +1,49 @@
+Real/application complete-formula regression: Qwen/Qwen3-14B
+Eight formulas per task; coefficients fit only visible fitting rows; validation selects one formula.
+MSE/RMSE use original target units from the suite; declared source target transforms are retained.
+NMSE uses fitting variance; R2 uses test variance. Forest targets remain log1p(area).
+All frozen test rows are scored. Missing metrics are unavailable, never zero.
+
+task | model condition | test rows | valid/8 | MSE | RMSE | NMSE | R2
+wine | Number Cookbook SFT | 327 | 6/8 | 0.45047 | 0.671171 | 0.618155 | 0.263166
+yacht | Number Cookbook SFT | 56 | 7/8 | 4.02711 | 2.00677 | 0.0173071 | 0.983509
+building | Number Cookbook SFT | 192 | 8/8 | 99.5552 | 9.97774 | 1.2162 | -0.272726
+auto | Number Cookbook SFT | 77 | 8/8 | 12.4004 | 3.52143 | 0.203715 | 0.816095
+abalone | Number Cookbook SFT | 836 | 6/8 | 4.99564 | 2.23509 | 0.563578 | 0.455935
+power | Number Cookbook SFT | 1912 | 5/8 | 21.1413 | 4.59797 | 0.0754558 | 0.928736
+forest | Number Cookbook SFT | 130 | 8/8 | 2.00564 | 1.4162 | 1.0732 | -0.00569339
+appliances | Number Cookbook SFT | 3853 | 8/8 | 3566.8 | 59.7227 | 0.246786 | 0.526413
+traffic | Number Cookbook SFT | 273 | 7/8 | 101945 | 319.289 | 0.0890136 | 0.92206
+co2 | Number Cookbook SFT | 470 | 8/8 | 0.314196 | 0.560531 | 0.00387079 | 0.987197
+wine | Original | 327 | 7/8 | 0.449763 | 0.670644 | 0.617185 | 0.264322
+yacht | Original | 56 | 6/8 | 2.05984 | 1.43522 | 0.0088525 | 0.991565
+building | Original | 192 | 8/8 | 29.5189 | 5.43313 | 0.360612 | 0.622627
+auto | Original | 77 | 8/8 | 13.9863 | 3.73982 | 0.229767 | 0.792576
+abalone | Original | 836 | 8/8 | 4.8821 | 2.20955 | 0.55077 | 0.468299
+power | Original | 1912 | 8/8 | 21.1413 | 4.59797 | 0.0754558 | 0.928736
+forest | Original | 130 | 8/8 | 2.03272 | 1.42573 | 1.08769 | -0.0192722
+appliances | Original | 3853 | 8/8 | 3638.53 | 60.3202 | 0.251749 | 0.516889
+traffic | Original | 273 | 8/8 | 124711 | 353.145 | 0.108892 | 0.904655
+co2 | Original | 470 | 6/8 | 0.746033 | 0.863732 | 0.00919089 | 0.969599
+wine | Number Cookbook SFT + GRPO | 327 | 7/8 | 0.514778 | 0.71748 | 0.706401 | 0.157978
+yacht | Number Cookbook SFT + GRPO | 56 | 7/8 | 4.02711 | 2.00677 | 0.0173071 | 0.983509
+building | Number Cookbook SFT + GRPO | 192 | 8/8 | 4.7767 | 2.18557 | 0.0583537 | 0.938934
+auto | Number Cookbook SFT + GRPO | 77 | 8/8 | 14.2308 | 3.77238 | 0.233784 | 0.788949
+abalone | Number Cookbook SFT + GRPO | 836 | 8/8 | 4.83062 | 2.19787 | 0.544961 | 0.473907
+power | Number Cookbook SFT + GRPO | 1912 | 7/8 | 21.1413 | 4.59797 | 0.0754558 | 0.928736
+forest | Number Cookbook SFT + GRPO | 130 | 8/8 | 2.03956 | 1.42813 | 1.09135 | -0.0227028
+appliances | Number Cookbook SFT + GRPO | 3853 | 8/8 | 3553.8 | 59.6137 | 0.245886 | 0.528139
+traffic | Number Cookbook SFT + GRPO | 273 | 8/8 | 100200 | 316.543 | 0.0874894 | 0.923394
+co2 | Number Cookbook SFT + GRPO | 470 | 7/8 | 0.694523 | 0.83338 | 0.00855631 | 0.971698
+
+Reference: fitting-target-mean predictor per task
+wine: MSE=0.616387; NMSE=0.845834
+yacht: MSE=244.267; NMSE=1.04977
+building: MSE=115.752; NMSE=1.41406
+auto: MSE=70.2324; NMSE=1.15378
+abalone: MSE=9.39203; NMSE=1.05955
+power: MSE=303.588; NMSE=1.08354
+forest: MSE=2.03994; NMSE=1.09155
+appliances: MSE=7685.15; NMSE=0.531734
+traffic: MSE=1.34837e+06; NMSE=1.17733
+co2: MSE=1130.51; NMSE=13.9275

@@ -1,0 +1,207 @@
+{
+  "test": [
+    "2014-01-01",
+    "2014-12-31"
+  ],
+  "hours": 8760,
+  "days": 365,
+  "methods": {
+    "control": {
+      "mse": 56.384640351714225,
+      "mae": 5.563926778174678,
+      "half_gains": {
+        "first_half": 0.0,
+        "second_half": 0.0
+      },
+      "gain": 0.0,
+      "interval_95": {
+        "block_length": 28,
+        "lower": 0.0,
+        "upper": 0.0,
+        "undefined_draws": 0
+      }
+    },
+    "compact_control": {
+      "mse": 59.48601554994187,
+      "mae": 5.663362560916857,
+      "half_gains": {
+        "first_half": -0.07370609846858178,
+        "second_half": -0.0329243366396077
+      },
+      "gain": -0.05500390139729561,
+      "interval_95": {
+        "block_length": 28,
+        "lower": -0.1079800211353192,
+        "upper": 0.0017083143647515701,
+        "undefined_draws": 0
+      }
+    },
+    "wide_control": {
+      "mse": 56.384640351714225,
+      "mae": 5.563926778174678,
+      "half_gains": {
+        "first_half": 0.0,
+        "second_half": 0.0
+      },
+      "gain": 0.0,
+      "interval_95": {
+        "block_length": 28,
+        "lower": 0.0,
+        "upper": 0.0,
+        "undefined_draws": 0
+      }
+    },
+    "weekly_naive": {
+      "mse": 111.14442076484018,
+      "mae": 7.432686073059361,
+      "half_gains": {
+        "first_half": -1.2910785284936046,
+        "second_half": -0.5935176811354455
+      },
+      "gain": -0.9711825786516897,
+      "interval_95": {
+        "block_length": 28,
+        "lower": -1.3270824464394653,
+        "upper": -0.6469025562017171,
+        "undefined_draws": 0
+      }
+    },
+    "classical": {
+      "mse": 56.38464035171424,
+      "mae": 5.563926778174678,
+      "half_gains": {
+        "first_half": 3.3306690738754696e-16,
+        "second_half": 1.1102230246251565e-16
+      },
+      "gain": -2.220446049250313e-16,
+      "interval_95": {
+        "block_length": 28,
+        "lower": -4.440892098500626e-16,
+        "upper": 3.3306690738754696e-16,
+        "undefined_draws": 0
+      }
+    },
+    "price_spikes": {
+      "mse": 55.86174836291043,
+      "mae": 5.507874084973567,
+      "half_gains": {
+        "first_half": -0.0006571488702755701,
+        "second_half": 0.020997840870245366
+      },
+      "gain": 0.009273660087962154,
+      "interval_95": {
+        "block_length": 28,
+        "lower": -0.00191911092846424,
+        "upper": 0.023466097806016703,
+        "undefined_draws": 0
+      }
+    },
+    "french_balance": {
+      "mse": 56.28945838511949,
+      "mae": 5.561603510091446,
+      "half_gains": {
+        "first_half": 0.0012558627874819095,
+        "second_half": 0.002198356957913372
+      },
+      "gain": 0.0016880832439651883,
+      "interval_95": {
+        "block_length": 28,
+        "lower": -0.0006808823977561551,
+        "upper": 0.004379858954662355,
+        "undefined_draws": 0
+      }
+    },
+    "german_renewables": {
+      "mse": 56.58598404880502,
+      "mae": 5.565050049063205,
+      "half_gains": {
+        "first_half": -0.004227173356659675,
+        "second_half": -0.0027961040961423933
+      },
+      "gain": -0.0035708961844014286,
+      "interval_95": {
+        "block_length": 28,
+        "lower": -0.013362422300885867,
+        "upper": 0.004740486380110421,
+        "undefined_draws": 0
+      }
+    },
+    "net_ramps": {
+      "mse": 57.31581398250514,
+      "mae": 5.631298538126076,
+      "half_gains": {
+        "first_half": -0.015998619846673723,
+        "second_half": -0.017123908159601964
+      },
+      "gain": -0.01651466826750103,
+      "interval_95": {
+        "block_length": 28,
+        "lower": -0.038111626079833434,
+        "upper": 0.004221011672153169,
+        "undefined_draws": 0
+      }
+    },
+    "price_coupling": {
+      "mse": 56.24657191821369,
+      "mae": 5.551262593194566,
+      "half_gains": {
+        "first_half": -0.002585446479508313,
+        "second_half": 0.008391921710858452
+      },
+      "gain": 0.0024486887322380246,
+      "interval_95": {
+        "block_length": 28,
+        "lower": -0.001518000855208923,
+        "upper": 0.006939820289112554,
+        "undefined_draws": 0
+      }
+    }
+  },
+  "bank_names": [
+    "price_spikes",
+    "french_balance",
+    "german_renewables",
+    "net_ramps",
+    "price_coupling"
+  ],
+  "validation_selected": "net_ramps",
+  "point_wins": [
+    "price_spikes",
+    "french_balance",
+    "price_coupling"
+  ],
+  "winning_both_halves": [
+    "french_balance"
+  ],
+  "at_least_50_percent_reduction": [],
+  "strictly_over_50_percent_reduction": [],
+  "majority_improved": true,
+  "best_observed_on_test": "price_spikes",
+  "selected_positive_both_halves_and_interval": false,
+  "paired_bootstrap": {
+    "unit": "whole delivery day",
+    "circular_block_days": 28,
+    "draws": 10000,
+    "seed": 20261207
+  },
+  "fit_sha256": "720e9f958abed2e3a9d67d50d68b03320b87cd6c02fb60cdbb2e60075fe4626b",
+  "basis": "wide",
+  "protocol_sha256": "490b6428d488d48600c76137b3a3c804d8f73ca19efb82f66331f1cdc90930d5",
+  "features_sha256": "01d52c0ee9d1317c854da56032adc7775c0ba4ae39a8f68940baf53bbfdc979c",
+  "source_files": {
+    "BE.csv": {
+      "url": "https://zenodo.org/records/4624805/files/BE.csv",
+      "sha256": "e05ce0b1d869bff23d81faac4737c623bfeedc65c1965d792c8b509e20c65a20"
+    },
+    "FR.csv": {
+      "url": "https://zenodo.org/records/4624805/files/FR.csv",
+      "sha256": "ee8b07cbf9204de8a222954936695fb36fb5d344a7ab4a4a9e27d4107d633a5d"
+    },
+    "DE.csv": {
+      "url": "https://zenodo.org/records/4624805/files/DE.csv",
+      "sha256": "e421cf4eb160cecfec6c7c8222e7168b3c751d0dd6771ba21401784f3f2a4565"
+    }
+  },
+  "hourly_csv_sha256": "910f6ca9beab3f1715bc811cf10ea53e4eaedf06e5cf8188a4acd5d1e00956a8",
+  "daily_csv_sha256": "ba7a15ffef29811b4734d5df9bb9f91212d055a3fe2344392b47463ea8db84b4"
+}

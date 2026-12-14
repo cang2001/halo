@@ -1,0 +1,560 @@
+{
+  "experiment": "ten_task_feature_generation_v1",
+  "arm": "qwen",
+  "checkpoint": {
+    "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "quantized_repo": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "quantized_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "filename": "Qwen_Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+    "bytes": 2497280736,
+    "sha256": "2fde00ce69dd4899c70d020845e2638353015bba0fdf161b3eb965f2bca4464e",
+    "quantization": "Q4_K_M"
+  },
+  "runtime": {
+    "tag": "b13056",
+    "revision": "d7e1e799b8d5c0c510b6656e079df62fe4f889ac",
+    "macos_arm64_archive_sha256": "e85d607fc55a8bc051df0238c930c7432756f93bf31623ad06a346dea1fc86b1",
+    "macos_arm64_server_sha256": "4f93ed7028b726f0df2db407d81621d939c7afff92625abd48ae1bba8f74bed6"
+  },
+  "sampling": {
+    "n_predict": 192,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_k": 20,
+    "min_p": 0.0,
+    "repeat_penalty": 1.0,
+    "samplers": [
+      "top_k",
+      "top_p",
+      "temperature"
+    ],
+    "ignore_eos": false,
+    "cache_prompt": false,
+    "return_tokens": true
+  },
+  "task_cards": {
+    "auto": {
+      "title": "Vehicle fuel economy",
+      "description": "Predict US miles per gallon from the specifications of a vehicle whose name was held out.",
+      "inputs": {
+        "cyl": "cylinder count",
+        "disp": "engine displacement, cubic inches",
+        "hp": "horsepower",
+        "weight": "weight in pounds",
+        "accel": "acceleration time in seconds",
+        "year": "model year minus 1900",
+        "europe": "European origin indicator",
+        "japan": "Japanese origin indicator"
+      }
+    },
+    "abalone": {
+      "title": "Abalone ring count",
+      "description": "Predict shell ring count in an individual abalone using physical measurements. Sizes and masses are supplied on the archive's numeric scales.",
+      "inputs": {
+        "length": "longest shell length",
+        "diam": "shell diameter",
+        "height": "height with meat",
+        "whole": "whole weight",
+        "meat": "shucked meat weight",
+        "viscera": "viscera weight",
+        "shell": "dried shell weight",
+        "female": "adult female indicator",
+        "infant": "immature specimen indicator"
+      }
+    },
+    "wine": {
+      "title": "Red wine sensory score",
+      "description": "Predict an expert sensory quality score on a 0–10 scale from red Vinho Verde chemical measurements.",
+      "inputs": {
+        "fixed": "fixed acidity",
+        "volatile": "volatile acidity",
+        "citric": "citric acid",
+        "sugar": "residual sugar",
+        "chloride": "chlorides",
+        "free_so2": "free sulfur dioxide",
+        "total_so2": "total sulfur dioxide",
+        "density": "density",
+        "ph": "pH",
+        "sulphate": "sulphates",
+        "alcohol": "alcohol by volume, percent"
+      }
+    },
+    "forest": {
+      "title": "Burned area at an observed fire",
+      "description": "Predict log(1 + final area in hectares) for a reported fire in a held-out spatial cell in the Montesinho park. Weather and fire-danger indices describe the fire day.",
+      "inputs": {
+        "x": "east grid index",
+        "y": "north grid index",
+        "month_sin": "sine of calendar month",
+        "month_cos": "cosine of calendar month",
+        "weekend": "weekend flag",
+        "ffmc": "fine fuel moisture code",
+        "dmc": "duff moisture code",
+        "dc": "drought code",
+        "isi": "initial spread index",
+        "temp": "temperature Celsius",
+        "rh": "relative humidity percent",
+        "wind": "wind km/h",
+        "rain": "rain mm/m2"
+      }
+    },
+    "power": {
+      "title": "Power plant output",
+      "description": "Predict hourly net electrical output in megawatts for a combined-cycle plant at full load, conditional on four measured ambient and operating conditions.",
+      "inputs": {
+        "temp": "ambient air Celsius",
+        "vacuum": "exhaust vacuum in cm Hg",
+        "pressure": "ambient pressure mbar",
+        "rh": "relative humidity percent"
+      }
+    },
+    "yacht": {
+      "title": "Sailing yacht hull resistance",
+      "description": "Predict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.",
+      "inputs": {
+        "buoy": "dimensionless longitudinal centre of buoyancy",
+        "prism": "prismatic coefficient",
+        "slender": "length to displacement ratio",
+        "beam_draft": "beam to draught ratio",
+        "length_beam": "length to beam ratio",
+        "froude": "Froude number, dimensionless speed"
+      }
+    },
+    "building": {
+      "title": "Simulated heating load",
+      "description": "Predict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.",
+      "inputs": {
+        "compact": "relative compactness",
+        "surface": "surface area",
+        "wall": "wall area",
+        "roof": "roof area",
+        "height": "overall height",
+        "glass": "glazing area proportion",
+        "orient3": "orientation category 3 indicator",
+        "orient4": "orientation category 4 indicator",
+        "orient5": "orientation category 5 indicator",
+        "dist1": "glazing distribution category 1 indicator",
+        "dist2": "glazing distribution category 2 indicator",
+        "dist3": "glazing distribution category 3 indicator",
+        "dist4": "glazing distribution category 4 indicator",
+        "dist5": "glazing distribution category 5 indicator"
+      }
+    },
+    "appliances": {
+      "title": "Belgian household appliance energy",
+      "description": "Predict appliance energy (Wh) for the next ten-minute interval in one instrumented home. Meter and local sensor inputs end with the previous completed interval.",
+      "inputs": {
+        "sday": "sine of target local time of day, with midnight at phase zero",
+        "cday": "cosine of target local time of day, with midnight at phase zero",
+        "weekend": "1 on Saturday or Sunday at the target time, otherwise 0",
+        "lag1": "appliance energy (Wh) one ten-minute interval before the target",
+        "lag6": "appliance energy (Wh) six intervals before the target",
+        "lag144": "appliance energy (Wh) at the same local time one day earlier",
+        "lag1008": "appliance energy (Wh) at the same local time seven days earlier",
+        "light1": "lighting energy (Wh) in the previous interval",
+        "ktemp1": "kitchen temperature (°C) in the previous interval",
+        "krh1": "kitchen relative humidity (%) in the previous interval",
+        "out1": "north-side outdoor sensor temperature (°C) in the previous interval"
+      }
+    },
+    "traffic": {
+      "title": "Minneapolis–Saint Paul afternoon interstate traffic",
+      "description": "Predict the 16:00 local westbound I-94 traffic volume (vehicles in the hour) for each day using observations through the 15:00 hour at the same station.",
+      "inputs": {
+        "sweek": "sine of the target weekday, with Monday at phase zero",
+        "cweek": "cosine of the target weekday, with Monday at phase zero",
+        "weekend": "1 on Saturday or Sunday, otherwise 0",
+        "syear": "sine of the target date's fraction through its calendar year",
+        "cyear": "cosine of the target date's fraction through its calendar year",
+        "lag1": "westbound volume (vehicles/hour) at 15:00 on the target day",
+        "lag2": "westbound volume (vehicles/hour) at 14:00 on the target day",
+        "lag24": "westbound volume (vehicles/hour) at 16:00 one day earlier",
+        "lag168": "westbound volume (vehicles/hour) at 16:00 seven days earlier",
+        "temp1": "previous hour's mean temperature (K)",
+        "rain1": "previous hour's rainfall (mm)",
+        "cloud1": "previous hour's cloud cover (%)"
+      }
+    },
+    "co2": {
+      "title": "Mauna Loa weekly atmospheric carbon dioxide",
+      "description": "Predict the next weekly atmospheric CO₂ concentration (ppmv) at Mauna Loa from previous weekly observations and the target date. Missing weekly measurements are never interpolated.",
+      "inputs": {
+        "trend": "weeks elapsed since 1958-01-04",
+        "syear": "sine of the target date's fraction through its calendar year",
+        "cyear": "cosine of the target date's fraction through its calendar year",
+        "lag1": "CO₂ concentration (ppmv) exactly one week earlier",
+        "lag2": "CO₂ concentration (ppmv) exactly two weeks earlier",
+        "lag4": "CO₂ concentration (ppmv) exactly four weeks earlier",
+        "lag13": "CO₂ concentration (ppmv) exactly thirteen weeks earlier",
+        "lag26": "CO₂ concentration (ppmv) exactly twenty-six weeks earlier",
+        "lag52": "CO₂ concentration (ppmv) exactly fifty-two weeks earlier",
+        "lag53": "CO₂ concentration (ppmv) exactly fifty-three weeks earlier"
+      }
+    }
+  },
+  "task_cards_sha256": "4b18ecc9948994d97d898d58dcd46721611bb5613bdf757165c4cf88c2dab3bf",
+  "diagnostics": null,
+  "tasks": [
+    {
+      "id": "auto/qwen/17",
+      "kind": "auto",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Vehicle fuel economy\nPredict US miles per gallon from the specifications of a vehicle whose name was held out.\nExact input identifiers with their meanings and units: {\"cyl\":\"cylinder count\",\"disp\":\"engine displacement, cubic inches\",\"hp\":\"horsepower\",\"weight\":\"weight in pounds\",\"accel\":\"acceleration time in seconds\",\"year\":\"model year minus 1900\",\"europe\":\"European origin indicator\",\"japan\":\"Japanese origin indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "46f1d92d47912db7b7e7fd2f7d40d6dfc959ab33b50a8d52f16c4f22f1df44a9"
+    },
+    {
+      "id": "abalone/qwen/17",
+      "kind": "abalone",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Abalone ring count\nPredict shell ring count in an individual abalone using physical measurements. Sizes and masses are supplied on the archive's numeric scales.\nExact input identifiers with their meanings and units: {\"length\":\"longest shell length\",\"diam\":\"shell diameter\",\"height\":\"height with meat\",\"whole\":\"whole weight\",\"meat\":\"shucked meat weight\",\"viscera\":\"viscera weight\",\"shell\":\"dried shell weight\",\"female\":\"adult female indicator\",\"infant\":\"immature specimen indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "d073e15ec8eb369efb4a40d647ca10307015430e6d11b3e10a5bf214359c1f79"
+    },
+    {
+      "id": "wine/qwen/17",
+      "kind": "wine",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Red wine sensory score\nPredict an expert sensory quality score on a 0–10 scale from red Vinho Verde chemical measurements.\nExact input identifiers with their meanings and units: {\"fixed\":\"fixed acidity\",\"volatile\":\"volatile acidity\",\"citric\":\"citric acid\",\"sugar\":\"residual sugar\",\"chloride\":\"chlorides\",\"free_so2\":\"free sulfur dioxide\",\"total_so2\":\"total sulfur dioxide\",\"density\":\"density\",\"ph\":\"pH\",\"sulphate\":\"sulphates\",\"alcohol\":\"alcohol by volume, percent\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "62ccfe2c61d67f9e5b424829554f9f92afc7dc2290f50c69518193e20072d19e"
+    },
+    {
+      "id": "forest/qwen/17",
+      "kind": "forest",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Burned area at an observed fire\nPredict log(1 + final area in hectares) for a reported fire in a held-out spatial cell in the Montesinho park. Weather and fire-danger indices describe the fire day.\nExact input identifiers with their meanings and units: {\"x\":\"east grid index\",\"y\":\"north grid index\",\"month_sin\":\"sine of calendar month\",\"month_cos\":\"cosine of calendar month\",\"weekend\":\"weekend flag\",\"ffmc\":\"fine fuel moisture code\",\"dmc\":\"duff moisture code\",\"dc\":\"drought code\",\"isi\":\"initial spread index\",\"temp\":\"temperature Celsius\",\"rh\":\"relative humidity percent\",\"wind\":\"wind km/h\",\"rain\":\"rain mm/m2\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "74f3e4bc9012f67e37d37befcea98829e278c4580022398c45e6fabd8297a3cb"
+    },
+    {
+      "id": "power/qwen/17",
+      "kind": "power",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Power plant output\nPredict hourly net electrical output in megawatts for a combined-cycle plant at full load, conditional on four measured ambient and operating conditions.\nExact input identifiers with their meanings and units: {\"temp\":\"ambient air Celsius\",\"vacuum\":\"exhaust vacuum in cm Hg\",\"pressure\":\"ambient pressure mbar\",\"rh\":\"relative humidity percent\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "d9aa170bc28edb28e26adf4044f1e6ab11176b9daeb3069adf1aa5fce86ce038"
+    },
+    {
+      "id": "yacht/qwen/17",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/17",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "appliances/qwen/17",
+      "kind": "appliances",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Belgian household appliance energy\nPredict appliance energy (Wh) for the next ten-minute interval in one instrumented home. Meter and local sensor inputs end with the previous completed interval.\nExact input identifiers with their meanings and units: {\"sday\":\"sine of target local time of day, with midnight at phase zero\",\"cday\":\"cosine of target local time of day, with midnight at phase zero\",\"weekend\":\"1 on Saturday or Sunday at the target time, otherwise 0\",\"lag1\":\"appliance energy (Wh) one ten-minute interval before the target\",\"lag6\":\"appliance energy (Wh) six intervals before the target\",\"lag144\":\"appliance energy (Wh) at the same local time one day earlier\",\"lag1008\":\"appliance energy (Wh) at the same local time seven days earlier\",\"light1\":\"lighting energy (Wh) in the previous interval\",\"ktemp1\":\"kitchen temperature (°C) in the previous interval\",\"krh1\":\"kitchen relative humidity (%) in the previous interval\",\"out1\":\"north-side outdoor sensor temperature (°C) in the previous interval\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "e7a259d4b70ba692396c4f9ddc6f12c2921f0d0a984124e48c3ba5c29e2a6dd1"
+    },
+    {
+      "id": "traffic/qwen/17",
+      "kind": "traffic",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Minneapolis–Saint Paul afternoon interstate traffic\nPredict the 16:00 local westbound I-94 traffic volume (vehicles in the hour) for each day using observations through the 15:00 hour at the same station.\nExact input identifiers with their meanings and units: {\"sweek\":\"sine of the target weekday, with Monday at phase zero\",\"cweek\":\"cosine of the target weekday, with Monday at phase zero\",\"weekend\":\"1 on Saturday or Sunday, otherwise 0\",\"syear\":\"sine of the target date's fraction through its calendar year\",\"cyear\":\"cosine of the target date's fraction through its calendar year\",\"lag1\":\"westbound volume (vehicles/hour) at 15:00 on the target day\",\"lag2\":\"westbound volume (vehicles/hour) at 14:00 on the target day\",\"lag24\":\"westbound volume (vehicles/hour) at 16:00 one day earlier\",\"lag168\":\"westbound volume (vehicles/hour) at 16:00 seven days earlier\",\"temp1\":\"previous hour's mean temperature (K)\",\"rain1\":\"previous hour's rainfall (mm)\",\"cloud1\":\"previous hour's cloud cover (%)\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "5a5b537a7bc2e84d1cbf95308c84d4510530672ef51ef97a2fb8ed7c435ee166"
+    },
+    {
+      "id": "co2/qwen/17",
+      "kind": "co2",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 17,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Mauna Loa weekly atmospheric carbon dioxide\nPredict the next weekly atmospheric CO₂ concentration (ppmv) at Mauna Loa from previous weekly observations and the target date. Missing weekly measurements are never interpolated.\nExact input identifiers with their meanings and units: {\"trend\":\"weeks elapsed since 1958-01-04\",\"syear\":\"sine of the target date's fraction through its calendar year\",\"cyear\":\"cosine of the target date's fraction through its calendar year\",\"lag1\":\"CO₂ concentration (ppmv) exactly one week earlier\",\"lag2\":\"CO₂ concentration (ppmv) exactly two weeks earlier\",\"lag4\":\"CO₂ concentration (ppmv) exactly four weeks earlier\",\"lag13\":\"CO₂ concentration (ppmv) exactly thirteen weeks earlier\",\"lag26\":\"CO₂ concentration (ppmv) exactly twenty-six weeks earlier\",\"lag52\":\"CO₂ concentration (ppmv) exactly fifty-two weeks earlier\",\"lag53\":\"CO₂ concentration (ppmv) exactly fifty-three weeks earlier\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a01f6d9aaa046f8d3569636d17346aa066ec263a34e216af43057223fb8fdae1"
+    },
+    {
+      "id": "auto/qwen/83",
+      "kind": "auto",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Vehicle fuel economy\nPredict US miles per gallon from the specifications of a vehicle whose name was held out.\nExact input identifiers with their meanings and units: {\"cyl\":\"cylinder count\",\"disp\":\"engine displacement, cubic inches\",\"hp\":\"horsepower\",\"weight\":\"weight in pounds\",\"accel\":\"acceleration time in seconds\",\"year\":\"model year minus 1900\",\"europe\":\"European origin indicator\",\"japan\":\"Japanese origin indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "46f1d92d47912db7b7e7fd2f7d40d6dfc959ab33b50a8d52f16c4f22f1df44a9"
+    },
+    {
+      "id": "abalone/qwen/83",
+      "kind": "abalone",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Abalone ring count\nPredict shell ring count in an individual abalone using physical measurements. Sizes and masses are supplied on the archive's numeric scales.\nExact input identifiers with their meanings and units: {\"length\":\"longest shell length\",\"diam\":\"shell diameter\",\"height\":\"height with meat\",\"whole\":\"whole weight\",\"meat\":\"shucked meat weight\",\"viscera\":\"viscera weight\",\"shell\":\"dried shell weight\",\"female\":\"adult female indicator\",\"infant\":\"immature specimen indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "d073e15ec8eb369efb4a40d647ca10307015430e6d11b3e10a5bf214359c1f79"
+    },
+    {
+      "id": "wine/qwen/83",
+      "kind": "wine",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Red wine sensory score\nPredict an expert sensory quality score on a 0–10 scale from red Vinho Verde chemical measurements.\nExact input identifiers with their meanings and units: {\"fixed\":\"fixed acidity\",\"volatile\":\"volatile acidity\",\"citric\":\"citric acid\",\"sugar\":\"residual sugar\",\"chloride\":\"chlorides\",\"free_so2\":\"free sulfur dioxide\",\"total_so2\":\"total sulfur dioxide\",\"density\":\"density\",\"ph\":\"pH\",\"sulphate\":\"sulphates\",\"alcohol\":\"alcohol by volume, percent\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "62ccfe2c61d67f9e5b424829554f9f92afc7dc2290f50c69518193e20072d19e"
+    },
+    {
+      "id": "forest/qwen/83",
+      "kind": "forest",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Burned area at an observed fire\nPredict log(1 + final area in hectares) for a reported fire in a held-out spatial cell in the Montesinho park. Weather and fire-danger indices describe the fire day.\nExact input identifiers with their meanings and units: {\"x\":\"east grid index\",\"y\":\"north grid index\",\"month_sin\":\"sine of calendar month\",\"month_cos\":\"cosine of calendar month\",\"weekend\":\"weekend flag\",\"ffmc\":\"fine fuel moisture code\",\"dmc\":\"duff moisture code\",\"dc\":\"drought code\",\"isi\":\"initial spread index\",\"temp\":\"temperature Celsius\",\"rh\":\"relative humidity percent\",\"wind\":\"wind km/h\",\"rain\":\"rain mm/m2\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "74f3e4bc9012f67e37d37befcea98829e278c4580022398c45e6fabd8297a3cb"
+    },
+    {
+      "id": "power/qwen/83",
+      "kind": "power",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Power plant output\nPredict hourly net electrical output in megawatts for a combined-cycle plant at full load, conditional on four measured ambient and operating conditions.\nExact input identifiers with their meanings and units: {\"temp\":\"ambient air Celsius\",\"vacuum\":\"exhaust vacuum in cm Hg\",\"pressure\":\"ambient pressure mbar\",\"rh\":\"relative humidity percent\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "d9aa170bc28edb28e26adf4044f1e6ab11176b9daeb3069adf1aa5fce86ce038"
+    },
+    {
+      "id": "yacht/qwen/83",
+      "kind": "yacht",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Sailing yacht hull resistance\nPredict residuary resistance per unit weight of displacement for a held-out yacht hull at a specified dimensionless speed.\nExact input identifiers with their meanings and units: {\"buoy\":\"dimensionless longitudinal centre of buoyancy\",\"prism\":\"prismatic coefficient\",\"slender\":\"length to displacement ratio\",\"beam_draft\":\"beam to draught ratio\",\"length_beam\":\"length to beam ratio\",\"froude\":\"Froude number, dimensionless speed\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "61f095dcf5eacd6dffeadc3cdba4a202e34b3810dc868d61764b48b6fe54f244"
+    },
+    {
+      "id": "building/qwen/83",
+      "kind": "building",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Simulated heating load\nPredict simulated building heating load for a held-out geometry. Cooling load is unavailable. Orientation and glazing distribution are categorical indicators.\nExact input identifiers with their meanings and units: {\"compact\":\"relative compactness\",\"surface\":\"surface area\",\"wall\":\"wall area\",\"roof\":\"roof area\",\"height\":\"overall height\",\"glass\":\"glazing area proportion\",\"orient3\":\"orientation category 3 indicator\",\"orient4\":\"orientation category 4 indicator\",\"orient5\":\"orientation category 5 indicator\",\"dist1\":\"glazing distribution category 1 indicator\",\"dist2\":\"glazing distribution category 2 indicator\",\"dist3\":\"glazing distribution category 3 indicator\",\"dist4\":\"glazing distribution category 4 indicator\",\"dist5\":\"glazing distribution category 5 indicator\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "0b9c949d03d6b0571fd81a4b596a622012de78d3adb00b06e69d2693cbc84eab"
+    },
+    {
+      "id": "appliances/qwen/83",
+      "kind": "appliances",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Belgian household appliance energy\nPredict appliance energy (Wh) for the next ten-minute interval in one instrumented home. Meter and local sensor inputs end with the previous completed interval.\nExact input identifiers with their meanings and units: {\"sday\":\"sine of target local time of day, with midnight at phase zero\",\"cday\":\"cosine of target local time of day, with midnight at phase zero\",\"weekend\":\"1 on Saturday or Sunday at the target time, otherwise 0\",\"lag1\":\"appliance energy (Wh) one ten-minute interval before the target\",\"lag6\":\"appliance energy (Wh) six intervals before the target\",\"lag144\":\"appliance energy (Wh) at the same local time one day earlier\",\"lag1008\":\"appliance energy (Wh) at the same local time seven days earlier\",\"light1\":\"lighting energy (Wh) in the previous interval\",\"ktemp1\":\"kitchen temperature (°C) in the previous interval\",\"krh1\":\"kitchen relative humidity (%) in the previous interval\",\"out1\":\"north-side outdoor sensor temperature (°C) in the previous interval\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "e7a259d4b70ba692396c4f9ddc6f12c2921f0d0a984124e48c3ba5c29e2a6dd1"
+    },
+    {
+      "id": "traffic/qwen/83",
+      "kind": "traffic",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Minneapolis–Saint Paul afternoon interstate traffic\nPredict the 16:00 local westbound I-94 traffic volume (vehicles in the hour) for each day using observations through the 15:00 hour at the same station.\nExact input identifiers with their meanings and units: {\"sweek\":\"sine of the target weekday, with Monday at phase zero\",\"cweek\":\"cosine of the target weekday, with Monday at phase zero\",\"weekend\":\"1 on Saturday or Sunday, otherwise 0\",\"syear\":\"sine of the target date's fraction through its calendar year\",\"cyear\":\"cosine of the target date's fraction through its calendar year\",\"lag1\":\"westbound volume (vehicles/hour) at 15:00 on the target day\",\"lag2\":\"westbound volume (vehicles/hour) at 14:00 on the target day\",\"lag24\":\"westbound volume (vehicles/hour) at 16:00 one day earlier\",\"lag168\":\"westbound volume (vehicles/hour) at 16:00 seven days earlier\",\"temp1\":\"previous hour's mean temperature (K)\",\"rain1\":\"previous hour's rainfall (mm)\",\"cloud1\":\"previous hour's cloud cover (%)\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "5a5b537a7bc2e84d1cbf95308c84d4510530672ef51ef97a2fb8ed7c435ee166"
+    },
+    {
+      "id": "co2/qwen/83",
+      "kind": "co2",
+      "arm": "qwen",
+      "format": "array",
+      "seed": 83,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Design useful scalar features for Lasso. Return only a JSON array of up to three formula strings."
+        },
+        {
+          "role": "user",
+          "content": "Mauna Loa weekly atmospheric carbon dioxide\nPredict the next weekly atmospheric CO₂ concentration (ppmv) at Mauna Loa from previous weekly observations and the target date. Missing weekly measurements are never interpolated.\nExact input identifiers with their meanings and units: {\"trend\":\"weeks elapsed since 1958-01-04\",\"syear\":\"sine of the target date's fraction through its calendar year\",\"cyear\":\"cosine of the target date's fraction through its calendar year\",\"lag1\":\"CO₂ concentration (ppmv) exactly one week earlier\",\"lag2\":\"CO₂ concentration (ppmv) exactly two weeks earlier\",\"lag4\":\"CO₂ concentration (ppmv) exactly four weeks earlier\",\"lag13\":\"CO₂ concentration (ppmv) exactly thirteen weeks earlier\",\"lag26\":\"CO₂ concentration (ppmv) exactly twenty-six weeks earlier\",\"lag52\":\"CO₂ concentration (ppmv) exactly fifty-two weeks earlier\",\"lag53\":\"CO₂ concentration (ppmv) exactly fifty-three weeks earlier\"}\nUse only the exact input identifiers shown. Suggest distinct new features that could add information beyond raw Lasso and also beyond a full generic feature library. Use finite numeric literals within ±10000, parentheses, + - * / and unary sq,pos,abs,log,sqrt,exp,sin,cos. Division is protected. log clips its input positive, sqrt clips at zero, and exp is bounded. Use 3.14159 for pi, and sq for squares. Each formula has at most 63 nodes and depth 12.\nUnrelated format examples: wall area [\"width*height\"], tank emptying time [\"volume/flow\"]."
+        }
+      ],
+      "messages_sha256": "a01f6d9aaa046f8d3569636d17346aa066ec263a34e216af43057223fb8fdae1"
+    }
+  ]
+}

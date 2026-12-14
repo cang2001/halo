@@ -1,0 +1,12 @@
+{
+  "started_utc": "2026-12-07T19:26:53.311172+00:00",
+  "frozen_commit": "b54f86f9d4f67658125f315ed8b0b0d95281adaa",
+  "requests_sha256": "876243da9f24e3aef461c539d1a6846a00a9c08065b9332ff5dc470d0c6d4083",
+  "status": "interrupted",
+  "launcher_exit_code": 1,
+  "provider_message": "Workspace has exceeded its spend limit (workspace identifier omitted).",
+  "call_id": null,
+  "model_loads": [],
+  "rows": [],
+  "preflight": null
+}

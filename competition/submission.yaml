@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -23,7 +23,7 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-hf"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
@@ -31,15 +31,15 @@ track: ""
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Teaching Qwen3-14B to read numbers before it writes formulas"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "We fine-tuned Qwen3-14B with a LoRA adapter in two stages: SFT on Number Cookbook arithmetic, so the model reads the raw numbers it is shown more reliably, then GRPO on synthetic symbolic-regression tasks, where it writes one formula for a table of numbers and its constants are fitted by least squares. On 10 public regression datasets that no stage trained on, mean test NMSE over three seeds falls from 0.366 to 0.324. The gain comes from Building, which improves at every seed; the other nine datasets show no gain, so we read it as a signal to follow up, not a settled result."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "2ffbfc15639dc288163214618e17a2e76d63c1fa"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -54,10 +54,10 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "pip install -q pandas scipy && python -m competition.symbolic_regression.eval_real_data --adapter angc2/qwen3-14b-numeracy-symreg-grpo --seed 20261214"       # ONE command that reproduces your result
+  config: "competition/symbolic_regression/matrix-sft-grpo-qwen3-14b-repro.yaml"
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "H200"
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -68,18 +68,58 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "mean test NMSE of the validation-selected formula over 10 real regression datasets, lower is better"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "NMSE"
+  baseline: 0.365592    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.324253       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 20261214
+  conditions: "Base Qwen/Qwen3-14B (revision 40c06982) vs the retrained Cookbook SFT + GRPO LoRA (GRPO step 32), one training run per stage. Three seeds, 20261214, 20261215 and 20261216; each seed picks the 144 fitting rows shown in every prompt and seeds sampling with seed plus dataset index. Both models are scored in the same job per seed. 8 samples per dataset from vLLM with thinking on, temperature 1.0, top_p 1.0, no top_k, at most 8,192 new tokens. Constants are fitted by least squares on the 144 fitting rows, one of the 8 formulas is chosen on validation rows, and test NMSE is scored on all 8,126 test rows without refitting. Datasets weigh equally; baseline and value are means over the three seeds. Each point baseline is the base model at the same seed."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:           # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+    - {label: "Wine Quality, SFT + GRPO, seed 20261214", baseline: 0.617185, value: 0.706401}
+    - {label: "Yacht, SFT + GRPO, seed 20261214", baseline: 0.0088525, value: 0.0173071}
+    - {label: "Building, SFT + GRPO, seed 20261214", baseline: 0.360612, value: 0.0583537}
+    - {label: "Auto MPG, SFT + GRPO, seed 20261214", baseline: 0.229767, value: 0.233784}
+    - {label: "Abalone, SFT + GRPO, seed 20261214", baseline: 0.55077, value: 0.544961}
+    - {label: "Power Plant, SFT + GRPO, seed 20261214", baseline: 0.0754558, value: 0.0754558}
+    - {label: "Forest Fires, SFT + GRPO, seed 20261214", baseline: 1.08769, value: 1.09135}
+    - {label: "Appliances, SFT + GRPO, seed 20261214", baseline: 0.251749, value: 0.245886}
+    - {label: "Traffic, SFT + GRPO, seed 20261214", baseline: 0.108892, value: 0.0874894}
+    - {label: "CO2, SFT + GRPO, seed 20261214", baseline: 0.00919089, value: 0.00855631}
+    - {label: "Wine Quality, SFT + GRPO, seed 20261215", baseline: 0.886208, value: 0.90588}
+    - {label: "Yacht, SFT + GRPO, seed 20261215", baseline: 0.0195912, value: 0.0195912}
+    - {label: "Building, SFT + GRPO, seed 20261215", baseline: 0.135185, value: 0.0848267}
+    - {label: "Auto MPG, SFT + GRPO, seed 20261215", baseline: 0.193078, value: 0.205418}
+    - {label: "Abalone, SFT + GRPO, seed 20261215", baseline: 0.463836, value: 0.548255}
+    - {label: "Power Plant, SFT + GRPO, seed 20261215", baseline: 0.0741689, value: 0.0745313}
+    - {label: "Forest Fires, SFT + GRPO, seed 20261215", baseline: 0.98981, value: 1.01769}
+    - {label: "Appliances, SFT + GRPO, seed 20261215", baseline: 0.270438, value: 0.270438}
+    - {label: "Traffic, SFT + GRPO, seed 20261215", baseline: 0.0922306, value: 0.0928684}
+    - {label: "CO2, SFT + GRPO, seed 20261215", baseline: 0.00544221, value: 0.00544221}
+    - {label: "Wine Quality, SFT + GRPO, seed 20261216", baseline: 1.05576, value: 0.970225}
+    - {label: "Yacht, SFT + GRPO, seed 20261216", baseline: 0.0177443, value: 0.0180691}
+    - {label: "Building, SFT + GRPO, seed 20261216", baseline: 1.06157, value: 0.299862}
+    - {label: "Auto MPG, SFT + GRPO, seed 20261216", baseline: 0.202201, value: 0.206578}
+    - {label: "Abalone, SFT + GRPO, seed 20261216", baseline: 0.495102, value: 0.504029}
+    - {label: "Power Plant, SFT + GRPO, seed 20261216", baseline: 0.0973984, value: 0.0871651}
+    - {label: "Forest Fires, SFT + GRPO, seed 20261216", baseline: 1.15332, value: 0.968267}
+    - {label: "Appliances, SFT + GRPO, seed 20261216", baseline: 0.364618, value: 0.288602}
+    - {label: "Traffic, SFT + GRPO, seed 20261216", baseline: 0.0855438, value: 0.085969}
+    - {label: "CO2, SFT + GRPO, seed 20261216", baseline: 0.00434756, value: 0.00434756}
+    - {label: "Wine Quality, Cookbook SFT only, seed 20261214", baseline: 0.617185, value: 0.618155}
+    - {label: "Yacht, Cookbook SFT only, seed 20261214", baseline: 0.0088525, value: 0.0173071}
+    - {label: "Building, Cookbook SFT only, seed 20261214", baseline: 0.360612, value: 1.2162}
+    - {label: "Auto MPG, Cookbook SFT only, seed 20261214", baseline: 0.229767, value: 0.203715}
+    - {label: "Abalone, Cookbook SFT only, seed 20261214", baseline: 0.55077, value: 0.563578}
+    - {label: "Power Plant, Cookbook SFT only, seed 20261214", baseline: 0.0754558, value: 0.0754558}
+    - {label: "Forest Fires, Cookbook SFT only, seed 20261214", baseline: 1.08769, value: 1.0732}
+    - {label: "Appliances, Cookbook SFT only, seed 20261214", baseline: 0.251749, value: 0.246786}
+    - {label: "Traffic, Cookbook SFT only, seed 20261214", baseline: 0.108892, value: 0.0890136}
+    - {label: "CO2, Cookbook SFT only, seed 20261214", baseline: 0.00919089, value: 0.00387079}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,16 +142,16 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/angc2/qwen3-14b-numeracy-symreg-grpo"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
+  recipe: "competition/symbolic_regression/matrix-sft-grpo-qwen3-14b-repro.yaml"
+  command: "modal run competition/symbolic_regression/modal_numeracy_sft.py --dataset data/numeracy --run repro-14b && modal run competition/symbolic_regression/modal_matrix_factorial.py::main --dataset data/matrix --protocol data/protocol --output grpo --config competition/symbolic_regression/matrix-sft-grpo-qwen3-14b-repro.yaml --workspace <your Modal workspace>"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/angc2/qwen3-14b-numeracy-symreg-data"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "competition/symbolic_regression/numeracy_data.py, competition/symbolic_regression/dataset.py, competition/symbolic_regression/matrix_tasks.py, competition/symbolic_regression/matrix_factorial_protocol.py"
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  eval_command: "pip install -q pandas scipy && python -m competition.symbolic_regression.eval_real_data --adapter none --seed 20261214"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "Ten public regression datasets from UCI and statsmodels, pinned with URL and SHA-256 in competition/forecast_pilot/suite_static.py and suite_timeseries.py; the eval command downloads and checks them. Pass --adapter none for the base model or --adapter angc2/qwen3-14b-numeracy-symreg-grpo for ours, and --seed for each run."         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  post: "https://x.com/angc2001pi/status/2132369580136034435"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -138,7 +178,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -148,18 +188,18 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+trajectories: ["competition/forecast_pilot/results/coding-trajectories.tar.gz", "competition/forecast_pilot/results/validity/coding-trajectories.tar.gz", "competition/forecast_pilot/results/selective/coding-trajectories.tar.gz", "competition/forecast_pilot/results/capacity-format/coding-trajectories.tar.gz", "competition/forecast_pilot/results/designed-features/coding-trajectories.tar.gz", "competition/forecast_pilot/results/benchmark-search/coding-trajectories.tar.gz", "competition/forecast_pilot/results/german-prices/coding-trajectories.tar.gz", "competition/forecast_pilot/results/belgian-prices/coding-trajectories.tar.gz", "competition/forecast_pilot/results/beijing-kernels/coding-trajectories.tar.gz", "competition/forecast_pilot/results/diverse-features/coding-trajectories.tar.gz", "competition/forecast_pilot/results/feature-edits/coding-trajectories.tar.gz", "competition/forecast_pilot/results/domain-suite/coding-trajectories.tar.gz"]
+builds_on: ["Number Cookbook: Yang et al., ICLR 2025, arXiv:2411.03766, code github.com/GraphPKU/number_cookbook at 46aefaaf (GPL-3.0), whose task generators make the SFT data and whose benchmark_train.py the SFT objective follows", "GRPO: Shao et al., arXiv:2402.03300, through TRL GRPOTrainer", "Qwen3-14B: Qwen/Qwen3-14B at revision 40c069824f4251a91eefaf281ebe4c544efd3e18"]       # anyone else's published work you reused. You only get credit for what you add on top.
+writeup: "https://huggingface.co/spaces/angc2/qwen3-14b-numeracy-symreg-writeup"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/forecast_pilot/results/", "competition/symbolic_regression/results/14b-20261213/"]
+agents: [{name: "Codex", model: "gpt-6.2-astra"}, {name: "Claude Code", model: "claude-opus-5-5"}]
+notes: "The headline numbers are the published adapter, a retraining from the committed code, scored at three seeds with the study's launcher, competition/symbolic_regression/modal_real_data.py; their records are under competition/symbolic_regression/results/14b-20261213/reproduction-20261213/. Its SFT and GRPO training files match the original run byte for byte, and SFT selected the same epoch with the same validation loss. The method, curves and per-dataset outcomes of the original one-seed run are in competition/symbolic_regression/STUDY_14B.md. Training used TRL SFTTrainer and GRPOTrainer inside Halo's hopper-1.3.0 image with Halo's model loading; generation used Halo's vllm-0.32.0 image. Collaborators: Sungyoon Kim (GitHub: Breathingman), Marc Nasser and Professor Mert Pilanci. Earlier law-feature pilots are archived under competition/forecast_pilot/results/."
+limitations: "One training run per stage. Over three seeds the mean gain comes from Building, a dataset of 12 simulated building shapes whose test set holds 3 unseen shapes, where SFT + GRPO is better at every seed; on the other nine datasets it is worse more often than better, and the spread of the base model between seeds is larger than the gain. The one-command eval script scored the base model 0.436 at seed 20261214 where the study launcher scored 0.330, and the cause is not found. SFT validation loss rose after epoch 4, and GRPO validation reward stayed flat, so convergence is not claimed. The evaluation needs one GPU with at least 141 GB, such as an H200. Exact GRPO checkpoint resume is disabled."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "Qwen/Qwen3-14B"}

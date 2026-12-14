@@ -1,0 +1,336 @@
+✓ Initialized. View run at 
+https://modal.com/apps/pilanci-78609/main/ap-P0fzuhcq41BxHNleW24ziT
+✓ Created objects.
+├── ✓ Uploaded 
+│   <repo>/competition/forecast_pilot/
+│   modal_law.py
+├── ✓ Uploaded 
+│   <repo>/competition/forecast_pilot/
+│   law-grpo-kl-qwen3-14b-lora.yaml
+├── ✓ Uploaded 
+│   <repo>/competition/forecast_pilot/
+│   law-grpo-qwen3-14b-lora.yaml
+├── ✓ Uploaded 
+│   <repo>/competition/forecast_pilot/
+│   law-sft-qwen3-14b-lora.yaml
+├── ✓ Uploaded 
+│   <repo>/competition/forecast_pilot/
+│   law-sft-qwen3-4b-lora.yaml
+├── ✓ Uploaded 
+│   <repo>/competition/forecast_pilot/
+│   law-sft-qwen3-8b-lora.yaml
+├── ✓ Uploaded 
+│   <repo>/scripts/training/grpo/offli
+│   ne.py
+├── ✓ Uploaded 
+│   <repo>/scripts/training/sft.py
+├── ✓ Created Function sample_base.
+├── ✓ Created Function train_and_sample.
+└── ✓ Created Function sample_variants.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 1000, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 275, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modal_law.py", line 114, in sample_base
+    group: _sample(tokenizer, model, reqs, payload["samples"], payload["seed"], spec["template"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modal_law.py", line 91, in _sample
+    output = model.generate(
+             ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/generation/utils.py", line 3008, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/generation/utils.py", line 3208, in _sample
+    outputs = self._prefill(
+              ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/generation/utils.py", line 4333, in _prefill
+    return self(**model_inputs, return_dict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1040, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py", line 472, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py", line 1186, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing.py", line 361, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py", line 407, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py", line 315, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_qwen3.py", line 82, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 5.08 GiB. GPU 0 has a total capacity of 79.19 GiB of which 2.14 GiB is free. Process 1 has 77.04 GiB memory in use. Of the allocated memory 62.37 GiB is allocated by PyTorch, and 13.97 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Stopping app - uncaught exception raised locally: OutOfMemoryError('CUDA out of memory. Tried to allocate 5.08 GiB. GPU 0 has a total capacity of 79.19 GiB of which 2.14 GiB is free. Process 1 has 77.04 GiB memory in use. Of the allocated memory 62.37 GiB is allocated by PyTorch, and 13.97 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)').
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ <repo>/competition/forecast_pilot/ │
+│ modal_law.py:204 in main                                                     │
+│                                                                              │
+│   203 │   │   payload = {"groups": {"train": requests["train"], "eval": requ │
+│ ❱ 204 │   │   result = sample_base.remote({**payload, "model": model, "sampl │
+│   205 │   │   meta = {                                                       │
+│                                                                              │
+│ /Applications/miniconda3/lib/python3.13/site-packages/modal/_object.py:49 in │
+│ wrapped                                                                      │
+│                                                                              │
+│    48 │   │   await self.hydrate()                                           │
+│ ❱  49 │   │   return await method(self, *args, **kwargs)                     │
+│    50                                                                        │
+│                                                                              │
+│ /Applications/miniconda3/lib/python3.13/site-packages/modal/_functions.py:21 │
+│ 06 in remote                                                                 │
+│                                                                              │
+│   2105 │   │                                                                 │
+│ ❱ 2106 │   │   return await self._call_function(args, kwargs)                │
+│   2107                                                                       │
+│                                                                              │
+│ /Applications/miniconda3/lib/python3.13/site-packages/modal/_functions.py:20 │
+│ 41 in _call_function                                                         │
+│                                                                              │
+│   2040 │   │                                                                 │
+│ ❱ 2041 │   │   return await invocation.run_function()                        │
+│   2042                                                                       │
+│                                                                              │
+│ /Applications/miniconda3/lib/python3.13/site-packages/modal/_functions.py:45 │
+│ 6 in run_function                                                            │
+│                                                                              │
+│    455 │   │   │   # No more retries left.                                   │
+│ ❱  456 │   │   │   return await _process_result(                             │
+│    457 │   │   │   │   await_response.output.result, await_response.output.d │
+│                                                                              │
+│ /Applications/miniconda3/lib/python3.13/site-packages/modal/_utils/function_ │
+│ utils.py:588 in _process_result                                              │
+│                                                                              │
+│   587 │   │   │                                                              │
+│ ❱ 588 │   │   │   raise exc_with_hints(exc)                                  │
+│   589                                                                        │
+│                                                                              │
+│     ...Remote call to Modal Function (ta-01M9KXVNES2ZF3F70HWVYDCQYR)...      │
+│                                                                              │
+│ /root/modal_law.py:114 in sample_base                                        │
+│                                                                              │
+│ ❱ 114 group: _sample(tokenizer, model, reqs, payload["samples"], payload["se │
+│                                                                              │
+│                                                                              │
+│ /root/modal_law.py:91 in _sample                                             │
+│                                                                              │
+│ ❱ 91 output = model.generate(                                                │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py:17 │
+│ 8 in wrapped_func                                                            │
+│                                                                              │
+│ ❱ 178 return func(*args, **kwargs)                                           │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py:17 │
+│ 8 in wrapped_func                                                            │
+│                                                                              │
+│ ❱ 178 return func(*args, **kwargs)                                           │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/torch/utils/_contextlib.py:124 in    │
+│ decorate_context                                                             │
+│                                                                              │
+│ ❱ 124 return func(*args, **kwargs)                                           │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/transformers/generation/utils.py:300 │
+│ 8 in generate                                                                │
+│                                                                              │
+│ ❱ 3008 result = decoding_method(                                             │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/transformers/generation/utils.py:320 │
+│ 8 in _sample                                                                 │
+│                                                                              │
+│ ❱ 3208 outputs = self._prefill(                                              │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/transformers/generation/utils.py:433 │
+│ 3 in _prefill                                                                │
+│                                                                              │
+│ ❱ 4333 return self(**model_inputs, return_dict=True)                         │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1779 in   │
+│ _wrapped_call_impl                                                           │
+│                                                                              │
+│ ❱ 1779 return self._call_impl(*args, **kwargs)                               │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790 in   │
+│ _call_impl                                                                   │
+│                                                                              │
+│ ❱ 1790 return forward_call(*args, **kwargs)                                  │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py:17 │
+│ 8 in wrapped_func                                                            │
+│                                                                              │
+│ ❱ 178 return func(*args, **kwargs)                                           │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1040   │
+│ in wrapper                                                                   │
+│                                                                              │
+│ ❱ 1040 output = func(self, *args, **kwargs)                                  │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_q │
+│ wen3.py:472 in forward                                                       │
+│                                                                              │
+│ ❱ 472 outputs: BaseModelOutputWithPast = self.model(                         │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1779 in   │
+│ _wrapped_call_impl                                                           │
+│                                                                              │
+│ ❱ 1779 return self._call_impl(*args, **kwargs)                               │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790 in   │
+│ _call_impl                                                                   │
+│                                                                              │
+│ ❱ 1790 return forward_call(*args, **kwargs)                                  │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/transformers/utils/generic.py:1186   │
+│ in wrapper                                                                   │
+│                                                                              │
+│ ❱ 1186 output = func(self, *args, **kwargs)                                  │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/transformers/utils/output_capturing. │
+│ py:361 in wrapper                                                            │
+│                                                                              │
+│ ❱ 361 outputs = func(self, *args, **kwargs)                                  │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py:17 │
+│ 8 in wrapped_func                                                            │
+│                                                                              │
+│ ❱ 178 return func(*args, **kwargs)                                           │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_q │
+│ wen3.py:407 in forward                                                       │
+│                                                                              │
+│ ❱ 407 hidden_states = decoder_layer(                                         │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1779 in   │
+│ _wrapped_call_impl                                                           │
+│                                                                              │
+│ ❱ 1779 return self._call_impl(*args, **kwargs)                               │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790 in   │
+│ _call_impl                                                                   │
+│                                                                              │
+│ ❱ 1790 return forward_call(*args, **kwargs)                                  │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/transformers/modeling_layers.py:124  │
+│ in forward_with_checkpointing                                                │
+│                                                                              │
+│ ❱ 124 return forward(self, *args, **kwargs)                                  │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/transformers/utils/deprecation.py:17 │
+│ 8 in wrapped_func                                                            │
+│                                                                              │
+│ ❱ 178 return func(*args, **kwargs)                                           │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_q │
+│ wen3.py:315 in forward                                                       │
+│                                                                              │
+│ ❱ 315 hidden_states = self.mlp(hidden_states)                                │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1779 in   │
+│ _wrapped_call_impl                                                           │
+│                                                                              │
+│ ❱ 1779 return self._call_impl(*args, **kwargs)                               │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1790 in   │
+│ _call_impl                                                                   │
+│                                                                              │
+│ ❱ 1790 return forward_call(*args, **kwargs)                                  │
+│                                                                              │
+│                                                                              │
+│ /usr/local/lib/python3.12/dist-packages/transformers/models/qwen3/modeling_q │
+│ wen3.py:82 in forward                                                        │
+│                                                                              │
+│ ❱ 82 down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_pro │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+OutOfMemoryError: CUDA out of memory. Tried to allocate 5.08 GiB. GPU 0 has a 
+total capacity of 79.19 GiB of which 2.14 GiB is free. Process 1 has 77.04 GiB 
+memory in use. Of the allocated memory 62.37 GiB is allocated by PyTorch, and 
+13.97 GiB is reserved by PyTorch but unallocated. If reserved but unallocated 
+memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to 
+avoid fragmentation.  See documentation for Memory Management  
+(https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-wi
+th-pytorch-cuda-alloc-conf)

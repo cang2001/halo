@@ -1,0 +1,21 @@
+{
+  "task": "At the market close, forecast average squared industry returns over the next five sessions on a log scale.",
+  "inputs": "r is today's industry return. market is the equal-weight mean of industry returns.",
+  "rubric": "Compare the formula with its rationale. Mark it matches, partly matches, or does not match. Check the direction, operations and time window. Record one reason for each rating.",
+  "features": [
+    {
+      "id": "9bf4ff0353ab",
+      "industry": "Rtail (Retail)",
+      "formula": "logabs(mean(logabs(r), 5))",
+      "name": "log_return_volatility_5",
+      "rationale": "The model shows a persistent bias in forecasting negative returns (mean error after negative return is 0.2835), and the target is the log of squared returns. A rolling 5-day log absolute return mean captures recent volatility trends, which are often predictive of future return magnitude. This feature may help correct the underestimation of downside risk."
+    },
+    {
+      "id": "cb3aa986980b",
+      "industry": "Rtail (Retail)",
+      "formula": "market - r",
+      "name": "market_minus_r",
+      "rationale": "The validation diagnostics show a mean error of 0.148, and the error increases in high-variance regimes. The spread between market and industry returns may signal exposure to systematic shocks. A large negative spread could indicate tail risk, and this feature helps capture relative mispricing dynamics that might drive future volatility in Rtail."
+    }
+  ]
+}

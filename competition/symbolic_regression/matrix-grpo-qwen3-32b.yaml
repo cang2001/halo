@@ -1,0 +1,12 @@
+# Fresh, versioned vLLM rollouts; stock TRL clipped GRPO, no custom policy-gradient loss.
+model: Qwen/Qwen3-32B
+revision: 9216db5781bf21249d130ec9da846c4624c16137
+initial_adapter: /model-cache/convergence/32b-4e46fa7372354a7b8eb3f732dbdca1c4/adapter
+dataset_root: /model-cache/matrix-grpo/dataset
+train_file: /model-cache/matrix-grpo/dataset/train.jsonl
+output_dir: /model-cache/matrix-grpo/pilot
+seed: 20261213
+max_steps: 16
+max_prompt_tokens: 24576
+max_completion_tokens: 4096
+learning_rate: 5.0e-6

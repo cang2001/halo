@@ -1,0 +1,17 @@
+{
+  "application_id": "ap-r9jMAmiozQCxVMA5wMT975",
+  "action": "Stopped the shared H100 after receiving all six Gemma responses while Muse weights were transferring.",
+  "reason": "Gemma weights took 231.71 seconds to transfer. At the observed rate the Muse download exceeded the remaining GPU window.",
+  "decision_information": "The six Gemma responses had been received. The 2017 economic scores were computed after the stop.",
+  "supervisor_seconds": 359.3545091152191,
+  "completed_observations": 6,
+  "model_load_events": [
+    "gemma26b"
+  ],
+  "last_download_stage": {
+    "label": "muse30b",
+    "hub_id": "meta-models/Muse-Glimmer-30B",
+    "revision": "1297fd7dfeac4598948a5d15886968435c81c2b7",
+    "status": "downloading"
+  }
+}

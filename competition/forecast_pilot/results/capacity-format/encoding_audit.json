@@ -1,0 +1,409 @@
+{
+  "scope": "Retrospective representation audit of the twelve ordinary-decoding translation replies. The original scoring protocol is unchanged.",
+  "encodings": [
+    "Nested arrays use the official feature grammar. Equivalent flat arrays take the nested label when both parse.",
+    "Flat prefix lists contain only scalar tokens. Operator arities determine consumption and the entire list must be consumed.",
+    "Keyed trees use op/left/right for binary operations, op/expr or op/right for unary operations, and op/expr/window for windows. Extra or duplicate fields invalidate a tree."
+  ],
+  "binary_operator_aliases": {
+    "+": "add",
+    "-": "sub",
+    "*": "mul",
+    "/": "div"
+  },
+  "rules": "The four symbol aliases apply only in operator position across all encodings. Every decoded tree passes the original parser with the original inputs, integer windows and depth limit. A null path means there was no expression to evaluate.",
+  "requests_sha256": "be24972fdeedcbcdccff017ddfa018bc40fa15c50c5604c9d763a564e23cb107",
+  "generations_sha256": "3db6123bb2dac656f893552328b3269088e37344a51c642a583f24c5d4662553",
+  "counts": {
+    "total": 12,
+    "official_grammar_valid": 2,
+    "interpretable": 5,
+    "numeric_match": 2,
+    "numeric_mismatch": 3,
+    "uninterpretable": 7,
+    "by_accepted_encoding": {
+      "flat_prefix": 1,
+      "nested_arrays": 3,
+      "keyed_tree": 1
+    }
+  },
+  "by_model": {
+    "april4b": {
+      "total": 4,
+      "official_grammar_valid": 0,
+      "interpretable": 2,
+      "numeric_match": 1,
+      "numeric_mismatch": 1,
+      "uninterpretable": 2,
+      "by_accepted_encoding": {
+        "flat_prefix": 1,
+        "nested_arrays": 1
+      }
+    },
+    "april8b": {
+      "total": 4,
+      "official_grammar_valid": 1,
+      "interpretable": 2,
+      "numeric_match": 1,
+      "numeric_mismatch": 1,
+      "uninterpretable": 2,
+      "by_accepted_encoding": {
+        "nested_arrays": 1,
+        "keyed_tree": 1
+      }
+    },
+    "july4b": {
+      "total": 4,
+      "official_grammar_valid": 1,
+      "interpretable": 1,
+      "numeric_match": 0,
+      "numeric_mismatch": 1,
+      "uninterpretable": 3,
+      "by_accepted_encoding": {
+        "nested_arrays": 1
+      }
+    }
+  },
+  "rows": [
+    {
+      "model": "april4b",
+      "hub_id": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "task_id": "relative_magnitude",
+      "mode": "free",
+      "raw": "[\"mean\", \"abs\", \"sub\", \"r\", \"market\", 5]",
+      "reference": "mean(abs(r-market),5)",
+      "encoding": "flat_prefix",
+      "official_grammar_valid": false,
+      "infix": "mean(abs(r-market),5)",
+      "aliases": [],
+      "errors": {},
+      "status": "numeric_match",
+      "matches_all_three": true,
+      "numeric_paths": {
+        "independent": {
+          "matches": true,
+          "shared_finite": 636,
+          "different_finite_mask": 0
+        },
+        "periodic_shocks": {
+          "matches": true,
+          "shared_finite": 636,
+          "different_finite_mask": 0
+        },
+        "gaps_and_flat_segment": {
+          "matches": true,
+          "shared_finite": 622,
+          "different_finite_mask": 0
+        }
+      }
+    },
+    {
+      "model": "april4b",
+      "hub_id": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "task_id": "past_dispersion",
+      "mode": "free",
+      "raw": "[\"std\", \"sub\", \"r\", \"market\", \"10\"]",
+      "reference": "lag(std(market-r,10),2)",
+      "encoding": null,
+      "official_grammar_valid": false,
+      "infix": null,
+      "aliases": [],
+      "errors": {
+        "nested_arrays": "Incorrect arity for std",
+        "flat_prefix": "std requires an integer window from (2, 5, 10, 22)",
+        "keyed_tree": "Expected an input or a keyed operator object"
+      },
+      "status": "uninterpretable",
+      "matches_all_three": null,
+      "numeric_paths": {
+        "independent": null,
+        "periodic_shocks": null,
+        "gaps_and_flat_segment": null
+      }
+    },
+    {
+      "model": "april4b",
+      "hub_id": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "task_id": "external_change",
+      "mode": "free",
+      "raw": "[\"-\", [\"logabs\", [\"ext\"]], [\"logabs\", [\"lag\", [\"ext\", 5]]]]",
+      "reference": "logabs(ext)-logabs(lag(ext,5))",
+      "encoding": null,
+      "official_grammar_valid": false,
+      "infix": null,
+      "aliases": [],
+      "errors": {
+        "nested_arrays": "Unknown operator 'ext'",
+        "flat_prefix": "Expected a fully flat prefix token list",
+        "keyed_tree": "Expected an input or a keyed operator object"
+      },
+      "status": "uninterpretable",
+      "matches_all_three": null,
+      "numeric_paths": {
+        "independent": null,
+        "periodic_shocks": null,
+        "gaps_and_flat_segment": null
+      }
+    },
+    {
+      "model": "april4b",
+      "hub_id": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "task_id": "standardized_spread",
+      "mode": "free",
+      "raw": "[\"-\", [\"zscore\", \"r\", 22], [\"zscore\", \"market\", 22]]",
+      "reference": "zscore(r,5)-lag(zscore(market,22),2)",
+      "encoding": "nested_arrays",
+      "official_grammar_valid": false,
+      "infix": "zscore(r,22)-zscore(market,22)",
+      "aliases": [
+        "-"
+      ],
+      "errors": {},
+      "status": "numeric_mismatch",
+      "matches_all_three": false,
+      "numeric_paths": {
+        "independent": {
+          "matches": false,
+          "shared_finite": 617,
+          "different_finite_mask": 2
+        },
+        "periodic_shocks": {
+          "matches": false,
+          "shared_finite": 617,
+          "different_finite_mask": 2
+        },
+        "gaps_and_flat_segment": {
+          "matches": false,
+          "shared_finite": 519,
+          "different_finite_mask": 42
+        }
+      }
+    },
+    {
+      "model": "april8b",
+      "hub_id": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "task_id": "relative_magnitude",
+      "mode": "free",
+      "raw": "[\"sub\", [\"abs\", [\"sub\", \"r\", \"market\"]], 5]",
+      "reference": "mean(abs(r-market),5)",
+      "encoding": null,
+      "official_grammar_valid": false,
+      "infix": null,
+      "aliases": [],
+      "errors": {
+        "nested_arrays": "Expected an input or nested operator array",
+        "flat_prefix": "Expected a fully flat prefix token list",
+        "keyed_tree": "Expected an input or a keyed operator object"
+      },
+      "status": "uninterpretable",
+      "matches_all_three": null,
+      "numeric_paths": {
+        "independent": null,
+        "periodic_shocks": null,
+        "gaps_and_flat_segment": null
+      }
+    },
+    {
+      "model": "april8b",
+      "hub_id": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "task_id": "past_dispersion",
+      "mode": "free",
+      "raw": "[\"std\", [\"sub\", \"market\", \"r\"], 10]",
+      "reference": "lag(std(market-r,10),2)",
+      "encoding": "nested_arrays",
+      "official_grammar_valid": true,
+      "infix": "std(market-r,10)",
+      "aliases": [],
+      "errors": {},
+      "status": "numeric_mismatch",
+      "matches_all_three": false,
+      "numeric_paths": {
+        "independent": {
+          "matches": false,
+          "shared_finite": 629,
+          "different_finite_mask": 2
+        },
+        "periodic_shocks": {
+          "matches": false,
+          "shared_finite": 629,
+          "different_finite_mask": 2
+        },
+        "gaps_and_flat_segment": {
+          "matches": false,
+          "shared_finite": 601,
+          "different_finite_mask": 10
+        }
+      }
+    },
+    {
+      "model": "april8b",
+      "hub_id": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "task_id": "external_change",
+      "mode": "free",
+      "raw": "{\"op\":\"sub\",\"left\":{\"op\":\"logabs\",\"right\":\"ext\"},\"right\":{\"op\":\"lag\",\"expr\":{\"op\":\"logabs\",\"right\":\"ext\"},\"window\":5}}",
+      "reference": "logabs(ext)-logabs(lag(ext,5))",
+      "encoding": "keyed_tree",
+      "official_grammar_valid": false,
+      "infix": "logabs(ext)-lag(logabs(ext),5)",
+      "aliases": [],
+      "errors": {},
+      "status": "numeric_match",
+      "matches_all_three": true,
+      "numeric_paths": {
+        "independent": {
+          "matches": true,
+          "shared_finite": 635,
+          "different_finite_mask": 0
+        },
+        "periodic_shocks": {
+          "matches": true,
+          "shared_finite": 635,
+          "different_finite_mask": 0
+        },
+        "gaps_and_flat_segment": {
+          "matches": true,
+          "shared_finite": 629,
+          "different_finite_mask": 0
+        }
+      }
+    },
+    {
+      "model": "april8b",
+      "hub_id": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "task_id": "standardized_spread",
+      "mode": "free",
+      "raw": "[\"zscore\", \"r\", 22, \"sub\", [\"zscore\", \"market\", 22], [\"lag\", 2]]",
+      "reference": "zscore(r,5)-lag(zscore(market,22),2)",
+      "encoding": null,
+      "official_grammar_valid": false,
+      "infix": null,
+      "aliases": [],
+      "errors": {
+        "nested_arrays": "Incorrect arity for zscore",
+        "flat_prefix": "Expected a fully flat prefix token list",
+        "keyed_tree": "Expected an input or a keyed operator object"
+      },
+      "status": "uninterpretable",
+      "matches_all_three": null,
+      "numeric_paths": {
+        "independent": null,
+        "periodic_shocks": null,
+        "gaps_and_flat_segment": null
+      }
+    },
+    {
+      "model": "july4b",
+      "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "task_id": "relative_magnitude",
+      "mode": "free",
+      "raw": "[\"abs\", \"sub\", \"r\", \"market\", \"mean\", 5]",
+      "reference": "mean(abs(r-market),5)",
+      "encoding": null,
+      "official_grammar_valid": false,
+      "infix": null,
+      "aliases": [],
+      "errors": {
+        "nested_arrays": "Incorrect arity for abs",
+        "flat_prefix": "Trailing tokens after the complete prefix expression",
+        "keyed_tree": "Expected an input or a keyed operator object"
+      },
+      "status": "uninterpretable",
+      "matches_all_three": null,
+      "numeric_paths": {
+        "independent": null,
+        "periodic_shocks": null,
+        "gaps_and_flat_segment": null
+      }
+    },
+    {
+      "model": "july4b",
+      "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "task_id": "past_dispersion",
+      "mode": "free",
+      "raw": "[\"std\", [\"sub\", \"market\", \"r\"], 10]",
+      "reference": "lag(std(market-r,10),2)",
+      "encoding": "nested_arrays",
+      "official_grammar_valid": true,
+      "infix": "std(market-r,10)",
+      "aliases": [],
+      "errors": {},
+      "status": "numeric_mismatch",
+      "matches_all_three": false,
+      "numeric_paths": {
+        "independent": {
+          "matches": false,
+          "shared_finite": 629,
+          "different_finite_mask": 2
+        },
+        "periodic_shocks": {
+          "matches": false,
+          "shared_finite": 629,
+          "different_finite_mask": 2
+        },
+        "gaps_and_flat_segment": {
+          "matches": false,
+          "shared_finite": 601,
+          "different_finite_mask": 10
+        }
+      }
+    },
+    {
+      "model": "july4b",
+      "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "task_id": "external_change",
+      "mode": "free",
+      "raw": "[\"logabs\", \"sub\", \"ext\", 5]",
+      "reference": "logabs(ext)-logabs(lag(ext,5))",
+      "encoding": null,
+      "official_grammar_valid": false,
+      "infix": null,
+      "aliases": [],
+      "errors": {
+        "nested_arrays": "Incorrect arity for logabs",
+        "flat_prefix": "Expected a named operator",
+        "keyed_tree": "Expected an input or a keyed operator object"
+      },
+      "status": "uninterpretable",
+      "matches_all_three": null,
+      "numeric_paths": {
+        "independent": null,
+        "periodic_shocks": null,
+        "gaps_and_flat_segment": null
+      }
+    },
+    {
+      "model": "july4b",
+      "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "task_id": "standardized_spread",
+      "mode": "free",
+      "raw": "[\"zscore\", \"r\", 5] [\"sub\", [\"zscore\", \"market\", 22], 2]",
+      "reference": "zscore(r,5)-lag(zscore(market,22),2)",
+      "encoding": null,
+      "official_grammar_valid": false,
+      "infix": null,
+      "aliases": [],
+      "errors": {
+        "json": "Extra data: line 1 column 20 (char 19)"
+      },
+      "status": "uninterpretable",
+      "matches_all_three": null,
+      "numeric_paths": {
+        "independent": null,
+        "periodic_shocks": null,
+        "gaps_and_flat_segment": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "experiment": "industry_headroom_v1",
+  "models": [
+    {
+      "label": "july4b",
+      "hub_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "Aero",
+      "industry": "Aero",
+      "kind": "forecast",
+      "has_external": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write exactly one compact JSON expression for the requested financial time series. An input is a quoted series name. An operation is a JSON array starting with its quoted operator. The unary operators abs and logabs take one expression. logabs(x) is log(abs(x)+1e-12). The binary operators add, sub, mul and div take two expressions in left-to-right order. The time-series operators lag, mean, std and zscore take one expression followed by an unquoted integer window from 2, 5, 10 or 22. Rolling windows end today. Both std and zscore use population standard deviation. Compose up to three operators along any root-to-input path. Use only the listed input series. Reply with the expression alone, without prose or code fences."
+        },
+        {
+          "role": "user",
+          "content": "The input \"r\" is the daily industry return and \"market\" is the daily equal-weight industry market return. The additional input \"ext\" is the latest Cboe VIX close dated strictly before the forecast day. Design one additional scalar predictor for a Lasso forecast for the aerospace industry (Aero). Industry and market returns are measured in decimal fractions. The market return is the equal-weight average of the 49 industry portfolio returns. VIX is measured in index points. Its strictly earlier close may be up to seven calendar days old. The forecast is made after trading session t closes. Its target is log(1e-12 + mean squared industry return over the next 22 trading sessions, t+1 through t+22). The baseline predictors log_rv_1, log_rv_5 and log_rv_22 are each log(1e-12 + mean squared industry return over the named number of sessions ending at t). Choose from the available input series to design one feature that could improve the baseline forecast."
+        }
+      ],
+      "messages_sha256": "10c365606d8e48befd818a3cee363115803756173ab39fb49f54b24e0fbfa5b8"
+    },
+    {
+      "id": "Chems",
+      "industry": "Chems",
+      "kind": "forecast",
+      "has_external": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write exactly one compact JSON expression for the requested financial time series. An input is a quoted series name. An operation is a JSON array starting with its quoted operator. The unary operators abs and logabs take one expression. logabs(x) is log(abs(x)+1e-12). The binary operators add, sub, mul and div take two expressions in left-to-right order. The time-series operators lag, mean, std and zscore take one expression followed by an unquoted integer window from 2, 5, 10 or 22. Rolling windows end today. Both std and zscore use population standard deviation. Compose up to three operators along any root-to-input path. Use only the listed input series. Reply with the expression alone, without prose or code fences."
+        },
+        {
+          "role": "user",
+          "content": "The input \"r\" is the daily industry return and \"market\" is the daily equal-weight industry market return. The additional input \"ext\" is the latest Cboe VIX close dated strictly before the forecast day. Design one additional scalar predictor for a Lasso forecast for the chemicals industry (Chems). Industry and market returns are measured in decimal fractions. The market return is the equal-weight average of the 49 industry portfolio returns. VIX is measured in index points. Its strictly earlier close may be up to seven calendar days old. The forecast is made after trading session t closes. Its target is log(1e-12 + mean squared industry return over the next 22 trading sessions, t+1 through t+22). The baseline predictors log_rv_1, log_rv_5 and log_rv_22 are each log(1e-12 + mean squared industry return over the named number of sessions ending at t). Choose from the available input series to design one feature that could improve the baseline forecast."
+        }
+      ],
+      "messages_sha256": "79ac1a2f4883f7bcf70d62248572d56fc29b644a83404213f0c5ab0d688f6fd8"
+    },
+    {
+      "id": "Insur",
+      "industry": "Insur",
+      "kind": "forecast",
+      "has_external": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write exactly one compact JSON expression for the requested financial time series. An input is a quoted series name. An operation is a JSON array starting with its quoted operator. The unary operators abs and logabs take one expression. logabs(x) is log(abs(x)+1e-12). The binary operators add, sub, mul and div take two expressions in left-to-right order. The time-series operators lag, mean, std and zscore take one expression followed by an unquoted integer window from 2, 5, 10 or 22. Rolling windows end today. Both std and zscore use population standard deviation. Compose up to three operators along any root-to-input path. Use only the listed input series. Reply with the expression alone, without prose or code fences."
+        },
+        {
+          "role": "user",
+          "content": "The input \"r\" is the daily industry return and \"market\" is the daily equal-weight industry market return. The additional input \"ext\" is the latest Cboe VIX close dated strictly before the forecast day. Design one additional scalar predictor for a Lasso forecast for the insurance industry (Insur). Industry and market returns are measured in decimal fractions. The market return is the equal-weight average of the 49 industry portfolio returns. VIX is measured in index points. Its strictly earlier close may be up to seven calendar days old. The forecast is made after trading session t closes. Its target is log(1e-12 + mean squared industry return over the next 22 trading sessions, t+1 through t+22). The baseline predictors log_rv_1, log_rv_5 and log_rv_22 are each log(1e-12 + mean squared industry return over the named number of sessions ending at t). Choose from the available input series to design one feature that could improve the baseline forecast."
+        }
+      ],
+      "messages_sha256": "4d8c8a980058fd4873670e475d818a57cde5a59d8086a0358c09584e3994f829"
+    },
+    {
+      "id": "Mach",
+      "industry": "Mach",
+      "kind": "forecast",
+      "has_external": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write exactly one compact JSON expression for the requested financial time series. An input is a quoted series name. An operation is a JSON array starting with its quoted operator. The unary operators abs and logabs take one expression. logabs(x) is log(abs(x)+1e-12). The binary operators add, sub, mul and div take two expressions in left-to-right order. The time-series operators lag, mean, std and zscore take one expression followed by an unquoted integer window from 2, 5, 10 or 22. Rolling windows end today. Both std and zscore use population standard deviation. Compose up to three operators along any root-to-input path. Use only the listed input series. Reply with the expression alone, without prose or code fences."
+        },
+        {
+          "role": "user",
+          "content": "The input \"r\" is the daily industry return and \"market\" is the daily equal-weight industry market return. The additional input \"ext\" is the latest Cboe VIX close dated strictly before the forecast day. Design one additional scalar predictor for a Lasso forecast for the machinery industry (Mach). Industry and market returns are measured in decimal fractions. The market return is the equal-weight average of the 49 industry portfolio returns. VIX is measured in index points. Its strictly earlier close may be up to seven calendar days old. The forecast is made after trading session t closes. Its target is log(1e-12 + mean squared industry return over the next 22 trading sessions, t+1 through t+22). The baseline predictors log_rv_1, log_rv_5 and log_rv_22 are each log(1e-12 + mean squared industry return over the named number of sessions ending at t). Choose from the available input series to design one feature that could improve the baseline forecast."
+        }
+      ],
+      "messages_sha256": "5f449ea8196c61ce927cffbc2d58aa55ac1473f7e2bf66e134fecd8e2d9d3253"
+    },
+    {
+      "id": "Steel",
+      "industry": "Steel",
+      "kind": "forecast",
+      "has_external": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write exactly one compact JSON expression for the requested financial time series. An input is a quoted series name. An operation is a JSON array starting with its quoted operator. The unary operators abs and logabs take one expression. logabs(x) is log(abs(x)+1e-12). The binary operators add, sub, mul and div take two expressions in left-to-right order. The time-series operators lag, mean, std and zscore take one expression followed by an unquoted integer window from 2, 5, 10 or 22. Rolling windows end today. Both std and zscore use population standard deviation. Compose up to three operators along any root-to-input path. Use only the listed input series. Reply with the expression alone, without prose or code fences."
+        },
+        {
+          "role": "user",
+          "content": "The input \"r\" is the daily industry return and \"market\" is the daily equal-weight industry market return. The additional input \"ext\" is the latest Cboe VIX close dated strictly before the forecast day. Design one additional scalar predictor for a Lasso forecast for the steel industry (Steel). Industry and market returns are measured in decimal fractions. The market return is the equal-weight average of the 49 industry portfolio returns. VIX is measured in index points. Its strictly earlier close may be up to seven calendar days old. The forecast is made after trading session t closes. Its target is log(1e-12 + mean squared industry return over the next 22 trading sessions, t+1 through t+22). The baseline predictors log_rv_1, log_rv_5 and log_rv_22 are each log(1e-12 + mean squared industry return over the named number of sessions ending at t). Choose from the available input series to design one feature that could improve the baseline forecast."
+        }
+      ],
+      "messages_sha256": "10225aad431fcd59f22f279b2e1923c300ef5e36fd3d493369cda9f59dccdd56"
+    },
+    {
+      "id": "Util",
+      "industry": "Util",
+      "kind": "forecast",
+      "has_external": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Write exactly one compact JSON expression for the requested financial time series. An input is a quoted series name. An operation is a JSON array starting with its quoted operator. The unary operators abs and logabs take one expression. logabs(x) is log(abs(x)+1e-12). The binary operators add, sub, mul and div take two expressions in left-to-right order. The time-series operators lag, mean, std and zscore take one expression followed by an unquoted integer window from 2, 5, 10 or 22. Rolling windows end today. Both std and zscore use population standard deviation. Compose up to three operators along any root-to-input path. Use only the listed input series. Reply with the expression alone, without prose or code fences."
+        },
+        {
+          "role": "user",
+          "content": "The input \"r\" is the daily industry return and \"market\" is the daily equal-weight industry market return. The additional input \"ext\" is the latest Cboe VIX close dated strictly before the forecast day. Design one additional scalar predictor for a Lasso forecast for the utilities industry (Util). Industry and market returns are measured in decimal fractions. The market return is the equal-weight average of the 49 industry portfolio returns. VIX is measured in index points. Its strictly earlier close may be up to seven calendar days old. The forecast is made after trading session t closes. Its target is log(1e-12 + mean squared industry return over the next 22 trading sessions, t+1 through t+22). The baseline predictors log_rv_1, log_rv_5 and log_rv_22 are each log(1e-12 + mean squared industry return over the named number of sessions ending at t). Choose from the available input series to design one feature that could improve the baseline forecast."
+        }
+      ],
+      "messages_sha256": "ebd3a6fa1bcb2c3f4e501099e76488905b981796da16c483d0e390810ffeaad8"
+    }
+  ],
+  "order": [
+    {
+      "model": "july4b",
+      "task_id": "Aero",
+      "mode": "hard"
+    },
+    {
+      "model": "july4b",
+      "task_id": "Chems",
+      "mode": "hard"
+    },
+    {
+      "model": "july4b",
+      "task_id": "Insur",
+      "mode": "hard"
+    },
+    {
+      "model": "july4b",
+      "task_id": "Mach",
+      "mode": "hard"
+    },
+    {
+      "model": "july4b",
+      "task_id": "Steel",
+      "mode": "hard"
+    },
+    {
+      "model": "july4b",
+      "task_id": "Util",
+      "mode": "hard"
+    }
+  ],
+  "sampling": {
+    "do_sample": false,
+    "num_beams": 1,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 80
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "seed": 0
+}

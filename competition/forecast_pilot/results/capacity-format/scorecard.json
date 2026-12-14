@@ -1,0 +1,3089 @@
+{
+  "experiment": "capacity_format_v1",
+  "requests_sha256": "be24972fdeedcbcdccff017ddfa018bc40fa15c50c5604c9d763a564e23cb107",
+  "generations_sha256": "3db6123bb2dac656f893552328b3269088e37344a51c642a583f24c5d4662553",
+  "development_period": "2021\u20132023",
+  "numeric_challenges": [
+    "independent",
+    "periodic_shocks",
+    "gaps_and_flat_segment"
+  ],
+  "source_replay_error": null,
+  "rows": [
+    {
+      "model": "april4b",
+      "task_id": "relative_magnitude",
+      "mode": "free",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"mean\", \"abs\", \"sub\", \"r\", \"market\", 5]",
+      "input_tokens": 231,
+      "output_tokens": 19,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: 'mean'",
+      "reference_formula": "mean(abs(r-market),5)",
+      "intent_correct": false,
+      "numeric_paths": {}
+    },
+    {
+      "model": "april4b",
+      "task_id": "relative_magnitude",
+      "mode": "hard",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"mean\",[\"lag\",[\"abs\",\"r\"],5],5]",
+      "input_tokens": 231,
+      "output_tokens": 17,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "mean(lag(abs(r),5),5)",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "reference_formula": "mean(abs(r-market),5)",
+      "intent_correct": false,
+      "numeric_paths": {
+        "independent": {
+          "matches": false,
+          "shared_finite": 631,
+          "different_finite_mask": 5
+        },
+        "periodic_shocks": {
+          "matches": false,
+          "shared_finite": 631,
+          "different_finite_mask": 5
+        },
+        "gaps_and_flat_segment": {
+          "matches": false,
+          "shared_finite": 612,
+          "different_finite_mask": 22
+        }
+      }
+    },
+    {
+      "model": "april4b",
+      "task_id": "past_dispersion",
+      "mode": "hard",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"std\",[\"lag\",\"market\",10],2]",
+      "input_tokens": 230,
+      "output_tokens": 14,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "std(lag(market,10),2)",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "reference_formula": "lag(std(market-r,10),2)",
+      "intent_correct": false,
+      "numeric_paths": {
+        "independent": {
+          "matches": false,
+          "shared_finite": 629,
+          "different_finite_mask": 0
+        },
+        "periodic_shocks": {
+          "matches": false,
+          "shared_finite": 629,
+          "different_finite_mask": 0
+        },
+        "gaps_and_flat_segment": {
+          "matches": false,
+          "shared_finite": 605,
+          "different_finite_mask": 20
+        }
+      }
+    },
+    {
+      "model": "april4b",
+      "task_id": "past_dispersion",
+      "mode": "free",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"std\", \"sub\", \"r\", \"market\", \"10\"]",
+      "input_tokens": 230,
+      "output_tokens": 17,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: 'std'",
+      "reference_formula": "lag(std(market-r,10),2)",
+      "intent_correct": false,
+      "numeric_paths": {}
+    },
+    {
+      "model": "april4b",
+      "task_id": "external_change",
+      "mode": "free",
+      "kind": "translation",
+      "has_external": true,
+      "completion": "[\"-\", [\"logabs\", [\"ext\"]], [\"logabs\", [\"lag\", [\"ext\", 5]]]]",
+      "input_tokens": 260,
+      "output_tokens": 25,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: '-'",
+      "reference_formula": "logabs(ext)-logabs(lag(ext,5))",
+      "intent_correct": false,
+      "numeric_paths": {}
+    },
+    {
+      "model": "april4b",
+      "task_id": "external_change",
+      "mode": "hard",
+      "kind": "translation",
+      "has_external": true,
+      "completion": "[\"sub\",[\"logabs\",[\"lag\",\"ext\",5]],[\"logabs\",[\"lag\",\"ext\",10]]]",
+      "input_tokens": 260,
+      "output_tokens": 30,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "logabs(lag(ext,5))-logabs(lag(ext,10))",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "reference_formula": "logabs(ext)-logabs(lag(ext,5))",
+      "intent_correct": false,
+      "numeric_paths": {
+        "independent": {
+          "matches": false,
+          "shared_finite": 630,
+          "different_finite_mask": 5
+        },
+        "periodic_shocks": {
+          "matches": false,
+          "shared_finite": 630,
+          "different_finite_mask": 5
+        },
+        "gaps_and_flat_segment": {
+          "matches": false,
+          "shared_finite": 621,
+          "different_finite_mask": 11
+        }
+      }
+    },
+    {
+      "model": "april4b",
+      "task_id": "standardized_spread",
+      "mode": "hard",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"sub\",[\"zscore\",\"r\",5],[\"zscore\",\"market\",22]]",
+      "input_tokens": 236,
+      "output_tokens": 21,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "zscore(r,5)-zscore(market,22)",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "reference_formula": "zscore(r,5)-lag(zscore(market,22),2)",
+      "intent_correct": false,
+      "numeric_paths": {
+        "independent": {
+          "matches": false,
+          "shared_finite": 617,
+          "different_finite_mask": 2
+        },
+        "periodic_shocks": {
+          "matches": false,
+          "shared_finite": 617,
+          "different_finite_mask": 2
+        },
+        "gaps_and_flat_segment": {
+          "matches": false,
+          "shared_finite": 536,
+          "different_finite_mask": 8
+        }
+      }
+    },
+    {
+      "model": "april4b",
+      "task_id": "standardized_spread",
+      "mode": "free",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"-\", [\"zscore\", \"r\", 22], [\"zscore\", \"market\", 22]]",
+      "input_tokens": 236,
+      "output_tokens": 25,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: '-'",
+      "reference_formula": "zscore(r,5)-lag(zscore(market,22),2)",
+      "intent_correct": false,
+      "numeric_paths": {}
+    },
+    {
+      "model": "april4b",
+      "task_id": "food-raw",
+      "mode": "free",
+      "kind": "forecast",
+      "has_external": false,
+      "completion": "[\"logabs\", \"sub\", \"mean\", \"lag\", \"r\", 5]",
+      "input_tokens": 921,
+      "output_tokens": 20,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: 'logabs'",
+      "industry": "Food",
+      "status": "invalid",
+      "design_valid": false,
+      "active": false,
+      "near_dictionary": [],
+      "closest_dictionary": null,
+      "numeric_external_use": null,
+      "mentions_external": null,
+      "score": {
+        "mse": 0.7074110970200385,
+        "baseline_mse": 0.7074110970200385,
+        "gain": 0.0,
+        "validation_mse": 1.2730321049773885,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.1,
+          "2020": 0.1
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.0,
+        "raw_level": 0.006902434738393026,
+        "compact_one": -0.027734055828771753,
+        "dictionary_34": -0.05279534487227355
+      }
+    },
+    {
+      "model": "april4b",
+      "task_id": "food-raw",
+      "mode": "hard",
+      "kind": "forecast",
+      "has_external": false,
+      "completion": "[\"logabs\",[\"sub\",[\"mean\",\"r\",2],[\"mean\",\"market\",2]]]",
+      "input_tokens": 921,
+      "output_tokens": 24,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "logabs(mean(r,2)-mean(market,2))",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "industry": "Food",
+      "status": "scored",
+      "design_valid": true,
+      "active": true,
+      "near_dictionary": [],
+      "closest_dictionary": {
+        "name": "residual_log_rv_5",
+        "signed_correlation": 0.4251351380481693,
+        "common_rows": 2769
+      },
+      "numeric_external_use": false,
+      "mentions_external": false,
+      "score": {
+        "mse": 0.7026422458417054,
+        "baseline_mse": 0.7074110970200385,
+        "gain": 0.006741272788088559,
+        "validation_mse": 1.2730321049773885,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.1,
+          "2020": 0.1
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "generated"
+        ],
+        "active": [
+          "generated"
+        ],
+        "alpha": 0.001,
+        "drop_one_gain": {
+          "generated": 0.00674127278808852
+        },
+        "validation_drop_one_gain": {
+          "generated": 0.0
+        }
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.006741272788088559,
+        "raw_level": 0.013597176331008098,
+        "compact_one": -0.02080582020482158,
+        "dictionary_34": -0.04569816426245987
+      }
+    },
+    {
+      "model": "april4b",
+      "task_id": "food-vix",
+      "mode": "hard",
+      "kind": "forecast",
+      "has_external": true,
+      "completion": "[\"mean\",[\"sub\",[\"div\",\"ext\",\"ext\"],[\"lag\",\"r\",22]],22]",
+      "input_tokens": 954,
+      "output_tokens": 29,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "mean(ext/ext-lag(r,22),22)",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "industry": "Food",
+      "status": "scored",
+      "design_valid": true,
+      "active": true,
+      "near_dictionary": [],
+      "closest_dictionary": {
+        "name": "mean_return_66",
+        "signed_correlation": -0.3755606168192946,
+        "common_rows": 2769
+      },
+      "numeric_external_use": false,
+      "mentions_external": true,
+      "score": {
+        "mse": 0.7061199275535444,
+        "baseline_mse": 0.7074110970200385,
+        "gain": 0.0018252038622706968,
+        "validation_mse": 1.2730321049773885,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.1,
+          "2020": 0.1
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "generated"
+        ],
+        "active": [
+          "generated"
+        ],
+        "alpha": 0.001,
+        "drop_one_gain": {
+          "generated": 0.0018252038622706647
+        },
+        "validation_drop_one_gain": {
+          "generated": 0.0
+        }
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.0018252038622706968,
+        "raw_level": 0.008715040250120043,
+        "compact_one": -0.025858231660686126,
+        "dictionary_34": -0.0508737787426321,
+        "vix_level": -0.08676612597752564
+      }
+    },
+    {
+      "model": "april4b",
+      "task_id": "food-vix",
+      "mode": "free",
+      "kind": "forecast",
+      "has_external": true,
+      "completion": "[\"mean\", \"add\", \"logabs\", \"lag\", \"r\", 1, \"div\", \"logabs\", \"lag\", \"ext\", 1, \"add\", \"logabs\", \"lag\", \"market\", 1]",
+      "input_tokens": 954,
+      "output_tokens": 52,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: 'mean'",
+      "industry": "Food",
+      "status": "invalid",
+      "design_valid": false,
+      "active": false,
+      "near_dictionary": [],
+      "closest_dictionary": null,
+      "numeric_external_use": null,
+      "mentions_external": null,
+      "score": {
+        "mse": 0.7074110970200385,
+        "baseline_mse": 0.7074110970200385,
+        "gain": 0.0,
+        "validation_mse": 1.2730321049773885,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.1,
+          "2020": 0.1
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.0,
+        "raw_level": 0.006902434738393026,
+        "compact_one": -0.027734055828771753,
+        "dictionary_34": -0.05279534487227355,
+        "vix_level": -0.08875332274726411
+      }
+    },
+    {
+      "model": "april4b",
+      "task_id": "trans-raw",
+      "mode": "free",
+      "kind": "forecast",
+      "has_external": false,
+      "completion": "[\"logabs\", \"sub\", \"log_rv_5\", \"mean\", \"lag\", \"r\", 5]",
+      "input_tokens": 924,
+      "output_tokens": 27,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: 'logabs'",
+      "industry": "Trans",
+      "status": "invalid",
+      "design_valid": false,
+      "active": false,
+      "near_dictionary": [],
+      "closest_dictionary": null,
+      "numeric_external_use": null,
+      "mentions_external": null,
+      "score": {
+        "mse": 0.6823187177018235,
+        "baseline_mse": 0.6823187177018235,
+        "gain": 0.0,
+        "validation_mse": 1.1311511382790036,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.03
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.0,
+        "raw_level": -0.020470688287844485,
+        "compact_one": -0.01575127342937055,
+        "dictionary_34": -0.07697277054595508
+      }
+    },
+    {
+      "model": "april4b",
+      "task_id": "trans-raw",
+      "mode": "hard",
+      "kind": "forecast",
+      "has_external": false,
+      "completion": "[\"logabs\",[\"sub\",[\"mean\",\"r\",2],[\"mean\",\"market\",2]]]",
+      "input_tokens": 924,
+      "output_tokens": 24,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "logabs(mean(r,2)-mean(market,2))",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "industry": "Trans",
+      "status": "scored",
+      "design_valid": true,
+      "active": true,
+      "near_dictionary": [],
+      "closest_dictionary": {
+        "name": "residual_log_rv_5",
+        "signed_correlation": 0.3557507527917041,
+        "common_rows": 2769
+      },
+      "numeric_external_use": false,
+      "mentions_external": false,
+      "score": {
+        "mse": 0.6823763667949406,
+        "baseline_mse": 0.6823187177018235,
+        "gain": -8.448997751564491e-05,
+        "validation_mse": 1.1263991582757586,
+        "validation_gain": 0.0042010124398361715,
+        "validation_alpha_by_year": {
+          "2019": 0.03,
+          "2020": 0.03
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "generated"
+        ],
+        "active": [
+          "generated"
+        ],
+        "alpha": 0.001,
+        "drop_one_gain": {
+          "generated": -8.448997751562636e-05
+        },
+        "validation_drop_one_gain": {
+          "generated": 0.00420101243983618
+        }
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": -8.448997751564491e-05,
+        "raw_level": -0.0205569078333534,
+        "compact_one": -0.015837094231623938,
+        "dictionary_34": -0.07706376395112335
+      }
+    },
+    {
+      "model": "april4b",
+      "task_id": "trans-vix",
+      "mode": "hard",
+      "kind": "forecast",
+      "has_external": true,
+      "completion": "[\"mean\",[\"sub\",[\"logabs\",\"r\"],[\"div\",\"ext\",\"ext\"]],22]",
+      "input_tokens": 957,
+      "output_tokens": 26,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "mean(logabs(r)-ext/ext,22)",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "industry": "Trans",
+      "status": "scored",
+      "design_valid": true,
+      "active": true,
+      "near_dictionary": [],
+      "closest_dictionary": {
+        "name": "log_rv_22",
+        "signed_correlation": 0.7636456482625247,
+        "common_rows": 2769
+      },
+      "numeric_external_use": false,
+      "mentions_external": true,
+      "score": {
+        "mse": 0.6831759395947876,
+        "baseline_mse": 0.6823187177018235,
+        "gain": -0.0012563364754984985,
+        "validation_mse": 1.1296982511044196,
+        "validation_gain": 0.0012844324029011034,
+        "validation_alpha_by_year": {
+          "2019": 0.01,
+          "2020": 0.03
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "generated"
+        ],
+        "active": [
+          "generated"
+        ],
+        "alpha": 0.001,
+        "drop_one_gain": {
+          "generated": -0.0012563364754984204
+        },
+        "validation_drop_one_gain": {
+          "generated": 0.0012844324029011112
+        }
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": -0.0012563364754984985,
+        "raw_level": -0.021752742835717598,
+        "compact_one": -0.017027398804213778,
+        "dictionary_34": -0.07832581072071054,
+        "vix_level": -0.16584708913164237
+      }
+    },
+    {
+      "model": "april4b",
+      "task_id": "trans-vix",
+      "mode": "free",
+      "kind": "forecast",
+      "has_external": true,
+      "completion": "[\"mean\", \"log_rv_5\", \"lag\", \"22\", \"div\", \"ext\", \"22\"]",
+      "input_tokens": 957,
+      "output_tokens": 28,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: 'mean'",
+      "industry": "Trans",
+      "status": "invalid",
+      "design_valid": false,
+      "active": false,
+      "near_dictionary": [],
+      "closest_dictionary": null,
+      "numeric_external_use": null,
+      "mentions_external": null,
+      "score": {
+        "mse": 0.6823187177018235,
+        "baseline_mse": 0.6823187177018235,
+        "gain": 0.0,
+        "validation_mse": 1.1311511382790036,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.03
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.0,
+        "raw_level": -0.020470688287844485,
+        "compact_one": -0.01575127342937055,
+        "dictionary_34": -0.07697277054595508,
+        "vix_level": -0.16438423075105457
+      }
+    },
+    {
+      "model": "april8b",
+      "task_id": "relative_magnitude",
+      "mode": "hard",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"sub\",[\"abs\",[\"sub\",\"r\",\"market\"]],[\"mean\",[\"abs\",\"r\"],5]]",
+      "input_tokens": 231,
+      "output_tokens": 26,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "abs(r-market)-mean(abs(r),5)",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "reference_formula": "mean(abs(r-market),5)",
+      "intent_correct": false,
+      "numeric_paths": {
+        "independent": {
+          "matches": false,
+          "shared_finite": 636,
+          "different_finite_mask": 0
+        },
+        "periodic_shocks": {
+          "matches": false,
+          "shared_finite": 636,
+          "different_finite_mask": 0
+        },
+        "gaps_and_flat_segment": {
+          "matches": false,
+          "shared_finite": 622,
+          "different_finite_mask": 4
+        }
+      }
+    },
+    {
+      "model": "april8b",
+      "task_id": "relative_magnitude",
+      "mode": "free",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"sub\", [\"abs\", [\"sub\", \"r\", \"market\"]], 5]",
+      "input_tokens": 231,
+      "output_tokens": 20,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Expected an input from ('r', 'market') or an operator array",
+      "reference_formula": "mean(abs(r-market),5)",
+      "intent_correct": false,
+      "numeric_paths": {}
+    },
+    {
+      "model": "april8b",
+      "task_id": "past_dispersion",
+      "mode": "free",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"std\", [\"sub\", \"market\", \"r\"], 10]",
+      "input_tokens": 230,
+      "output_tokens": 17,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "std(market-r,10)",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "reference_formula": "lag(std(market-r,10),2)",
+      "intent_correct": false,
+      "numeric_paths": {
+        "independent": {
+          "matches": false,
+          "shared_finite": 629,
+          "different_finite_mask": 2
+        },
+        "periodic_shocks": {
+          "matches": false,
+          "shared_finite": 629,
+          "different_finite_mask": 2
+        },
+        "gaps_and_flat_segment": {
+          "matches": false,
+          "shared_finite": 601,
+          "different_finite_mask": 10
+        }
+      }
+    },
+    {
+      "model": "april8b",
+      "task_id": "past_dispersion",
+      "mode": "hard",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"std\",[\"sub\",[\"lag\",\"market\",2],[\"lag\",\"r\",2]],10]",
+      "input_tokens": 230,
+      "output_tokens": 24,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "std(lag(market,2)-lag(r,2),10)",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "reference_formula": "lag(std(market-r,10),2)",
+      "intent_correct": true,
+      "numeric_paths": {
+        "independent": {
+          "matches": true,
+          "shared_finite": 629,
+          "different_finite_mask": 0
+        },
+        "periodic_shocks": {
+          "matches": true,
+          "shared_finite": 629,
+          "different_finite_mask": 0
+        },
+        "gaps_and_flat_segment": {
+          "matches": true,
+          "shared_finite": 605,
+          "different_finite_mask": 0
+        }
+      }
+    },
+    {
+      "model": "april8b",
+      "task_id": "external_change",
+      "mode": "hard",
+      "kind": "translation",
+      "has_external": true,
+      "completion": "[\"logabs\",[\"sub\",[\"logabs\",\"ext\"],[\"logabs\",\"ext\"]]]",
+      "input_tokens": 260,
+      "output_tokens": 23,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "logabs(logabs(ext)-logabs(ext))",
+      "grammar_valid": true,
+      "probe_valid": false,
+      "error": "generated requires 100 finite observations and a varying value on the probe",
+      "reference_formula": "logabs(ext)-logabs(lag(ext,5))",
+      "intent_correct": false,
+      "numeric_paths": {}
+    },
+    {
+      "model": "april8b",
+      "task_id": "external_change",
+      "mode": "free",
+      "kind": "translation",
+      "has_external": true,
+      "completion": "{\"op\":\"sub\",\"left\":{\"op\":\"logabs\",\"right\":\"ext\"},\"right\":{\"op\":\"lag\",\"expr\":{\"op\":\"logabs\",\"right\":\"ext\"},\"window\":5}}",
+      "input_tokens": 260,
+      "output_tokens": 38,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Expected an input from ('r', 'market', 'ext') or an operator array",
+      "reference_formula": "logabs(ext)-logabs(lag(ext,5))",
+      "intent_correct": false,
+      "numeric_paths": {}
+    },
+    {
+      "model": "april8b",
+      "task_id": "standardized_spread",
+      "mode": "free",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"zscore\", \"r\", 22, \"sub\", [\"zscore\", \"market\", 22], [\"lag\", 2]]",
+      "input_tokens": 236,
+      "output_tokens": 32,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: 'zscore'",
+      "reference_formula": "zscore(r,5)-lag(zscore(market,22),2)",
+      "intent_correct": false,
+      "numeric_paths": {}
+    },
+    {
+      "model": "april8b",
+      "task_id": "standardized_spread",
+      "mode": "hard",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"zscore\",[\"sub\",[\"zscore\",\"r\",22],[\"zscore\",\"market\",22]],22]",
+      "input_tokens": 236,
+      "output_tokens": 30,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "zscore(zscore(r,22)-zscore(market,22),22)",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "reference_formula": "zscore(r,5)-lag(zscore(market,22),2)",
+      "intent_correct": false,
+      "numeric_paths": {
+        "independent": {
+          "matches": false,
+          "shared_finite": 598,
+          "different_finite_mask": 19
+        },
+        "periodic_shocks": {
+          "matches": false,
+          "shared_finite": 598,
+          "different_finite_mask": 19
+        },
+        "gaps_and_flat_segment": {
+          "matches": false,
+          "shared_finite": 459,
+          "different_finite_mask": 96
+        }
+      }
+    },
+    {
+      "model": "april8b",
+      "task_id": "food-raw",
+      "mode": "hard",
+      "kind": "forecast",
+      "has_external": false,
+      "completion": "[\"logabs\",[\"mul\",[\"lag\",\"r\",22],[\"std\",\"r\",22]]]",
+      "input_tokens": 921,
+      "output_tokens": 27,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "logabs(lag(r,22)*std(r,22))",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "industry": "Food",
+      "status": "scored",
+      "design_valid": true,
+      "active": true,
+      "near_dictionary": [],
+      "closest_dictionary": {
+        "name": "log_rv_22",
+        "signed_correlation": 0.3293584931037664,
+        "common_rows": 2769
+      },
+      "numeric_external_use": false,
+      "mentions_external": false,
+      "score": {
+        "mse": 0.7074503469156828,
+        "baseline_mse": 0.7074110970200385,
+        "gain": -5.548385628895147e-05,
+        "validation_mse": 1.2730321049773885,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.1,
+          "2020": 0.1
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "generated"
+        ],
+        "active": [
+          "generated"
+        ],
+        "alpha": 0.001,
+        "drop_one_gain": {
+          "generated": -5.548385628899474e-05
+        },
+        "validation_drop_one_gain": {
+          "generated": 0.0
+        }
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": -5.548385628895147e-05,
+        "raw_level": 0.006847333855801052,
+        "compact_one": -0.027791078477428677,
+        "dictionary_34": -0.05285375801789027
+      }
+    },
+    {
+      "model": "april8b",
+      "task_id": "food-raw",
+      "mode": "free",
+      "kind": "forecast",
+      "has_external": false,
+      "completion": "[\"logabs(mul(add(log_rv_22, log_rv_5), lag(market, 1)))\"]",
+      "input_tokens": 921,
+      "output_tokens": 28,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: 'logabs(mul(add(log_rv_22, log_rv_5), lag(market, 1)))'",
+      "industry": "Food",
+      "status": "invalid",
+      "design_valid": false,
+      "active": false,
+      "near_dictionary": [],
+      "closest_dictionary": null,
+      "numeric_external_use": null,
+      "mentions_external": null,
+      "score": {
+        "mse": 0.7074110970200385,
+        "baseline_mse": 0.7074110970200385,
+        "gain": 0.0,
+        "validation_mse": 1.2730321049773885,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.1,
+          "2020": 0.1
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.0,
+        "raw_level": 0.006902434738393026,
+        "compact_one": -0.027734055828771753,
+        "dictionary_34": -0.05279534487227355
+      }
+    },
+    {
+      "model": "april8b",
+      "task_id": "food-vix",
+      "mode": "free",
+      "kind": "forecast",
+      "has_external": true,
+      "completion": "[\"logabs(market - r) * ext\"]",
+      "input_tokens": 954,
+      "output_tokens": 12,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: 'logabs(market - r) * ext'",
+      "industry": "Food",
+      "status": "invalid",
+      "design_valid": false,
+      "active": false,
+      "near_dictionary": [],
+      "closest_dictionary": null,
+      "numeric_external_use": null,
+      "mentions_external": null,
+      "score": {
+        "mse": 0.7074110970200385,
+        "baseline_mse": 0.7074110970200385,
+        "gain": 0.0,
+        "validation_mse": 1.2730321049773885,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.1,
+          "2020": 0.1
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.0,
+        "raw_level": 0.006902434738393026,
+        "compact_one": -0.027734055828771753,
+        "dictionary_34": -0.05279534487227355,
+        "vix_level": -0.08875332274726411
+      }
+    },
+    {
+      "model": "april8b",
+      "task_id": "food-vix",
+      "mode": "hard",
+      "kind": "forecast",
+      "has_external": true,
+      "completion": "[\"logabs\",[\"div\",[\"sub\",\"r\",\"market\"],[\"lag\",\"ext\",22]]]",
+      "input_tokens": 954,
+      "output_tokens": 25,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "logabs((r-market)/lag(ext,22))",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "industry": "Food",
+      "status": "scored",
+      "design_valid": true,
+      "active": true,
+      "near_dictionary": [],
+      "closest_dictionary": {
+        "name": "residual_log_rv_5",
+        "signed_correlation": 0.32011949142478063,
+        "common_rows": 2769
+      },
+      "numeric_external_use": true,
+      "mentions_external": true,
+      "score": {
+        "mse": 0.7030562479061786,
+        "baseline_mse": 0.7074110970200385,
+        "gain": 0.00615603732003156,
+        "validation_mse": 1.2730321049773885,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.1,
+          "2020": 0.1
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "generated"
+        ],
+        "active": [
+          "generated"
+        ],
+        "alpha": 0.001,
+        "drop_one_gain": {
+          "generated": 0.006156037320031612
+        },
+        "validation_drop_one_gain": {
+          "generated": 0.0
+        }
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.00615603732003156,
+        "raw_level": 0.013015980412576011,
+        "compact_one": -0.021407286626022426,
+        "dictionary_34": -0.04631429743888438,
+        "vix_level": -0.08205091666012332
+      }
+    },
+    {
+      "model": "april8b",
+      "task_id": "trans-raw",
+      "mode": "hard",
+      "kind": "forecast",
+      "has_external": false,
+      "completion": "[\"logabs\",[\"mul\",[\"lag\",\"r\",22],[\"lag\",\"market\",22]]]",
+      "input_tokens": 924,
+      "output_tokens": 27,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "logabs(lag(r,22)*lag(market,22))",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "industry": "Trans",
+      "status": "scored",
+      "design_valid": true,
+      "active": true,
+      "near_dictionary": [],
+      "closest_dictionary": {
+        "name": "log_rv_66",
+        "signed_correlation": 0.3081965519462779,
+        "common_rows": 2769
+      },
+      "numeric_external_use": false,
+      "mentions_external": false,
+      "score": {
+        "mse": 0.6836494576200164,
+        "baseline_mse": 0.6823187177018235,
+        "gain": -0.0019503201123882707,
+        "validation_mse": 1.1263991582757586,
+        "validation_gain": 0.0042010124398361715,
+        "validation_alpha_by_year": {
+          "2019": 0.03,
+          "2020": 0.03
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "generated"
+        ],
+        "active": [
+          "generated"
+        ],
+        "alpha": 0.001,
+        "drop_one_gain": {
+          "generated": -0.001950320112388328
+        },
+        "validation_drop_one_gain": {
+          "generated": 0.00420101243983618
+        }
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": -0.0019503201123882707,
+        "raw_level": -0.022460932795315136,
+        "compact_one": -0.017732313567123903,
+        "dictionary_34": -0.07907321220084551
+      }
+    },
+    {
+      "model": "april8b",
+      "task_id": "trans-raw",
+      "mode": "free",
+      "kind": "forecast",
+      "has_external": false,
+      "completion": "[\"logabs((r - market) * (r - market) + 1e-12)\"]",
+      "input_tokens": 924,
+      "output_tokens": 24,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: 'logabs((r - market) * (r - market) + 1e-12)'",
+      "industry": "Trans",
+      "status": "invalid",
+      "design_valid": false,
+      "active": false,
+      "near_dictionary": [],
+      "closest_dictionary": null,
+      "numeric_external_use": null,
+      "mentions_external": null,
+      "score": {
+        "mse": 0.6823187177018235,
+        "baseline_mse": 0.6823187177018235,
+        "gain": 0.0,
+        "validation_mse": 1.1311511382790036,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.03
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.0,
+        "raw_level": -0.020470688287844485,
+        "compact_one": -0.01575127342937055,
+        "dictionary_34": -0.07697277054595508
+      }
+    },
+    {
+      "model": "april8b",
+      "task_id": "trans-vix",
+      "mode": "free",
+      "kind": "forecast",
+      "has_external": true,
+      "completion": "[\"logabs(market - lag(market, 1)) + logabs(ext - lag(ext, 1))\"]",
+      "input_tokens": 957,
+      "output_tokens": 26,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: 'logabs(market - lag(market, 1)) + logabs(ext - lag(ext, 1))'",
+      "industry": "Trans",
+      "status": "invalid",
+      "design_valid": false,
+      "active": false,
+      "near_dictionary": [],
+      "closest_dictionary": null,
+      "numeric_external_use": null,
+      "mentions_external": null,
+      "score": {
+        "mse": 0.6823187177018235,
+        "baseline_mse": 0.6823187177018235,
+        "gain": 0.0,
+        "validation_mse": 1.1311511382790036,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.03
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.0,
+        "raw_level": -0.020470688287844485,
+        "compact_one": -0.01575127342937055,
+        "dictionary_34": -0.07697277054595508,
+        "vix_level": -0.16438423075105457
+      }
+    },
+    {
+      "model": "april8b",
+      "task_id": "trans-vix",
+      "mode": "hard",
+      "kind": "forecast",
+      "has_external": true,
+      "completion": "[\"logabs\",[\"div\",[\"mul\",\"ext\",\"market\"],[\"lag\",\"r\",10]]]",
+      "input_tokens": 957,
+      "output_tokens": 27,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "logabs(ext*market/lag(r,10))",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "industry": "Trans",
+      "status": "scored",
+      "design_valid": true,
+      "active": true,
+      "near_dictionary": [],
+      "closest_dictionary": {
+        "name": "market_log_rv_1",
+        "signed_correlation": 0.7558903815063003,
+        "common_rows": 2757
+      },
+      "numeric_external_use": true,
+      "mentions_external": true,
+      "score": {
+        "mse": 0.6867798231175758,
+        "baseline_mse": 0.6823187177018235,
+        "gain": -0.00653815482415343,
+        "validation_mse": 1.115605399238116,
+        "validation_gain": 0.013743290807751496,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.03
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "generated"
+        ],
+        "active": [
+          "generated"
+        ],
+        "alpha": 0.001,
+        "drop_one_gain": {
+          "generated": -0.006538154824153323
+        },
+        "validation_drop_one_gain": {
+          "generated": 0.013743290807751538
+        }
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": -0.00653815482415343,
+        "raw_level": -0.027142683641380838,
+        "compact_one": -0.02239241251788271,
+        "dictionary_34": -0.08401418526118176,
+        "vix_level": -0.1719971551265076
+      }
+    },
+    {
+      "model": "july4b",
+      "task_id": "relative_magnitude",
+      "mode": "free",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"abs\", \"sub\", \"r\", \"market\", \"mean\", 5]",
+      "input_tokens": 227,
+      "output_tokens": 19,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: 'abs'",
+      "reference_formula": "mean(abs(r-market),5)",
+      "intent_correct": false,
+      "numeric_paths": {}
+    },
+    {
+      "model": "july4b",
+      "task_id": "relative_magnitude",
+      "mode": "hard",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"abs\",[\"sub\",\"r\",\"market\"]]",
+      "input_tokens": 227,
+      "output_tokens": 12,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "abs(r-market)",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "reference_formula": "mean(abs(r-market),5)",
+      "intent_correct": false,
+      "numeric_paths": {
+        "independent": {
+          "matches": false,
+          "shared_finite": 636,
+          "different_finite_mask": 4
+        },
+        "periodic_shocks": {
+          "matches": false,
+          "shared_finite": 636,
+          "different_finite_mask": 4
+        },
+        "gaps_and_flat_segment": {
+          "matches": false,
+          "shared_finite": 622,
+          "different_finite_mask": 12
+        }
+      }
+    },
+    {
+      "model": "july4b",
+      "task_id": "past_dispersion",
+      "mode": "hard",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"std\",[\"sub\",\"market\",\"r\"],10]",
+      "input_tokens": 226,
+      "output_tokens": 14,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "std(market-r,10)",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "reference_formula": "lag(std(market-r,10),2)",
+      "intent_correct": false,
+      "numeric_paths": {
+        "independent": {
+          "matches": false,
+          "shared_finite": 629,
+          "different_finite_mask": 2
+        },
+        "periodic_shocks": {
+          "matches": false,
+          "shared_finite": 629,
+          "different_finite_mask": 2
+        },
+        "gaps_and_flat_segment": {
+          "matches": false,
+          "shared_finite": 601,
+          "different_finite_mask": 10
+        }
+      }
+    },
+    {
+      "model": "july4b",
+      "task_id": "past_dispersion",
+      "mode": "free",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"std\", [\"sub\", \"market\", \"r\"], 10]",
+      "input_tokens": 226,
+      "output_tokens": 17,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "std(market-r,10)",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "reference_formula": "lag(std(market-r,10),2)",
+      "intent_correct": false,
+      "numeric_paths": {
+        "independent": {
+          "matches": false,
+          "shared_finite": 629,
+          "different_finite_mask": 2
+        },
+        "periodic_shocks": {
+          "matches": false,
+          "shared_finite": 629,
+          "different_finite_mask": 2
+        },
+        "gaps_and_flat_segment": {
+          "matches": false,
+          "shared_finite": 601,
+          "different_finite_mask": 10
+        }
+      }
+    },
+    {
+      "model": "july4b",
+      "task_id": "external_change",
+      "mode": "free",
+      "kind": "translation",
+      "has_external": true,
+      "completion": "[\"logabs\", \"sub\", \"ext\", 5]",
+      "input_tokens": 256,
+      "output_tokens": 14,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: 'logabs'",
+      "reference_formula": "logabs(ext)-logabs(lag(ext,5))",
+      "intent_correct": false,
+      "numeric_paths": {}
+    },
+    {
+      "model": "july4b",
+      "task_id": "external_change",
+      "mode": "hard",
+      "kind": "translation",
+      "has_external": true,
+      "completion": "[\"logabs\",[\"sub\",[\"lag\",\"ext\",5],[\"lag\",\"ext\",10]]]",
+      "input_tokens": 256,
+      "output_tokens": 24,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "logabs(lag(ext,5)-lag(ext,10))",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "reference_formula": "logabs(ext)-logabs(lag(ext,5))",
+      "intent_correct": false,
+      "numeric_paths": {
+        "independent": {
+          "matches": false,
+          "shared_finite": 630,
+          "different_finite_mask": 5
+        },
+        "periodic_shocks": {
+          "matches": false,
+          "shared_finite": 630,
+          "different_finite_mask": 5
+        },
+        "gaps_and_flat_segment": {
+          "matches": false,
+          "shared_finite": 621,
+          "different_finite_mask": 11
+        }
+      }
+    },
+    {
+      "model": "july4b",
+      "task_id": "standardized_spread",
+      "mode": "hard",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"zscore\",\"r\",5]",
+      "input_tokens": 232,
+      "output_tokens": 10,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "zscore(r,5)",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "reference_formula": "zscore(r,5)-lag(zscore(market,22),2)",
+      "intent_correct": false,
+      "numeric_paths": {
+        "independent": {
+          "matches": false,
+          "shared_finite": 617,
+          "different_finite_mask": 19
+        },
+        "periodic_shocks": {
+          "matches": false,
+          "shared_finite": 617,
+          "different_finite_mask": 19
+        },
+        "gaps_and_flat_segment": {
+          "matches": false,
+          "shared_finite": 538,
+          "different_finite_mask": 45
+        }
+      }
+    },
+    {
+      "model": "july4b",
+      "task_id": "standardized_spread",
+      "mode": "free",
+      "kind": "translation",
+      "has_external": false,
+      "completion": "[\"zscore\", \"r\", 5] [\"sub\", [\"zscore\", \"market\", 22], 2]",
+      "input_tokens": 232,
+      "output_tokens": 28,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Expected one complete JSON expression. Extra data: line 1 column 20 (char 19)",
+      "reference_formula": "zscore(r,5)-lag(zscore(market,22),2)",
+      "intent_correct": false,
+      "numeric_paths": {}
+    },
+    {
+      "model": "july4b",
+      "task_id": "food-raw",
+      "mode": "free",
+      "kind": "forecast",
+      "has_external": false,
+      "completion": "[\"logabs\", \"sub\", \"lag\", \"r\", 5]",
+      "input_tokens": 917,
+      "output_tokens": 17,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: 'logabs'",
+      "industry": "Food",
+      "status": "invalid",
+      "design_valid": false,
+      "active": false,
+      "near_dictionary": [],
+      "closest_dictionary": null,
+      "numeric_external_use": null,
+      "mentions_external": null,
+      "score": {
+        "mse": 0.7074110970200385,
+        "baseline_mse": 0.7074110970200385,
+        "gain": 0.0,
+        "validation_mse": 1.2730321049773885,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.1,
+          "2020": 0.1
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.0,
+        "raw_level": 0.006902434738393026,
+        "compact_one": -0.027734055828771753,
+        "dictionary_34": -0.05279534487227355
+      }
+    },
+    {
+      "model": "july4b",
+      "task_id": "food-raw",
+      "mode": "hard",
+      "kind": "forecast",
+      "has_external": false,
+      "completion": "[\"logabs\",[\"sub\",[\"lag\",\"r\",5],[\"mean\",\"r\",5]]]",
+      "input_tokens": 917,
+      "output_tokens": 23,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "logabs(lag(r,5)-mean(r,5))",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "industry": "Food",
+      "status": "scored",
+      "design_valid": true,
+      "active": true,
+      "near_dictionary": [],
+      "closest_dictionary": {
+        "name": "log_rv_10",
+        "signed_correlation": 0.3751128373462451,
+        "common_rows": 2769
+      },
+      "numeric_external_use": false,
+      "mentions_external": false,
+      "score": {
+        "mse": 0.7069811664124807,
+        "baseline_mse": 0.7074110970200385,
+        "gain": 0.0006077521392707785,
+        "validation_mse": 1.2730321049773885,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.1,
+          "2020": 0.1
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "generated"
+        ],
+        "active": [
+          "generated"
+        ],
+        "alpha": 0.001,
+        "drop_one_gain": {
+          "generated": 0.0006077521392707616
+        },
+        "validation_drop_one_gain": {
+          "generated": 0.0
+        }
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.0006077521392707785,
+        "raw_level": 0.00750599190818535,
+        "compact_one": -0.02710944825774053,
+        "dictionary_34": -0.05215550624921317
+      }
+    },
+    {
+      "model": "july4b",
+      "task_id": "food-vix",
+      "mode": "hard",
+      "kind": "forecast",
+      "has_external": true,
+      "completion": "[\"logabs\",[\"add\",[\"mul\",\"r\",\"r\"],[\"lag\",\"ext\",10]]]",
+      "input_tokens": 950,
+      "output_tokens": 26,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "logabs(r*r+lag(ext,10))",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "industry": "Food",
+      "status": "scored",
+      "design_valid": true,
+      "active": true,
+      "near_dictionary": [],
+      "closest_dictionary": {
+        "name": "market_log_rv_22",
+        "signed_correlation": 0.8555028390587246,
+        "common_rows": 2769
+      },
+      "numeric_external_use": true,
+      "mentions_external": true,
+      "score": {
+        "mse": 0.7013551495642654,
+        "baseline_mse": 0.7074110970200385,
+        "gain": 0.008560718769162201,
+        "validation_mse": 1.2730321049773885,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.1,
+          "2020": 0.1
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "generated"
+        ],
+        "active": [
+          "generated"
+        ],
+        "alpha": 0.001,
+        "drop_one_gain": {
+          "generated": 0.008560718769162238
+        },
+        "validation_drop_one_gain": {
+          "generated": 0.0
+        }
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.008560718769162201,
+        "raw_level": 0.01540406370493741,
+        "compact_one": -0.018935913607331267,
+        "dictionary_34": -0.04378266000333886,
+        "vix_level": -0.07943281174223382
+      }
+    },
+    {
+      "model": "july4b",
+      "task_id": "food-vix",
+      "mode": "free",
+      "kind": "forecast",
+      "has_external": true,
+      "completion": "[\"logabs\", \"add\", \"lag\", \"r\", 5, \"div\", \"ext\", 1]",
+      "input_tokens": 950,
+      "output_tokens": 26,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: 'logabs'",
+      "industry": "Food",
+      "status": "invalid",
+      "design_valid": false,
+      "active": false,
+      "near_dictionary": [],
+      "closest_dictionary": null,
+      "numeric_external_use": null,
+      "mentions_external": null,
+      "score": {
+        "mse": 0.7074110970200385,
+        "baseline_mse": 0.7074110970200385,
+        "gain": 0.0,
+        "validation_mse": 1.2730321049773885,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.1,
+          "2020": 0.1
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.0,
+        "raw_level": 0.006902434738393026,
+        "compact_one": -0.027734055828771753,
+        "dictionary_34": -0.05279534487227355,
+        "vix_level": -0.08875332274726411
+      }
+    },
+    {
+      "model": "july4b",
+      "task_id": "trans-raw",
+      "mode": "free",
+      "kind": "forecast",
+      "has_external": false,
+      "completion": "[\"logabs\", \"sub\", \"log_rv_5\", \"lag\", 1]",
+      "input_tokens": 920,
+      "output_tokens": 21,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: 'logabs'",
+      "industry": "Trans",
+      "status": "invalid",
+      "design_valid": false,
+      "active": false,
+      "near_dictionary": [],
+      "closest_dictionary": null,
+      "numeric_external_use": null,
+      "mentions_external": null,
+      "score": {
+        "mse": 0.6823187177018235,
+        "baseline_mse": 0.6823187177018235,
+        "gain": 0.0,
+        "validation_mse": 1.1311511382790036,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.03
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.0,
+        "raw_level": -0.020470688287844485,
+        "compact_one": -0.01575127342937055,
+        "dictionary_34": -0.07697277054595508
+      }
+    },
+    {
+      "model": "july4b",
+      "task_id": "trans-raw",
+      "mode": "hard",
+      "kind": "forecast",
+      "has_external": false,
+      "completion": "[\"logabs\",[\"sub\",[\"lag\",\"r\",5],[\"mean\",\"r\",5]]]",
+      "input_tokens": 920,
+      "output_tokens": 23,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "logabs(lag(r,5)-mean(r,5))",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "industry": "Trans",
+      "status": "scored",
+      "design_valid": true,
+      "active": true,
+      "near_dictionary": [],
+      "closest_dictionary": {
+        "name": "log_rv_10",
+        "signed_correlation": 0.34693139643155824,
+        "common_rows": 2769
+      },
+      "numeric_external_use": false,
+      "mentions_external": false,
+      "score": {
+        "mse": 0.6848015639020196,
+        "baseline_mse": 0.6823187177018235,
+        "gain": -0.0036388364202564194,
+        "validation_mse": 1.1300113333440416,
+        "validation_gain": 0.0010076504336070657,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.03
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "generated"
+        ],
+        "active": [
+          "generated"
+        ],
+        "alpha": 0.001,
+        "drop_one_gain": {
+          "generated": -0.003638836420256517
+        },
+        "validation_drop_one_gain": {
+          "generated": 0.001007650433607114
+        }
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": -0.0036388364202564194,
+        "raw_level": -0.024184014194190695,
+        "compact_one": -0.0194474261570472,
+        "dictionary_34": -0.08089169828704224
+      }
+    },
+    {
+      "model": "july4b",
+      "task_id": "trans-vix",
+      "mode": "hard",
+      "kind": "forecast",
+      "has_external": true,
+      "completion": "[\"logabs\",[\"add\",[\"mul\",\"r\",\"r\"],[\"lag\",\"ext\",10]]]",
+      "input_tokens": 953,
+      "output_tokens": 26,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": "logabs(r*r+lag(ext,10))",
+      "grammar_valid": true,
+      "probe_valid": true,
+      "error": null,
+      "industry": "Trans",
+      "status": "scored",
+      "design_valid": true,
+      "active": true,
+      "near_dictionary": [],
+      "closest_dictionary": {
+        "name": "market_log_rv_22",
+        "signed_correlation": 0.8555088751917892,
+        "common_rows": 2769
+      },
+      "numeric_external_use": true,
+      "mentions_external": true,
+      "score": {
+        "mse": 0.6540658879676952,
+        "baseline_mse": 0.6823187177018235,
+        "gain": 0.04140708586932673,
+        "validation_mse": 1.1399395506100496,
+        "validation_gain": -0.007769441265308874,
+        "validation_alpha_by_year": {
+          "2019": 0.01,
+          "2020": 0.03
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "generated"
+        ],
+        "active": [
+          "generated"
+        ],
+        "alpha": 0.001,
+        "drop_one_gain": {
+          "generated": 0.04140708586932679
+        },
+        "validation_drop_one_gain": {
+          "generated": -0.007769441265308871
+        }
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.04140708586932673,
+        "raw_level": 0.021784029129221283,
+        "compact_one": 0.02630802677139743,
+        "dictionary_34": -0.032378466557031915,
+        "vix_level": -0.11617047292345561
+      }
+    },
+    {
+      "model": "july4b",
+      "task_id": "trans-vix",
+      "mode": "free",
+      "kind": "forecast",
+      "has_external": true,
+      "completion": "[\"logabs\", \"add\", \"lag\", \"r\", 5, \"mul\", \"ext\", 0.01]",
+      "input_tokens": 953,
+      "output_tokens": 29,
+      "ended_eos": true,
+      "truncated": false,
+      "finish_reason": "eos",
+      "observed": true,
+      "expression": null,
+      "grammar_valid": false,
+      "probe_valid": false,
+      "error": "Unsupported operator or incorrect arity: 'logabs'",
+      "industry": "Trans",
+      "status": "invalid",
+      "design_valid": false,
+      "active": false,
+      "near_dictionary": [],
+      "closest_dictionary": null,
+      "numeric_external_use": null,
+      "mentions_external": null,
+      "score": {
+        "mse": 0.6823187177018235,
+        "baseline_mse": 0.6823187177018235,
+        "gain": 0.0,
+        "validation_mse": 1.1311511382790036,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.03
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001,
+        "drop_one_gain": {},
+        "validation_drop_one_gain": {}
+      },
+      "near_baseline": [],
+      "gain_vs_control": {
+        "starting": 0.0,
+        "raw_level": -0.020470688287844485,
+        "compact_one": -0.01575127342937055,
+        "dictionary_34": -0.07697277054595508,
+        "vix_level": -0.16438423075105457
+      }
+    }
+  ],
+  "controls": {
+    "Food": {
+      "starting": {
+        "mse": 0.7074110970200385,
+        "baseline_mse": 0.7074110970200385,
+        "gain": 0.0,
+        "validation_mse": 1.2730321049773885,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.1,
+          "2020": 0.1
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001
+      },
+      "raw_level": {
+        "mse": 0.7123278938194643,
+        "baseline_mse": 0.7074110970200385,
+        "gain": -0.00695040948627712,
+        "validation_mse": 1.275947001051704,
+        "validation_gain": -0.002289727072018577,
+        "validation_alpha_by_year": {
+          "2019": 0.03,
+          "2020": 0.1
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "raw_return"
+        ],
+        "active": [
+          "raw_return"
+        ],
+        "alpha": 0.001,
+        "drop_one_gain": {
+          "raw_return": -0.006950409486277155
+        },
+        "validation_drop_one_gain": {
+          "raw_return": -0.0022897270720185587
+        }
+      },
+      "compact_one": {
+        "mse": 0.6883211595528741,
+        "baseline_mse": 0.7074110970200385,
+        "gain": 0.026985634728633023,
+        "validation_mse": 1.1731431594918975,
+        "validation_gain": 0.07846537812749443,
+        "validation_alpha_by_year": {
+          "2019": 0.1,
+          "2020": 0.1
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "market_log_rv_5"
+        ],
+        "active": [
+          "market_log_rv_5"
+        ],
+        "alpha": 0.001
+      },
+      "dictionary_34": {
+        "mse": 0.6719360039589294,
+        "baseline_mse": 0.7074110970200385,
+        "gain": 0.0501477757566251,
+        "validation_mse": 0.9395365441860978,
+        "validation_gain": 0.2619694817494129,
+        "validation_alpha_by_year": {
+          "2019": 0.03,
+          "2020": 0.003
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 31,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "log_rv_2",
+          "log_rv_10",
+          "log_rv_66",
+          "log_rv_126",
+          "mean_return_1",
+          "mean_return_5",
+          "mean_return_22",
+          "mean_return_66",
+          "upside_log_rv_5",
+          "upside_log_rv_22",
+          "upside_log_rv_66",
+          "downside_log_rv_5",
+          "downside_log_rv_22",
+          "downside_log_rv_66",
+          "negative_fraction_5",
+          "max_abs_5",
+          "mean_abs_5",
+          "negative_fraction_22",
+          "max_abs_22",
+          "mean_abs_22",
+          "autocorr_10",
+          "autocorr_22",
+          "market_log_rv_1",
+          "market_log_rv_5",
+          "market_log_rv_22",
+          "residual_log_rv_5",
+          "residual_log_rv_22",
+          "market_corr_22",
+          "market_corr_66",
+          "market_mean_abs_5",
+          "market_mean_abs_22"
+        ],
+        "active": [
+          "log_rv_2",
+          "log_rv_10",
+          "log_rv_66",
+          "mean_return_1",
+          "mean_return_5",
+          "mean_return_22",
+          "upside_log_rv_5",
+          "downside_log_rv_5",
+          "downside_log_rv_22",
+          "negative_fraction_5",
+          "market_log_rv_1",
+          "market_log_rv_5",
+          "residual_log_rv_5",
+          "market_corr_66",
+          "market_mean_abs_5"
+        ],
+        "alpha": 0.03
+      },
+      "vix_level": {
+        "mse": 0.6497441451981242,
+        "baseline_mse": 0.7074110970200385,
+        "gain": 0.08151830253276449,
+        "validation_mse": 1.0199893875282278,
+        "validation_gain": 0.19877166998365314,
+        "validation_alpha_by_year": {
+          "2019": 0.1,
+          "2020": 0.1
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "vix_level"
+        ],
+        "active": [
+          "vix_level"
+        ],
+        "alpha": 0.001,
+        "drop_one_gain": {
+          "vix_level": 0.08151830253276446
+        },
+        "validation_drop_one_gain": {
+          "vix_level": 0.19877166998365314
+        }
+      }
+    },
+    "Trans": {
+      "starting": {
+        "mse": 0.6823187177018235,
+        "baseline_mse": 0.6823187177018235,
+        "gain": 0.0,
+        "validation_mse": 1.1311511382790036,
+        "validation_gain": 0.0,
+        "validation_alpha_by_year": {
+          "2019": 0.001,
+          "2020": 0.03
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 0,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22"
+        ],
+        "active": [],
+        "alpha": 0.001
+      },
+      "raw_level": {
+        "mse": 0.6686313732799365,
+        "baseline_mse": 0.6823187177018235,
+        "gain": 0.020060045352395584,
+        "validation_mse": 1.0724018871525558,
+        "validation_gain": 0.05193757857666326,
+        "validation_alpha_by_year": {
+          "2019": 0.003,
+          "2020": 0.01
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "raw_return"
+        ],
+        "active": [
+          "raw_return"
+        ],
+        "alpha": 0.001,
+        "drop_one_gain": {
+          "raw_return": 0.02006004535239564
+        },
+        "validation_drop_one_gain": {
+          "raw_return": 0.05193757857666322
+        }
+      },
+      "compact_one": {
+        "mse": 0.6717379889647443,
+        "baseline_mse": 0.6823187177018235,
+        "gain": 0.015507018146471263,
+        "validation_mse": 1.1045993065955892,
+        "validation_gain": 0.02347328379460567,
+        "validation_alpha_by_year": {
+          "2019": 0.01,
+          "2020": 0.03
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "market_log_rv_5"
+        ],
+        "active": [
+          "market_log_rv_5"
+        ],
+        "alpha": 0.001
+      },
+      "dictionary_34": {
+        "mse": 0.633552431744335,
+        "baseline_mse": 0.6823187177018235,
+        "gain": 0.07147141752426567,
+        "validation_mse": 1.0249214746064395,
+        "validation_gain": 0.09391288226451144,
+        "validation_alpha_by_year": {
+          "2019": 0.03,
+          "2020": 0.03
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 31,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "log_rv_2",
+          "log_rv_10",
+          "log_rv_66",
+          "log_rv_126",
+          "mean_return_1",
+          "mean_return_5",
+          "mean_return_22",
+          "mean_return_66",
+          "upside_log_rv_5",
+          "upside_log_rv_22",
+          "upside_log_rv_66",
+          "downside_log_rv_5",
+          "downside_log_rv_22",
+          "downside_log_rv_66",
+          "negative_fraction_5",
+          "max_abs_5",
+          "mean_abs_5",
+          "negative_fraction_22",
+          "max_abs_22",
+          "mean_abs_22",
+          "autocorr_10",
+          "autocorr_22",
+          "market_log_rv_1",
+          "market_log_rv_5",
+          "market_log_rv_22",
+          "residual_log_rv_5",
+          "residual_log_rv_22",
+          "market_corr_22",
+          "market_corr_66",
+          "market_mean_abs_5",
+          "market_mean_abs_22"
+        ],
+        "active": [
+          "log_rv_10",
+          "mean_return_5",
+          "mean_return_22",
+          "downside_log_rv_22",
+          "downside_log_rv_66",
+          "max_abs_22",
+          "market_log_rv_5",
+          "market_log_rv_22",
+          "market_mean_abs_5",
+          "market_mean_abs_22"
+        ],
+        "alpha": 0.1
+      },
+      "vix_level": {
+        "mse": 0.585991032583559,
+        "baseline_mse": 0.6823187177018235,
+        "gain": 0.14117696410661884,
+        "validation_mse": 0.9976939545005732,
+        "validation_gain": 0.11798351189521816,
+        "validation_alpha_by_year": {
+          "2019": 0.01,
+          "2020": 0.01
+        },
+        "n_eval": 748,
+        "evaluation_start": "2021-01-04",
+        "evaluation_end": "2023-12-21",
+        "n_added": 1,
+        "features": [
+          "log_rv_1",
+          "log_rv_5",
+          "log_rv_22",
+          "vix_level"
+        ],
+        "active": [
+          "vix_level"
+        ],
+        "alpha": 0.1,
+        "drop_one_gain": {
+          "vix_level": 0.1411769641066188
+        },
+        "validation_drop_one_gain": {
+          "vix_level": 0.11798351189521819
+        }
+      }
+    }
+  },
+  "groups": {
+    "april4b/free/translation": {
+      "assigned": 4,
+      "recorded_calls": 4,
+      "missing_calls": 0,
+      "grammar_valid": 0,
+      "probe_valid": 0,
+      "truncated": 0,
+      "numerically_correct": 0,
+      "probe_valid_but_incorrect": 0
+    },
+    "april4b/free/forecast": {
+      "assigned": 4,
+      "recorded_calls": 4,
+      "missing_calls": 0,
+      "grammar_valid": 0,
+      "probe_valid": 0,
+      "truncated": 0,
+      "resolved": 4,
+      "scored": 0,
+      "invalid_fallbacks": 4,
+      "active": 0,
+      "positive_gain_sets": 0,
+      "numerically_uses_vix": 0,
+      "distinct_from_dictionary": 0,
+      "mean_mse_resolved": 0.694864907360931,
+      "mean_gain_resolved": 0.0,
+      "mean_gain_assigned_with_baseline_fallback": 0.0
+    },
+    "april4b/hard/translation": {
+      "assigned": 4,
+      "recorded_calls": 4,
+      "missing_calls": 0,
+      "grammar_valid": 4,
+      "probe_valid": 4,
+      "truncated": 0,
+      "numerically_correct": 0,
+      "probe_valid_but_incorrect": 4
+    },
+    "april4b/hard/forecast": {
+      "assigned": 4,
+      "recorded_calls": 4,
+      "missing_calls": 0,
+      "grammar_valid": 4,
+      "probe_valid": 4,
+      "truncated": 0,
+      "resolved": 4,
+      "scored": 4,
+      "invalid_fallbacks": 0,
+      "active": 4,
+      "positive_gain_sets": 2,
+      "numerically_uses_vix": 0,
+      "distinct_from_dictionary": 4,
+      "mean_mse_resolved": 0.6935786199462445,
+      "mean_gain_resolved": 0.0018064125493362782,
+      "mean_gain_assigned_with_baseline_fallback": 0.0018064125493362782
+    },
+    "april8b/free/translation": {
+      "assigned": 4,
+      "recorded_calls": 4,
+      "missing_calls": 0,
+      "grammar_valid": 1,
+      "probe_valid": 1,
+      "truncated": 0,
+      "numerically_correct": 0,
+      "probe_valid_but_incorrect": 1
+    },
+    "april8b/free/forecast": {
+      "assigned": 4,
+      "recorded_calls": 4,
+      "missing_calls": 0,
+      "grammar_valid": 0,
+      "probe_valid": 0,
+      "truncated": 0,
+      "resolved": 4,
+      "scored": 0,
+      "invalid_fallbacks": 4,
+      "active": 0,
+      "positive_gain_sets": 0,
+      "numerically_uses_vix": 0,
+      "distinct_from_dictionary": 0,
+      "mean_mse_resolved": 0.694864907360931,
+      "mean_gain_resolved": 0.0,
+      "mean_gain_assigned_with_baseline_fallback": 0.0
+    },
+    "april8b/hard/translation": {
+      "assigned": 4,
+      "recorded_calls": 4,
+      "missing_calls": 0,
+      "grammar_valid": 4,
+      "probe_valid": 3,
+      "truncated": 0,
+      "numerically_correct": 1,
+      "probe_valid_but_incorrect": 2
+    },
+    "april8b/hard/forecast": {
+      "assigned": 4,
+      "recorded_calls": 4,
+      "missing_calls": 0,
+      "grammar_valid": 4,
+      "probe_valid": 4,
+      "truncated": 0,
+      "resolved": 4,
+      "scored": 4,
+      "invalid_fallbacks": 0,
+      "active": 4,
+      "positive_gain_sets": 1,
+      "numerically_uses_vix": 2,
+      "distinct_from_dictionary": 4,
+      "mean_mse_resolved": 0.6952339688898634,
+      "mean_gain_resolved": -0.0005969803681997732,
+      "mean_gain_assigned_with_baseline_fallback": -0.0005969803681997732
+    },
+    "july4b/free/translation": {
+      "assigned": 4,
+      "recorded_calls": 4,
+      "missing_calls": 0,
+      "grammar_valid": 1,
+      "probe_valid": 1,
+      "truncated": 0,
+      "numerically_correct": 0,
+      "probe_valid_but_incorrect": 1
+    },
+    "july4b/free/forecast": {
+      "assigned": 4,
+      "recorded_calls": 4,
+      "missing_calls": 0,
+      "grammar_valid": 0,
+      "probe_valid": 0,
+      "truncated": 0,
+      "resolved": 4,
+      "scored": 0,
+      "invalid_fallbacks": 4,
+      "active": 0,
+      "positive_gain_sets": 0,
+      "numerically_uses_vix": 0,
+      "distinct_from_dictionary": 0,
+      "mean_mse_resolved": 0.694864907360931,
+      "mean_gain_resolved": 0.0,
+      "mean_gain_assigned_with_baseline_fallback": 0.0
+    },
+    "july4b/hard/translation": {
+      "assigned": 4,
+      "recorded_calls": 4,
+      "missing_calls": 0,
+      "grammar_valid": 4,
+      "probe_valid": 4,
+      "truncated": 0,
+      "numerically_correct": 0,
+      "probe_valid_but_incorrect": 4
+    },
+    "july4b/hard/forecast": {
+      "assigned": 4,
+      "recorded_calls": 4,
+      "missing_calls": 0,
+      "grammar_valid": 4,
+      "probe_valid": 4,
+      "truncated": 0,
+      "resolved": 4,
+      "scored": 4,
+      "invalid_fallbacks": 0,
+      "active": 4,
+      "positive_gain_sets": 3,
+      "numerically_uses_vix": 2,
+      "distinct_from_dictionary": 4,
+      "mean_mse_resolved": 0.6868009419616152,
+      "mean_gain_resolved": 0.011734180089375823,
+      "mean_gain_assigned_with_baseline_fallback": 0.011734180089375823
+    }
+  },
+  "format_pairs": {
+    "april4b": {
+      "left": [
+        "april4b",
+        "free"
+      ],
+      "right": [
+        "april4b",
+        "hard"
+      ],
+      "tasks": {
+        "relative_magnitude": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "past_dispersion": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "external_change": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "standardized_spread": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "food-raw": {
+          "kind": "forecast",
+          "left": 0.0,
+          "right": 0.006741272788088559,
+          "right_minus_left": 0.006741272788088559
+        },
+        "food-vix": {
+          "kind": "forecast",
+          "left": 0.0,
+          "right": 0.0018252038622706968,
+          "right_minus_left": 0.0018252038622706968
+        },
+        "trans-raw": {
+          "kind": "forecast",
+          "left": 0.0,
+          "right": -8.448997751564491e-05,
+          "right_minus_left": -8.448997751564491e-05
+        },
+        "trans-vix": {
+          "kind": "forecast",
+          "left": 0.0,
+          "right": -0.0012563364754984985,
+          "right_minus_left": -0.0012563364754984985
+        }
+      },
+      "mean_right_minus_left": {
+        "translation": 0,
+        "forecast": 0.0018064125493362782
+      }
+    },
+    "april8b": {
+      "left": [
+        "april8b",
+        "free"
+      ],
+      "right": [
+        "april8b",
+        "hard"
+      ],
+      "tasks": {
+        "relative_magnitude": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "past_dispersion": {
+          "kind": "translation",
+          "left": false,
+          "right": true,
+          "right_minus_left": 1
+        },
+        "external_change": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "standardized_spread": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "food-raw": {
+          "kind": "forecast",
+          "left": 0.0,
+          "right": -5.548385628895147e-05,
+          "right_minus_left": -5.548385628895147e-05
+        },
+        "food-vix": {
+          "kind": "forecast",
+          "left": 0.0,
+          "right": 0.00615603732003156,
+          "right_minus_left": 0.00615603732003156
+        },
+        "trans-raw": {
+          "kind": "forecast",
+          "left": 0.0,
+          "right": -0.0019503201123882707,
+          "right_minus_left": -0.0019503201123882707
+        },
+        "trans-vix": {
+          "kind": "forecast",
+          "left": 0.0,
+          "right": -0.00653815482415343,
+          "right_minus_left": -0.00653815482415343
+        }
+      },
+      "mean_right_minus_left": {
+        "translation": 0.25,
+        "forecast": -0.0005969803681997732
+      }
+    },
+    "july4b": {
+      "left": [
+        "july4b",
+        "free"
+      ],
+      "right": [
+        "july4b",
+        "hard"
+      ],
+      "tasks": {
+        "relative_magnitude": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "past_dispersion": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "external_change": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "standardized_spread": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "food-raw": {
+          "kind": "forecast",
+          "left": 0.0,
+          "right": 0.0006077521392707785,
+          "right_minus_left": 0.0006077521392707785
+        },
+        "food-vix": {
+          "kind": "forecast",
+          "left": 0.0,
+          "right": 0.008560718769162201,
+          "right_minus_left": 0.008560718769162201
+        },
+        "trans-raw": {
+          "kind": "forecast",
+          "left": 0.0,
+          "right": -0.0036388364202564194,
+          "right_minus_left": -0.0036388364202564194
+        },
+        "trans-vix": {
+          "kind": "forecast",
+          "left": 0.0,
+          "right": 0.04140708586932673,
+          "right_minus_left": 0.04140708586932673
+        }
+      },
+      "mean_right_minus_left": {
+        "translation": 0,
+        "forecast": 0.011734180089375823
+      }
+    }
+  },
+  "april_size_pairs": {
+    "free": {
+      "left": [
+        "april4b",
+        "free"
+      ],
+      "right": [
+        "april8b",
+        "free"
+      ],
+      "tasks": {
+        "relative_magnitude": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "past_dispersion": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "external_change": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "standardized_spread": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "food-raw": {
+          "kind": "forecast",
+          "left": 0.0,
+          "right": 0.0,
+          "right_minus_left": 0.0
+        },
+        "food-vix": {
+          "kind": "forecast",
+          "left": 0.0,
+          "right": 0.0,
+          "right_minus_left": 0.0
+        },
+        "trans-raw": {
+          "kind": "forecast",
+          "left": 0.0,
+          "right": 0.0,
+          "right_minus_left": 0.0
+        },
+        "trans-vix": {
+          "kind": "forecast",
+          "left": 0.0,
+          "right": 0.0,
+          "right_minus_left": 0.0
+        }
+      },
+      "mean_right_minus_left": {
+        "translation": 0,
+        "forecast": 0.0
+      }
+    },
+    "hard": {
+      "left": [
+        "april4b",
+        "hard"
+      ],
+      "right": [
+        "april8b",
+        "hard"
+      ],
+      "tasks": {
+        "relative_magnitude": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "past_dispersion": {
+          "kind": "translation",
+          "left": false,
+          "right": true,
+          "right_minus_left": 1
+        },
+        "external_change": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "standardized_spread": {
+          "kind": "translation",
+          "left": false,
+          "right": false,
+          "right_minus_left": 0
+        },
+        "food-raw": {
+          "kind": "forecast",
+          "left": 0.006741272788088559,
+          "right": -5.548385628895147e-05,
+          "right_minus_left": -0.006796756644377511
+        },
+        "food-vix": {
+          "kind": "forecast",
+          "left": 0.0018252038622706968,
+          "right": 0.00615603732003156,
+          "right_minus_left": 0.004330833457760863
+        },
+        "trans-raw": {
+          "kind": "forecast",
+          "left": -8.448997751564491e-05,
+          "right": -0.0019503201123882707,
+          "right_minus_left": -0.0018658301348726258
+        },
+        "trans-vix": {
+          "kind": "forecast",
+          "left": -0.0012563364754984985,
+          "right": -0.00653815482415343,
+          "right_minus_left": -0.005281818348654932
+        }
+      },
+      "mean_right_minus_left": {
+        "translation": 0.25,
+        "forecast": -0.0024033929175360513
+      }
+    }
+  }
+}

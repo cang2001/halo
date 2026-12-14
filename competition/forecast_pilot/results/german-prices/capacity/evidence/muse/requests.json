@@ -1,0 +1,150 @@
+{
+  "experiment": "german_capacity_v1",
+  "models": [
+    {
+      "label": "muse30b",
+      "hub_id": "meta-models/Muse-Glimmer-30B",
+      "revision": "1297fd7dfeac4598948a5d15886968435c81c2b7"
+    }
+  ],
+  "seed": 0,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "sampling": {
+    "do_sample": false,
+    "num_beams": 1,
+    "repetition_penalty": 1.0,
+    "max_new_tokens": 80
+  },
+  "tasks": [
+    {
+      "id": "fixed_scarcity",
+      "kind": "forecast",
+      "has_external": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return one compact JSON expression. A leaf is a quoted input name. A unary array starts with abs or logabs (log of absolute value plus 1e-12), followed by its argument. A binary array starts with add, sub, mul or div followed by its two arguments in order. A window array starts with lag, mean, std or zscore, followed by its argument and an integer from 2,5,10,22. Windows end at this delivery-hour slot and std uses the population definition. Nest at most three operators along a path. Reply with the expression alone."
+        },
+        {
+          "role": "user",
+          "content": "Predict each of tomorrow's 24 German day-ahead auction prices, EUR/MWh, at noon Europe/Berlin today. The target for the correction is realized price minus the published LEAR ensemble forecast. The inputs r (Amprion regional load forecast in MW) and market (total wind and solar forecast in MW across Amprion, TenneT and 50Hertz) cover different areas. Tomorrow's forecast profiles are known together. The sparse correction can already fit levels, lags, hourly changes, the load-renewables product, their squared difference and ratio, and the level and asinh of an external input when available. A simple correction can abstain. Invent one feature that may explain a remaining error under a two-slope cap. Look for a condition under which the expected supply-demand balance changes the price response.\nAvailable external input and model diagnostics\next counts distinct reported German generation outages active at 10:00 Europe/Berlin on the day before delivery, two hours before the auction and the same for all 24 delivery slots. Distinct EEX generation outage event IDs across reporting units, planned and unplanned. Source: https://doi.org/10.5281/zenodo.15204429 Earlier model diagnostics: {\"2016_validation_MSE\":52.9301,\"active_predictors\":[],\"mean_error_by_six_hour_band\":{\"00-05\":0.1824,\"06-11\":0.7975,\"12-17\":1.6962,\"18-23\":0.3476},\"input_summaries\":{\"r\":{\"median\":21124.5,\"p10\":16624.425,\"p90\":25934.925,\"coverage\":1.0,\"correlation_with_validation_error\":0.1592},\"market\":{\"median\":9511.1178,\"p10\":3282.2036,\"p90\":23052.627,\"coverage\":1.0,\"correlation_with_validation_error\":-0.4347},\"ext\":{\"median\":82.0,\"p10\":72.0,\"p90\":99.1,\"coverage\":1.0,\"correlation_with_validation_error\":0.0829}}}"
+        }
+      ],
+      "messages_sha256": "fa2e3a68a2a3add325a53b08e542c0fc9f6d95339a5d5d4d01dbdaa97edfb37a"
+    },
+    {
+      "id": "revised_scarcity",
+      "kind": "forecast",
+      "has_external": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return one compact JSON expression. A leaf is a quoted input name. A unary array starts with abs or logabs (log of absolute value plus 1e-12), followed by its argument. A binary array starts with add, sub, mul or div followed by its two arguments in order. A window array starts with lag, mean, std or zscore, followed by its argument and an integer from 2,5,10,22. Windows end at this delivery-hour slot and std uses the population definition. Nest at most three operators along a path. Reply with the expression alone."
+        },
+        {
+          "role": "user",
+          "content": "Predict each of tomorrow's 24 German day-ahead auction prices, EUR/MWh, at noon Europe/Berlin today. The target for the correction is realized price minus the published LEAR ensemble forecast. The inputs r (Amprion regional load forecast in MW) and market (total wind and solar forecast in MW across Amprion, TenneT and 50Hertz) cover different areas. Tomorrow's forecast profiles are known together. The sparse correction can already fit levels, lags, hourly changes, the load-renewables product, their squared difference and ratio, and the level and asinh of an external input when available. A simple correction can abstain. Invent one feature that may explain a remaining error under a two-slope cap. Look for a condition under which the expected supply-demand balance changes the price response.\nAvailable external input and model diagnostics\next counts distinct reported German generation outages active at 10:00 Europe/Berlin on the day before delivery, two hours before the auction and the same for all 24 delivery slots. Distinct EEX generation outage event IDs across reporting units, planned and unplanned. Source: https://doi.org/10.5281/zenodo.15204429 Earlier model diagnostics: {\"2016_validation_MSE\":52.9301,\"active_predictors\":[],\"mean_error_by_six_hour_band\":{\"00-05\":0.1824,\"06-11\":0.7975,\"12-17\":1.6962,\"18-23\":0.3476},\"input_summaries\":{\"r\":{\"median\":21124.5,\"p10\":16624.425,\"p90\":25934.925,\"coverage\":1.0,\"correlation_with_validation_error\":0.1592},\"market\":{\"median\":9511.1178,\"p10\":3282.2036,\"p90\":23052.627,\"coverage\":1.0,\"correlation_with_validation_error\":-0.4347},\"ext\":{\"median\":82.0,\"p10\":72.0,\"p90\":99.1,\"coverage\":1.0,\"correlation_with_validation_error\":0.0829}}}\n\nUnder what hourly conditions could the same forecast have a different effect on price? Invent a feature for one such mechanism. The outage count is constant within each delivery day. Add or subtract quantities only when their units make sense together. Before replying, simplify your formula and imagine two plausible delivery hours with different values. If it collapses to a constant, a copy, or a weighted sum of the listed predictors, redesign it. If you rely on an absolute value for a change of slope, check that its argument can change sign. Choose denominators and rolling scales that are nonzero for most hours. Check the allowed names, argument counts, windows and depth. Return just the compact JSON expression."
+        }
+      ],
+      "messages_sha256": "815c0448081afbd7732a55aa21c7ae625da481844f9a928fe97067e779aac15c"
+    },
+    {
+      "id": "fixed_ramps",
+      "kind": "forecast",
+      "has_external": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return one compact JSON expression. A leaf is a quoted input name. A unary array starts with abs or logabs (log of absolute value plus 1e-12), followed by its argument. A binary array starts with add, sub, mul or div followed by its two arguments in order. A window array starts with lag, mean, std or zscore, followed by its argument and an integer from 2,5,10,22. Windows end at this delivery-hour slot and std uses the population definition. Nest at most three operators along a path. Reply with the expression alone."
+        },
+        {
+          "role": "user",
+          "content": "Predict each of tomorrow's 24 German day-ahead auction prices, EUR/MWh, at noon Europe/Berlin today. The target for the correction is realized price minus the published LEAR ensemble forecast. The inputs r (Amprion regional load forecast in MW) and market (total wind and solar forecast in MW across Amprion, TenneT and 50Hertz) cover different areas. Tomorrow's forecast profiles are known together. The sparse correction can already fit levels, lags, hourly changes, the load-renewables product, their squared difference and ratio, and the level and asinh of an external input when available. A simple correction can abstain. Invent one feature that may explain a remaining error under a two-slope cap. Look for a change in the hourly profile that a regression on separate levels tends to miss.\nAvailable external input and model diagnostics\next counts distinct reported German generation outages active at 10:00 Europe/Berlin on the day before delivery, two hours before the auction and the same for all 24 delivery slots. Distinct EEX generation outage event IDs across reporting units, planned and unplanned. Source: https://doi.org/10.5281/zenodo.15204429 Earlier model diagnostics: {\"2016_validation_MSE\":52.9301,\"active_predictors\":[],\"mean_error_by_six_hour_band\":{\"00-05\":0.1824,\"06-11\":0.7975,\"12-17\":1.6962,\"18-23\":0.3476},\"input_summaries\":{\"r\":{\"median\":21124.5,\"p10\":16624.425,\"p90\":25934.925,\"coverage\":1.0,\"correlation_with_validation_error\":0.1592},\"market\":{\"median\":9511.1178,\"p10\":3282.2036,\"p90\":23052.627,\"coverage\":1.0,\"correlation_with_validation_error\":-0.4347},\"ext\":{\"median\":82.0,\"p10\":72.0,\"p90\":99.1,\"coverage\":1.0,\"correlation_with_validation_error\":0.0829}}}"
+        }
+      ],
+      "messages_sha256": "4d88876f70ff98a850c6a2938485761d958cf31ed7090aba014e9e161d0d6bf4"
+    },
+    {
+      "id": "revised_ramps",
+      "kind": "forecast",
+      "has_external": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return one compact JSON expression. A leaf is a quoted input name. A unary array starts with abs or logabs (log of absolute value plus 1e-12), followed by its argument. A binary array starts with add, sub, mul or div followed by its two arguments in order. A window array starts with lag, mean, std or zscore, followed by its argument and an integer from 2,5,10,22. Windows end at this delivery-hour slot and std uses the population definition. Nest at most three operators along a path. Reply with the expression alone."
+        },
+        {
+          "role": "user",
+          "content": "Predict each of tomorrow's 24 German day-ahead auction prices, EUR/MWh, at noon Europe/Berlin today. The target for the correction is realized price minus the published LEAR ensemble forecast. The inputs r (Amprion regional load forecast in MW) and market (total wind and solar forecast in MW across Amprion, TenneT and 50Hertz) cover different areas. Tomorrow's forecast profiles are known together. The sparse correction can already fit levels, lags, hourly changes, the load-renewables product, their squared difference and ratio, and the level and asinh of an external input when available. A simple correction can abstain. Invent one feature that may explain a remaining error under a two-slope cap. Look for a change in the hourly profile that a regression on separate levels tends to miss.\nAvailable external input and model diagnostics\next counts distinct reported German generation outages active at 10:00 Europe/Berlin on the day before delivery, two hours before the auction and the same for all 24 delivery slots. Distinct EEX generation outage event IDs across reporting units, planned and unplanned. Source: https://doi.org/10.5281/zenodo.15204429 Earlier model diagnostics: {\"2016_validation_MSE\":52.9301,\"active_predictors\":[],\"mean_error_by_six_hour_band\":{\"00-05\":0.1824,\"06-11\":0.7975,\"12-17\":1.6962,\"18-23\":0.3476},\"input_summaries\":{\"r\":{\"median\":21124.5,\"p10\":16624.425,\"p90\":25934.925,\"coverage\":1.0,\"correlation_with_validation_error\":0.1592},\"market\":{\"median\":9511.1178,\"p10\":3282.2036,\"p90\":23052.627,\"coverage\":1.0,\"correlation_with_validation_error\":-0.4347},\"ext\":{\"median\":82.0,\"p10\":72.0,\"p90\":99.1,\"coverage\":1.0,\"correlation_with_validation_error\":0.0829}}}\n\nUnder what hourly conditions could the same forecast have a different effect on price? Invent a feature for one such mechanism. The outage count is constant within each delivery day. Add or subtract quantities only when their units make sense together. Before replying, simplify your formula and imagine two plausible delivery hours with different values. If it collapses to a constant, a copy, or a weighted sum of the listed predictors, redesign it. If you rely on an absolute value for a change of slope, check that its argument can change sign. Choose denominators and rolling scales that are nonzero for most hours. Check the allowed names, argument counts, windows and depth. Return just the compact JSON expression."
+        }
+      ],
+      "messages_sha256": "30fb08b74e9deb8010151b865ea1abe4d07350543ed475d467d13e7335992b59"
+    },
+    {
+      "id": "fixed_regime",
+      "kind": "forecast",
+      "has_external": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return one compact JSON expression. A leaf is a quoted input name. A unary array starts with abs or logabs (log of absolute value plus 1e-12), followed by its argument. A binary array starts with add, sub, mul or div followed by its two arguments in order. A window array starts with lag, mean, std or zscore, followed by its argument and an integer from 2,5,10,22. Windows end at this delivery-hour slot and std uses the population definition. Nest at most three operators along a path. Reply with the expression alone."
+        },
+        {
+          "role": "user",
+          "content": "Predict each of tomorrow's 24 German day-ahead auction prices, EUR/MWh, at noon Europe/Berlin today. The target for the correction is realized price minus the published LEAR ensemble forecast. The inputs r (Amprion regional load forecast in MW) and market (total wind and solar forecast in MW across Amprion, TenneT and 50Hertz) cover different areas. Tomorrow's forecast profiles are known together. The sparse correction can already fit levels, lags, hourly changes, the load-renewables product, their squared difference and ratio, and the level and asinh of an external input when available. A simple correction can abstain. Invent one feature that may explain a remaining error under a two-slope cap. Look for a regime in which a similar forecast input has a different implication for price.\nAvailable external input and model diagnostics\next counts distinct reported German generation outages active at 10:00 Europe/Berlin on the day before delivery, two hours before the auction and the same for all 24 delivery slots. Distinct EEX generation outage event IDs across reporting units, planned and unplanned. Source: https://doi.org/10.5281/zenodo.15204429 Earlier model diagnostics: {\"2016_validation_MSE\":52.9301,\"active_predictors\":[],\"mean_error_by_six_hour_band\":{\"00-05\":0.1824,\"06-11\":0.7975,\"12-17\":1.6962,\"18-23\":0.3476},\"input_summaries\":{\"r\":{\"median\":21124.5,\"p10\":16624.425,\"p90\":25934.925,\"coverage\":1.0,\"correlation_with_validation_error\":0.1592},\"market\":{\"median\":9511.1178,\"p10\":3282.2036,\"p90\":23052.627,\"coverage\":1.0,\"correlation_with_validation_error\":-0.4347},\"ext\":{\"median\":82.0,\"p10\":72.0,\"p90\":99.1,\"coverage\":1.0,\"correlation_with_validation_error\":0.0829}}}"
+        }
+      ],
+      "messages_sha256": "0ce5a6f53508ba4be604807f61a0246fbcdc1d8694e9afb8a90f0636df2943d2"
+    },
+    {
+      "id": "revised_regime",
+      "kind": "forecast",
+      "has_external": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Return one compact JSON expression. A leaf is a quoted input name. A unary array starts with abs or logabs (log of absolute value plus 1e-12), followed by its argument. A binary array starts with add, sub, mul or div followed by its two arguments in order. A window array starts with lag, mean, std or zscore, followed by its argument and an integer from 2,5,10,22. Windows end at this delivery-hour slot and std uses the population definition. Nest at most three operators along a path. Reply with the expression alone."
+        },
+        {
+          "role": "user",
+          "content": "Predict each of tomorrow's 24 German day-ahead auction prices, EUR/MWh, at noon Europe/Berlin today. The target for the correction is realized price minus the published LEAR ensemble forecast. The inputs r (Amprion regional load forecast in MW) and market (total wind and solar forecast in MW across Amprion, TenneT and 50Hertz) cover different areas. Tomorrow's forecast profiles are known together. The sparse correction can already fit levels, lags, hourly changes, the load-renewables product, their squared difference and ratio, and the level and asinh of an external input when available. A simple correction can abstain. Invent one feature that may explain a remaining error under a two-slope cap. Look for a regime in which a similar forecast input has a different implication for price.\nAvailable external input and model diagnostics\next counts distinct reported German generation outages active at 10:00 Europe/Berlin on the day before delivery, two hours before the auction and the same for all 24 delivery slots. Distinct EEX generation outage event IDs across reporting units, planned and unplanned. Source: https://doi.org/10.5281/zenodo.15204429 Earlier model diagnostics: {\"2016_validation_MSE\":52.9301,\"active_predictors\":[],\"mean_error_by_six_hour_band\":{\"00-05\":0.1824,\"06-11\":0.7975,\"12-17\":1.6962,\"18-23\":0.3476},\"input_summaries\":{\"r\":{\"median\":21124.5,\"p10\":16624.425,\"p90\":25934.925,\"coverage\":1.0,\"correlation_with_validation_error\":0.1592},\"market\":{\"median\":9511.1178,\"p10\":3282.2036,\"p90\":23052.627,\"coverage\":1.0,\"correlation_with_validation_error\":-0.4347},\"ext\":{\"median\":82.0,\"p10\":72.0,\"p90\":99.1,\"coverage\":1.0,\"correlation_with_validation_error\":0.0829}}}\n\nUnder what hourly conditions could the same forecast have a different effect on price? Invent a feature for one such mechanism. The outage count is constant within each delivery day. Add or subtract quantities only when their units make sense together. Before replying, simplify your formula and imagine two plausible delivery hours with different values. If it collapses to a constant, a copy, or a weighted sum of the listed predictors, redesign it. If you rely on an absolute value for a change of slope, check that its argument can change sign. Choose denominators and rolling scales that are nonzero for most hours. Check the allowed names, argument counts, windows and depth. Return just the compact JSON expression."
+        }
+      ],
+      "messages_sha256": "8fb3bec081c7f255881af63c3fdc7588f16e8dd6d5ca42c40270294424c9d114"
+    }
+  ],
+  "order": [
+    {
+      "model": "muse30b",
+      "task_id": "fixed_scarcity",
+      "mode": "hard"
+    },
+    {
+      "model": "muse30b",
+      "task_id": "revised_scarcity",
+      "mode": "hard"
+    },
+    {
+      "model": "muse30b",
+      "task_id": "fixed_ramps",
+      "mode": "hard"
+    },
+    {
+      "model": "muse30b",
+      "task_id": "revised_ramps",
+      "mode": "hard"
+    },
+    {
+      "model": "muse30b",
+      "task_id": "fixed_regime",
+      "mode": "hard"
+    },
+    {
+      "model": "muse30b",
+      "task_id": "revised_regime",
+      "mode": "hard"
+    }
+  ]
+}

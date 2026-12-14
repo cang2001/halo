@@ -1,0 +1,659 @@
+{
+  "method": "Independent replay from archived daily losses with 10,000 paired 28-day block resamples.",
+  "arms": {
+    "fixed": {
+      "all_checked_metrics_reproduced": true,
+      "bitwise_identical_for_all_checked_scalars": false,
+      "diagnostics": {
+        "checks": 396,
+        "exactly_equal": 324,
+        "max_abs_difference": 1.4210854715202004e-14
+      },
+      "relative_and_absolute_tolerance": 1e-12,
+      "summary": {
+        "cap2": {
+          "all_conditions_hold": false,
+          "pooled_comparisons": {
+            "classical_vs_corrected_control": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_classical": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_corrected_control_bank": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_same_source_control": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_unadjusted_lear": {
+              "mae": {
+                "gain": 0.018868216347908584,
+                "lower": -0.015878030180768006,
+                "undefined_draws": 0,
+                "upper": 0.04431936179653368
+              },
+              "mse": {
+                "gain": 0.11797393380342303,
+                "lower": 0.07864662378657983,
+                "undefined_draws": 0,
+                "upper": 0.15077932936162936
+              }
+            }
+          },
+          "primary_fold_mse_gain": [
+            0.0,
+            0.0
+          ],
+          "primary_pooled": {
+            "mae": {
+              "gain": 0.0,
+              "lower": 0.0,
+              "undefined_draws": 0,
+              "upper": 0.0
+            },
+            "mse": {
+              "gain": 0.0,
+              "lower": 0.0,
+              "undefined_draws": 0,
+              "upper": 0.0
+            }
+          },
+          "refit_correction_slopes": {
+            "raw": [
+              2,
+              2
+            ]
+          },
+          "same_source_control": "raw",
+          "selected": {
+            "classical": "raw",
+            "corrected_control": "raw",
+            "qwen": "raw"
+          }
+        },
+        "exact2": {
+          "all_conditions_hold": false,
+          "pooled_comparisons": {
+            "classical_vs_corrected_control": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_classical": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_corrected_control_bank": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_same_source_control": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_unadjusted_lear": {
+              "mae": {
+                "gain": 0.018868216347908584,
+                "lower": -0.015878030180768006,
+                "undefined_draws": 0,
+                "upper": 0.04431936179653368
+              },
+              "mse": {
+                "gain": 0.11797393380342303,
+                "lower": 0.07864662378657983,
+                "undefined_draws": 0,
+                "upper": 0.15077932936162936
+              }
+            }
+          },
+          "primary_fold_mse_gain": [
+            0.0,
+            0.0
+          ],
+          "primary_pooled": {
+            "mae": {
+              "gain": 0.0,
+              "lower": 0.0,
+              "undefined_draws": 0,
+              "upper": 0.0
+            },
+            "mse": {
+              "gain": 0.0,
+              "lower": 0.0,
+              "undefined_draws": 0,
+              "upper": 0.0
+            }
+          },
+          "refit_correction_slopes": {
+            "raw": [
+              2,
+              2
+            ]
+          },
+          "same_source_control": "raw",
+          "selected": {
+            "classical": "raw",
+            "corrected_control": "raw",
+            "qwen": "raw"
+          }
+        },
+        "unrestricted": {
+          "all_conditions_hold": false,
+          "pooled_comparisons": {
+            "classical_vs_corrected_control": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_classical": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_corrected_control_bank": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_same_source_control": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_unadjusted_lear": {
+              "mae": {
+                "gain": 0.03742396815191451,
+                "lower": -0.006130588179476998,
+                "undefined_draws": 0,
+                "upper": 0.08010434306774393
+              },
+              "mse": {
+                "gain": 0.1436310523485177,
+                "lower": 0.008112183254327495,
+                "undefined_draws": 0,
+                "upper": 0.25798111365466186
+              }
+            }
+          },
+          "primary_fold_mse_gain": [
+            0.0,
+            0.0
+          ],
+          "primary_pooled": {
+            "mae": {
+              "gain": 0.0,
+              "lower": 0.0,
+              "undefined_draws": 0,
+              "upper": 0.0
+            },
+            "mse": {
+              "gain": 0.0,
+              "lower": 0.0,
+              "undefined_draws": 0,
+              "upper": 0.0
+            }
+          },
+          "refit_correction_slopes": {
+            "source_1/enriched": [
+              13,
+              13
+            ]
+          },
+          "same_source_control": "source_1/enriched",
+          "selected": {
+            "classical": "source_1/enriched",
+            "corrected_control": "source_1/enriched",
+            "qwen": "source_1/enriched"
+          }
+        }
+      }
+    },
+    "revised": {
+      "all_checked_metrics_reproduced": true,
+      "bitwise_identical_for_all_checked_scalars": false,
+      "diagnostics": {
+        "checks": 396,
+        "exactly_equal": 324,
+        "max_abs_difference": 1.4210854715202004e-14
+      },
+      "relative_and_absolute_tolerance": 1e-12,
+      "summary": {
+        "cap2": {
+          "all_conditions_hold": false,
+          "pooled_comparisons": {
+            "classical_vs_corrected_control": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_classical": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_corrected_control_bank": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_same_source_control": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_unadjusted_lear": {
+              "mae": {
+                "gain": 0.018868216347908584,
+                "lower": -0.015878030180768006,
+                "undefined_draws": 0,
+                "upper": 0.04431936179653368
+              },
+              "mse": {
+                "gain": 0.11797393380342303,
+                "lower": 0.07864662378657983,
+                "undefined_draws": 0,
+                "upper": 0.15077932936162936
+              }
+            }
+          },
+          "primary_fold_mse_gain": [
+            0.0,
+            0.0
+          ],
+          "primary_pooled": {
+            "mae": {
+              "gain": 0.0,
+              "lower": 0.0,
+              "undefined_draws": 0,
+              "upper": 0.0
+            },
+            "mse": {
+              "gain": 0.0,
+              "lower": 0.0,
+              "undefined_draws": 0,
+              "upper": 0.0
+            }
+          },
+          "refit_correction_slopes": {
+            "raw": [
+              2,
+              2
+            ]
+          },
+          "same_source_control": "raw",
+          "selected": {
+            "classical": "raw",
+            "corrected_control": "raw",
+            "qwen": "raw"
+          }
+        },
+        "exact2": {
+          "all_conditions_hold": false,
+          "pooled_comparisons": {
+            "classical_vs_corrected_control": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_classical": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_corrected_control_bank": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_same_source_control": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_unadjusted_lear": {
+              "mae": {
+                "gain": 0.018868216347908584,
+                "lower": -0.015878030180768006,
+                "undefined_draws": 0,
+                "upper": 0.04431936179653368
+              },
+              "mse": {
+                "gain": 0.11797393380342303,
+                "lower": 0.07864662378657983,
+                "undefined_draws": 0,
+                "upper": 0.15077932936162936
+              }
+            }
+          },
+          "primary_fold_mse_gain": [
+            0.0,
+            0.0
+          ],
+          "primary_pooled": {
+            "mae": {
+              "gain": 0.0,
+              "lower": 0.0,
+              "undefined_draws": 0,
+              "upper": 0.0
+            },
+            "mse": {
+              "gain": 0.0,
+              "lower": 0.0,
+              "undefined_draws": 0,
+              "upper": 0.0
+            }
+          },
+          "refit_correction_slopes": {
+            "raw": [
+              2,
+              2
+            ]
+          },
+          "same_source_control": "raw",
+          "selected": {
+            "classical": "raw",
+            "corrected_control": "raw",
+            "qwen": "raw"
+          }
+        },
+        "unrestricted": {
+          "all_conditions_hold": false,
+          "pooled_comparisons": {
+            "classical_vs_corrected_control": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_classical": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_corrected_control_bank": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_same_source_control": {
+              "mae": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              },
+              "mse": {
+                "gain": 0.0,
+                "lower": 0.0,
+                "undefined_draws": 0,
+                "upper": 0.0
+              }
+            },
+            "qwen_vs_unadjusted_lear": {
+              "mae": {
+                "gain": 0.03742396815191451,
+                "lower": -0.006130588179476998,
+                "undefined_draws": 0,
+                "upper": 0.08010434306774393
+              },
+              "mse": {
+                "gain": 0.1436310523485177,
+                "lower": 0.008112183254327495,
+                "undefined_draws": 0,
+                "upper": 0.25798111365466186
+              }
+            }
+          },
+          "primary_fold_mse_gain": [
+            0.0,
+            0.0
+          ],
+          "primary_pooled": {
+            "mae": {
+              "gain": 0.0,
+              "lower": 0.0,
+              "undefined_draws": 0,
+              "upper": 0.0
+            },
+            "mse": {
+              "gain": 0.0,
+              "lower": 0.0,
+              "undefined_draws": 0,
+              "upper": 0.0
+            }
+          },
+          "refit_correction_slopes": {
+            "source_1/enriched": [
+              13,
+              13
+            ]
+          },
+          "same_source_control": "source_1/enriched",
+          "selected": {
+            "classical": "source_1/enriched",
+            "corrected_control": "source_1/enriched",
+            "qwen": "source_1/enriched"
+          }
+        }
+      }
+    }
+  }
+}

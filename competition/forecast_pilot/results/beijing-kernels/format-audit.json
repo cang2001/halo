@@ -1,0 +1,497 @@
+{
+  "experiment": "beijing_kernel_generation_v1",
+  "requests_sha256": "235671654b8e928c0296a2cef4512cdbe119f37d2a17afbe88307a25e51407eb",
+  "trace_sha256": "bc5ba4e18d7e2e6adf937c7f7f1f52ccf9c1db869daa05354347673266079e56",
+  "cells": {
+    "forecast/selection/101/document": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": true,
+      "outer_shape": true,
+      "valid": false,
+      "error": "The selection arm accepts library references only.",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": null
+    },
+    "forecast/construction/101/document": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": true,
+      "outer_shape": true,
+      "valid": true,
+      "error": null,
+      "expanded": [
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "rbf",
+              [
+                "pm",
+                "last"
+              ],
+              1.2
+            ],
+            [
+              "rbf",
+              [
+                "wind",
+                "last"
+              ],
+              0.8
+            ]
+          ],
+          50
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            [
+              "sub",
+              "temp",
+              "dew"
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "last"
+            ],
+            1.5
+          ],
+          75
+        ]
+      ],
+      "new_kernel": true,
+      "faithful": null
+    },
+    "forecast/construction/202/document": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": true,
+      "outer_shape": true,
+      "valid": true,
+      "error": null,
+      "expanded": [
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "rbf",
+              [
+                "pm",
+                "last"
+              ],
+              1.2
+            ],
+            [
+              "rbf",
+              [
+                "wind",
+                "last"
+              ],
+              0.8
+            ]
+          ],
+          50
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            [
+              "sub",
+              "temp",
+              "dew"
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "last"
+            ],
+            1.5
+          ],
+          75
+        ]
+      ],
+      "new_kernel": true,
+      "faithful": null
+    },
+    "forecast/selection/202/document": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": true,
+      "outer_shape": true,
+      "valid": false,
+      "error": "The selection arm accepts library references only.",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": null
+    },
+    "forecast/selection/303/document": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": true,
+      "outer_shape": true,
+      "valid": false,
+      "error": "The selection arm accepts library references only.",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": null
+    },
+    "forecast/construction/303/document": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": true,
+      "outer_shape": true,
+      "valid": true,
+      "error": null,
+      "expanded": [
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "rbf",
+              [
+                "pm",
+                "last"
+              ],
+              1.2
+            ],
+            [
+              "rbf",
+              [
+                "wind",
+                "last"
+              ],
+              0.8
+            ]
+          ],
+          50
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            [
+              "sub",
+              "temp",
+              "dew"
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "peak"
+            ],
+            1.5
+          ],
+          75
+        ]
+      ],
+      "new_kernel": true,
+      "faithful": null
+    },
+    "forecast/construction/404/document": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": true,
+      "outer_shape": true,
+      "valid": false,
+      "error": "Expected an expanded value or kernel feature with its declared arguments and quartile.",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": null
+    },
+    "forecast/selection/404/document": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": true,
+      "outer_shape": true,
+      "valid": false,
+      "error": "The selection arm accepts library references only.",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": null
+    },
+    "forecast/selection/505/document": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": true,
+      "outer_shape": true,
+      "valid": false,
+      "error": "The selection arm accepts library references only.",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": null
+    },
+    "forecast/construction/505/document": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": true,
+      "outer_shape": true,
+      "valid": true,
+      "error": null,
+      "expanded": [
+        [
+          "kernel",
+          [
+            "product",
+            [
+              "rbf",
+              [
+                "pm",
+                "last"
+              ],
+              1.2
+            ],
+            [
+              "rbf",
+              [
+                "wind",
+                "last"
+              ],
+              1.0
+            ]
+          ],
+          50
+        ],
+        [
+          "value",
+          [
+            "mul",
+            "pm",
+            [
+              "sub",
+              "temp",
+              "dew"
+            ]
+          ]
+        ],
+        [
+          "kernel",
+          [
+            "rbf",
+            [
+              "pm",
+              "last"
+            ],
+            1.5
+          ],
+          75
+        ]
+      ],
+      "new_kernel": true,
+      "faithful": null
+    },
+    "format/selection/1101/simple": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": false,
+      "outer_shape": false,
+      "valid": false,
+      "error": "Extra data: line 1 column 39 (char 38)",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": false
+    },
+    "format/selection/1101/document": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": true,
+      "outer_shape": true,
+      "valid": false,
+      "error": "The selection arm accepts library references only.",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": false
+    },
+    "format/construction/1101/simple": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": false,
+      "outer_shape": false,
+      "valid": false,
+      "error": "Extra data: line 1 column 34 (char 33)",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": false
+    },
+    "format/construction/1101/document": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": true,
+      "outer_shape": true,
+      "valid": false,
+      "error": "Expected an expanded value or kernel feature with its declared arguments and quartile.",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": false
+    },
+    "format/selection/1202/document": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": true,
+      "outer_shape": true,
+      "valid": false,
+      "error": "The selection arm accepts library references only.",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": false
+    },
+    "format/selection/1202/simple": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": false,
+      "outer_shape": false,
+      "valid": false,
+      "error": "Extra data: line 1 column 32 (char 31)",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": false
+    },
+    "format/construction/1202/document": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": true,
+      "outer_shape": true,
+      "valid": false,
+      "error": "Expected an expanded value or kernel feature with its declared arguments and quartile.",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": false
+    },
+    "format/construction/1202/simple": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": true,
+      "outer_shape": false,
+      "valid": false,
+      "error": "Expected a bare array of exactly three features",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": false
+    },
+    "format/selection/1303/simple": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": false,
+      "outer_shape": false,
+      "valid": false,
+      "error": "Extra data: line 1 column 32 (char 31)",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": false
+    },
+    "format/selection/1303/document": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": true,
+      "outer_shape": true,
+      "valid": false,
+      "error": "The selection arm accepts library references only.",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": false
+    },
+    "format/construction/1303/simple": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": false,
+      "outer_shape": false,
+      "valid": false,
+      "error": "Extra data: line 1 column 40 (char 39)",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": false
+    },
+    "format/construction/1303/document": {
+      "returned": true,
+      "stop_reason": "eos",
+      "json_syntax": true,
+      "outer_shape": true,
+      "valid": false,
+      "error": "Unknown or unavailable input 'fir'.",
+      "expanded": [],
+      "new_kernel": null,
+      "faithful": false
+    }
+  },
+  "groups": {
+    "forecast/selection/document": {
+      "assigned": 5,
+      "returned": 5,
+      "json_syntax": 5,
+      "outer_shape": 5,
+      "valid": 0,
+      "faithful": 0,
+      "new_kernel": 0
+    },
+    "forecast/construction/document": {
+      "assigned": 5,
+      "returned": 5,
+      "json_syntax": 5,
+      "outer_shape": 5,
+      "valid": 4,
+      "faithful": 0,
+      "new_kernel": 4
+    },
+    "format/selection/simple": {
+      "assigned": 3,
+      "returned": 3,
+      "json_syntax": 0,
+      "outer_shape": 0,
+      "valid": 0,
+      "faithful": 0,
+      "new_kernel": 0
+    },
+    "format/selection/document": {
+      "assigned": 3,
+      "returned": 3,
+      "json_syntax": 3,
+      "outer_shape": 3,
+      "valid": 0,
+      "faithful": 0,
+      "new_kernel": 0
+    },
+    "format/construction/simple": {
+      "assigned": 3,
+      "returned": 3,
+      "json_syntax": 1,
+      "outer_shape": 0,
+      "valid": 0,
+      "faithful": 0,
+      "new_kernel": 0
+    },
+    "format/construction/document": {
+      "assigned": 3,
+      "returned": 3,
+      "json_syntax": 3,
+      "outer_shape": 3,
+      "valid": 0,
+      "faithful": 0,
+      "new_kernel": 0
+    }
+  }
+}

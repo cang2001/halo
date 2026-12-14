@@ -1,0 +1,375 @@
+{
+  "stages": [
+    {
+      "native_receipt_sha256": "31337b16a3d621dd3282d0b41aa1e5b78bbf609777cda269d36a0ec3e860fe40",
+      "call_id": "fc-01M991ZD4HD471WX7M86RZFB8G",
+      "status": "interrupted",
+      "actual_rows": 6
+    },
+    {
+      "native_receipt_sha256": "aecd14a6474e9866a271934e6b4b039897397674739b904492aa2c3fe1b82488",
+      "call_id": "fc-01M993SGB3N0RPWBXVP40J3R8Z",
+      "status": "complete",
+      "actual_rows": 6
+    }
+  ],
+  "literal_input_output_proof": {
+    "gemma26b/fixed_scarcity": {
+      "eos": true,
+      "output_tokens": 24,
+      "input_tokens": 673,
+      "input_ids_sha256": "fda320cc70862b38f5730afc604d4c6b586d54c89ee29acdd06de771a63c9e98",
+      "output_ids_sha256": "ade762675927d0cf529f9b88f1ae597a9e15a907d71339462dd66b19ee698210",
+      "pinned_tokenizer_replayed": true,
+      "matched_previous_input_ids": false
+    },
+    "gemma26b/revised_scarcity": {
+      "eos": true,
+      "output_tokens": 28,
+      "input_tokens": 809,
+      "input_ids_sha256": "bcc58cd75ad386e5572257700bba5290f73f450ffa20a5e36fd2ba9bf4c38feb",
+      "output_ids_sha256": "52a95b322764fa6ea37bec3a86f334ee2a57613a6b09369b0a456c331f32ae06",
+      "pinned_tokenizer_replayed": true,
+      "matched_previous_input_ids": false
+    },
+    "gemma26b/fixed_ramps": {
+      "eos": true,
+      "output_tokens": 37,
+      "input_tokens": 674,
+      "input_ids_sha256": "a5f0a0ba4cb52a0dba16e18086666007bbfc01c45afe8c5f1c36b5988703d6a2",
+      "output_ids_sha256": "3114f46966cf7caf785f6fc5ed3c28a975c98213797f0c2f7d4257008fab386a",
+      "pinned_tokenizer_replayed": true,
+      "matched_previous_input_ids": false
+    },
+    "gemma26b/revised_ramps": {
+      "eos": true,
+      "output_tokens": 35,
+      "input_tokens": 810,
+      "input_ids_sha256": "773313cdde62d980d016028ad6d9e5a8b0d27401c1df3fcd6fae654145572182",
+      "output_ids_sha256": "48f5cd116c68ef404483f1c69a8b0ed417eef9d993bcc54e9e0d798fd2236852",
+      "pinned_tokenizer_replayed": true,
+      "matched_previous_input_ids": false
+    },
+    "gemma26b/fixed_regime": {
+      "eos": true,
+      "output_tokens": 39,
+      "input_tokens": 673,
+      "input_ids_sha256": "e40787fd8d814e552cdc485c57a792f495a7a6e820e07a2dc3d09a6f0996c6e7",
+      "output_ids_sha256": "fb4db1ececfebb5c21699165c956bbd982b74b741b912ebe56ba0b3107d5736f",
+      "pinned_tokenizer_replayed": true,
+      "matched_previous_input_ids": false
+    },
+    "gemma26b/revised_regime": {
+      "eos": true,
+      "output_tokens": 28,
+      "input_tokens": 809,
+      "input_ids_sha256": "a2e015c85051e367c231a9f70283841a7025fa3e2ae5730e13e4eb1265d9ebac",
+      "output_ids_sha256": "52a95b322764fa6ea37bec3a86f334ee2a57613a6b09369b0a456c331f32ae06",
+      "pinned_tokenizer_replayed": true,
+      "matched_previous_input_ids": false
+    },
+    "muse30b/fixed_scarcity": {
+      "eos": true,
+      "output_tokens": 8,
+      "input_tokens": 587,
+      "input_ids_sha256": "fdef3617929ee7e0beddd8f4dc9093e04920e893bd1dfeecb1768261b8050134",
+      "output_ids_sha256": "9e1ddf9b8ceea7c6cc6de9a975ddd8cc26f1ad1df795d2cf7730ccf2ae04d44b",
+      "pinned_tokenizer_replayed": true,
+      "matched_previous_input_ids": false
+    },
+    "muse30b/revised_scarcity": {
+      "eos": true,
+      "output_tokens": 8,
+      "input_tokens": 725,
+      "input_ids_sha256": "18fdc5bbc4cf5f924f919f9df920b5384217a18104f66e8e543c009c8553a923",
+      "output_ids_sha256": "9e1ddf9b8ceea7c6cc6de9a975ddd8cc26f1ad1df795d2cf7730ccf2ae04d44b",
+      "pinned_tokenizer_replayed": true,
+      "matched_previous_input_ids": false
+    },
+    "muse30b/fixed_ramps": {
+      "eos": true,
+      "output_tokens": 8,
+      "input_tokens": 589,
+      "input_ids_sha256": "14fd79de0c32e295d527556a762a5c4922a649e5ec79c7e704a651138f67eea9",
+      "output_ids_sha256": "ec81f60cd0ec9a37c4d47ee206ac580a2510b8fe42896d9d6368023a748360e0",
+      "pinned_tokenizer_replayed": true,
+      "matched_previous_input_ids": false
+    },
+    "muse30b/revised_ramps": {
+      "eos": true,
+      "output_tokens": 8,
+      "input_tokens": 727,
+      "input_ids_sha256": "94e1fb999e0402c51916689d08235a1812dfa29df84b07e02772de1754c477ec",
+      "output_ids_sha256": "9e1ddf9b8ceea7c6cc6de9a975ddd8cc26f1ad1df795d2cf7730ccf2ae04d44b",
+      "pinned_tokenizer_replayed": true,
+      "matched_previous_input_ids": false
+    },
+    "muse30b/fixed_regime": {
+      "eos": true,
+      "output_tokens": 8,
+      "input_tokens": 588,
+      "input_ids_sha256": "72b78568faf9da6d854f95e82e0f4a1389898ba0206c1612e5dd1aa887fcdb6d",
+      "output_ids_sha256": "ec81f60cd0ec9a37c4d47ee206ac580a2510b8fe42896d9d6368023a748360e0",
+      "pinned_tokenizer_replayed": true,
+      "matched_previous_input_ids": false
+    },
+    "muse30b/revised_regime": {
+      "eos": true,
+      "output_tokens": 8,
+      "input_tokens": 726,
+      "input_ids_sha256": "0968824ac6995fe88ae4f1baa46b48595f02ea8c81c372db078f1d9e783f480e",
+      "output_ids_sha256": "9e1ddf9b8ceea7c6cc6de9a975ddd8cc26f1ad1df795d2cf7730ccf2ae04d44b",
+      "pinned_tokenizer_replayed": true,
+      "matched_previous_input_ids": false
+    }
+  },
+  "scorecard_sha256": "185029811c260a86c7d0849e67267602ae9ddc33f42b8a8a9072b1dec32efcf9",
+  "requests_sha256": "64c4ed8d0e20c85f97ed5df3508d085d4d7122d8ed87e9f1c81bd404ba156924",
+  "local_tokenizer_assets": {
+    "gemma26b": {
+      "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633",
+      "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+      "generation_config.json": "d4226bbe3117d2d253ba4609720ba82c6c4ce4627a9a6ae05387c78983ac03de"
+    },
+    "muse30b": {
+      "tokenizer.json": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d",
+      "tokenizer_config.json": "781e6c74f571642c71202167b67d9255b28cc439bdda1582ff31346182f5a9c5",
+      "chat_template.jinja": "a76e17585a2ec4f00a4a398a17c9cdf9b9d8a870d5939e21c7ea0b234b92df99",
+      "generation_config.json": "1fa51889b1f8d3659802dedaa27e005b81e5c58483f13ecf13f2d97306bc6e35"
+    },
+    "july4b": {
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+      "generation_config.json": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48"
+    },
+    "gemmae4b": {
+      "tokenizer.json": "91d9cf86906f78e197021fda88214d448e5c120665d0243a8e776e046986c6bc",
+      "tokenizer_config.json": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633",
+      "chat_template.jinja": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5",
+      "generation_config.json": "d4226bbe3117d2d253ba4609720ba82c6c4ce4627a9a6ae05387c78983ac03de"
+    },
+    "july30b": {
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+      "generation_config.json": "19d306dd769db12a9d710b44cf7f83b635efbe5166b84fb4358a08fb7d88bb53"
+    }
+  },
+  "independent_2016_screen": {
+    "independent_design_hours": 8712,
+    "maximum_absolute_projection_difference": 1.2208289934534378e-13,
+    "by_arm": {
+      "gemma26b/fixed": {
+        "assigned": 3,
+        "returned": 3,
+        "eos": 3,
+        "compiled": 3,
+        "admitted": 3
+      },
+      "gemma26b/revised": {
+        "assigned": 3,
+        "returned": 3,
+        "eos": 3,
+        "compiled": 3,
+        "admitted": 1
+      },
+      "muse30b/fixed": {
+        "assigned": 3,
+        "returned": 3,
+        "eos": 3,
+        "compiled": 3,
+        "admitted": 0
+      },
+      "muse30b/revised": {
+        "assigned": 3,
+        "returned": 3,
+        "eos": 3,
+        "compiled": 3,
+        "admitted": 0
+      },
+      "july4b/fixed": {
+        "assigned": 3,
+        "returned": 0,
+        "eos": 0,
+        "compiled": 0,
+        "admitted": 0
+      },
+      "july4b/revised": {
+        "assigned": 3,
+        "returned": 0,
+        "eos": 0,
+        "compiled": 0,
+        "admitted": 0
+      },
+      "gemmae4b/fixed": {
+        "assigned": 3,
+        "returned": 0,
+        "eos": 0,
+        "compiled": 0,
+        "admitted": 0
+      },
+      "gemmae4b/revised": {
+        "assigned": 3,
+        "returned": 0,
+        "eos": 0,
+        "compiled": 0,
+        "admitted": 0
+      },
+      "july30b/fixed": {
+        "assigned": 3,
+        "returned": 0,
+        "eos": 0,
+        "compiled": 0,
+        "admitted": 0
+      },
+      "july30b/revised": {
+        "assigned": 3,
+        "returned": 0,
+        "eos": 0,
+        "compiled": 0,
+        "admitted": 0
+      }
+    }
+  },
+  "selected_2017_daily_loss_replay": {
+    "per_complete_bank": {
+      "gemma26b/fixed": {
+        "fold_mse_gain": [
+          -0.011788860473562979,
+          -0.014039881704336787
+        ],
+        "pooled": {
+          "mse": {
+            "gain": -0.012859799056877952,
+            "lower": -0.01802409957378765,
+            "upper": -0.0043941277521267145
+          },
+          "mae": {
+            "gain": 0.00047603646445681935,
+            "lower": -0.003601692269244133,
+            "upper": 0.006044983485760094
+          }
+        },
+        "gate": false,
+        "selected": "qwen/fixed_scarcity/restricted",
+        "control": "raw"
+      },
+      "gemma26b/revised": {
+        "fold_mse_gain": [
+          0.0,
+          0.0
+        ],
+        "pooled": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          }
+        },
+        "gate": false,
+        "selected": "raw",
+        "control": "raw"
+      },
+      "muse30b/fixed": {
+        "fold_mse_gain": [
+          0.0,
+          0.0
+        ],
+        "pooled": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          }
+        },
+        "gate": false,
+        "selected": "raw",
+        "control": "raw"
+      },
+      "muse30b/revised": {
+        "fold_mse_gain": [
+          0.0,
+          0.0
+        ],
+        "pooled": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          }
+        },
+        "gate": false,
+        "selected": "raw",
+        "control": "raw"
+      }
+    },
+    "complete_matched_comparisons": {
+      "gemma26b/revised vs gemma26b/fixed": {
+        "fold_mse_gain": [
+          0.011651502535860447,
+          0.013845492625733202
+        ],
+        "pooled": {
+          "mse": {
+            "gain": 0.012696524305587209,
+            "lower": 0.004374903842718465,
+            "upper": 0.017704983193729963
+          },
+          "mae": {
+            "gain": -0.00047626318309856863,
+            "lower": -0.0060817475493395836,
+            "upper": 0.0035887666340148833
+          }
+        },
+        "admissions": {
+          "paired": 3,
+          "wins": 0,
+          "losses": 2,
+          "ties": 1
+        }
+      },
+      "muse30b/revised vs muse30b/fixed": {
+        "fold_mse_gain": [
+          0.0,
+          0.0
+        ],
+        "pooled": {
+          "mse": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          },
+          "mae": {
+            "gain": 0.0,
+            "lower": 0.0,
+            "upper": 0.0
+          }
+        },
+        "admissions": {
+          "paired": 3,
+          "wins": 0,
+          "losses": 0,
+          "ties": 3
+        }
+      }
+    },
+    "distinct_daily_curves_by_period_cached": 6,
+    "checked_gain_or_limit_cells": 108,
+    "maximum_absolute_gain_or_interval_difference": 1.2004286453759505e-15
+  }
+}

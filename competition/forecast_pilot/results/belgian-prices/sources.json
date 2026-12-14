@@ -1,0 +1,28 @@
+{
+  "record": "https://zenodo.org/records/4624805",
+  "files": {
+    "BE.csv": {
+      "url": "https://zenodo.org/records/4624805/files/BE.csv",
+      "sha256": "e05ce0b1d869bff23d81faac4737c623bfeedc65c1965d792c8b509e20c65a20"
+    },
+    "FR.csv": {
+      "url": "https://zenodo.org/records/4624805/files/FR.csv",
+      "sha256": "ee8b07cbf9204de8a222954936695fb36fb5d344a7ab4a4a9e27d4107d633a5d"
+    },
+    "DE.csv": {
+      "url": "https://zenodo.org/records/4624805/files/DE.csv",
+      "sha256": "e421cf4eb160cecfec6c7c8222e7168b3c751d0dd6771ba21401784f3f2a4565"
+    }
+  },
+  "paper": "https://arxiv.org/pdf/2008.08004#page=7",
+  "license_record": "https://zenodo.org/api/records/4624805",
+  "rights": "Zenodo lists other-open. The benchmark authors attribute the original data to third-party owners.",
+  "time": "The authors use local delivery dates with 24 slots, averaging the repeated hour and interpolating the missing hour. D−1 availability of forecast profiles follows the benchmark. The CSVs omit issue timestamps.",
+  "units": {
+    "be_price": "Belgian EPEX day-ahead clearing price in EUR/MWh. Lag this target when using it as a predictor.",
+    "fr_price": "French EPEX day-ahead clearing price in EUR/MWh. Use a previous auction at the forecast origin.",
+    "fr_load": "French RTE day-ahead system load forecast, MW",
+    "fr_generation": "French RTE day-ahead generation forecast, MW",
+    "de_renewables": "Wind plus solar generation forecast for delivery day in the Amprion, TenneT and 50Hertz zones, MW"
+  }
+}

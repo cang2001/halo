@@ -1,0 +1,710 @@
+{
+  "locked_selection_sha256": "6e397522e37a8ef69e29432822f7fe5f2ef69bc3dd7d6e3ea9e5020064144c42",
+  "per_task_ordinary_confidence": 0.95,
+  "per_task_simultaneous_family_confidence": 0.995,
+  "bonferroni_comparisons": 10,
+  "paired_draws": 10000,
+  "seed": 20261207,
+  "primary_task_directions": {
+    "improved": 1,
+    "tied": 7,
+    "worse": 2
+  },
+  "undefined_primary_tasks": 0,
+  "summary": {
+    "qwen": {
+      "tasks": 10,
+      "fallback_tasks": 7,
+      "active_proposed_formula": 3,
+      "point_gain_positive": 1,
+      "gain_at_least_10pct": 0,
+      "lower_95_positive": 0,
+      "familywise_lower_positive": 0,
+      "material_at_95": 0,
+      "viable": 0,
+      "halved_mse": 0
+    },
+    "codex": {
+      "tasks": 10,
+      "fallback_tasks": 7,
+      "active_proposed_formula": 3,
+      "point_gain_positive": 1,
+      "gain_at_least_10pct": 1,
+      "lower_95_positive": 1,
+      "familywise_lower_positive": 1,
+      "material_at_95": 1,
+      "viable": 1,
+      "halved_mse": 1
+    }
+  },
+  "tasks": {
+    "auto": {
+      "source": {
+        "groups_by_split": {
+          "train": 183,
+          "valid": 61,
+          "test": 61
+        },
+        "quarantine": null,
+        "rows_by_split": {
+          "train": 244,
+          "test": 77,
+          "valid": 77
+        },
+        "n_test_groups": 61,
+        "input_names": [
+          "cyl",
+          "disp",
+          "hp",
+          "weight",
+          "accel",
+          "year",
+          "europe",
+          "japan"
+        ],
+        "naive_forecasts": []
+      },
+      "test_rows": 77,
+      "test_groups": 61,
+      "methods_checked": 19,
+      "paired_comparisons_checked": 26,
+      "primary_direction_counts": {
+        "improved": 0,
+        "tied": 61,
+        "worse": 0
+      },
+      "primary_point_and_intervals": {
+        "gain": 0.0,
+        "percent": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "familywise_lower": 0.0,
+        "familywise_upper": 0.0,
+        "undefined_draws": 0
+      },
+      "primary_selected": "hgb",
+      "primary_champion": "hgb",
+      "primary_active_formula": [],
+      "primary_formula_coefficients": {},
+      "primary_gates": {
+        "active_proposed_formula": false,
+        "point_gain_positive": false,
+        "gain_at_least_10pct": false,
+        "lower_95_positive": false,
+        "familywise_lower_positive": false,
+        "material_at_95": false,
+        "viable": false,
+        "halved_mse": false
+      }
+    },
+    "abalone": {
+      "source": {
+        "groups_by_split": {
+          "train": 2506,
+          "valid": 835,
+          "test": 836
+        },
+        "quarantine": null,
+        "rows_by_split": {
+          "train": 2506,
+          "valid": 835,
+          "test": 836
+        },
+        "n_test_groups": 836,
+        "input_names": [
+          "length",
+          "diam",
+          "height",
+          "whole",
+          "meat",
+          "viscera",
+          "shell",
+          "female",
+          "infant"
+        ],
+        "naive_forecasts": []
+      },
+      "test_rows": 836,
+      "test_groups": 836,
+      "methods_checked": 19,
+      "paired_comparisons_checked": 26,
+      "primary_direction_counts": {
+        "improved": 0,
+        "tied": 836,
+        "worse": 0
+      },
+      "primary_point_and_intervals": {
+        "gain": 0.0,
+        "percent": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "familywise_lower": 0.0,
+        "familywise_upper": 0.0,
+        "undefined_draws": 0
+      },
+      "primary_selected": "greedy",
+      "primary_champion": "greedy",
+      "primary_active_formula": [],
+      "primary_formula_coefficients": {},
+      "primary_gates": {
+        "active_proposed_formula": false,
+        "point_gain_positive": false,
+        "gain_at_least_10pct": false,
+        "lower_95_positive": false,
+        "familywise_lower_positive": false,
+        "material_at_95": false,
+        "viable": false,
+        "halved_mse": false
+      }
+    },
+    "wine": {
+      "source": {
+        "groups_by_split": {
+          "train": 815,
+          "valid": 272,
+          "test": 272
+        },
+        "quarantine": null,
+        "rows_by_split": {
+          "train": 956,
+          "valid": 316,
+          "test": 327
+        },
+        "n_test_groups": 272,
+        "input_names": [
+          "fixed",
+          "volatile",
+          "citric",
+          "sugar",
+          "chloride",
+          "free_so2",
+          "total_so2",
+          "density",
+          "ph",
+          "sulphate",
+          "alcohol"
+        ],
+        "naive_forecasts": []
+      },
+      "test_rows": 327,
+      "test_groups": 272,
+      "methods_checked": 19,
+      "paired_comparisons_checked": 26,
+      "primary_direction_counts": {
+        "improved": 140,
+        "tied": 0,
+        "worse": 132
+      },
+      "primary_point_and_intervals": {
+        "gain": -0.000657471822925082,
+        "percent": -0.0657471822925082,
+        "lower": -0.0024215430842731258,
+        "upper": 0.001016674699759004,
+        "familywise_lower": -0.003183540285548417,
+        "familywise_upper": 0.0017078829003160287,
+        "undefined_draws": 0
+      },
+      "primary_selected": "qwen_17_full",
+      "primary_champion": "full",
+      "primary_active_formula": [
+        "free_so2 / (total_so2 + 1)"
+      ],
+      "primary_formula_coefficients": {
+        "log(volatile + 1) + sqrt(citric)": 0.0,
+        "abs(ph - 3.5) * (alcohol / 10)": 0.0,
+        "free_so2 / (total_so2 + 1)": 0.08864941681783096
+      },
+      "primary_gates": {
+        "active_proposed_formula": true,
+        "point_gain_positive": false,
+        "gain_at_least_10pct": false,
+        "lower_95_positive": false,
+        "familywise_lower_positive": false,
+        "material_at_95": false,
+        "viable": false,
+        "halved_mse": false
+      }
+    },
+    "forest": {
+      "source": {
+        "groups_by_split": {
+          "train": 21,
+          "valid": 7,
+          "test": 8
+        },
+        "quarantine": null,
+        "rows_by_split": {
+          "train": 323,
+          "test": 130,
+          "valid": 64
+        },
+        "n_test_groups": 8,
+        "input_names": [
+          "x",
+          "y",
+          "month_sin",
+          "month_cos",
+          "weekend",
+          "ffmc",
+          "dmc",
+          "dc",
+          "isi",
+          "temp",
+          "rh",
+          "wind",
+          "rain"
+        ],
+        "naive_forecasts": []
+      },
+      "test_rows": 130,
+      "test_groups": 8,
+      "methods_checked": 19,
+      "paired_comparisons_checked": 26,
+      "primary_direction_counts": {
+        "improved": 0,
+        "tied": 8,
+        "worse": 0
+      },
+      "primary_point_and_intervals": {
+        "gain": 0.0,
+        "percent": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "familywise_lower": 0.0,
+        "familywise_upper": 0.0,
+        "undefined_draws": 0
+      },
+      "primary_selected": "greedy",
+      "primary_champion": "greedy",
+      "primary_active_formula": [],
+      "primary_formula_coefficients": {},
+      "primary_gates": {
+        "active_proposed_formula": false,
+        "point_gain_positive": false,
+        "gain_at_least_10pct": false,
+        "lower_95_positive": false,
+        "familywise_lower_positive": false,
+        "material_at_95": false,
+        "viable": false,
+        "halved_mse": false
+      }
+    },
+    "power": {
+      "source": {
+        "groups_by_split": {
+          "train": 5716,
+          "valid": 1905,
+          "test": 1906
+        },
+        "quarantine": null,
+        "rows_by_split": {
+          "valid": 1913,
+          "train": 5743,
+          "test": 1912
+        },
+        "n_test_groups": 1906,
+        "input_names": [
+          "temp",
+          "vacuum",
+          "pressure",
+          "rh"
+        ],
+        "naive_forecasts": []
+      },
+      "test_rows": 1912,
+      "test_groups": 1906,
+      "methods_checked": 19,
+      "paired_comparisons_checked": 26,
+      "primary_direction_counts": {
+        "improved": 0,
+        "tied": 1906,
+        "worse": 0
+      },
+      "primary_point_and_intervals": {
+        "gain": 0.0,
+        "percent": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "familywise_lower": 0.0,
+        "familywise_upper": 0.0,
+        "undefined_draws": 0
+      },
+      "primary_selected": "hgb",
+      "primary_champion": "hgb",
+      "primary_active_formula": [],
+      "primary_formula_coefficients": {},
+      "primary_gates": {
+        "active_proposed_formula": false,
+        "point_gain_positive": false,
+        "gain_at_least_10pct": false,
+        "lower_95_positive": false,
+        "familywise_lower_positive": false,
+        "material_at_95": false,
+        "viable": false,
+        "halved_mse": false
+      }
+    },
+    "yacht": {
+      "source": {
+        "groups_by_split": {
+          "train": 13,
+          "valid": 4,
+          "test": 4
+        },
+        "quarantine": {
+          "excluded_source_rows": 14,
+          "group_rank_zero_based": 19,
+          "group": "eedd38e6d453611736493dfd04e1e8aab60aa84f820f5ceda38ceaad9d525e6b"
+        },
+        "rows_by_split": {
+          "train": 182,
+          "valid": 56,
+          "test": 56
+        },
+        "n_test_groups": 4,
+        "input_names": [
+          "buoy",
+          "prism",
+          "slender",
+          "beam_draft",
+          "length_beam",
+          "froude"
+        ],
+        "naive_forecasts": []
+      },
+      "test_rows": 56,
+      "test_groups": 4,
+      "methods_checked": 19,
+      "paired_comparisons_checked": 26,
+      "primary_direction_counts": {
+        "improved": 1,
+        "tied": 0,
+        "worse": 3
+      },
+      "primary_point_and_intervals": {
+        "gain": -0.02128955099615948,
+        "percent": -2.128955099615948,
+        "lower": -0.09239059951081918,
+        "upper": 0.019043906850538916,
+        "familywise_lower": -0.10691719566976343,
+        "familywise_upper": 0.02624277052848023,
+        "undefined_draws": 0
+      },
+      "primary_selected": "qwen_17_full",
+      "primary_champion": "full",
+      "primary_active_formula": [
+        "log(1 + buoy * (slender + beam_draft))",
+        "abs(froude - (prism / (length_beam + 0.1))) * sqrt(slender)"
+      ],
+      "primary_formula_coefficients": {
+        "log(1 + buoy * (slender + beam_draft))": -0.04295214523741119,
+        "abs(froude - (prism / (length_beam + 0.1))) * sqrt(slender)": -0.08646300223462904
+      },
+      "primary_gates": {
+        "active_proposed_formula": true,
+        "point_gain_positive": false,
+        "gain_at_least_10pct": false,
+        "lower_95_positive": false,
+        "familywise_lower_positive": false,
+        "material_at_95": false,
+        "viable": false,
+        "halved_mse": false
+      }
+    },
+    "building": {
+      "source": {
+        "groups_by_split": {
+          "train": 7,
+          "valid": 2,
+          "test": 3
+        },
+        "quarantine": null,
+        "rows_by_split": {
+          "valid": 128,
+          "test": 192,
+          "train": 448
+        },
+        "n_test_groups": 3,
+        "input_names": [
+          "compact",
+          "surface",
+          "wall",
+          "roof",
+          "height",
+          "glass",
+          "orient3",
+          "orient4",
+          "orient5",
+          "dist1",
+          "dist2",
+          "dist3",
+          "dist4",
+          "dist5"
+        ],
+        "naive_forecasts": []
+      },
+      "test_rows": 192,
+      "test_groups": 3,
+      "methods_checked": 19,
+      "paired_comparisons_checked": 26,
+      "primary_direction_counts": {
+        "improved": 0,
+        "tied": 3,
+        "worse": 0
+      },
+      "primary_point_and_intervals": {
+        "gain": 0.0,
+        "percent": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "familywise_lower": 0.0,
+        "familywise_upper": 0.0,
+        "undefined_draws": 0
+      },
+      "primary_selected": "greedy",
+      "primary_champion": "greedy",
+      "primary_active_formula": [],
+      "primary_formula_coefficients": {},
+      "primary_gates": {
+        "active_proposed_formula": false,
+        "point_gain_positive": false,
+        "gain_at_least_10pct": false,
+        "lower_95_positive": false,
+        "familywise_lower_positive": false,
+        "material_at_95": false,
+        "viable": false,
+        "halved_mse": false
+      }
+    },
+    "appliances": {
+      "source": {
+        "calendar_splits": [
+          "2016-04-01",
+          "2016-05-01",
+          "2016-01-01",
+          1
+        ],
+        "exact_lags_verified": [
+          1,
+          6,
+          144,
+          1008
+        ],
+        "first_forecast": "2016-01-18 17:00:00",
+        "last_forecast": "2016-05-27 18:00:00",
+        "rows_by_split": {
+          "train": 10554,
+          "valid": 4320,
+          "test": 3853
+        },
+        "n_test_groups": 27,
+        "input_names": [
+          "sday",
+          "cday",
+          "weekend",
+          "lag1",
+          "lag6",
+          "lag144",
+          "lag1008",
+          "light1",
+          "ktemp1",
+          "krh1",
+          "out1"
+        ],
+        "naive_forecasts": [
+          "lag1",
+          "lag144",
+          "lag1008"
+        ]
+      },
+      "test_rows": 3853,
+      "test_groups": 27,
+      "methods_checked": 22,
+      "paired_comparisons_checked": 26,
+      "primary_direction_counts": {
+        "improved": 0,
+        "tied": 27,
+        "worse": 0
+      },
+      "primary_point_and_intervals": {
+        "gain": 0.0,
+        "percent": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "familywise_lower": 0.0,
+        "familywise_upper": 0.0,
+        "undefined_draws": 0
+      },
+      "primary_selected": "full",
+      "primary_champion": "full",
+      "primary_active_formula": [],
+      "primary_formula_coefficients": {},
+      "primary_gates": {
+        "active_proposed_formula": false,
+        "point_gain_positive": false,
+        "gain_at_least_10pct": false,
+        "lower_95_positive": false,
+        "familywise_lower_positive": false,
+        "material_at_95": false,
+        "viable": false,
+        "halved_mse": false
+      }
+    },
+    "traffic": {
+      "source": {
+        "calendar_splits": [
+          "2017-01-01",
+          "2018-01-01",
+          "2012-01-01",
+          7
+        ],
+        "exact_lags_verified": [
+          1,
+          2,
+          24,
+          168
+        ],
+        "first_forecast": "2012-10-09 16:00:00",
+        "last_forecast": "2018-09-30 16:00:00",
+        "rows_by_split": {
+          "train": 817,
+          "valid": 358,
+          "test": 273
+        },
+        "n_test_groups": 40,
+        "input_names": [
+          "sweek",
+          "cweek",
+          "weekend",
+          "syear",
+          "cyear",
+          "lag1",
+          "lag2",
+          "lag24",
+          "lag168",
+          "temp1",
+          "rain1",
+          "cloud1"
+        ],
+        "naive_forecasts": [
+          "lag1",
+          "lag24",
+          "lag168"
+        ]
+      },
+      "test_rows": 273,
+      "test_groups": 40,
+      "methods_checked": 22,
+      "paired_comparisons_checked": 26,
+      "primary_direction_counts": {
+        "improved": 23,
+        "tied": 0,
+        "worse": 17
+      },
+      "primary_point_and_intervals": {
+        "gain": 0.08352768399254806,
+        "percent": 8.352768399254806,
+        "lower": -0.050863472618724766,
+        "upper": 0.21240856594199878,
+        "familywise_lower": -0.093471708969019,
+        "familywise_upper": 0.2543324693892651,
+        "undefined_draws": 0
+      },
+      "primary_selected": "qwen_17_full",
+      "primary_champion": "greedy",
+      "primary_active_formula": [
+        "lag1 * cos(sweek)",
+        "sqrt(lag1 - lag2) + sin(syear)"
+      ],
+      "primary_formula_coefficients": {
+        "lag1 * cos(sweek)": 0.03497645719931613,
+        "sqrt(lag1 - lag2) + sin(syear)": 0.05930159753072164
+      },
+      "primary_gates": {
+        "active_proposed_formula": true,
+        "point_gain_positive": true,
+        "gain_at_least_10pct": false,
+        "lower_95_positive": false,
+        "familywise_lower_positive": false,
+        "material_at_95": false,
+        "viable": false,
+        "halved_mse": false
+      }
+    },
+    "co2": {
+      "source": {
+        "calendar_splits": [
+          "1986-01-01",
+          "1993-01-01",
+          "1958-01-04",
+          91
+        ],
+        "exact_lags_verified": [
+          1,
+          2,
+          4,
+          13,
+          26,
+          52,
+          53
+        ],
+        "first_forecast": "1959-05-23 00:00:00",
+        "last_forecast": "2001-12-29 00:00:00",
+        "rows_by_split": {
+          "train": 1184,
+          "valid": 362,
+          "test": 470
+        },
+        "n_test_groups": 37,
+        "input_names": [
+          "trend",
+          "syear",
+          "cyear",
+          "lag1",
+          "lag2",
+          "lag4",
+          "lag13",
+          "lag26",
+          "lag52",
+          "lag53"
+        ],
+        "naive_forecasts": [
+          "lag1",
+          "lag52"
+        ]
+      },
+      "test_rows": 470,
+      "test_groups": 37,
+      "methods_checked": 21,
+      "paired_comparisons_checked": 26,
+      "primary_direction_counts": {
+        "improved": 0,
+        "tied": 37,
+        "worse": 0
+      },
+      "primary_point_and_intervals": {
+        "gain": 0.0,
+        "percent": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "familywise_lower": 0.0,
+        "familywise_upper": 0.0,
+        "undefined_draws": 0
+      },
+      "primary_selected": "greedy",
+      "primary_champion": "greedy",
+      "primary_active_formula": [],
+      "primary_formula_coefficients": {},
+      "primary_gates": {
+        "active_proposed_formula": false,
+        "point_gain_positive": false,
+        "gain_at_least_10pct": false,
+        "lower_95_positive": false,
+        "familywise_lower_positive": false,
+        "material_at_95": false,
+        "viable": false,
+        "halved_mse": false
+      }
+    }
+  }
+}
